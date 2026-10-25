@@ -1,0 +1,34 @@
+                METHOD OF PLAY
+                --------------
+                                SW.1    SW.2
+1 COIN   -   1 PLAYER           ON      ON
+2 COINS  -   2 PLAYERS
+
+1 COIN   -   1 PLAYER           OFF     ON
+1 COIN   -   2 PLAYERS
+
+2 COINS  -   1 PLAYER           OFF     OFF
+2 COINS  -   2 PLAYERS
+
+2 COINS  -   1 PLAYER           ON      OFF
+4 COINS  -   2 PLAYERS
+
+                       TIME
+                       ----
+                                SW.3    SW.4
+
+60 SECONDS                      ON      ON
+
+70 SECONDS                      OFF     ON
+
+80 SECONDS                      ON      OFF
+
+90 SECONDS                      OFF     OFF
+
+                        TEST - PLAY
+                        -----------
+                                SW.5
+TEST (RAM/ROM)                  OFF
+PLAY                            ON
+
+NOTE: SWITCHES 6, 7 AND 8 MUST BE IN "OFF" POSITION.
