@@ -1,0 +1,3403 @@
+   1:			; Original boothill Intel 8080 ROM, source reconstructed from original bytes.
+   2:			; Native instruction mnemonics are executable; uncertain regions retain DB.
+   3:			; Original byte offsets are preserved; zmac v1.3 must rebuild exactly.
+   4:			
+   5:	0000          	        ORG $0000
+   6:			; Device romh.cpu, SHA1 e59a26c2f2fc67ab24301e22d2e3f33043acdf72
+   7:	0000          	NATIVE_0000:
+   8:	0000  00      	        NOP  ; ROM $0000: 00
+   9:	0001  00      	        NOP  ; ROM $0001: 00
+  10:	0002  AF      	        XOR A  ; ROM $0002: AF
+  11:	0003  D303    	        OUT ($03),A  ; ROM $0003: D3 03
+  12:	0005  C31700  	        JP $0017  ; ROM $0005: C3 17 00
+  13:	0008          	NATIVE_0008:
+  14:	0008  F5      	        PUSH AF  ; ROM $0008: F5
+  15:	0009  C5      	        PUSH BC  ; ROM $0009: C5
+  16:	000A  D5      	        PUSH DE  ; ROM $000A: D5
+  17:	000B  E5      	        PUSH HL  ; ROM $000B: E5
+  18:	000C  C39A0E  	        JP $0E9A  ; ROM $000C: C3 9A 0E
+  19:	000F  00      	        DB $00 ; ROM $000F unclassified
+  20:	0010          	NATIVE_0010:
+  21:	0010  F5      	        PUSH AF  ; ROM $0010: F5
+  22:	0011  C5      	        PUSH BC  ; ROM $0011: C5
+  23:	0012  D5      	        PUSH DE  ; ROM $0012: D5
+  24:	0013  E5      	        PUSH HL  ; ROM $0013: E5
+  25:	0014  C3B00E  	        JP $0EB0  ; ROM $0014: C3 B0 0E
+  26:	0017          	NATIVE_0017:
+  27:	0017  DB02    	        IN A,($02)  ; ROM $0017: DB 02
+  28:	0019  E610    	        AND $10  ; ROM $0019: E6 10
+  29:	001B  CA620F  	        JP Z,$0F62  ; ROM $001B: CA 62 0F
+  30:	001E  0601    	        LD B,$01  ; ROM $001E: 06 01
+  31:	0020  110000  	        LD DE,$0000  ; ROM $0020: 11 00 00
+  32:	0023          	NATIVE_0023:
+  33:	0023  210020  	        LD HL,$2000  ; ROM $0023: 21 00 20
+  34:	0026          	NATIVE_0026:
+  35:	0026  D304    	        OUT ($04),A  ; ROM $0026: D3 04
+  36:	0028  70      	        LD (HL),B  ; ROM $0028: 70
+  37:	0029  7E      	        LD A,(HL)  ; ROM $0029: 7E
+  38:	002A  A8      	        XOR B  ; ROM $002A: A8
+  39:	002B  CA3D00  	        JP Z,$003D  ; ROM $002B: CA 3D 00
+  40:	002E  4F      	        LD C,A  ; ROM $002E: 4F
+  41:	002F  7D      	        LD A,L  ; ROM $002F: 7D
+  42:	0030  E601    	        AND $01  ; ROM $0030: E6 01
+  43:	0032  79      	        LD A,C  ; ROM $0032: 79
+  44:	0033  C23B00  	        JP NZ,$003B  ; ROM $0033: C2 3B 00
+  45:	0036  B2      	        OR D  ; ROM $0036: B2
+  46:	0037  57      	        LD D,A  ; ROM $0037: 57
+  47:	0038  C33D00  	        JP $003D  ; ROM $0038: C3 3D 00
+  48:	003B          	NATIVE_003B:
+  49:	003B  B3      	        OR E  ; ROM $003B: B3
+  50:	003C  5F      	        LD E,A  ; ROM $003C: 5F
+  51:	003D          	NATIVE_003D:
+  52:	003D  23      	        INC HL  ; ROM $003D: 23
+  53:	003E  7C      	        LD A,H  ; ROM $003E: 7C
+  54:	003F  FE40    	        CP $40  ; ROM $003F: FE 40
+  55:	0041  C22600  	        JP NZ,$0026  ; ROM $0041: C2 26 00
+  56:	0044          	NATIVE_0044:
+  57:	0044  D304    	        OUT ($04),A  ; ROM $0044: D3 04
+  58:	0046  2B      	        DEC HL  ; ROM $0046: 2B
+  59:	0047  7C      	        LD A,H  ; ROM $0047: 7C
+  60:	0048  FE1F    	        CP $1F  ; ROM $0048: FE 1F
+  61:	004A  CA7A00  	        JP Z,$007A  ; ROM $004A: CA 7A 00
+  62:	004D  7E      	        LD A,(HL)  ; ROM $004D: 7E
+  63:	004E  A8      	        XOR B  ; ROM $004E: A8
+  64:	004F  CA6100  	        JP Z,$0061  ; ROM $004F: CA 61 00
+  65:	0052  4F      	        LD C,A  ; ROM $0052: 4F
+  66:	0053  7D      	        LD A,L  ; ROM $0053: 7D
+  67:	0054  E601    	        AND $01  ; ROM $0054: E6 01
+  68:	0056  79      	        LD A,C  ; ROM $0056: 79
+  69:	0057  C25F00  	        JP NZ,$005F  ; ROM $0057: C2 5F 00
+  70:	005A  B2      	        OR D  ; ROM $005A: B2
+  71:	005B  57      	        LD D,A  ; ROM $005B: 57
+  72:	005C  C36100  	        JP $0061  ; ROM $005C: C3 61 00
+  73:	005F          	NATIVE_005F:
+  74:	005F  B3      	        OR E  ; ROM $005F: B3
+  75:	0060  5F      	        LD E,A  ; ROM $0060: 5F
+  76:	0061          	NATIVE_0061:
+  77:	0061  78      	        LD A,B  ; ROM $0061: 78
+  78:	0062  2F      	        CPL  ; ROM $0062: 2F
+  79:	0063  77      	        LD (HL),A  ; ROM $0063: 77
+  80:	0064  AE      	        XOR (HL)  ; ROM $0064: AE
+  81:	0065  CA4400  	        JP Z,$0044  ; ROM $0065: CA 44 00
+  82:	0068  4F      	        LD C,A  ; ROM $0068: 4F
+  83:	0069  7D      	        LD A,L  ; ROM $0069: 7D
+  84:	006A  E601    	        AND $01  ; ROM $006A: E6 01
+  85:	006C  79      	        LD A,C  ; ROM $006C: 79
+  86:	006D  C27500  	        JP NZ,$0075  ; ROM $006D: C2 75 00
+  87:	0070  B2      	        OR D  ; ROM $0070: B2
+  88:	0071  57      	        LD D,A  ; ROM $0071: 57
+  89:	0072  C37700  	        JP $0077  ; ROM $0072: C3 77 00
+  90:	0075          	NATIVE_0075:
+  91:	0075  B3      	        OR E  ; ROM $0075: B3
+  92:	0076  5F      	        LD E,A  ; ROM $0076: 5F
+  93:	0077          	NATIVE_0077:
+  94:	0077  C34400  	        JP $0044  ; ROM $0077: C3 44 00
+  95:	007A          	NATIVE_007A:
+  96:	007A  D304    	        OUT ($04),A  ; ROM $007A: D3 04
+  97:	007C  23      	        INC HL  ; ROM $007C: 23
+  98:	007D  7C      	        LD A,H  ; ROM $007D: 7C
+  99:	007E  FE40    	        CP $40  ; ROM $007E: FE 40
+ 100:	0080  CA9D00  	        JP Z,$009D  ; ROM $0080: CA 9D 00
+ 101:	0083  78      	        LD A,B  ; ROM $0083: 78
+ 102:	0084  2F      	        CPL  ; ROM $0084: 2F
+ 103:	0085  AE      	        XOR (HL)  ; ROM $0085: AE
+ 104:	0086  CA9800  	        JP Z,$0098  ; ROM $0086: CA 98 00
+ 105:	0089  4F      	        LD C,A  ; ROM $0089: 4F
+ 106:	008A  7D      	        LD A,L  ; ROM $008A: 7D
+ 107:	008B  E601    	        AND $01  ; ROM $008B: E6 01
+ 108:	008D  79      	        LD A,C  ; ROM $008D: 79
+ 109:	008E  C29600  	        JP NZ,$0096  ; ROM $008E: C2 96 00
+ 110:	0091  B2      	        OR D  ; ROM $0091: B2
+ 111:	0092  57      	        LD D,A  ; ROM $0092: 57
+ 112:	0093  C39800  	        JP $0098  ; ROM $0093: C3 98 00
+ 113:	0096          	NATIVE_0096:
+ 114:	0096  B3      	        OR E  ; ROM $0096: B3
+ 115:	0097  5F      	        LD E,A  ; ROM $0097: 5F
+ 116:	0098          	NATIVE_0098:
+ 117:	0098  AF      	        XOR A  ; ROM $0098: AF
+ 118:	0099  77      	        LD (HL),A  ; ROM $0099: 77
+ 119:	009A  C37A00  	        JP $007A  ; ROM $009A: C3 7A 00
+ 120:	009D          	NATIVE_009D:
+ 121:	009D  78      	        LD A,B  ; ROM $009D: 78
+ 122:	009E  07      	        RLCA  ; ROM $009E: 07
+ 123:	009F  47      	        LD B,A  ; ROM $009F: 47
+ 124:	00A0  D22300  	        JP NC,$0023  ; ROM $00A0: D2 23 00
+ 125:	00A3  7A      	        LD A,D  ; ROM $00A3: 7A
+ 126:	00A4  B3      	        OR E  ; ROM $00A4: B3
+ 127:	00A5  CACC00  	        JP Z,$00CC  ; ROM $00A5: CA CC 00
+ 128:	00A8  EB      	        EX DE,HL  ; ROM $00A8: EB
+ 129:	00A9  F9      	        LD SP,HL  ; ROM $00A9: F9
+ 130:	00AA  110020  	        LD DE,$2000  ; ROM $00AA: 11 00 20
+ 131:	00AD  0600    	        LD B,$00  ; ROM $00AD: 06 00
+ 132:	00AF          	NATIVE_00AF:
+ 133:	00AF  210000  	        LD HL,$0000  ; ROM $00AF: 21 00 00
+ 134:	00B2  39      	        ADD HL,SP  ; ROM $00B2: 39
+ 135:	00B3  0E10    	        LD C,$10  ; ROM $00B3: 0E 10
+ 136:	00B5          	NATIVE_00B5:
+ 137:	00B5  AF      	        XOR A  ; ROM $00B5: AF
+ 138:	00B6  29      	        ADD HL,HL  ; ROM $00B6: 29
+ 139:	00B7  DABB00  	        JP C,$00BB  ; ROM $00B7: DA BB 00
+ 140:	00BA  2F      	        CPL  ; ROM $00BA: 2F
+ 141:	00BB          	NATIVE_00BB:
+ 142:	00BB  12      	        LD (DE),A  ; ROM $00BB: 12
+ 143:	00BC  13      	        INC DE  ; ROM $00BC: 13
+ 144:	00BD  3E08    	        LD A,$08  ; ROM $00BD: 3E 08
+ 145:	00BF  12      	        LD (DE),A  ; ROM $00BF: 12
+ 146:	00C0  13      	        INC DE  ; ROM $00C0: 13
+ 147:	00C1  0D      	        DEC C  ; ROM $00C1: 0D
+ 148:	00C2  C2B500  	        JP NZ,$00B5  ; ROM $00C2: C2 B5 00
+ 149:	00C5  05      	        DEC B  ; ROM $00C5: 05
+ 150:	00C6  C2AF00  	        JP NZ,$00AF  ; ROM $00C6: C2 AF 00
+ 151:	00C9  C31A01  	        JP $011A  ; ROM $00C9: C3 1A 01
+ 152:	00CC          	NATIVE_00CC:
+ 153:	00CC  310024  	        LD SP,$2400  ; ROM $00CC: 31 00 24
+ 154:	00CF  210000  	        LD HL,$0000  ; ROM $00CF: 21 00 00
+ 155:	00D2  110000  	        LD DE,$0000  ; ROM $00D2: 11 00 00
+ 156:	00D5  0E04    	        LD C,$04  ; ROM $00D5: 0E 04
+ 157:	00D7          	NATIVE_00D7:
+ 158:	00D7  AF      	        XOR A  ; ROM $00D7: AF
+ 159:	00D8          	NATIVE_00D8:
+ 160:	00D8  86      	        ADD A,(HL)  ; ROM $00D8: 86
+ 161:	00D9  D304    	        OUT ($04),A  ; ROM $00D9: D3 04
+ 162:	00DB  23      	        INC HL  ; ROM $00DB: 23
+ 163:	00DC  47      	        LD B,A  ; ROM $00DC: 47
+ 164:	00DD  79      	        LD A,C  ; ROM $00DD: 79
+ 165:	00DE  BC      	        CP H  ; ROM $00DE: BC
+ 166:	00DF  78      	        LD A,B  ; ROM $00DF: 78
+ 167:	00E0  C2D800  	        JP NZ,$00D8  ; ROM $00E0: C2 D8 00
+ 168:	00E3  E5      	        PUSH HL  ; ROM $00E3: E5
+ 169:	00E4  211F01  	        LD HL,$011F  ; ROM $00E4: 21 1F 01
+ 170:	00E7  19      	        ADD HL,DE  ; ROM $00E7: 19
+ 171:	00E8  BE      	        CP (HL)  ; ROM $00E8: BE
+ 172:	00E9  3E40    	        LD A,$40  ; ROM $00E9: 3E 40
+ 173:	00EB  CAF700  	        JP Z,$00F7  ; ROM $00EB: CA F7 00
+ 174:	00EE  210020  	        LD HL,$2000  ; ROM $00EE: 21 00 20
+ 175:	00F1  34      	        INC (HL)  ; ROM $00F1: 34
+ 176:	00F2  212801  	        LD HL,$0128  ; ROM $00F2: 21 28 01
+ 177:	00F5  19      	        ADD HL,DE  ; ROM $00F5: 19
+ 178:	00F6  7E      	        LD A,(HL)  ; ROM $00F6: 7E
+ 179:	00F7          	NATIVE_00F7:
+ 180:	00F7  212920  	        LD HL,$2029  ; ROM $00F7: 21 29 20
+ 181:	00FA  19      	        ADD HL,DE  ; ROM $00FA: 19
+ 182:	00FB  77      	        LD (HL),A  ; ROM $00FB: 77
+ 183:	00FC  E1      	        POP HL  ; ROM $00FC: E1
+ 184:	00FD  13      	        INC DE  ; ROM $00FD: 13
+ 185:	00FE  0C      	        INC C  ; ROM $00FE: 0C
+ 186:	00FF  0C      	        INC C  ; ROM $00FF: 0C
+ 187:	0100  0C      	        INC C  ; ROM $0100: 0C
+ 188:	0101  0C      	        INC C  ; ROM $0101: 0C
+ 189:	0102  3E24    	        LD A,$24  ; ROM $0102: 3E 24
+ 190:	0104  B9      	        CP C  ; ROM $0104: B9
+ 191:	0105  C2D700  	        JP NZ,$00D7  ; ROM $0105: C2 D7 00
+ 192:	0108  212920  	        LD HL,$2029  ; ROM $0108: 21 29 20
+ 193:	010B  3A0020  	        LD A,($2000)  ; ROM $010B: 3A 00 20
+ 194:	010E  A7      	        AND A  ; ROM $010E: A7
+ 195:	010F  CA0000  	        JP Z,$0000  ; ROM $010F: CA 00 00
+ 196:	0112  110830  	        LD DE,$3008  ; ROM $0112: 11 08 30
+ 197:	0115  3E08    	        LD A,$08  ; ROM $0115: 3E 08
+ 198:	0117  CD3001  	        CALL $0130  ; ROM $0117: CD 30 01
+ 199:	011A          	NATIVE_011A:
+ 200:	011A  D304    	        OUT ($04),A  ; ROM $011A: D3 04
+ 201:	011C  C31A01  	        JP $011A  ; ROM $011C: C3 1A 01
+ 202:	011F  00CA4019	        DB $00,$CA,$40,$19,$47,$E8,$B8,$00,$BC,$48,$48,$47 ; ROM $011F unclassified
+	      47E8B800
+	      BC484847
+ 203:	012B  47464645	        DB $47,$46,$46,$45,$44 ; ROM $012B unclassified
+	      44
+ 204:	0130          	NATIVE_0130:
+ 205:	0130  F5      	        PUSH AF  ; ROM $0130: F5
+ 206:	0131          	NATIVE_0131:
+ 207:	0131  7E      	        LD A,(HL)  ; ROM $0131: 7E
+ 208:	0132  23      	        INC HL  ; ROM $0132: 23
+ 209:	0133  A7      	        AND A  ; ROM $0133: A7
+ 210:	0134  FA3101  	        JP M,$0131  ; ROM $0134: FA 31 01
+ 211:	0137  D630    	        SUB $30  ; ROM $0137: D6 30
+ 212:	0139  F24D01  	        JP P,$014D  ; ROM $0139: F2 4D 01
+ 213:	013C  47      	        LD B,A  ; ROM $013C: 47
+ 214:	013D          	NATIVE_013D:
+ 215:	013D  13      	        INC DE  ; ROM $013D: 13
+ 216:	013E  7B      	        LD A,E  ; ROM $013E: 7B
+ 217:	013F  E61F    	        AND $1F  ; ROM $013F: E6 1F
+ 218:	0141  C24601  	        JP NZ,$0146  ; ROM $0141: C2 46 01
+ 219:	0144  14      	        INC D  ; ROM $0144: 14
+ 220:	0145  14      	        INC D  ; ROM $0145: 14
+ 221:	0146          	NATIVE_0146:
+ 222:	0146  04      	        INC B  ; ROM $0146: 04
+ 223:	0147  C23D01  	        JP NZ,$013D  ; ROM $0147: C2 3D 01
+ 224:	014A  C33101  	        JP $0131  ; ROM $014A: C3 31 01
+ 225:	014D          	NATIVE_014D:
+ 226:	014D  E5      	        PUSH HL  ; ROM $014D: E5
+ 227:	014E  D5      	        PUSH DE  ; ROM $014E: D5
+ 228:	014F  3C      	        INC A  ; ROM $014F: 3C
+ 229:	0150  FE0B    	        CP $0B  ; ROM $0150: FE 0B
+ 230:	0152  FA5701  	        JP M,$0157  ; ROM $0152: FA 57 01
+ 231:	0155  D606    	        SUB $06  ; ROM $0155: D6 06
+ 232:	0157          	NATIVE_0157:
+ 233:	0157  217101  	        LD HL,$0171  ; ROM $0157: 21 71 01
+ 234:	015A  010A00  	        LD BC,$000A  ; ROM $015A: 01 0A 00
+ 235:	015D          	NATIVE_015D:
+ 236:	015D  09      	        ADD HL,BC  ; ROM $015D: 09
+ 237:	015E  3D      	        DEC A  ; ROM $015E: 3D
+ 238:	015F  C25D01  	        JP NZ,$015D  ; ROM $015F: C2 5D 01
+ 239:	0162  EB      	        EX DE,HL  ; ROM $0162: EB
+ 240:	0163  012000  	        LD BC,$0020  ; ROM $0163: 01 20 00
+ 241:	0166  3E0A    	        LD A,$0A  ; ROM $0166: 3E 0A
+ 242:	0168          	NATIVE_0168:
+ 243:	0168  F5      	        PUSH AF  ; ROM $0168: F5
+ 244:	0169  1A      	        LD A,(DE)  ; ROM $0169: 1A
+ 245:	016A  13      	        INC DE  ; ROM $016A: 13
+ 246:	016B  77      	        LD (HL),A  ; ROM $016B: 77
+ 247:	016C  09      	        ADD HL,BC  ; ROM $016C: 09
+ 248:	016D  F1      	        POP AF  ; ROM $016D: F1
+ 249:	016E  3D      	        DEC A  ; ROM $016E: 3D
+ 250:	016F  C26801  	        JP NZ,$0168  ; ROM $016F: C2 68 01
+ 251:	0172  D1      	        POP DE  ; ROM $0172: D1
+ 252:	0173  E1      	        POP HL  ; ROM $0173: E1
+ 253:	0174  13      	        INC DE  ; ROM $0174: 13
+ 254:	0175  F1      	        POP AF  ; ROM $0175: F1
+ 255:	0176  3D      	        DEC A  ; ROM $0176: 3D
+ 256:	0177  C23001  	        JP NZ,$0130  ; ROM $0177: C2 30 01
+ 257:	017A  C9      	        RET  ; ROM $017A: C9
+ 258:	017B  3C7E6666	        DB $3C,$7E,$66,$66,$66,$66,$66,$66,$7E,$3C,$18,$1C ; ROM $017B unclassified
+	      66666666
+	      7E3C181C
+ 259:	0187  18181818	        DB $18,$18,$18,$18,$18,$18,$3C,$3C,$3C,$7E,$66,$60 ; ROM $0187 unclassified
+	      18183C3C
+	      3C7E6660
+ 260:	0193  7C3E0606	        DB $7C,$3E,$06,$06,$7E,$7E,$3C,$7E,$66,$60,$38,$78 ; ROM $0193 unclassified
+	      7E7E3C7E
+	      66603878
+ 261:	019F  60667E3C	        DB $60,$66,$7E,$3C,$66,$66,$66,$66,$7E,$7E,$60,$60 ; ROM $019F unclassified
+	      66666666
+	      7E7E6060
+ 262:	01AB  60603E3E	        DB $60,$60,$3E,$3E,$06,$06,$3E,$7E,$60,$66,$7E,$3C ; ROM $01AB unclassified
+	      06063E7E
+	      60667E3C
+ 263:	01B7  3C3E0606	        DB $3C,$3E,$06,$06,$3E,$7E,$66,$66,$7E,$3C,$7E,$7E ; ROM $01B7 unclassified
+	      3E7E6666
+	      7E3C7E7E
+ 264:	01C3  60703038	        DB $60,$70,$30,$38,$18,$1C,$0C,$0C,$3C,$7E,$66,$66 ; ROM $01C3 unclassified
+	      181C0C0C
+	      3C7E6666
+ 265:	01CF  3C7E6666	        DB $3C,$7E,$66,$66,$7E,$3C,$3C,$7E,$66,$66,$7E,$7C ; ROM $01CF unclassified
+	      7E3C3C7E
+	      66667E7C
+ 266:	01DB  60607C3C	        DB $60,$60,$7C,$3C,$00,$00,$00,$00,$00,$00,$00,$00 ; ROM $01DB unclassified
+	      00000000
+	      00000000
+ 267:	01E7  0000183C	        DB $00,$00,$18,$3C,$7E,$66,$66,$66,$7E,$7E,$66,$66 ; ROM $01E7 unclassified
+	      7E666666
+	      7E7E6666
+ 268:	01F3  3E7E6666	        DB $3E,$7E,$66,$66,$3E,$7E,$66,$66,$7E,$3E,$3C,$7E ; ROM $01F3 unclassified
+	      3E7E6666
+	      7E3E3C7E
+ 269:	01FF  66060606	        DB $66,$06,$06,$06,$06,$66,$7E,$3C,$3E,$7E,$66,$66 ; ROM $01FF unclassified
+	      06667E3C
+	      3E7E6666
+ 270:	020B  66666666	        DB $66,$66,$66,$66,$7E,$3E,$7E,$7E,$06,$06,$3E,$3E ; ROM $020B unclassified
+	      7E3E7E7E
+	      06063E3E
+ 271:	0217  06067E7E	        DB $06,$06,$7E,$7E,$7E,$7E,$06,$06,$3E,$3E,$06,$06 ; ROM $0217 unclassified
+	      7E7E0606
+	      3E3E0606
+ 272:	0223  06063C7E	        DB $06,$06,$3C,$7E,$66,$06,$06,$76,$76,$66,$7E,$3C ; ROM $0223 unclassified
+	      66060676
+	      76667E3C
+ 273:	022F  66666666	        DB $66,$66,$66,$66,$7E,$7E,$66,$66,$66,$66,$3C,$3C ; ROM $022F unclassified
+	      7E7E6666
+	      66663C3C
+ 274:	023B  18181818	        DB $18,$18,$18,$18,$18,$18,$3C,$3C,$60,$60,$60,$60 ; ROM $023B unclassified
+	      18183C3C
+	      60606060
+ 275:	0247  60606066	        DB $60,$60,$60,$66,$7E,$3C,$66,$66,$76,$3E,$1E,$1E ; ROM $0247 unclassified
+	      7E3C6666
+	      763E1E1E
+ 276:	0253  3E766666	        DB $3E,$76,$66,$66,$06,$06,$06,$06,$06,$06,$06,$06 ; ROM $0253 unclassified
+	      06060606
+	      06060606
+ 277:	025F  7E7EC3C3	        DB $7E,$7E,$C3,$C3,$E7,$E7,$FF,$FF,$DB,$C3,$C3,$C3 ; ROM $025F unclassified
+	      E7E7FFFF
+	      DBC3C3C3
+ 278:	026B  66666E6E	        DB $66,$66,$6E,$6E,$7E,$7E,$76,$76,$66,$66,$3C,$7E ; ROM $026B unclassified
+	      7E7E7676
+	      66663C7E
+ 279:	0277  66666666	        DB $66,$66,$66,$66,$66,$66,$7E,$3C,$3E,$7E,$66,$66 ; ROM $0277 unclassified
+	      66667E3C
+	      3E7E6666
+ 280:	0283  7E3E0606	        DB $7E,$3E,$06,$06,$06,$06,$3C,$7E,$66,$66,$66,$66 ; ROM $0283 unclassified
+	      06063C7E
+	      66666666
+ 281:	028F  66667E5C	        DB $66,$66,$7E,$5C,$3E,$7E,$66,$66,$7E,$3E,$76,$66 ; ROM $028F unclassified
+	      3E7E6666
+	      7E3E7666
+ 282:	029B  66663C7E	        DB $66,$66,$3C,$7E,$66,$06,$3E,$7C,$60,$66,$7E,$3C ; ROM $029B unclassified
+	      66063E7C
+	      60667E3C
+ 283:	02A7  7E7E1818	        DB $7E,$7E,$18,$18,$18,$18,$18,$18,$18,$18,$66,$66 ; ROM $02A7 unclassified
+	      18181818
+	      18186666
+ 284:	02B3  66666666	        DB $66,$66,$66,$66,$66,$66,$7E,$3C,$66,$66,$66,$66 ; ROM $02B3 unclassified
+	      66667E3C
+	      66666666
+ 285:	02BF  667E3C3C	        DB $66,$7E,$3C,$3C,$18,$18,$C3,$C3,$C3,$DB,$FF,$FF ; ROM $02BF unclassified
+	      1818C3C3
+	      C3DBFFFF
+ 286:	02CB  E7E7C3C3	        DB $E7,$E7,$C3,$C3,$66,$66,$7E,$3C,$18,$18,$3C,$7E ; ROM $02CB unclassified
+	      66667E3C
+	      18183C7E
+ 287:	02D7  66666666	        DB $66,$66,$66,$66,$7E,$3C,$18,$18,$18,$18,$18,$18 ; ROM $02D7 unclassified
+	      7E3C1818
+	      18181818
+ 288:	02E3  7E7E6070	        DB $7E,$7E,$60,$70,$38,$1C,$0E,$06,$7E,$7E,$C0,$C0 ; ROM $02E3 unclassified
+	      381C0E06
+	      7E7EC0C0
+ 289:	02EF  C0C0C0C0	        DB $C0,$C0,$C0,$C0,$00,$00,$C0,$C0,$10,$38,$38,$38 ; ROM $02EF unclassified
+	      0000C0C0
+	      10383838
+ 290:	02FB  38383838	        DB $38,$38,$38,$38,$38,$7C,$47,$03,$51,$03,$79,$03 ; ROM $02FB unclassified
+	      387C4703
+	      51037903
+ 291:	0307  6F038D03	        DB $6F,$03,$8D,$03,$5B,$03,$83,$03,$65,$03,$97,$03 ; ROM $0307 unclassified
+	      5B038303
+	      65039703
+ 292:	0313  A103AB03	        DB $A1,$03,$AB,$03,$29,$03,$33,$03,$3D,$03,$1F,$03 ; ROM $0313 unclassified
+	      29033303
+	      3D031F03
+ 293:	031F  890E890E	        DB $89,$0E,$89,$0E,$89,$0E,$89,$0E,$89,$0E,$81,$0D ; ROM $031F unclassified
+	      890E890E
+	      890E810D
+ 294:	032B  810D810D	        DB $81,$0D,$81,$0D,$81,$0D,$81,$0D,$2B,$0C,$2B,$0C ; ROM $032B unclassified
+	      810D810D
+	      2B0C2B0C
+ 295:	0337  8D0C8D0C	        DB $8D,$0C,$8D,$0C,$C1,$0C,$E9,$0C,$17,$0D,$3D,$0D ; ROM $0337 unclassified
+	      C10CE90C
+	      170D3D0D
+ 296:	0343  570D710D	        DB $57,$0D,$71,$0D,$28,$0B,$7E,$0B,$CB,$0B,$F3,$0B ; ROM $0343 unclassified
+	      280B7E0B
+	      CB0BF30B
+ 297:	034F  130CC103	        DB $13,$0C,$C1,$03,$D6,$05,$B5,$07,$ED,$08,$FD,$09 ; ROM $034F unclassified
+	      D605B507
+	      ED08FD09
+ 298:	035B  02041106	        DB $02,$04,$11,$06,$D9,$07,$0D,$09,$1B,$0A,$43,$04 ; ROM $035B unclassified
+	      D9070D09
+	      1B0A4304
+ 299:	0367  4C06FD07	        DB $4C,$06,$FD,$07,$2D,$09,$39,$0A,$84,$04,$87,$06 ; ROM $0367 unclassified
+	      2D09390A
+	      84048706
+ 300:	0373  21084D09	        DB $21,$08,$4D,$09,$57,$0A,$C5,$04,$C2,$06,$45,$08 ; ROM $0373 unclassified
+	      570AC504
+	      C2064508
+ 301:	037F  6D09750A	        DB $6D,$09,$75,$0A,$06,$05,$FD,$06,$69,$08,$8D,$09 ; ROM $037F unclassified
+	      0605FD06
+	      69088D09
+ 302:	038B  930A4705	        DB $93,$0A,$47,$05,$38,$07,$8D,$08,$AD,$09,$B1,$0A ; ROM $038B unclassified
+	      38078D08
+	      AD09B10A
+ 303:	0397  88057307	        DB $88,$05,$73,$07,$B1,$08,$CD,$09,$CF,$0A,$A2,$05 ; ROM $0397 unclassified
+	      B108CD09
+	      CF0AA205
+ 304:	03A3  8907C508	        DB $89,$07,$C5,$08,$DD,$09,$D6,$0A,$BC,$05,$9F,$07 ; ROM $03A3 unclassified
+	      DD09D60A
+	      BC059F07
+ 305:	03AF  D908ED09	        DB $D9,$08,$ED,$09,$DD,$0A,$CD,$09,$DD,$09,$ED,$09 ; ROM $03AF unclassified
+	      DD0ACD09
+	      DD09ED09
+ 306:	03BB  CF0AD60A	        DB $CF,$0A,$D6,$0A,$DD,$0A,$03,$15,$00,$05,$00,$80 ; ROM $03BB unclassified
+	      DD0A0315
+	      00050080
+ 307:	03C7  0D00800D	        DB $0D,$00,$80,$0D,$00,$80,$0F,$00,$C8,$9F,$00,$F8 ; ROM $03C7 unclassified
+	      00800F00
+	      C89F00F8
+ 308:	03D3  FF00C017	        DB $FF,$00,$C0,$17,$00,$C0,$3F,$00,$C0,$7F,$00,$C0 ; ROM $03D3 unclassified
+	      00C03F00
+	      C07F00C0
+ 309:	03DF  1F00801F	        DB $1F,$00,$80,$1F,$00,$00,$07,$00,$80,$0F,$00,$F8 ; ROM $03DF unclassified
+	      00000700
+	      800F00F8
+ 310:	03EB  3F00FC7F	        DB $3F,$00,$FC,$7F,$00,$CE,$FF,$01,$C6,$FF,$03,$C6 ; ROM $03EB unclassified
+	      00CEFF01
+	      C6FF03C6
+ 311:	03F7  1F17C61F	        DB $1F,$17,$C6,$1F,$0E,$C6,$1F,$14,$FA,$3F,$20,$03 ; ROM $03F7 unclassified
+	      0EC61F14
+	      FA3F2003
+ 312:	0403  15000500	        DB $15,$00,$05,$00,$80,$0D,$00,$80,$0D,$00,$80,$0F ; ROM $0403 unclassified
+	      800D0080
+	      0D00800F
+ 313:	040F  00C89F00	        DB $00,$C8,$9F,$00,$F8,$FF,$00,$C0,$17,$00,$C0,$3F ; ROM $040F unclassified
+	      F8FF00C0
+	      1700C03F
+ 314:	041B  00C07F00	        DB $00,$C0,$7F,$00,$C0,$1F,$00,$80,$1F,$00,$00,$07 ; ROM $041B unclassified
+	      C01F0080
+	      1F000007
+ 315:	0427  00800F00	        DB $00,$80,$0F,$00,$F8,$3F,$00,$FC,$7F,$00,$CE,$FF ; ROM $0427 unclassified
+	      F83F00FC
+	      7F00CEFF
+ 316:	0433  01C6FF07	        DB $01,$C6,$FF,$07,$C6,$1F,$1E,$C6,$1F,$70,$C6,$1F ; ROM $0433 unclassified
+	      C61F1EC6
+	      1F70C61F
+ 317:	043F  00FA3F00	        DB $00,$FA,$3F,$00,$03,$15,$00,$05,$00,$80,$0D,$00 ; ROM $043F unclassified
+	      03150005
+	      00800D00
+ 318:	044B  800D0080	        DB $80,$0D,$00,$80,$0F,$00,$C8,$9F,$00,$F8,$FF,$00 ; ROM $044B unclassified
+	      0F00C89F
+	      00F8FF00
+ 319:	0457  C01700C0	        DB $C0,$17,$00,$C0,$3F,$00,$C0,$7F,$00,$C0,$1F,$00 ; ROM $0457 unclassified
+	      3F00C07F
+	      00C01F00
+ 320:	0463  801F0000	        DB $80,$1F,$00,$00,$07,$00,$80,$0F,$00,$F8,$3F,$00 ; ROM $0463 unclassified
+	      0700800F
+	      00F83F00
+ 321:	046F  FCFF01CE	        DB $FC,$FF,$01,$CE,$FF,$0F,$C6,$1F,$7F,$C6,$1F,$00 ; ROM $046F unclassified
+	      FF0FC61F
+	      7FC61F00
+ 322:	047B  C61F00C6	        DB $C6,$1F,$00,$C6,$1F,$00,$FA,$3F,$00,$03,$15,$00 ; ROM $047B unclassified
+	      1F00FA3F
+	      00031500
+ 323:	0487  0500800D	        DB $05,$00,$80,$0D,$00,$80,$0D,$00,$80,$0F,$00,$C8 ; ROM $0487 unclassified
+	      00800D00
+	      800F00C8
+ 324:	0493  9F00F8FF	        DB $9F,$00,$F8,$FF,$00,$C0,$17,$00,$C0,$3F,$00,$C0 ; ROM $0493 unclassified
+	      00C01700
+	      C03F00C0
+ 325:	049F  7F00C01F	        DB $7F,$00,$C0,$1F,$00,$80,$1F,$00,$00,$07,$08,$80 ; ROM $049F unclassified
+	      00801F00
+	      00070880
+ 326:	04AB  0FF0F8FF	        DB $0F,$F0,$F8,$FF,$1F,$FC,$FF,$0F,$CE,$FF,$00,$C6 ; ROM $04AB unclassified
+	      1FFCFF0F
+	      CEFF00C6
+ 327:	04B7  1F00C61F	        DB $1F,$00,$C6,$1F,$00,$C6,$1F,$00,$C6,$1F,$00,$FA ; ROM $04B7 unclassified
+	      00C61F00
+	      C61F00FA
+ 328:	04C3  3F000315	        DB $3F,$00,$03,$15,$00,$05,$00,$80,$0D,$00,$80,$0D ; ROM $04C3 unclassified
+	      00050080
+	      0D00800D
+ 329:	04CF  00800F00	        DB $00,$80,$0F,$00,$C8,$9F,$00,$F8,$FF,$00,$C0,$17 ; ROM $04CF unclassified
+	      C89F00F8
+	      FF00C017
+ 330:	04DB  00C03F00	        DB $00,$C0,$3F,$00,$C0,$7F,$00,$C0,$1F,$00,$80,$1F ; ROM $04DB unclassified
+	      C07F00C0
+	      1F00801F
+ 331:	04E7  C0000738	        DB $C0,$00,$07,$38,$80,$0F,$0C,$F8,$FF,$0F,$FC,$FF ; ROM $04E7 unclassified
+	      800F0CF8
+	      FF0FFCFF
+ 332:	04F3  03CEFF00	        DB $03,$CE,$FF,$00,$C6,$1F,$00,$C6,$1F,$00,$C6,$1F ; ROM $04F3 unclassified
+	      C61F00C6
+	      1F00C61F
+ 333:	04FF  00C61F00	        DB $00,$C6,$1F,$00,$FA,$3F,$00,$03,$15,$00,$05,$00 ; ROM $04FF unclassified
+	      FA3F0003
+	      15000500
+ 334:	050B  800D0080	        DB $80,$0D,$00,$80,$0D,$00,$80,$0F,$00,$C8,$9F,$00 ; ROM $050B unclassified
+	      0D00800F
+	      00C89F00
+ 335:	0517  F8FF00C0	        DB $F8,$FF,$00,$C0,$17,$00,$C0,$3F,$00,$C0,$7F,$00 ; ROM $0517 unclassified
+	      1700C03F
+	      00C07F00
+ 336:	0523  C01FC080	        DB $C0,$1F,$C0,$80,$1F,$70,$00,$07,$3C,$80,$0F,$0F ; ROM $0523 unclassified
+	      1F700007
+	      3C800F0F
+ 337:	052F  F8FF03FC	        DB $F8,$FF,$03,$FC,$FF,$01,$CE,$FF,$00,$C6,$1F,$00 ; ROM $052F unclassified
+	      FF01CEFF
+	      00C61F00
+ 338:	053B  C61F00C6	        DB $C6,$1F,$00,$C6,$1F,$00,$C6,$1F,$00,$FA,$3F,$00 ; ROM $053B unclassified
+	      1F00C61F
+	      00FA3F00
+ 339:	0547  03150005	        DB $03,$15,$00,$05,$00,$80,$0D,$00,$80,$0D,$00,$80 ; ROM $0547 unclassified
+	      00800D00
+	      800D0080
+ 340:	0553  0F00C89F	        DB $0F,$00,$C8,$9F,$00,$F8,$FF,$00,$C0,$17,$80,$C0 ; ROM $0553 unclassified
+	      00F8FF00
+	      C01780C0
+ 341:	055F  3F50C07F	        DB $3F,$50,$C0,$7F,$60,$C0,$1F,$30,$80,$1F,$38,$00 ; ROM $055F unclassified
+	      60C01F30
+	      801F3800
+ 342:	056B  071C800F	        DB $07,$1C,$80,$0F,$0E,$F8,$FF,$07,$FC,$FF,$03,$CE ; ROM $056B unclassified
+	      0EF8FF07
+	      FCFF03CE
+ 343:	0577  FF01C61F	        DB $FF,$01,$C6,$1F,$00,$C6,$1F,$00,$C6,$1F,$00,$C6 ; ROM $0577 unclassified
+	      00C61F00
+	      C61F00C6
+ 344:	0583  1F00FA3F	        DB $1F,$00,$FA,$3F,$00,$02,$0C,$F0,$3F,$F0,$3F,$E0 ; ROM $0583 unclassified
+	      00020CF0
+	      3FF03FE0
+ 345:	058F  3DC079C0	        DB $3D,$C0,$79,$C0,$71,$C0,$E1,$C0,$E1,$E0,$60,$70 ; ROM $058F unclassified
+	      71C0E1C0
+	      E1E06070
+ 346:	059B  70343438	        DB $70,$34,$34,$38,$38,$F0,$F0,$02,$0C,$F0,$3F,$E0 ; ROM $059B unclassified
+	      38F0F002
+	      0CF03FE0
+ 347:	05A7  3FC01FC0	        DB $3F,$C0,$1F,$C0,$1F,$C0,$1F,$00,$1F,$00,$1E,$00 ; ROM $05A7 unclassified
+	      1FC01F00
+	      1F001E00
+ 348:	05B3  1C000C00	        DB $1C,$00,$0C,$00,$0D,$00,$0E,$00,$3C,$02,$0C,$F0 ; ROM $05B3 unclassified
+	      0D000E00
+	      3C020CF0
+ 349:	05BF  3FF03FE0	        DB $3F,$F0,$3F,$E0,$1F,$C0,$0F,$80,$1F,$00,$3E,$C0 ; ROM $05BF unclassified
+	      1FC00F80
+	      1F003EC0
+ 350:	05CB  7DE07870	        DB $7D,$E0,$78,$70,$30,$34,$34,$38,$38,$F0,$F0,$03 ; ROM $05CB unclassified
+	      30343438
+	      38F0F003
+ 351:	05D7  13400100	        DB $13,$40,$01,$00,$60,$03,$00,$E0,$03,$00,$F4,$17 ; ROM $05D7 unclassified
+	      600300E0
+	      0300F417
+ 352:	05E3  00FC1F00	        DB $00,$FC,$1F,$00,$E0,$02,$00,$E0,$0F,$00,$E0,$03 ; ROM $05E3 unclassified
+	      E00200E0
+	      0F00E003
+ 353:	05EF  00E00300	        DB $00,$E0,$03,$00,$C0,$01,$00,$E0,$03,$00,$FC,$0F ; ROM $05EF unclassified
+	      C00100E0
+	      0300FC0F
+ 354:	05FB  00FE3F00	        DB $00,$FE,$3F,$00,$F3,$7F,$00,$F3,$E3,$02,$F3,$C3 ; ROM $05FB unclassified
+	      F37F00F3
+	      E302F3C3
+ 355:	0607  01F18302	        DB $01,$F1,$83,$02,$FE,$03,$04,$FC,$07,$00,$03,$13 ; ROM $0607 unclassified
+	      FE0304FC
+	      07000313
+ 356:	0613  40010060	        DB $40,$01,$00,$60,$03,$00,$E0,$03,$00,$F4,$17,$00 ; ROM $0613 unclassified
+	      0300E003
+	      00F41700
+ 357:	061F  FC1F00E0	        DB $FC,$1F,$00,$E0,$02,$00,$E0,$0F,$00,$E0,$03,$00 ; ROM $061F unclassified
+	      0200E00F
+	      00E00300
+ 358:	062B  E00300C0	        DB $E0,$03,$00,$C0,$01,$00,$E0,$03,$00,$FC,$0F,$00 ; ROM $062B unclassified
+	      0100E003
+	      00FC0F00
+ 359:	0637  FE1F00F3	        DB $FE,$1F,$00,$F3,$7F,$00,$F3,$E3,$01,$F3,$03,$07 ; ROM $0637 unclassified
+	      7F00F3E3
+	      01F30307
+ 360:	0643  F10300FE	        DB $F1,$03,$00,$FE,$03,$00,$FC,$07,$00,$03,$13,$40 ; ROM $0643 unclassified
+	      0300FC07
+	      00031340
+ 361:	064F  01006003	        DB $01,$00,$60,$03,$00,$E0,$03,$00,$F4,$17,$00,$FC ; ROM $064F unclassified
+	      00E00300
+	      F41700FC
+ 362:	065B  1F00E002	        DB $1F,$00,$E0,$02,$00,$E0,$0F,$00,$E0,$03,$00,$E0 ; ROM $065B unclassified
+	      00E00F00
+	      E00300E0
+ 363:	0667  0300C001	        DB $03,$00,$C0,$01,$00,$E0,$03,$00,$FC,$1F,$00,$FE ; ROM $0667 unclassified
+	      00E00300
+	      FC1F00FE
+ 364:	0673  FF00F3FF	        DB $FF,$00,$F3,$FF,$07,$F3,$03,$00,$F3,$03,$00,$F1 ; ROM $0673 unclassified
+	      07F30300
+	      F30300F1
+ 365:	067F  0300FE03	        DB $03,$00,$FE,$03,$00,$FC,$07,$00,$03,$13,$40,$01 ; ROM $067F unclassified
+	      00FC0700
+	      03134001
+ 366:	068B  00600300	        DB $00,$60,$03,$00,$E0,$03,$00,$F4,$17,$00,$FC,$1F ; ROM $068B unclassified
+	      E00300F4
+	      1700FC1F
+ 367:	0697  00E00200	        DB $00,$E0,$02,$00,$E0,$0F,$00,$E0,$03,$00,$E0,$03 ; ROM $0697 unclassified
+	      E00F00E0
+	      0300E003
+ 368:	06A3  00C00101	        DB $00,$C0,$01,$01,$E0,$03,$1E,$FC,$FF,$03,$FE,$FF ; ROM $06A3 unclassified
+	      E0031EFC
+	      FF03FEFF
+ 369:	06AF  03F30F00	        DB $03,$F3,$0F,$00,$F3,$03,$00,$F3,$03,$00,$F1,$03 ; ROM $06AF unclassified
+	      F30300F3
+	      0300F103
+ 370:	06BB  00FE0300	        DB $00,$FE,$03,$00,$FC,$07,$00,$03,$13,$40,$01,$00 ; ROM $06BB unclassified
+	      FC070003
+	      13400100
+ 371:	06C7  600300E0	        DB $60,$03,$00,$E0,$03,$00,$F4,$17,$00,$FC,$1F,$00 ; ROM $06C7 unclassified
+	      0300F417
+	      00FC1F00
+ 372:	06D3  E00200E0	        DB $E0,$02,$00,$E0,$0F,$00,$E0,$03,$00,$E0,$03,$0C ; ROM $06D3 unclassified
+	      0F00E003
+	      00E0030C
+ 373:	06DF  C08103E0	        DB $C0,$81,$03,$E0,$C3,$00,$FC,$FF,$00,$FE,$3F,$00 ; ROM $06DF unclassified
+	      C300FCFF
+	      00FE3F00
+ 374:	06EB  F30F00F3	        DB $F3,$0F,$00,$F3,$03,$00,$F3,$03,$00,$F1,$03,$00 ; ROM $06EB unclassified
+	      0300F303
+	      00F10300
+ 375:	06F7  FE0300FC	        DB $FE,$03,$00,$FC,$07,$00,$03,$13,$40,$01,$00,$60 ; ROM $06F7 unclassified
+	      07000313
+	      40010060
+ 376:	0703  0300E003	        DB $03,$00,$E0,$03,$00,$F4,$17,$00,$FC,$1F,$00,$E0 ; ROM $0703 unclassified
+	      00F41700
+	      FC1F00E0
+ 377:	070F  0200E00F	        DB $02,$00,$E0,$0F,$00,$E0,$03,$00,$E0,$03,$06,$C0 ; ROM $070F unclassified
+	      00E00300
+	      E00306C0
+ 378:	071B  C103E0F3	        DB $C1,$03,$E0,$F3,$00,$FC,$3F,$00,$FE,$1F,$00,$F3 ; ROM $071B unclassified
+	      00FC3F00
+	      FE1F00F3
+ 379:	0727  0F00F303	        DB $0F,$00,$F3,$03,$00,$F3,$03,$00,$F1,$03,$00,$FE ; ROM $0727 unclassified
+	      00F30300
+	      F10300FE
+ 380:	0733  0300FC07	        DB $03,$00,$FC,$07,$00,$03,$13,$40,$01,$00,$60,$03 ; ROM $0733 unclassified
+	      00031340
+	      01006003
+ 381:	073F  00E00300	        DB $00,$E0,$03,$00,$F4,$17,$00,$FC,$1F,$00,$E0,$02 ; ROM $073F unclassified
+	      F41700FC
+	      1F00E002
+ 382:	074B  04E08F06	        DB $04,$E0,$8F,$06,$E0,$03,$03,$E0,$83,$03,$C0,$C1 ; ROM $074B unclassified
+	      E00303E0
+	      8303C0C1
+ 383:	0757  01E0E300	        DB $01,$E0,$E3,$00,$FC,$7F,$00,$FE,$3F,$00,$F3,$1F ; ROM $0757 unclassified
+	      FC7F00FE
+	      3F00F31F
+ 384:	0763  00F30300	        DB $00,$F3,$03,$00,$F3,$03,$00,$F1,$03,$00,$FE,$03 ; ROM $0763 unclassified
+	      F30300F1
+	      0300FE03
+ 385:	076F  00FC0700	        DB $00,$FC,$07,$00,$02,$0A,$F8,$07,$70,$0F,$70,$0E ; ROM $076F unclassified
+	      020AF807
+	      700F700E
+ 386:	077B  701C301C	        DB $70,$1C,$30,$1C,$38,$0C,$1C,$0E,$0C,$06,$0E,$07 ; ROM $077B unclassified
+	      380C1C0E
+	      0C060E07
+ 387:	0787  3C1E020A	        DB $3C,$1E,$02,$0A,$FC,$03,$F8,$03,$F0,$03,$F0,$03 ; ROM $0787 unclassified
+	      FC03F803
+	      F003F003
+ 388:	0793  C003C003	        DB $C0,$03,$C0,$03,$80,$03,$80,$01,$C0,$01,$80,$07 ; ROM $0793 unclassified
+	      80038001
+	      C0018007
+ 389:	079F  020AFC03	        DB $02,$0A,$FC,$03,$F8,$01,$F0,$00,$E0,$01,$C8,$03 ; ROM $079F unclassified
+	      F801F000
+	      E001C803
+ 390:	07AB  9C070E07	        DB $9C,$07,$0E,$07,$06,$03,$87,$03,$1E,$0F,$02,$11 ; ROM $07AB unclassified
+	      06038703
+	      1E0F0211
+ 391:	07B7  5000D800	        DB $50,$00,$D8,$00,$F8,$00,$FE,$03,$B8,$00,$F8,$01 ; ROM $07B7 unclassified
+	      F800FE03
+	      B800F801
+ 392:	07C3  F8006000	        DB $F8,$00,$60,$00,$F0,$00,$FC,$03,$FE,$07,$FF,$06 ; ROM $07C3 unclassified
+	      F000FC03
+	      FE07FF06
+ 393:	07CF  F90CF918	        DB $F9,$0C,$F9,$18,$F9,$20,$FE,$01,$FE,$01,$02,$11 ; ROM $07CF unclassified
+	      F920FE01
+	      FE010211
+ 394:	07DB  5000D800	        DB $50,$00,$D8,$00,$F8,$00,$FE,$03,$B8,$00,$F8,$01 ; ROM $07DB unclassified
+	      F800FE03
+	      B800F801
+ 395:	07E7  F8006000	        DB $F8,$00,$60,$00,$F0,$00,$FC,$03,$FE,$0F,$FF,$3C ; ROM $07E7 unclassified
+	      F000FC03
+	      FE0FFF3C
+ 396:	07F3  F960F900	        DB $F9,$60,$F9,$00,$F9,$00,$FE,$01,$FE,$01,$02,$11 ; ROM $07F3 unclassified
+	      F900FE01
+	      FE010211
+ 397:	07FF  50      	        DB $50 ; ROM $07FF unclassified
+ 398:			
+ 399:	0800          	        ORG $0800
+ 400:			; Device romg.cpu, SHA1 9f36c44b5ae5b912cdbbeb9ff11a42221b8362d2
+ 401:	0800  00D800F8	        DB $00,$D8,$00,$F8,$00,$FE,$03,$B8,$00,$F8,$01,$F8 ; ROM $0800 unclassified
+	      00FE03B8
+	      00F801F8
+ 402:	080C  006000F0	        DB $00,$60,$00,$F0,$00,$FC,$07,$FE,$7F,$FF,$00,$F9 ; ROM $080C unclassified
+	      00FC07FE
+	      7FFF00F9
+ 403:	0818  00F900F9	        DB $00,$F9,$00,$F9,$00,$FE,$01,$FE,$01,$02,$11,$50 ; ROM $0818 unclassified
+	      00FE01FE
+	      01021150
+ 404:	0824  00D800F8	        DB $00,$D8,$00,$F8,$00,$FE,$03,$B8,$00,$F8,$01,$F8 ; ROM $0824 unclassified
+	      00FE03B8
+	      00F801F8
+ 405:	0830  006000F0	        DB $00,$60,$00,$F0,$E0,$FC,$3F,$FE,$03,$FF,$00,$F9 ; ROM $0830 unclassified
+	      E0FC3FFE
+	      03FF00F9
+ 406:	083C  00F900F9	        DB $00,$F9,$00,$F9,$00,$FE,$01,$FE,$01,$02,$11,$50 ; ROM $083C unclassified
+	      00FE01FE
+	      01021150
+ 407:	0848  00D800F8	        DB $00,$D8,$00,$F8,$00,$FE,$03,$B8,$00,$F8,$01,$F8 ; ROM $0848 unclassified
+	      00FE03B8
+	      00F801F8
+ 408:	0854  006000F0	        DB $00,$60,$00,$F0,$70,$FC,$1F,$FE,$07,$FF,$00,$F9 ; ROM $0854 unclassified
+	      70FC1FFE
+	      07FF00F9
+ 409:	0860  00F900F9	        DB $00,$F9,$00,$F9,$00,$FE,$01,$FE,$01,$02,$11,$50 ; ROM $0860 unclassified
+	      00FE01FE
+	      01021150
+ 410:	086C  00D800F8	        DB $00,$D8,$00,$F8,$00,$FE,$03,$B8,$00,$F8,$01,$F8 ; ROM $086C unclassified
+	      00FE03B8
+	      00F801F8
+ 411:	0878  0060E0F0	        DB $00,$60,$E0,$F0,$1C,$FC,$07,$FE,$03,$FF,$00,$F9 ; ROM $0878 unclassified
+	      1CFC07FE
+	      03FF00F9
+ 412:	0884  00F900F9	        DB $00,$F9,$00,$F9,$00,$FE,$01,$FE,$01,$02,$11,$50 ; ROM $0884 unclassified
+	      00FE01FE
+	      01021150
+ 413:	0890  00D800F8	        DB $00,$D8,$00,$F8,$00,$FE,$03,$B8,$40,$F8,$61,$F8 ; ROM $0890 unclassified
+	      00FE03B8
+	      40F861F8
+ 414:	089C  306018F0	        DB $30,$60,$18,$F0,$0C,$FC,$07,$FE,$03,$FF,$00,$F9 ; ROM $089C unclassified
+	      0CFC07FE
+	      03FF00F9
+ 415:	08A8  00F900F9	        DB $00,$F9,$00,$F9,$00,$FE,$01,$FE,$01,$02,$09,$FC ; ROM $08A8 unclassified
+	      00FE01FE
+	      010209FC
+ 416:	08B4  01F80398	        DB $01,$F8,$03,$98,$03,$18,$07,$1C,$07,$8E,$03,$86 ; ROM $08B4 unclassified
+	      0318071C
+	      078E0386
+ 417:	08C0  01C7019E	        DB $01,$C7,$01,$9E,$07,$02,$09,$FC,$01,$F8,$01,$F8 ; ROM $08C0 unclassified
+	      070209FC
+	      01F801F8
+ 418:	08CC  01F001E0	        DB $01,$F0,$01,$E0,$01,$E0,$00,$C0,$00,$E0,$00,$C0 ; ROM $08CC unclassified
+	      01E000C0
+	      00E000C0
+ 419:	08D8  030209FC	        DB $03,$02,$09,$FC,$00,$F8,$01,$F0,$03,$C8,$07,$9C ; ROM $08D8 unclassified
+	      00F801F0
+	      03C8079C
+ 420:	08E4  070E0306	        DB $07,$0E,$03,$06,$03,$87,$03,$3E,$0F,$02,$0F,$28 ; ROM $08E4 unclassified
+	      0387033E
+	      0F020F28
+ 421:	08F0  00680078	        DB $00,$68,$00,$78,$00,$FE,$01,$58,$00,$F8,$00,$78 ; ROM $08F0 unclassified
+	      00FE0158
+	      00F80078
+ 422:	08FC  003000FC	        DB $00,$30,$00,$FC,$00,$FE,$01,$7F,$03,$79,$04,$79 ; ROM $08FC unclassified
+	      00FE017F
+	      03790479
+ 423:	0908  0879107E	        DB $08,$79,$10,$7E,$00,$02,$0F,$28,$00,$68,$00,$78 ; ROM $0908 unclassified
+	      00020F28
+	      00680078
+ 424:	0914  00FE0158	        DB $00,$FE,$01,$58,$00,$F8,$00,$78,$00,$30,$00,$FC ; ROM $0914 unclassified
+	      00F80078
+	      003000FC
+ 425:	0920  00FE037F	        DB $00,$FE,$03,$7F,$0F,$79,$38,$79,$00,$79,$00,$7E ; ROM $0920 unclassified
+	      0F793879
+	      0079007E
+ 426:	092C  00020F28	        DB $00,$02,$0F,$28,$00,$68,$00,$78,$00,$FE,$01,$58 ; ROM $092C unclassified
+	      00680078
+	      00FE0158
+ 427:	0938  00F80078	        DB $00,$F8,$00,$78,$00,$30,$00,$FC,$07,$FE,$3F,$7F ; ROM $0938 unclassified
+	      003000FC
+	      07FE3F7F
+ 428:	0944  00790079	        DB $00,$79,$00,$79,$00,$79,$00,$7E,$00,$02,$0F,$28 ; ROM $0944 unclassified
+	      0079007E
+	      00020F28
+ 429:	0950  00680078	        DB $00,$68,$00,$78,$00,$FE,$01,$58,$00,$F8,$00,$78 ; ROM $0950 unclassified
+	      00FE0158
+	      00F80078
+ 430:	095C  003078FC	        DB $00,$30,$78,$FC,$0F,$FE,$00,$7F,$00,$79,$00,$79 ; ROM $095C unclassified
+	      0FFE007F
+	      00790079
+ 431:	0968  0079007E	        DB $00,$79,$00,$7E,$00,$02,$0F,$28,$00,$68,$00,$78 ; ROM $0968 unclassified
+	      00020F28
+	      00680078
+ 432:	0974  00FE0158	        DB $00,$FE,$01,$58,$00,$F8,$00,$78,$18,$30,$0E,$FC ; ROM $0974 unclassified
+	      00F80078
+	      18300EFC
+ 433:	0980  07FE017F	        DB $07,$FE,$01,$7F,$00,$79,$00,$79,$00,$79,$00,$7E ; ROM $0980 unclassified
+	      00790079
+	      0079007E
+ 434:	098C  00020F28	        DB $00,$02,$0F,$28,$00,$68,$00,$78,$00,$FE,$01,$58 ; ROM $098C unclassified
+	      00680078
+	      00FE0158
+ 435:	0998  00F80078	        DB $00,$F8,$00,$78,$18,$30,$0E,$FC,$07,$FE,$01,$7F ; ROM $0998 unclassified
+	      18300EFC
+	      07FE017F
+ 436:	09A4  00790079	        DB $00,$79,$00,$79,$00,$79,$00,$7E,$00,$02,$0F,$28 ; ROM $09A4 unclassified
+	      0079007E
+	      00020F28
+ 437:	09B0  00680078	        DB $00,$68,$00,$78,$00,$FE,$11,$58,$08,$F8,$04,$78 ; ROM $09B0 unclassified
+	      00FE1158
+	      08F80478
+ 438:	09BC  023003FC	        DB $02,$30,$03,$FC,$01,$FE,$01,$7F,$00,$79,$00,$79 ; ROM $09BC unclassified
+	      01FE017F
+	      00790079
+ 439:	09C8  0079007E	        DB $00,$79,$00,$7E,$00,$02,$07,$7E,$00,$EC,$00,$CC ; ROM $09C8 unclassified
+	      0002077E
+	      00EC00CC
+ 440:	09D4  018C01C6	        DB $01,$8C,$01,$C6,$00,$63,$00,$CE,$01,$02,$07,$7C ; ROM $09D4 unclassified
+	      006300CE
+	      0102077C
+ 441:	09E0  00780078	        DB $00,$78,$00,$78,$00,$70,$00,$30,$00,$20,$00,$E0 ; ROM $09E0 unclassified
+	      00700030
+	      002000E0
+ 442:	09EC  0002077E	        DB $00,$02,$07,$7E,$00,$F8,$00,$E0,$01,$CC,$01,$86 ; ROM $09EC unclassified
+	      00F800E0
+	      01CC0186
+ 443:	09F8  00C3008E	        DB $00,$C3,$00,$8E,$03,$02,$0E,$14,$00,$34,$00,$3C ; ROM $09F8 unclassified
+	      03020E14
+	      0034003C
+ 444:	0A04  00FF002C	        DB $00,$FF,$00,$2C,$00,$7C,$00,$3C,$00,$18,$00,$7C ; ROM $0A04 unclassified
+	      007C003C
+	      0018007C
+ 445:	0A10  00FE003F	        DB $00,$FE,$00,$3F,$01,$3D,$02,$3D,$04,$3D,$00,$02 ; ROM $0A10 unclassified
+	      013D023D
+	      043D0002
+ 446:	0A1C  0E140034	        DB $0E,$14,$00,$34,$00,$3C,$00,$FF,$00,$2C,$00,$7C ; ROM $0A1C unclassified
+	      003C00FF
+	      002C007C
+ 447:	0A28  003C0018	        DB $00,$3C,$00,$18,$00,$FC,$00,$FE,$03,$3F,$0E,$3D ; ROM $0A28 unclassified
+	      00FC00FE
+	      033F0E3D
+ 448:	0A34  003D003D	        DB $00,$3D,$00,$3D,$00,$02,$0E,$14,$00,$34,$00,$3C ; ROM $0A34 unclassified
+	      00020E14
+	      0034003C
+ 449:	0A40  00FF002C	        DB $00,$FF,$00,$2C,$00,$7C,$00,$3C,$00,$18,$00,$FC ; ROM $0A40 unclassified
+	      007C003C
+	      001800FC
+ 450:	0A4C  01FE0F3F	        DB $01,$FE,$0F,$3F,$00,$3D,$00,$3D,$00,$3D,$00,$02 ; ROM $0A4C unclassified
+	      003D003D
+	      003D0002
+ 451:	0A58  0E140034	        DB $0E,$14,$00,$34,$00,$3C,$00,$FF,$00,$2C,$00,$7C ; ROM $0A58 unclassified
+	      003C00FF
+	      002C007C
+ 452:	0A64  003C0018	        DB $00,$3C,$00,$18,$0E,$FC,$03,$7E,$00,$3F,$00,$3D ; ROM $0A64 unclassified
+	      0EFC037E
+	      003F003D
+ 453:	0A70  003D003D	        DB $00,$3D,$00,$3D,$00,$02,$0E,$14,$00,$34,$00,$3C ; ROM $0A70 unclassified
+	      00020E14
+	      0034003C
+ 454:	0A7C  00FF002C	        DB $00,$FF,$00,$2C,$00,$7C,$00,$3C,$00,$18,$0E,$FC ; ROM $0A7C unclassified
+	      007C003C
+	      00180EFC
+ 455:	0A88  03FE003F	        DB $03,$FE,$00,$3F,$00,$3D,$00,$3D,$00,$3D,$00,$02 ; ROM $0A88 unclassified
+	      003D003D
+	      003D0002
+ 456:	0A94  0E140034	        DB $0E,$14,$00,$34,$00,$3C,$00,$FF,$00,$2C,$00,$7C ; ROM $0A94 unclassified
+	      003C00FF
+	      002C007C
+ 457:	0AA0  003C0818	        DB $00,$3C,$08,$18,$06,$FC,$03,$FE,$00,$3F,$00,$3D ; ROM $0AA0 unclassified
+	      06FC03FE
+	      003F003D
+ 458:	0AAC  003D003D	        DB $00,$3D,$00,$3D,$00,$02,$0E,$14,$00,$34,$00,$3C ; ROM $0AAC unclassified
+	      00020E14
+	      0034003C
+ 459:	0AB8  00FF042C	        DB $00,$FF,$04,$2C,$02,$7C,$02,$3C,$01,$98,$01,$FC ; ROM $0AB8 unclassified
+	      027C023C
+	      019801FC
+ 460:	0AC4  007E003F	        DB $00,$7E,$00,$3F,$00,$3D,$00,$3D,$00,$3D,$00,$01 ; ROM $0AC4 unclassified
+	      003D003D
+	      003D0001
+ 461:	0AD0  057E6432	        DB $05,$7E,$64,$32,$11,$77,$01,$05,$3E,$38,$18,$10 ; ROM $0AD0 unclassified
+	      11770105
+	      3E381810
+ 462:	0ADC  7001057E	        DB $70,$01,$05,$7E,$70,$26,$21,$E7,$01,$1A,$18,$38 ; ROM $0ADC unclassified
+	      702621E7
+	      011A1838
+ 463:	0AE8  38383838	        DB $38,$38,$38,$38,$3A,$3A,$BE,$B8,$B8,$F8,$FB,$3B ; ROM $0AE8 unclassified
+	      3A3ABEB8
+	      B8F8FB3B
+ 464:	0AF4  3B3B3F3C	        DB $3B,$3B,$3F,$3C,$38,$38,$38,$38,$38,$38,$38,$38 ; ROM $0AF4 unclassified
+	      38383838
+	      38383838
+ 465:	0B00  01150818	        DB $01,$15,$08,$18,$18,$18,$18,$1A,$1E,$D8,$58,$78 ; ROM $0B00 unclassified
+	      1818181A
+	      1ED85878
+ 466:	0B0C  7819191F	        DB $78,$19,$19,$1F,$1E,$18,$18,$18,$18,$18,$18,$01 ; ROM $0B0C unclassified
+	      1E181818
+	      18181801
+ 467:	0B18  0F101010	        DB $0F,$10,$10,$10,$18,$50,$70,$14,$14,$14,$1C,$10 ; ROM $0B18 unclassified
+	      18507014
+	      14141C10
+ 468:	0B24  10101010	        DB $10,$10,$10,$10,$03,$1C,$00,$7E,$00,$80,$FF,$01 ; ROM $0B24 unclassified
+	      031C007E
+	      0080FF01
+ 469:	0B30  E0FF07F0	        DB $E0,$FF,$07,$F0,$FF,$0F,$F0,$FF,$0F,$F8,$FF,$1F ; ROM $0B30 unclassified
+	      FF0FF0FF
+	      0FF8FF1F
+ 470:	0B3C  F8FF1FF8	        DB $F8,$FF,$1F,$F8,$FF,$1F,$F8,$E7,$1F,$F0,$C3,$0F ; ROM $0B3C unclassified
+	      FF1FF8E7
+	      1FF0C30F
+ 471:	0B48  F0810FE0	        DB $F0,$81,$0F,$E0,$81,$07,$C0,$81,$03,$80,$C3,$01 ; ROM $0B48 unclassified
+	      8107C081
+	      0380C301
+ 472:	0B54  F0FF0FE0	        DB $F0,$FF,$0F,$E0,$FF,$07,$E0,$FF,$07,$F4,$FF,$2F ; ROM $0B54 unclassified
+	      FF07E0FF
+	      07F4FF2F
+ 473:	0B60  84C32104	        DB $84,$C3,$21,$04,$81,$20,$04,$81,$20,$06,$81,$60 ; ROM $0B60 unclassified
+	      81200481
+	      20068160
+ 474:	0B6C  F7FFEF06	        DB $F7,$FF,$EF,$06,$81,$60,$04,$00,$20,$04,$00,$20 ; ROM $0B6C unclassified
+	      81600400
+	      20040020
+ 475:	0B78  04002004	        DB $04,$00,$20,$04,$00,$20,$03,$19,$00,$1E,$00,$80 ; ROM $0B78 unclassified
+	      00200319
+	      001E0080
+ 476:	0B84  7F00C0FF	        DB $7F,$00,$C0,$FF,$00,$E0,$FF,$01,$F0,$FF,$03,$F0 ; ROM $0B84 unclassified
+	      00E0FF01
+	      F0FF03F0
+ 477:	0B90  FF03F8F3	        DB $FF,$03,$F8,$F3,$07,$F8,$E1,$07,$F8,$C0,$07,$F0 ; ROM $0B90 unclassified
+	      07F8E107
+	      F8C007F0
+ 478:	0B9C  C003E0C0	        DB $C0,$03,$E0,$C0,$01,$C0,$E1,$00,$80,$7F,$00,$F0 ; ROM $0B9C unclassified
+	      01C0E100
+	      807F00F0
+ 479:	0BA8  FF03E0FF	        DB $FF,$03,$E0,$FF,$01,$E0,$FF,$01,$F4,$FF,$0B,$C4 ; ROM $0BA8 unclassified
+	      01E0FF01
+	      F4FF0BC4
+ 480:	0BB4  E1088440	        DB $E1,$08,$84,$40,$08,$86,$40,$18,$F7,$FF,$3B,$86 ; ROM $0BB4 unclassified
+	      08864018
+	      F7FF3B86
+ 481:	0BC0  40180400	        DB $40,$18,$04,$00,$08,$04,$00,$08,$04,$00,$08,$02 ; ROM $0BC0 unclassified
+	      08040008
+	      04000802
+ 482:	0BCC  13E003F8	        DB $13,$E0,$03,$F8,$0F,$FC,$1F,$7C,$1F,$3E,$3E,$1E ; ROM $0BCC unclassified
+	      0FFC1F7C
+	      1F3E3E1E
+ 483:	0BD8  3C1E3C3C	        DB $3C,$1E,$3C,$3C,$1E,$F8,$0F,$F0,$07,$FC,$1F,$F8 ; ROM $0BD8 unclassified
+	      1EF80FF0
+	      07FC1FF8
+ 484:	0BE4  0FFD5F39	        DB $0F,$FD,$5F,$39,$4E,$11,$44,$FD,$5F,$11,$44,$01 ; ROM $0BE4 unclassified
+	      4E1144FD
+	      5F114401
+ 485:	0BF0  40014002	        DB $40,$01,$40,$02,$0F,$C0,$01,$F0,$07,$F8,$0F,$78 ; ROM $0BF0 unclassified
+	      0FC001F0
+	      07F80F78
+ 486:	0BFC  0F3C1E38	        DB $0F,$3C,$1E,$38,$0E,$70,$07,$E0,$03,$F8,$0F,$F0 ; ROM $0BFC unclassified
+	      0E7007E0
+	      03F80FF0
+ 487:	0C08  073A2E12	        DB $07,$3A,$2E,$12,$24,$FB,$6F,$02,$20,$02,$20,$02 ; ROM $0C08 unclassified
+	      24FB6F02
+	      20022002
+ 488:	0C14  0B2000F8	        DB $0B,$20,$00,$F8,$00,$FC,$01,$DE,$03,$8E,$03,$DC ; ROM $0C14 unclassified
+	      00FC01DE
+	      038E03DC
+ 489:	0C20  01F800DC	        DB $01,$F8,$00,$DC,$01,$89,$04,$FD,$05,$01,$04,$03 ; ROM $0C20 unclassified
+	      018904FD
+	      05010403
+ 490:	0C2C  20040000	        DB $20,$04,$00,$00,$19,$02,$00,$7A,$01,$00,$FC,$00 ; ROM $0C2C unclassified
+	      1902007A
+	      0100FC00
+ 491:	0C38  007E0500	        DB $00,$7E,$05,$00,$FE,$03,$80,$FC,$03,$40,$FE,$07 ; ROM $0C38 unclassified
+	      FE0380FC
+	      0340FE07
+ 492:	0C44  68F9033E	        DB $68,$F9,$03,$3E,$F0,$FF,$0F,$A0,$FF,$03,$80,$FF ; ROM $0C44 unclassified
+	      F0FF0FA0
+	      FF0380FF
+ 493:	0C50  0080FF00	        DB $00,$80,$FF,$00,$C0,$FF,$00,$E0,$FF,$00,$E0,$FF ; ROM $0C50 unclassified
+	      C0FF00E0
+	      FF00E0FF
+ 494:	0C5C  0170FF03	        DB $01,$70,$FF,$03,$30,$FE,$07,$30,$FC,$0F,$30,$FE ; ROM $0C5C unclassified
+	      30FE0730
+	      FC0F30FE
+ 495:	0C68  0F30FE0F	        DB $0F,$30,$FE,$0F,$30,$F8,$0F,$20,$F0,$07,$00,$F0 ; ROM $0C68 unclassified
+	      30F80F20
+	      F00700F0
+ 496:	0C74  0700F007	        DB $07,$00,$F0,$07,$00,$C0,$07,$00,$80,$07,$00,$00 ; ROM $0C74 unclassified
+	      00C00700
+	      80070000
+ 497:	0C80  07000003	        DB $07,$00,$00,$03,$00,$40,$03,$00,$80,$03,$00,$00 ; ROM $0C80 unclassified
+	      00400300
+	      80030000
+ 498:	0C8C  0F021914	        DB $0F,$02,$19,$14,$00,$34,$00,$3C,$00,$FF,$00,$3C ; ROM $0C8C unclassified
+	      0034003C
+	      00FF003C
+ 499:	0C98  002E007E	        DB $00,$2E,$00,$7E,$00,$3C,$40,$18,$30,$F8,$1F,$FC ; ROM $0C98 unclassified
+	      003C4018
+	      30F81FFC
+ 500:	0CA4  07FE01FE	        DB $07,$FE,$01,$FE,$01,$F7,$01,$E3,$03,$C3,$07,$E3 ; ROM $0CA4 unclassified
+	      01F701E3
+	      03C307E3
+ 501:	0CB0  0FE21F82	        DB $0F,$E2,$1F,$82,$1F,$00,$1F,$00,$1F,$00,$0E,$00 ; ROM $0CB0 unclassified
+	      1F001F00
+	      1F000E00
+ 502:	0CBC  0C000E00	        DB $0C,$00,$0E,$00,$3C,$02,$13,$14,$00,$34,$00,$3C ; ROM $0CBC unclassified
+	      3C021314
+	      0034003C
+ 503:	0CC8  00FF002E	        DB $00,$FF,$00,$2E,$00,$7E,$00,$38,$10,$18,$0C,$FC ; ROM $0CC8 unclassified
+	      007E0038
+	      10180CFC
+ 504:	0CD4  077E007A	        DB $07,$7E,$00,$7A,$00,$F2,$01,$F2,$01,$E0,$03,$E0 ; ROM $0CD4 unclassified
+	      00F201F2
+	      01E003E0
+ 505:	0CE0  03C00180	        DB $03,$C0,$01,$80,$01,$C0,$01,$80,$07,$04,$0B,$A0 ; ROM $0CE0 unclassified
+	      01C00180
+	      07040BA0
+ 506:	0CEC  000000B0	        DB $00,$00,$00,$B0,$01,$00,$00,$B0,$01,$3C,$00,$F0 ; ROM $0CEC unclassified
+	      010000B0
+	      013C00F0
+ 507:	0CF8  017E00F9	        DB $01,$7E,$00,$F9,$13,$FF,$00,$FF,$9F,$FF,$81,$F8 ; ROM $0CF8 unclassified
+	      13FF00FF
+	      9FFF81F8
+ 508:	0D04  C7FF9FFC	        DB $C7,$FF,$9F,$FC,$FF,$FF,$FF,$FE,$FF,$FF,$FF,$00 ; ROM $0D04 unclassified
+	      FFFFFFFE
+	      FFFFFF00
+ 509:	0D10  00FC4100	        DB $00,$FC,$41,$00,$00,$00,$20,$04,$09,$80,$02,$00 ; ROM $0D10 unclassified
+	      00002004
+	      09800200
+ 510:	0D1C  00C00600	        DB $00,$C0,$06,$00,$00,$C0,$07,$1C,$00,$C8,$27,$3E ; ROM $0D1C unclassified
+	      00C0071C
+	      00C8273E
+ 511:	0D28  00F83F7F	        DB $00,$F8,$3F,$7F,$10,$E0,$0F,$FF,$13,$F0,$FF,$FF ; ROM $0D28 unclassified
+	      10E00FFF
+	      13F0FFFF
+ 512:	0D34  1FF0FFFF	        DB $1F,$F0,$FF,$FF,$1F,$00,$00,$7E,$08,$03,$08,$14 ; ROM $0D34 unclassified
+	      1F00007E
+	      08030814
+ 513:	0D40  00003400	        DB $00,$00,$34,$00,$00,$3C,$F0,$00,$FF,$F8,$41,$3C ; ROM $0D40 unclassified
+	      003CF000
+	      FFF8413C
+ 514:	0D4C  FC4FFEFF	        DB $FC,$4F,$FE,$FF,$7F,$FE,$FF,$7F,$00,$E0,$23,$03 ; ROM $0D4C unclassified
+	      7FFEFF7F
+	      00E02303
+ 515:	0D58  08A00000	        DB $08,$A0,$00,$00,$A0,$01,$00,$E0,$C1,$01,$F8,$E7 ; ROM $0D58 unclassified
+	      A00100E0
+	      C101F8E7
+ 516:	0D64  43E0F14F	        DB $43,$E0,$F1,$4F,$F0,$FF,$7F,$F0,$FF,$7F,$00,$C0 ; ROM $0D64 unclassified
+	      F0FF7FF0
+	      FF7F00C0
+ 517:	0D70  2302070A	        DB $23,$02,$07,$0A,$00,$1A,$00,$1E,$00,$7F,$8E,$1E ; ROM $0D70 unclassified
+	      001A001E
+	      007F8E1E
+ 518:	0D7C  9FFFFF00	        DB $9F,$FF,$FF,$00,$40,$02,$16,$01,$04,$08,$1E,$3C ; ROM $0D7C unclassified
+	      40021601
+	      04081E3C
+ 519:	0D88  0FF84FFC	        DB $0F,$F8,$4F,$FC,$07,$FE,$07,$7F,$0F,$FE,$3F,$FC ; ROM $0D88 unclassified
+	      07FE077F
+	      0FFE3FFC
+ 520:	0D94  7FF03FF9	        DB $7F,$F0,$3F,$F9,$39,$F8,$7F,$D0,$3F,$FC,$0F,$FC ; ROM $0D94 unclassified
+	      39F87FD0
+	      3FFC0FFC
+ 521:	0DA0  47FE07FF	        DB $47,$FE,$07,$FF,$0D,$E4,$1F,$C2,$3F,$C9,$77,$80 ; ROM $0DA0 unclassified
+	      0DE41FC2
+	      3FC97780
+ 522:	0DAC  03802106	        DB $03,$80,$21,$06,$24,$30,$00,$00,$00,$00,$0C,$F0 ; ROM $0DAC unclassified
+	      24300000
+	      00000CF0
+ 523:	0DB8  01000080	        DB $01,$00,$00,$80,$0F,$F0,$1F,$00,$00,$F8,$0F,$E0 ; ROM $0DB8 unclassified
+	      0FF01F00
+	      00F80FE0
+ 524:	0DC4  FFFFFFFF	        DB $FF,$FF,$FF,$FF,$07,$E0,$FF,$FF,$FF,$FF,$07,$E0 ; ROM $0DC4 unclassified
+	      07E0FFFF
+	      FFFF07E0
+ 525:	0DD0  FFFFFFFF	        DB $FF,$FF,$FF,$FF,$07,$C0,$FF,$FF,$FF,$FF,$03,$C0 ; ROM $0DD0 unclassified
+	      07C0FFFF
+	      FFFF03C0
+ 526:	0DDC  FFFFFFFF	        DB $FF,$FF,$FF,$FF,$03,$C0,$FF,$FF,$FF,$FF,$03,$80 ; ROM $0DDC unclassified
+	      03C0FFFF
+	      FFFF0380
+ 527:	0DE8  FFFFFFFF	        DB $FF,$FF,$FF,$FF,$01,$80,$FF,$FF,$FF,$FF,$01,$80 ; ROM $0DE8 unclassified
+	      0180FFFF
+	      FFFF0180
+ 528:	0DF4  FFFFFFFF	        DB $FF,$FF,$FF,$FF,$01,$00,$FF,$FF,$FF,$FF,$00,$00 ; ROM $0DF4 unclassified
+	      0100FFFF
+	      FFFF0000
+ 529:	0E00  FFFFFFFF	        DB $FF,$FF,$FF,$FF,$00,$00,$FF,$FF,$FF,$FF,$00,$00 ; ROM $0E00 unclassified
+	      0000FFFF
+	      FFFF0000
+ 530:	0E0C  FFFFFFFF	        DB $FF,$FF,$FF,$FF,$00,$00,$00,$00,$00,$00,$00,$C0 ; ROM $0E0C unclassified
+	      00000000
+	      000000C0
+ 531:	0E18  FFFFFFFF	        DB $FF,$FF,$FF,$FF,$03,$C0,$FF,$FF,$FF,$FF,$03,$C0 ; ROM $0E18 unclassified
+	      03C0FFFF
+	      FFFF03C0
+ 532:	0E24  FFFFFFFF	        DB $FF,$FF,$FF,$FF,$03,$C0,$FF,$FF,$FF,$FF,$03,$00 ; ROM $0E24 unclassified
+	      03C0FFFF
+	      FFFF0300
+ 533:	0E30  7C00003E	        DB $7C,$00,$00,$3E,$00,$00,$93,$01,$80,$C9,$00,$80 ; ROM $0E30 unclassified
+	      00009301
+	      80C90080
+ 534:	0E3C  10024008	        DB $10,$02,$40,$08,$01,$40,$11,$05,$A0,$88,$02,$40 ; ROM $0E3C unclassified
+	      01401105
+	      A0880240
+ 535:	0E48  92042049	        DB $92,$04,$20,$49,$02,$20,$54,$08,$10,$2A,$04,$20 ; ROM $0E48 unclassified
+	      02205408
+	      102A0420
+ 536:	0E54  3808101C	        DB $38,$08,$10,$1C,$04,$F0,$EF,$1F,$F8,$F7,$0F,$20 ; ROM $0E54 unclassified
+	      04F0EF1F
+	      F8F70F20
+ 537:	0E60  3808101C	        DB $38,$08,$10,$1C,$04,$20,$54,$08,$10,$2A,$04,$40 ; ROM $0E60 unclassified
+	      04205408
+	      102A0440
+ 538:	0E6C  92042049	        DB $92,$04,$20,$49,$02,$40,$11,$05,$A0,$88,$02,$80 ; ROM $0E6C unclassified
+	      02401105
+	      A0880280
+ 539:	0E78  10024008	        DB $10,$02,$40,$08,$01,$00,$93,$01,$80,$C9,$00,$00 ; ROM $0E78 unclassified
+	      01009301
+	      80C90000
+ 540:	0E84  7C00003E	        DB $7C,$00,$00,$3E,$00,$01,$0F,$18,$3C,$7E,$FF,$E7 ; ROM $0E84 unclassified
+	      00010F18
+	      3C7EFFE7
+ 541:	0E90  E78181E7	        DB $E7,$81,$81,$E7,$E7,$E7,$E7,$E7,$FF,$FF ; ROM $0E90 unclassified
+	      E7E7E7E7
+	      FFFF
+ 542:	0E9A          	NATIVE_0E9A:
+ 543:	0E9A  CDF50E  	        CALL $0EF5  ; ROM $0E9A: CD F5 0E
+ 544:	0E9D  110B20  	        LD DE,$200B  ; ROM $0E9D: 11 0B 20
+ 545:	0EA0  1A      	        LD A,(DE)  ; ROM $0EA0: 1A
+ 546:	0EA1  EEFF    	        XOR $FF  ; ROM $0EA1: EE FF
+ 547:	0EA3  12      	        LD (DE),A  ; ROM $0EA3: 12
+ 548:	0EA4  C2EC0E  	        JP NZ,$0EEC  ; ROM $0EA4: C2 EC 0E
+ 549:	0EA7  CD4010  	        CALL $1040  ; ROM $0EA7: CD 40 10
+ 550:	0EAA  CDE60F  	        CALL $0FE6  ; ROM $0EAA: CD E6 0F
+ 551:	0EAD  C3EC0E  	        JP $0EEC  ; ROM $0EAD: C3 EC 0E
+ 552:	0EB0          	NATIVE_0EB0:
+ 553:	0EB0  3A0B20  	        LD A,($200B)  ; ROM $0EB0: 3A 0B 20
+ 554:	0EB3  A7      	        AND A  ; ROM $0EB3: A7
+ 555:	0EB4  CADE0E  	        JP Z,$0EDE  ; ROM $0EB4: CA DE 0E
+ 556:	0EB7  CD4010  	        CALL $1040  ; ROM $0EB7: CD 40 10
+ 557:	0EBA  CDA013  	        CALL $13A0  ; ROM $0EBA: CD A0 13
+ 558:	0EBD  CDB70F  	        CALL $0FB7  ; ROM $0EBD: CD B7 0F
+ 559:	0EC0  CDB014  	        CALL $14B0  ; ROM $0EC0: CD B0 14
+ 560:	0EC3  CD2915  	        CALL $1529  ; ROM $0EC3: CD 29 15
+ 561:	0EC6  CD6310  	        CALL $1063  ; ROM $0EC6: CD 63 10
+ 562:	0EC9  225220  	        LD ($2052),HL  ; ROM $0EC9: 22 52 20
+ 563:	0ECC  CD6012  	        CALL $1260  ; ROM $0ECC: CD 60 12
+ 564:	0ECF  210000  	        LD HL,$0000  ; ROM $0ECF: 21 00 00
+ 565:	0ED2  223320  	        LD ($2033),HL  ; ROM $0ED2: 22 33 20
+ 566:	0ED5  2A5220  	        LD HL,($2052)  ; ROM $0ED5: 2A 52 20
+ 567:	0ED8  CD2D11  	        CALL $112D  ; ROM $0ED8: CD 2D 11
+ 568:	0EDB  C3EC0E  	        JP $0EEC  ; ROM $0EDB: C3 EC 0E
+ 569:	0EDE          	NATIVE_0EDE:
+ 570:	0EDE  2A5220  	        LD HL,($2052)  ; ROM $0EDE: 2A 52 20
+ 571:	0EE1  E5      	        PUSH HL  ; ROM $0EE1: E5
+ 572:	0EE2  CDD010  	        CALL $10D0  ; ROM $0EE2: CD D0 10
+ 573:	0EE5  CD0911  	        CALL $1109  ; ROM $0EE5: CD 09 11
+ 574:	0EE8  E1      	        POP HL  ; ROM $0EE8: E1
+ 575:	0EE9  CD7B10  	        CALL $107B  ; ROM $0EE9: CD 7B 10
+ 576:	0EEC          	NATIVE_0EEC:
+ 577:	0EEC  CD9816  	        CALL $1698  ; ROM $0EEC: CD 98 16
+ 578:	0EEF  E1      	        POP HL  ; ROM $0EEF: E1
+ 579:	0EF0  D1      	        POP DE  ; ROM $0EF0: D1
+ 580:	0EF1  C1      	        POP BC  ; ROM $0EF1: C1
+ 581:	0EF2  F1      	        POP AF  ; ROM $0EF2: F1
+ 582:	0EF3  FB      	        EI  ; ROM $0EF3: FB
+ 583:	0EF4  C9      	        RET  ; ROM $0EF4: C9
+ 584:	0EF5          	NATIVE_0EF5:
+ 585:	0EF5  210220  	        LD HL,$2002  ; ROM $0EF5: 21 02 20
+ 586:	0EF8  7E      	        LD A,(HL)  ; ROM $0EF8: 7E
+ 587:	0EF9  A7      	        AND A  ; ROM $0EF9: A7
+ 588:	0EFA  CAFF0E  	        JP Z,$0EFF  ; ROM $0EFA: CA FF 0E
+ 589:	0EFD  35      	        DEC (HL)  ; ROM $0EFD: 35
+ 590:	0EFE  C9      	        RET  ; ROM $0EFE: C9
+ 591:	0EFF          	NATIVE_0EFF:
+ 592:	0EFF  23      	        INC HL  ; ROM $0EFF: 23
+ 593:	0F00  7E      	        LD A,(HL)  ; ROM $0F00: 7E
+ 594:	0F01  A7      	        AND A  ; ROM $0F01: A7
+ 595:	0F02  CA0C0F  	        JP Z,$0F0C  ; ROM $0F02: CA 0C 0F
+ 596:	0F05  35      	        DEC (HL)  ; ROM $0F05: 35
+ 597:	0F06  2B      	        DEC HL  ; ROM $0F06: 2B
+ 598:	0F07  3A0520  	        LD A,($2005)  ; ROM $0F07: 3A 05 20
+ 599:	0F0A  77      	        LD (HL),A  ; ROM $0F0A: 77
+ 600:	0F0B  C9      	        RET  ; ROM $0F0B: C9
+ 601:	0F0C          	NATIVE_0F0C:
+ 602:	0F0C  23      	        INC HL  ; ROM $0F0C: 23
+ 603:	0F0D  7E      	        LD A,(HL)  ; ROM $0F0D: 7E
+ 604:	0F0E  A7      	        AND A  ; ROM $0F0E: A7
+ 605:	0F0F  CA180F  	        JP Z,$0F18  ; ROM $0F0F: CA 18 0F
+ 606:	0F12  35      	        DEC (HL)  ; ROM $0F12: 35
+ 607:	0F13  3E00    	        LD A,$00  ; ROM $0F13: 3E 00
+ 608:	0F15  D305    	        OUT ($05),A  ; ROM $0F15: D3 05
+ 609:	0F17  C9      	        RET  ; ROM $0F17: C9
+ 610:	0F18          	NATIVE_0F18:
+ 611:	0F18  2A0020  	        LD HL,($2000)  ; ROM $0F18: 2A 00 20
+ 612:	0F1B          	NATIVE_0F1B:
+ 613:	0F1B  7E      	        LD A,(HL)  ; ROM $0F1B: 7E
+ 614:	0F1C  A7      	        AND A  ; ROM $0F1C: A7
+ 615:	0F1D  C22C0F  	        JP NZ,$0F2C  ; ROM $0F1D: C2 2C 0F
+ 616:	0F20  3E00    	        LD A,$00  ; ROM $0F20: 3E 00
+ 617:	0F22  D305    	        OUT ($05),A  ; ROM $0F22: D3 05
+ 618:	0F24  3A0A20  	        LD A,($200A)  ; ROM $0F24: 3A 0A 20
+ 619:	0F27  A7      	        AND A  ; ROM $0F27: A7
+ 620:	0F28  C0      	        RET NZ  ; ROM $0F28: C0
+ 621:	0F29  D303    	        OUT ($03),A  ; ROM $0F29: D3 03
+ 622:	0F2B  C9      	        RET  ; ROM $0F2B: C9
+ 623:	0F2C          	NATIVE_0F2C:
+ 624:	0F2C  F23B0F  	        JP P,$0F3B  ; ROM $0F2C: F2 3B 0F
+ 625:	0F2F  E67F    	        AND $7F  ; ROM $0F2F: E6 7F
+ 626:	0F31  320520  	        LD ($2005),A  ; ROM $0F31: 32 05 20
+ 627:	0F34  23      	        INC HL  ; ROM $0F34: 23
+ 628:	0F35  220020  	        LD ($2000),HL  ; ROM $0F35: 22 00 20
+ 629:	0F38  C31B0F  	        JP $0F1B  ; ROM $0F38: C3 1B 0F
+ 630:	0F3B          	NATIVE_0F3B:
+ 631:	0F3B  320320  	        LD ($2003),A  ; ROM $0F3B: 32 03 20
+ 632:	0F3E  23      	        INC HL  ; ROM $0F3E: 23
+ 633:	0F3F  3A0520  	        LD A,($2005)  ; ROM $0F3F: 3A 05 20
+ 634:	0F42  3D      	        DEC A  ; ROM $0F42: 3D
+ 635:	0F43  320220  	        LD ($2002),A  ; ROM $0F43: 32 02 20
+ 636:	0F46  3E01    	        LD A,$01  ; ROM $0F46: 3E 01
+ 637:	0F48  320420  	        LD ($2004),A  ; ROM $0F48: 32 04 20
+ 638:	0F4B  7E      	        LD A,(HL)  ; ROM $0F4B: 7E
+ 639:	0F4C  23      	        INC HL  ; ROM $0F4C: 23
+ 640:	0F4D  220020  	        LD ($2000),HL  ; ROM $0F4D: 22 00 20
+ 641:	0F50  E67F    	        AND $7F  ; ROM $0F50: E6 7F
+ 642:	0F52  07      	        RLCA  ; ROM $0F52: 07
+ 643:	0F53  4F      	        LD C,A  ; ROM $0F53: 4F
+ 644:	0F54  0600    	        LD B,$00  ; ROM $0F54: 06 00
+ 645:	0F56  21501D  	        LD HL,$1D50  ; ROM $0F56: 21 50 1D
+ 646:	0F59  09      	        ADD HL,BC  ; ROM $0F59: 09
+ 647:	0F5A  7E      	        LD A,(HL)  ; ROM $0F5A: 7E
+ 648:	0F5B  D305    	        OUT ($05),A  ; ROM $0F5B: D3 05
+ 649:	0F5D  23      	        INC HL  ; ROM $0F5D: 23
+ 650:	0F5E  7E      	        LD A,(HL)  ; ROM $0F5E: 7E
+ 651:	0F5F  D306    	        OUT ($06),A  ; ROM $0F5F: D3 06
+ 652:	0F61  C9      	        RET  ; ROM $0F61: C9
+ 653:	0F62          	NATIVE_0F62:
+ 654:	0F62  310024  	        LD SP,$2400  ; ROM $0F62: 31 00 24
+ 655:	0F65  CD4912  	        CALL $1249  ; ROM $0F65: CD 49 12
+ 656:	0F68  AF      	        XOR A  ; ROM $0F68: AF
+ 657:	0F69  0613    	        LD B,$13  ; ROM $0F69: 06 13
+ 658:	0F6B  110020  	        LD DE,$2000  ; ROM $0F6B: 11 00 20
+ 659:	0F6E          	NATIVE_0F6E:
+ 660:	0F6E  12      	        LD (DE),A  ; ROM $0F6E: 12
+ 661:	0F6F  13      	        INC DE  ; ROM $0F6F: 13
+ 662:	0F70  05      	        DEC B  ; ROM $0F70: 05
+ 663:	0F71  C26E0F  	        JP NZ,$0F6E  ; ROM $0F71: C2 6E 0F
+ 664:	0F74  3D      	        DEC A  ; ROM $0F74: 3D
+ 665:	0F75  12      	        LD (DE),A  ; ROM $0F75: 12
+ 666:	0F76  13      	        INC DE  ; ROM $0F76: 13
+ 667:	0F77  12      	        LD (DE),A  ; ROM $0F77: 12
+ 668:	0F78  21911A  	        LD HL,$1A91  ; ROM $0F78: 21 91 1A
+ 669:	0F7B  220620  	        LD ($2006),HL  ; ROM $0F7B: 22 06 20
+ 670:	0F7E          	NATIVE_0F7E:
+ 671:	0F7E  217E0F  	        LD HL,$0F7E  ; ROM $0F7E: 21 7E 0F
+ 672:	0F81  E5      	        PUSH HL  ; ROM $0F81: E5
+ 673:	0F82  FB      	        EI  ; ROM $0F82: FB
+ 674:	0F83  D304    	        OUT ($04),A  ; ROM $0F83: D3 04
+ 675:	0F85  2A0620  	        LD HL,($2006)  ; ROM $0F85: 2A 06 20
+ 676:	0F88  7E      	        LD A,(HL)  ; ROM $0F88: 7E
+ 677:	0F89  A7      	        AND A  ; ROM $0F89: A7
+ 678:	0F8A  CA9F0F  	        JP Z,$0F9F  ; ROM $0F8A: CA 9F 0F
+ 679:	0F8D  23      	        INC HL  ; ROM $0F8D: 23
+ 680:	0F8E  220620  	        LD ($2006),HL  ; ROM $0F8E: 22 06 20
+ 681:	0F91  EB      	        EX DE,HL  ; ROM $0F91: EB
+ 682:	0F92  215119  	        LD HL,$1951  ; ROM $0F92: 21 51 19
+ 683:	0F95  07      	        RLCA  ; ROM $0F95: 07
+ 684:	0F96  4F      	        LD C,A  ; ROM $0F96: 4F
+ 685:	0F97  0600    	        LD B,$00  ; ROM $0F97: 06 00
+ 686:	0F99  09      	        ADD HL,BC  ; ROM $0F99: 09
+ 687:	0F9A  7E      	        LD A,(HL)  ; ROM $0F9A: 7E
+ 688:	0F9B  23      	        INC HL  ; ROM $0F9B: 23
+ 689:	0F9C  66      	        LD H,(HL)  ; ROM $0F9C: 66
+ 690:	0F9D  6F      	        LD L,A  ; ROM $0F9D: 6F
+ 691:	0F9E  E9      	        JP (HL)  ; ROM $0F9E: E9
+ 692:	0F9F          	NATIVE_0F9F:
+ 693:	0F9F  CDF312  	        CALL $12F3  ; ROM $0F9F: CD F3 12
+ 694:	0FA2  CD1A17  	        CALL $171A  ; ROM $0FA2: CD 1A 17
+ 695:	0FA5  CDF616  	        CALL $16F6  ; ROM $0FA5: CD F6 16
+ 696:	0FA8  CDEB14  	        CALL $14EB  ; ROM $0FA8: CD EB 14
+ 697:	0FAB  3A0A20  	        LD A,($200A)  ; ROM $0FAB: 3A 0A 20
+ 698:	0FAE  A7      	        AND A  ; ROM $0FAE: A7
+ 699:	0FAF  C8      	        RET Z  ; ROM $0FAF: C8
+ 700:	0FB0  CD5A15  	        CALL $155A  ; ROM $0FB0: CD 5A 15
+ 701:	0FB3  CDDD16  	        CALL $16DD  ; ROM $0FB3: CD DD 16
+ 702:	0FB6  C9      	        RET  ; ROM $0FB6: C9
+ 703:	0FB7          	NATIVE_0FB7:
+ 704:	0FB7  218620  	        LD HL,$2086  ; ROM $0FB7: 21 86 20
+ 705:	0FBA          	NATIVE_0FBA:
+ 706:	0FBA  110B00  	        LD DE,$000B  ; ROM $0FBA: 11 0B 00
+ 707:	0FBD  19      	        ADD HL,DE  ; ROM $0FBD: 19
+ 708:	0FBE  E5      	        PUSH HL  ; ROM $0FBE: E5
+ 709:	0FBF  CDD80F  	        CALL $0FD8  ; ROM $0FBF: CD D8 0F
+ 710:	0FC2  E1      	        POP HL  ; ROM $0FC2: E1
+ 711:	0FC3  01EF00  	        LD BC,$00EF  ; ROM $0FC3: 01 EF 00
+ 712:	0FC6  FE70    	        CP $70  ; ROM $0FC6: FE 70
+ 713:	0FC8  D2CD0F  	        JP NC,$0FCD  ; ROM $0FC8: D2 CD 0F
+ 714:	0FCB  0610    	        LD B,$10  ; ROM $0FCB: 06 10
+ 715:	0FCD          	NATIVE_0FCD:
+ 716:	0FCD  7E      	        LD A,(HL)  ; ROM $0FCD: 7E
+ 717:	0FCE  A1      	        AND C  ; ROM $0FCE: A1
+ 718:	0FCF  B0      	        OR B  ; ROM $0FCF: B0
+ 719:	0FD0  77      	        LD (HL),A  ; ROM $0FD0: 77
+ 720:	0FD1  7D      	        LD A,L  ; ROM $0FD1: 7D
+ 721:	0FD2  FEB2    	        CP $B2  ; ROM $0FD2: FE B2
+ 722:	0FD4  C2BA0F  	        JP NZ,$0FBA  ; ROM $0FD4: C2 BA 0F
+ 723:	0FD7  C9      	        RET  ; ROM $0FD7: C9
+ 724:	0FD8          	NATIVE_0FD8:
+ 725:	0FD8  7E      	        LD A,(HL)  ; ROM $0FD8: 7E
+ 726:	0FD9  A7      	        AND A  ; ROM $0FD9: A7
+ 727:	0FDA  F0      	        RET P  ; ROM $0FDA: F0
+ 728:	0FDB  23      	        INC HL  ; ROM $0FDB: 23
+ 729:	0FDC  7E      	        LD A,(HL)  ; ROM $0FDC: 7E
+ 730:	0FDD  23      	        INC HL  ; ROM $0FDD: 23
+ 731:	0FDE  86      	        ADD A,(HL)  ; ROM $0FDE: 86
+ 732:	0FDF  77      	        LD (HL),A  ; ROM $0FDF: 77
+ 733:	0FE0  23      	        INC HL  ; ROM $0FE0: 23
+ 734:	0FE1  7E      	        LD A,(HL)  ; ROM $0FE1: 7E
+ 735:	0FE2  23      	        INC HL  ; ROM $0FE2: 23
+ 736:	0FE3  86      	        ADD A,(HL)  ; ROM $0FE3: 86
+ 737:	0FE4  77      	        LD (HL),A  ; ROM $0FE4: 77
+ 738:	0FE5  C9      	        RET  ; ROM $0FE5: C9
+ 739:	0FE6          	NATIVE_0FE6:
+ 740:	0FE6  214B20  	        LD HL,$204B  ; ROM $0FE6: 21 4B 20
+ 741:	0FE9  7E      	        LD A,(HL)  ; ROM $0FE9: 7E
+ 742:	0FEA  A7      	        AND A  ; ROM $0FEA: A7
+ 743:	0FEB  C0      	        RET NZ  ; ROM $0FEB: C0
+ 744:	0FEC  47      	        LD B,A  ; ROM $0FEC: 47
+ 745:	0FED  210920  	        LD HL,$2009  ; ROM $0FED: 21 09 20
+ 746:	0FF0  35      	        DEC (HL)  ; ROM $0FF0: 35
+ 747:	0FF1  C21410  	        JP NZ,$1014  ; ROM $0FF1: C2 14 10
+ 748:	0FF4  361E    	        LD (HL),$1E  ; ROM $0FF4: 36 1E
+ 749:	0FF6  3A4520  	        LD A,($2045)  ; ROM $0FF6: 3A 45 20
+ 750:	0FF9  A7      	        AND A  ; ROM $0FF9: A7
+ 751:	0FFA  C20E10  	        JP NZ,$100E  ; ROM $0FFA: C2 0E 10
+ 752:	0FFD  210820  	        LD HL,$2008  ; ROM $0FFD: 21 08 20
+ 753:			
+ 754:	1000          	        ORG $1000
+ 755:			; Device romf.cpu, SHA1 b18e8ac9df40c4687ac1acd5174eb99f2ef60081
+ 756:	1000  7E      	        LD A,(HL)  ; ROM $1000: 7E
+ 757:	1001  A7      	        AND A  ; ROM $1001: A7
+ 758:	1002  CA0E10  	        JP Z,$100E  ; ROM $1002: CA 0E 10
+ 759:	1005  C699    	        ADD A,$99  ; ROM $1005: C6 99
+ 760:	1007  27      	        DAA  ; ROM $1007: 27
+ 761:	1008  77      	        LD (HL),A  ; ROM $1008: 77
+ 762:	1009  C20E10  	        JP NZ,$100E  ; ROM $1009: C2 0E 10
+ 763:	100C  0601    	        LD B,$01  ; ROM $100C: 06 01
+ 764:	100E          	NATIVE_100E:
+ 765:	100E  212220  	        LD HL,$2022  ; ROM $100E: 21 22 20
+ 766:	1011  CD3210  	        CALL $1032  ; ROM $1011: CD 32 10
+ 767:	1014          	NATIVE_1014:
+ 768:	1014  212320  	        LD HL,$2023  ; ROM $1014: 21 23 20
+ 769:	1017  CD3210  	        CALL $1032  ; ROM $1017: CD 32 10
+ 770:	101A  23      	        INC HL  ; ROM $101A: 23
+ 771:	101B  CD3210  	        CALL $1032  ; ROM $101B: CD 32 10
+ 772:	101E  23      	        INC HL  ; ROM $101E: 23
+ 773:	101F  CD3210  	        CALL $1032  ; ROM $101F: CD 32 10
+ 774:	1022  23      	        INC HL  ; ROM $1022: 23
+ 775:	1023  CD3210  	        CALL $1032  ; ROM $1023: CD 32 10
+ 776:	1026  23      	        INC HL  ; ROM $1026: 23
+ 777:	1027  CD3210  	        CALL $1032  ; ROM $1027: CD 32 10
+ 778:	102A  23      	        INC HL  ; ROM $102A: 23
+ 779:	102B  CD3210  	        CALL $1032  ; ROM $102B: CD 32 10
+ 780:	102E  324B20  	        LD ($204B),A  ; ROM $102E: 32 4B 20
+ 781:	1031  C9      	        RET  ; ROM $1031: C9
+ 782:	1032          	NATIVE_1032:
+ 783:	1032  7E      	        LD A,(HL)  ; ROM $1032: 7E
+ 784:	1033  A7      	        AND A  ; ROM $1033: A7
+ 785:	1034  CA3C10  	        JP Z,$103C  ; ROM $1034: CA 3C 10
+ 786:	1037  35      	        DEC (HL)  ; ROM $1037: 35
+ 787:	1038  C23C10  	        JP NZ,$103C  ; ROM $1038: C2 3C 10
+ 788:	103B  37      	        SCF  ; ROM $103B: 37
+ 789:	103C          	NATIVE_103C:
+ 790:	103C  78      	        LD A,B  ; ROM $103C: 78
+ 791:	103D  17      	        RLA  ; ROM $103D: 17
+ 792:	103E  47      	        LD B,A  ; ROM $103E: 47
+ 793:	103F  C9      	        RET  ; ROM $103F: C9
+ 794:	1040          	NATIVE_1040:
+ 795:	1040  218620  	        LD HL,$2086  ; ROM $1040: 21 86 20
+ 796:	1043          	NATIVE_1043:
+ 797:	1043  110B00  	        LD DE,$000B  ; ROM $1043: 11 0B 00
+ 798:	1046  19      	        ADD HL,DE  ; ROM $1046: 19
+ 799:	1047  E5      	        PUSH HL  ; ROM $1047: E5
+ 800:	1048  E5      	        PUSH HL  ; ROM $1048: E5
+ 801:	1049  CDA610  	        CALL $10A6  ; ROM $1049: CD A6 10
+ 802:	104C  E1      	        POP HL  ; ROM $104C: E1
+ 803:	104D  7D      	        LD A,L  ; ROM $104D: 7D
+ 804:	104E  FEB2    	        CP $B2  ; ROM $104E: FE B2
+ 805:	1050  C24310  	        JP NZ,$1043  ; ROM $1050: C2 43 10
+ 806:	1053  E1      	        POP HL  ; ROM $1053: E1
+ 807:	1054  CD0D12  	        CALL $120D  ; ROM $1054: CD 0D 12
+ 808:	1057  E1      	        POP HL  ; ROM $1057: E1
+ 809:	1058  CD0D12  	        CALL $120D  ; ROM $1058: CD 0D 12
+ 810:	105B  E1      	        POP HL  ; ROM $105B: E1
+ 811:	105C  CD0D12  	        CALL $120D  ; ROM $105C: CD 0D 12
+ 812:	105F  E1      	        POP HL  ; ROM $105F: E1
+ 813:	1060  C30D12  	        JP $120D  ; ROM $1060: C3 0D 12
+ 814:	1063          	NATIVE_1063:
+ 815:	1063  115420  	        LD DE,$2054  ; ROM $1063: 11 54 20
+ 816:	1066  1A      	        LD A,(DE)  ; ROM $1066: 1A
+ 817:	1067  3C      	        INC A  ; ROM $1067: 3C
+ 818:	1068  FE03    	        CP $03  ; ROM $1068: FE 03
+ 819:	106A  C26E10  	        JP NZ,$106E  ; ROM $106A: C2 6E 10
+ 820:	106D  AF      	        XOR A  ; ROM $106D: AF
+ 821:	106E          	NATIVE_106E:
+ 822:	106E  12      	        LD (DE),A  ; ROM $106E: 12
+ 823:	106F  214920  	        LD HL,$2049  ; ROM $106F: 21 49 20
+ 824:	1072  111200  	        LD DE,$0012  ; ROM $1072: 11 12 00
+ 825:	1075          	NATIVE_1075:
+ 826:	1075  19      	        ADD HL,DE  ; ROM $1075: 19
+ 827:	1076  3D      	        DEC A  ; ROM $1076: 3D
+ 828:	1077  F27510  	        JP P,$1075  ; ROM $1077: F2 75 10
+ 829:	107A  C9      	        RET  ; ROM $107A: C9
+ 830:	107B          	NATIVE_107B:
+ 831:	107B  7E      	        LD A,(HL)  ; ROM $107B: 7E
+ 832:	107C  E620    	        AND $20  ; ROM $107C: E6 20
+ 833:	107E  C8      	        RET Z  ; ROM $107E: C8
+ 834:	107F  7E      	        LD A,(HL)  ; ROM $107F: 7E
+ 835:	1080  E69F    	        AND $9F  ; ROM $1080: E6 9F
+ 836:	1082  77      	        LD (HL),A  ; ROM $1082: 77
+ 837:	1083  010600  	        LD BC,$0006  ; ROM $1083: 01 06 00
+ 838:	1086  09      	        ADD HL,BC  ; ROM $1086: 09
+ 839:	1087  113320  	        LD DE,$2033  ; ROM $1087: 11 33 20
+ 840:	108A  CD9110  	        CALL $1091  ; ROM $108A: CD 91 10
+ 841:	108D  23      	        INC HL  ; ROM $108D: 23
+ 842:	108E  23      	        INC HL  ; ROM $108E: 23
+ 843:	108F  23      	        INC HL  ; ROM $108F: 23
+ 844:	1090  23      	        INC HL  ; ROM $1090: 23
+ 845:	1091          	NATIVE_1091:
+ 846:	1091  1A      	        LD A,(DE)  ; ROM $1091: 1A
+ 847:	1092  13      	        INC DE  ; ROM $1092: 13
+ 848:	1093  77      	        LD (HL),A  ; ROM $1093: 77
+ 849:	1094  23      	        INC HL  ; ROM $1094: 23
+ 850:	1095  1A      	        LD A,(DE)  ; ROM $1095: 1A
+ 851:	1096  13      	        INC DE  ; ROM $1096: 13
+ 852:	1097  77      	        LD (HL),A  ; ROM $1097: 77
+ 853:	1098  23      	        INC HL  ; ROM $1098: 23
+ 854:	1099  13      	        INC DE  ; ROM $1099: 13
+ 855:	109A  13      	        INC DE  ; ROM $109A: 13
+ 856:	109B  13      	        INC DE  ; ROM $109B: 13
+ 857:	109C  1A      	        LD A,(DE)  ; ROM $109C: 1A
+ 858:	109D  13      	        INC DE  ; ROM $109D: 13
+ 859:	109E  3C      	        INC A  ; ROM $109E: 3C
+ 860:	109F  77      	        LD (HL),A  ; ROM $109F: 77
+ 861:	10A0  23      	        INC HL  ; ROM $10A0: 23
+ 862:	10A1  1A      	        LD A,(DE)  ; ROM $10A1: 1A
+ 863:	10A2  13      	        INC DE  ; ROM $10A2: 13
+ 864:	10A3  77      	        LD (HL),A  ; ROM $10A3: 77
+ 865:	10A4  23      	        INC HL  ; ROM $10A4: 23
+ 866:	10A5  C9      	        RET  ; ROM $10A5: C9
+ 867:	10A6          	NATIVE_10A6:
+ 868:	10A6  3A0B20  	        LD A,($200B)  ; ROM $10A6: 3A 0B 20
+ 869:	10A9  AE      	        XOR (HL)  ; ROM $10A9: AE
+ 870:	10AA  E610    	        AND $10  ; ROM $10AA: E6 10
+ 871:	10AC  C0      	        RET NZ  ; ROM $10AC: C0
+ 872:	10AD  7E      	        LD A,(HL)  ; ROM $10AD: 7E
+ 873:	10AE  E620    	        AND $20  ; ROM $10AE: E6 20
+ 874:	10B0  C8      	        RET Z  ; ROM $10B0: C8
+ 875:	10B1  7E      	        LD A,(HL)  ; ROM $10B1: 7E
+ 876:	10B2  E640    	        AND $40  ; ROM $10B2: E6 40
+ 877:	10B4  C2B910  	        JP NZ,$10B9  ; ROM $10B4: C2 B9 10
+ 878:	10B7  3600    	        LD (HL),$00  ; ROM $10B7: 36 00
+ 879:	10B9          	NATIVE_10B9:
+ 880:	10B9  010500  	        LD BC,$0005  ; ROM $10B9: 01 05 00
+ 881:	10BC  09      	        ADD HL,BC  ; ROM $10BC: 09
+ 882:	10BD  5E      	        LD E,(HL)  ; ROM $10BD: 5E
+ 883:	10BE  23      	        INC HL  ; ROM $10BE: 23
+ 884:	10BF  56      	        LD D,(HL)  ; ROM $10BF: 56
+ 885:	10C0  23      	        INC HL  ; ROM $10C0: 23
+ 886:	10C1  EB      	        EX DE,HL  ; ROM $10C1: EB
+ 887:	10C2  CDC810  	        CALL $10C8  ; ROM $10C2: CD C8 10
+ 888:	10C5  0E1F    	        LD C,$1F  ; ROM $10C5: 0E 1F
+ 889:	10C7  09      	        ADD HL,BC  ; ROM $10C7: 09
+ 890:	10C8          	NATIVE_10C8:
+ 891:	10C8  1A      	        LD A,(DE)  ; ROM $10C8: 1A
+ 892:	10C9  13      	        INC DE  ; ROM $10C9: 13
+ 893:	10CA  77      	        LD (HL),A  ; ROM $10CA: 77
+ 894:	10CB  23      	        INC HL  ; ROM $10CB: 23
+ 895:	10CC  1A      	        LD A,(DE)  ; ROM $10CC: 1A
+ 896:	10CD  13      	        INC DE  ; ROM $10CD: 13
+ 897:	10CE  77      	        LD (HL),A  ; ROM $10CE: 77
+ 898:	10CF  C9      	        RET  ; ROM $10CF: C9
+ 899:	10D0          	NATIVE_10D0:
+ 900:	10D0  7E      	        LD A,(HL)  ; ROM $10D0: 7E
+ 901:	10D1  E620    	        AND $20  ; ROM $10D1: E6 20
+ 902:	10D3  C8      	        RET Z  ; ROM $10D3: C8
+ 903:	10D4  23      	        INC HL  ; ROM $10D4: 23
+ 904:	10D5  010500  	        LD BC,$0005  ; ROM $10D5: 01 05 00
+ 905:	10D8  09      	        ADD HL,BC  ; ROM $10D8: 09
+ 906:	10D9  5E      	        LD E,(HL)  ; ROM $10D9: 5E
+ 907:	10DA  23      	        INC HL  ; ROM $10DA: 23
+ 908:	10DB  56      	        LD D,(HL)  ; ROM $10DB: 56
+ 909:	10DC  23      	        INC HL  ; ROM $10DC: 23
+ 910:	10DD  7B      	        LD A,E  ; ROM $10DD: 7B
+ 911:	10DE  B2      	        OR D  ; ROM $10DE: B2
+ 912:	10DF  C8      	        RET Z  ; ROM $10DF: C8
+ 913:	10E0  D5      	        PUSH DE  ; ROM $10E0: D5
+ 914:	10E1  5E      	        LD E,(HL)  ; ROM $10E1: 5E
+ 915:	10E2  23      	        INC HL  ; ROM $10E2: 23
+ 916:	10E3  56      	        LD D,(HL)  ; ROM $10E3: 56
+ 917:	10E4  09      	        ADD HL,BC  ; ROM $10E4: 09
+ 918:	10E5  E3      	        EX (SP),HL  ; ROM $10E5: E3
+ 919:	10E6  CDF610  	        CALL $10F6  ; ROM $10E6: CD F6 10
+ 920:	10E9  E1      	        POP HL  ; ROM $10E9: E1
+ 921:	10EA  5E      	        LD E,(HL)  ; ROM $10EA: 5E
+ 922:	10EB  23      	        INC HL  ; ROM $10EB: 23
+ 923:	10EC  56      	        LD D,(HL)  ; ROM $10EC: 56
+ 924:	10ED  23      	        INC HL  ; ROM $10ED: 23
+ 925:	10EE  7B      	        LD A,E  ; ROM $10EE: 7B
+ 926:	10EF  B2      	        OR D  ; ROM $10EF: B2
+ 927:	10F0  C8      	        RET Z  ; ROM $10F0: C8
+ 928:	10F1  D5      	        PUSH DE  ; ROM $10F1: D5
+ 929:	10F2  5E      	        LD E,(HL)  ; ROM $10F2: 5E
+ 930:	10F3  23      	        INC HL  ; ROM $10F3: 23
+ 931:	10F4  56      	        LD D,(HL)  ; ROM $10F4: 56
+ 932:	10F5  E1      	        POP HL  ; ROM $10F5: E1
+ 933:	10F6          	NATIVE_10F6:
+ 934:	10F6  012000  	        LD BC,$0020  ; ROM $10F6: 01 20 00
+ 935:	10F9          	NATIVE_10F9:
+ 936:	10F9  E5      	        PUSH HL  ; ROM $10F9: E5
+ 937:	10FA  7B      	        LD A,E  ; ROM $10FA: 7B
+ 938:	10FB          	NATIVE_10FB:
+ 939:	10FB  3600    	        LD (HL),$00  ; ROM $10FB: 36 00
+ 940:	10FD  23      	        INC HL  ; ROM $10FD: 23
+ 941:	10FE  3D      	        DEC A  ; ROM $10FE: 3D
+ 942:	10FF  C2FB10  	        JP NZ,$10FB  ; ROM $10FF: C2 FB 10
+ 943:	1102  E1      	        POP HL  ; ROM $1102: E1
+ 944:	1103  09      	        ADD HL,BC  ; ROM $1103: 09
+ 945:	1104  15      	        DEC D  ; ROM $1104: 15
+ 946:	1105  C2F910  	        JP NZ,$10F9  ; ROM $1105: C2 F9 10
+ 947:	1108  C9      	        RET  ; ROM $1108: C9
+ 948:	1109          	NATIVE_1109:
+ 949:	1109  213320  	        LD HL,$2033  ; ROM $1109: 21 33 20
+ 950:	110C          	NATIVE_110C:
+ 951:	110C  5E      	        LD E,(HL)  ; ROM $110C: 5E
+ 952:	110D  23      	        INC HL  ; ROM $110D: 23
+ 953:	110E  56      	        LD D,(HL)  ; ROM $110E: 56
+ 954:	110F  23      	        INC HL  ; ROM $110F: 23
+ 955:	1110  7A      	        LD A,D  ; ROM $1110: 7A
+ 956:	1111  B3      	        OR E  ; ROM $1111: B3
+ 957:	1112  C8      	        RET Z  ; ROM $1112: C8
+ 958:	1113  D5      	        PUSH DE  ; ROM $1113: D5
+ 959:	1114  7E      	        LD A,(HL)  ; ROM $1114: 7E
+ 960:	1115  23      	        INC HL  ; ROM $1115: 23
+ 961:	1116  D301    	        OUT ($01),A  ; ROM $1116: D3 01
+ 962:	1118  5E      	        LD E,(HL)  ; ROM $1118: 5E
+ 963:	1119  23      	        INC HL  ; ROM $1119: 23
+ 964:	111A  56      	        LD D,(HL)  ; ROM $111A: 56
+ 965:	111B  23      	        INC HL  ; ROM $111B: 23
+ 966:	111C  4E      	        LD C,(HL)  ; ROM $111C: 4E
+ 967:	111D  23      	        INC HL  ; ROM $111D: 23
+ 968:	111E  46      	        LD B,(HL)  ; ROM $111E: 46
+ 969:	111F  23      	        INC HL  ; ROM $111F: 23
+ 970:	1120  E3      	        EX (SP),HL  ; ROM $1120: E3
+ 971:	1121  E608    	        AND $08  ; ROM $1121: E6 08
+ 972:	1123  CC9411  	        CALL Z,$1194  ; ROM $1123: CC 94 11
+ 973:	1126  C4EB11  	        CALL NZ,$11EB  ; ROM $1126: C4 EB 11
+ 974:	1129  E1      	        POP HL  ; ROM $1129: E1
+ 975:	112A  C30C11  	        JP $110C  ; ROM $112A: C3 0C 11
+ 976:	112D          	NATIVE_112D:
+ 977:	112D  7E      	        LD A,(HL)  ; ROM $112D: 7E
+ 978:	112E  E640    	        AND $40  ; ROM $112E: E6 40
+ 979:	1130  C8      	        RET Z  ; ROM $1130: C8
+ 980:	1131  7E      	        LD A,(HL)  ; ROM $1131: 7E
+ 981:	1132  E6BF    	        AND $BF  ; ROM $1132: E6 BF
+ 982:	1134  F620    	        OR $20  ; ROM $1134: F6 20
+ 983:	1136  77      	        LD (HL),A  ; ROM $1136: 77
+ 984:	1137  E608    	        AND $08  ; ROM $1137: E6 08
+ 985:	1139  47      	        LD B,A  ; ROM $1139: 47
+ 986:	113A  23      	        INC HL  ; ROM $113A: 23
+ 987:	113B  23      	        INC HL  ; ROM $113B: 23
+ 988:	113C  5E      	        LD E,(HL)  ; ROM $113C: 5E
+ 989:	113D  23      	        INC HL  ; ROM $113D: 23
+ 990:	113E  7B      	        LD A,E  ; ROM $113E: 7B
+ 991:	113F  E607    	        AND $07  ; ROM $113F: E6 07
+ 992:	1141  05      	        DEC B  ; ROM $1141: 05
+ 993:	1142  FA4611  	        JP M,$1146  ; ROM $1142: FA 46 11
+ 994:	1145  2F      	        CPL  ; ROM $1145: 2F
+ 995:	1146          	NATIVE_1146:
+ 996:	1146  323520  	        LD ($2035),A  ; ROM $1146: 32 35 20
+ 997:	1149  323C20  	        LD ($203C),A  ; ROM $1149: 32 3C 20
+ 998:	114C  56      	        LD D,(HL)  ; ROM $114C: 56
+ 999:	114D  23      	        INC HL  ; ROM $114D: 23
+1000:	114E  CDD911  	        CALL $11D9  ; ROM $114E: CD D9 11
+1001:	1151  EB      	        EX DE,HL  ; ROM $1151: EB
+1002:	1152  223320  	        LD ($2033),HL  ; ROM $1152: 22 33 20
+1003:	1155  EB      	        EX DE,HL  ; ROM $1155: EB
+1004:	1156  D5      	        PUSH DE  ; ROM $1156: D5
+1005:	1157  CDB311  	        CALL $11B3  ; ROM $1157: CD B3 11
+1006:	115A  23      	        INC HL  ; ROM $115A: 23
+1007:	115B  23      	        INC HL  ; ROM $115B: 23
+1008:	115C  23      	        INC HL  ; ROM $115C: 23
+1009:	115D  23      	        INC HL  ; ROM $115D: 23
+1010:	115E  E5      	        PUSH HL  ; ROM $115E: E5
+1011:	115F  213620  	        LD HL,$2036  ; ROM $115F: 21 36 20
+1012:	1162  CD8711  	        CALL $1187  ; ROM $1162: CD 87 11
+1013:	1165  E1      	        POP HL  ; ROM $1165: E1
+1014:	1166  C1      	        POP BC  ; ROM $1166: C1
+1015:	1167  5E      	        LD E,(HL)  ; ROM $1167: 5E
+1016:	1168  23      	        INC HL  ; ROM $1168: 23
+1017:	1169  7B      	        LD A,E  ; ROM $1169: 7B
+1018:	116A  A7      	        AND A  ; ROM $116A: A7
+1019:	116B  C8      	        RET Z  ; ROM $116B: C8
+1020:	116C  1600    	        LD D,$00  ; ROM $116C: 16 00
+1021:	116E  3E05    	        LD A,$05  ; ROM $116E: 3E 05
+1022:	1170  EB      	        EX DE,HL  ; ROM $1170: EB
+1023:	1171          	NATIVE_1171:
+1024:	1171  29      	        ADD HL,HL  ; ROM $1171: 29
+1025:	1172  3D      	        DEC A  ; ROM $1172: 3D
+1026:	1173  C27111  	        JP NZ,$1171  ; ROM $1173: C2 71 11
+1027:	1176  09      	        ADD HL,BC  ; ROM $1176: 09
+1028:	1177  EB      	        EX DE,HL  ; ROM $1177: EB
+1029:	1178  7E      	        LD A,(HL)  ; ROM $1178: 7E
+1030:	1179  23      	        INC HL  ; ROM $1179: 23
+1031:	117A  83      	        ADD A,E  ; ROM $117A: 83
+1032:	117B  5F      	        LD E,A  ; ROM $117B: 5F
+1033:	117C  EB      	        EX DE,HL  ; ROM $117C: EB
+1034:	117D  223A20  	        LD ($203A),HL  ; ROM $117D: 22 3A 20
+1035:	1180  EB      	        EX DE,HL  ; ROM $1180: EB
+1036:	1181  CDB311  	        CALL $11B3  ; ROM $1181: CD B3 11
+1037:	1184  213D20  	        LD HL,$203D  ; ROM $1184: 21 3D 20
+1038:	1187          	NATIVE_1187:
+1039:	1187  73      	        LD (HL),E  ; ROM $1187: 73
+1040:	1188  23      	        INC HL  ; ROM $1188: 23
+1041:	1189  72      	        LD (HL),D  ; ROM $1189: 72
+1042:	118A  23      	        INC HL  ; ROM $118A: 23
+1043:	118B  71      	        LD (HL),C  ; ROM $118B: 71
+1044:	118C  23      	        INC HL  ; ROM $118C: 23
+1045:	118D  70      	        LD (HL),B  ; ROM $118D: 70
+1046:	118E  23      	        INC HL  ; ROM $118E: 23
+1047:	118F  AF      	        XOR A  ; ROM $118F: AF
+1048:	1190  77      	        LD (HL),A  ; ROM $1190: 77
+1049:	1191  23      	        INC HL  ; ROM $1191: 23
+1050:	1192  77      	        LD (HL),A  ; ROM $1192: 77
+1051:	1193  C9      	        RET  ; ROM $1193: C9
+1052:	1194          	NATIVE_1194:
+1053:	1194  C5      	        PUSH BC  ; ROM $1194: C5
+1054:	1195  E5      	        PUSH HL  ; ROM $1195: E5
+1055:	1196          	NATIVE_1196:
+1056:	1196  1A      	        LD A,(DE)  ; ROM $1196: 1A
+1057:	1197  13      	        INC DE  ; ROM $1197: 13
+1058:	1198  D302    	        OUT ($02),A  ; ROM $1198: D3 02
+1059:	119A  DB03    	        IN A,($03)  ; ROM $119A: DB 03
+1060:	119C  77      	        LD (HL),A  ; ROM $119C: 77
+1061:	119D  23      	        INC HL  ; ROM $119D: 23
+1062:	119E  0D      	        DEC C  ; ROM $119E: 0D
+1063:	119F  C29611  	        JP NZ,$1196  ; ROM $119F: C2 96 11
+1064:	11A2  AF      	        XOR A  ; ROM $11A2: AF
+1065:	11A3  D302    	        OUT ($02),A  ; ROM $11A3: D3 02
+1066:	11A5  DB03    	        IN A,($03)  ; ROM $11A5: DB 03
+1067:	11A7  77      	        LD (HL),A  ; ROM $11A7: 77
+1068:	11A8  E1      	        POP HL  ; ROM $11A8: E1
+1069:	11A9  012000  	        LD BC,$0020  ; ROM $11A9: 01 20 00
+1070:	11AC  09      	        ADD HL,BC  ; ROM $11AC: 09
+1071:	11AD  C1      	        POP BC  ; ROM $11AD: C1
+1072:	11AE  05      	        DEC B  ; ROM $11AE: 05
+1073:	11AF  C29411  	        JP NZ,$1194  ; ROM $11AF: C2 94 11
+1074:	11B2  C9      	        RET  ; ROM $11B2: C9
+1075:	11B3          	NATIVE_11B3:
+1076:	11B3  5E      	        LD E,(HL)  ; ROM $11B3: 5E
+1077:	11B4  23      	        INC HL  ; ROM $11B4: 23
+1078:	11B5  E5      	        PUSH HL  ; ROM $11B5: E5
+1079:	11B6  1600    	        LD D,$00  ; ROM $11B6: 16 00
+1080:	11B8  210103  	        LD HL,$0301  ; ROM $11B8: 21 01 03
+1081:	11BB  19      	        ADD HL,DE  ; ROM $11BB: 19
+1082:	11BC  19      	        ADD HL,DE  ; ROM $11BC: 19
+1083:	11BD  5E      	        LD E,(HL)  ; ROM $11BD: 5E
+1084:	11BE  23      	        INC HL  ; ROM $11BE: 23
+1085:	11BF  56      	        LD D,(HL)  ; ROM $11BF: 56
+1086:	11C0  EB      	        EX DE,HL  ; ROM $11C0: EB
+1087:	11C1  E3      	        EX (SP),HL  ; ROM $11C1: E3
+1088:	11C2  5E      	        LD E,(HL)  ; ROM $11C2: 5E
+1089:	11C3  23      	        INC HL  ; ROM $11C3: 23
+1090:	11C4  E3      	        EX (SP),HL  ; ROM $11C4: E3
+1091:	11C5  1600    	        LD D,$00  ; ROM $11C5: 16 00
+1092:	11C7  19      	        ADD HL,DE  ; ROM $11C7: 19
+1093:	11C8  19      	        ADD HL,DE  ; ROM $11C8: 19
+1094:	11C9  5E      	        LD E,(HL)  ; ROM $11C9: 5E
+1095:	11CA  23      	        INC HL  ; ROM $11CA: 23
+1096:	11CB  56      	        LD D,(HL)  ; ROM $11CB: 56
+1097:	11CC  E1      	        POP HL  ; ROM $11CC: E1
+1098:	11CD  EB      	        EX DE,HL  ; ROM $11CD: EB
+1099:	11CE  4E      	        LD C,(HL)  ; ROM $11CE: 4E
+1100:	11CF  23      	        INC HL  ; ROM $11CF: 23
+1101:	11D0  46      	        LD B,(HL)  ; ROM $11D0: 46
+1102:	11D1  23      	        INC HL  ; ROM $11D1: 23
+1103:	11D2  EB      	        EX DE,HL  ; ROM $11D2: EB
+1104:	11D3  C9      	        RET  ; ROM $11D3: C9
+1105:	11D4          	NATIVE_11D4:
+1106:	11D4  7B      	        LD A,E  ; ROM $11D4: 7B
+1107:	11D5  E607    	        AND $07  ; ROM $11D5: E6 07
+1108:	11D7  D301    	        OUT ($01),A  ; ROM $11D7: D3 01
+1109:	11D9          	NATIVE_11D9:
+1110:	11D9  0603    	        LD B,$03  ; ROM $11D9: 06 03
+1111:	11DB          	NATIVE_11DB:
+1112:	11DB  AF      	        XOR A  ; ROM $11DB: AF
+1113:	11DC  7A      	        LD A,D  ; ROM $11DC: 7A
+1114:	11DD  1F      	        RRA  ; ROM $11DD: 1F
+1115:	11DE  57      	        LD D,A  ; ROM $11DE: 57
+1116:	11DF  7B      	        LD A,E  ; ROM $11DF: 7B
+1117:	11E0  1F      	        RRA  ; ROM $11E0: 1F
+1118:	11E1  5F      	        LD E,A  ; ROM $11E1: 5F
+1119:	11E2  05      	        DEC B  ; ROM $11E2: 05
+1120:	11E3  C2DB11  	        JP NZ,$11DB  ; ROM $11E3: C2 DB 11
+1121:	11E6  7A      	        LD A,D  ; ROM $11E6: 7A
+1122:	11E7  C624    	        ADD A,$24  ; ROM $11E7: C6 24
+1123:	11E9  57      	        LD D,A  ; ROM $11E9: 57
+1124:	11EA  C9      	        RET  ; ROM $11EA: C9
+1125:	11EB          	NATIVE_11EB:
+1126:	11EB  79      	        LD A,C  ; ROM $11EB: 79
+1127:	11EC  85      	        ADD A,L  ; ROM $11EC: 85
+1128:	11ED  6F      	        LD L,A  ; ROM $11ED: 6F
+1129:	11EE          	NATIVE_11EE:
+1130:	11EE  C5      	        PUSH BC  ; ROM $11EE: C5
+1131:	11EF  E5      	        PUSH HL  ; ROM $11EF: E5
+1132:	11F0          	NATIVE_11F0:
+1133:	11F0  1A      	        LD A,(DE)  ; ROM $11F0: 1A
+1134:	11F1  13      	        INC DE  ; ROM $11F1: 13
+1135:	11F2  D302    	        OUT ($02),A  ; ROM $11F2: D3 02
+1136:	11F4  DB03    	        IN A,($03)  ; ROM $11F4: DB 03
+1137:	11F6  77      	        LD (HL),A  ; ROM $11F6: 77
+1138:	11F7  2B      	        DEC HL  ; ROM $11F7: 2B
+1139:	11F8  0D      	        DEC C  ; ROM $11F8: 0D
+1140:	11F9  C2F011  	        JP NZ,$11F0  ; ROM $11F9: C2 F0 11
+1141:	11FC  AF      	        XOR A  ; ROM $11FC: AF
+1142:	11FD  D302    	        OUT ($02),A  ; ROM $11FD: D3 02
+1143:	11FF  DB03    	        IN A,($03)  ; ROM $11FF: DB 03
+1144:	1201  77      	        LD (HL),A  ; ROM $1201: 77
+1145:	1202  E1      	        POP HL  ; ROM $1202: E1
+1146:	1203  012000  	        LD BC,$0020  ; ROM $1203: 01 20 00
+1147:	1206  09      	        ADD HL,BC  ; ROM $1206: 09
+1148:	1207  C1      	        POP BC  ; ROM $1207: C1
+1149:	1208  05      	        DEC B  ; ROM $1208: 05
+1150:	1209  C2EE11  	        JP NZ,$11EE  ; ROM $1209: C2 EE 11
+1151:	120C  C9      	        RET  ; ROM $120C: C9
+1152:	120D          	NATIVE_120D:
+1153:	120D  3A0B20  	        LD A,($200B)  ; ROM $120D: 3A 0B 20
+1154:	1210  AE      	        XOR (HL)  ; ROM $1210: AE
+1155:	1211  E610    	        AND $10  ; ROM $1211: E6 10
+1156:	1213  C0      	        RET NZ  ; ROM $1213: C0
+1157:	1214  7E      	        LD A,(HL)  ; ROM $1214: 7E
+1158:	1215  E640    	        AND $40  ; ROM $1215: E6 40
+1159:	1217  C8      	        RET Z  ; ROM $1217: C8
+1160:	1218  7E      	        LD A,(HL)  ; ROM $1218: 7E
+1161:	1219  F620    	        OR $20  ; ROM $1219: F6 20
+1162:	121B  77      	        LD (HL),A  ; ROM $121B: 77
+1163:	121C  23      	        INC HL  ; ROM $121C: 23
+1164:	121D  23      	        INC HL  ; ROM $121D: 23
+1165:	121E  5E      	        LD E,(HL)  ; ROM $121E: 5E
+1166:	121F  23      	        INC HL  ; ROM $121F: 23
+1167:	1220  23      	        INC HL  ; ROM $1220: 23
+1168:	1221  56      	        LD D,(HL)  ; ROM $1221: 56
+1169:	1222  23      	        INC HL  ; ROM $1222: 23
+1170:	1223  CDD411  	        CALL $11D4  ; ROM $1223: CD D4 11
+1171:	1226  73      	        LD (HL),E  ; ROM $1226: 73
+1172:	1227  23      	        INC HL  ; ROM $1227: 23
+1173:	1228  72      	        LD (HL),D  ; ROM $1228: 72
+1174:	1229  23      	        INC HL  ; ROM $1229: 23
+1175:	122A  EB      	        EX DE,HL  ; ROM $122A: EB
+1176:	122B  CD3212  	        CALL $1232  ; ROM $122B: CD 32 12
+1177:	122E  011F00  	        LD BC,$001F  ; ROM $122E: 01 1F 00
+1178:	1231  09      	        ADD HL,BC  ; ROM $1231: 09
+1179:	1232          	NATIVE_1232:
+1180:	1232  7E      	        LD A,(HL)  ; ROM $1232: 7E
+1181:	1233  12      	        LD (DE),A  ; ROM $1233: 12
+1182:	1234  13      	        INC DE  ; ROM $1234: 13
+1183:	1235  3E03    	        LD A,$03  ; ROM $1235: 3E 03
+1184:	1237  D302    	        OUT ($02),A  ; ROM $1237: D3 02
+1185:	1239  DB03    	        IN A,($03)  ; ROM $1239: DB 03
+1186:	123B  B6      	        OR (HL)  ; ROM $123B: B6
+1187:	123C  77      	        LD (HL),A  ; ROM $123C: 77
+1188:	123D  23      	        INC HL  ; ROM $123D: 23
+1189:	123E  7E      	        LD A,(HL)  ; ROM $123E: 7E
+1190:	123F  12      	        LD (DE),A  ; ROM $123F: 12
+1191:	1240  13      	        INC DE  ; ROM $1240: 13
+1192:	1241  AF      	        XOR A  ; ROM $1241: AF
+1193:	1242  D302    	        OUT ($02),A  ; ROM $1242: D3 02
+1194:	1244  DB03    	        IN A,($03)  ; ROM $1244: DB 03
+1195:	1246  B6      	        OR (HL)  ; ROM $1246: B6
+1196:	1247  77      	        LD (HL),A  ; ROM $1247: 77
+1197:	1248  C9      	        RET  ; ROM $1248: C9
+1198:	1249          	NATIVE_1249:
+1199:	1249  F3      	        DI  ; ROM $1249: F3
+1200:	124A  E1      	        POP HL  ; ROM $124A: E1
+1201:	124B  010000  	        LD BC,$0000  ; ROM $124B: 01 00 00
+1202:	124E  110000  	        LD DE,$0000  ; ROM $124E: 11 00 00
+1203:	1251  312040  	        LD SP,$4020  ; ROM $1251: 31 20 40
+1204:	1254  3E10    	        LD A,$10  ; ROM $1254: 3E 10
+1205:	1256          	NATIVE_1256:
+1206:	1256  C5      	        PUSH BC  ; ROM $1256: C5
+1207:	1257  13      	        INC DE  ; ROM $1257: 13
+1208:	1258  BA      	        CP D  ; ROM $1258: BA
+1209:	1259  C25612  	        JP NZ,$1256  ; ROM $1259: C2 56 12
+1210:	125C  310024  	        LD SP,$2400  ; ROM $125C: 31 00 24
+1211:	125F  E9      	        JP (HL)  ; ROM $125F: E9
+1212:	1260          	NATIVE_1260:
+1213:	1260  7E      	        LD A,(HL)  ; ROM $1260: 7E
+1214:	1261  A7      	        AND A  ; ROM $1261: A7
+1215:	1262  F0      	        RET P  ; ROM $1262: F0
+1216:	1263  E604    	        AND $04  ; ROM $1263: E6 04
+1217:	1265  010000  	        LD BC,$0000  ; ROM $1265: 01 00 00
+1218:	1268  1104FC  	        LD DE,$FC04  ; ROM $1268: 11 04 FC
+1219:	126B  CA7112  	        JP Z,$1271  ; ROM $126B: CA 71 12
+1220:	126E  1106FA  	        LD DE,$FA06  ; ROM $126E: 11 06 FA
+1221:	1271          	NATIVE_1271:
+1222:	1271  23      	        INC HL  ; ROM $1271: 23
+1223:	1272  7E      	        LD A,(HL)  ; ROM $1272: 7E
+1224:	1273  E60F    	        AND $0F  ; ROM $1273: E6 0F
+1225:	1275  CAA912  	        JP Z,$12A9  ; ROM $1275: CA A9 12
+1226:	1278  1F      	        RRA  ; ROM $1278: 1F
+1227:	1279  D27D12  	        JP NC,$127D  ; ROM $1279: D2 7D 12
+1228:	127C  42      	        LD B,D  ; ROM $127C: 42
+1229:	127D          	NATIVE_127D:
+1230:	127D  1F      	        RRA  ; ROM $127D: 1F
+1231:	127E  D28212  	        JP NC,$1282  ; ROM $127E: D2 82 12
+1232:	1281  43      	        LD B,E  ; ROM $1281: 43
+1233:	1282          	NATIVE_1282:
+1234:	1282  1F      	        RRA  ; ROM $1282: 1F
+1235:	1283  D28712  	        JP NC,$1287  ; ROM $1283: D2 87 12
+1236:	1286  4A      	        LD C,D  ; ROM $1286: 4A
+1237:	1287          	NATIVE_1287:
+1238:	1287  1F      	        RRA  ; ROM $1287: 1F
+1239:	1288  D28C12  	        JP NC,$128C  ; ROM $1288: D2 8C 12
+1240:	128B  4B      	        LD C,E  ; ROM $128B: 4B
+1241:	128C          	NATIVE_128C:
+1242:	128C  79      	        LD A,C  ; ROM $128C: 79
+1243:	128D  0E00    	        LD C,$00  ; ROM $128D: 0E 00
+1244:	128F  23      	        INC HL  ; ROM $128F: 23
+1245:	1290  A7      	        AND A  ; ROM $1290: A7
+1246:	1291  C4D012  	        CALL NZ,$12D0  ; ROM $1291: C4 D0 12
+1247:	1294  23      	        INC HL  ; ROM $1294: 23
+1248:	1295  78      	        LD A,B  ; ROM $1295: 78
+1249:	1296  A7      	        AND A  ; ROM $1296: A7
+1250:	1297  C4C612  	        CALL NZ,$12C6  ; ROM $1297: C4 C6 12
+1251:	129A  2B      	        DEC HL  ; ROM $129A: 2B
+1252:	129B  2B      	        DEC HL  ; ROM $129B: 2B
+1253:	129C  79      	        LD A,C  ; ROM $129C: 79
+1254:	129D  A7      	        AND A  ; ROM $129D: A7
+1255:	129E  CAA912  	        JP Z,$12A9  ; ROM $129E: CA A9 12
+1256:	12A1  2B      	        DEC HL  ; ROM $12A1: 2B
+1257:	12A2          	NATIVE_12A2:
+1258:	12A2  7E      	        LD A,(HL)  ; ROM $12A2: 7E
+1259:	12A3  E6ED    	        AND $ED  ; ROM $12A3: E6 ED
+1260:	12A5  F660    	        OR $60  ; ROM $12A5: F6 60
+1261:	12A7  77      	        LD (HL),A  ; ROM $12A7: 77
+1262:	12A8  C9      	        RET  ; ROM $12A8: C9
+1263:	12A9          	NATIVE_12A9:
+1264:	12A9  2B      	        DEC HL  ; ROM $12A9: 2B
+1265:	12AA  7E      	        LD A,(HL)  ; ROM $12AA: 7E
+1266:	12AB  E602    	        AND $02  ; ROM $12AB: E6 02
+1267:	12AD  C2A212  	        JP NZ,$12A2  ; ROM $12AD: C2 A2 12
+1268:	12B0  54      	        LD D,H  ; ROM $12B0: 54
+1269:	12B1  5D      	        LD E,L  ; ROM $12B1: 5D
+1270:	12B2  010C00  	        LD BC,$000C  ; ROM $12B2: 01 0C 00
+1271:	12B5  09      	        ADD HL,BC  ; ROM $12B5: 09
+1272:	12B6  7E      	        LD A,(HL)  ; ROM $12B6: 7E
+1273:	12B7  FE08    	        CP $08  ; ROM $12B7: FE 08
+1274:	12B9  C8      	        RET Z  ; ROM $12B9: C8
+1275:	12BA  3608    	        LD (HL),$08  ; ROM $12BA: 36 08
+1276:	12BC  EB      	        EX DE,HL  ; ROM $12BC: EB
+1277:	12BD  7E      	        LD A,(HL)  ; ROM $12BD: 7E
+1278:	12BE  E610    	        AND $10  ; ROM $12BE: E6 10
+1279:	12C0  C0      	        RET NZ  ; ROM $12C0: C0
+1280:	12C1  7E      	        LD A,(HL)  ; ROM $12C1: 7E
+1281:	12C2  F670    	        OR $70  ; ROM $12C2: F6 70
+1282:	12C4  77      	        LD (HL),A  ; ROM $12C4: 77
+1283:	12C5  C9      	        RET  ; ROM $12C5: C9
+1284:	12C6          	NATIVE_12C6:
+1285:	12C6  86      	        ADD A,(HL)  ; ROM $12C6: 86
+1286:	12C7  FE11    	        CP $11  ; ROM $12C7: FE 11
+1287:	12C9  D8      	        RET C  ; ROM $12C9: D8
+1288:	12CA  FEB4    	        CP $B4  ; ROM $12CA: FE B4
+1289:	12CC  D0      	        RET NC  ; ROM $12CC: D0
+1290:	12CD  77      	        LD (HL),A  ; ROM $12CD: 77
+1291:	12CE  0C      	        INC C  ; ROM $12CE: 0C
+1292:	12CF  C9      	        RET  ; ROM $12CF: C9
+1293:	12D0          	NATIVE_12D0:
+1294:	12D0  86      	        ADD A,(HL)  ; ROM $12D0: 86
+1295:	12D1  E5      	        PUSH HL  ; ROM $12D1: E5
+1296:	12D2  F5      	        PUSH AF  ; ROM $12D2: F5
+1297:	12D3  23      	        INC HL  ; ROM $12D3: 23
+1298:	12D4  23      	        INC HL  ; ROM $12D4: 23
+1299:	12D5  23      	        INC HL  ; ROM $12D5: 23
+1300:	12D6  5E      	        LD E,(HL)  ; ROM $12D6: 5E
+1301:	12D7  1600    	        LD D,$00  ; ROM $12D7: 16 00
+1302:	12D9  7D      	        LD A,L  ; ROM $12D9: 7D
+1303:	12DA  FE60    	        CP $60  ; ROM $12DA: FE 60
+1304:	12DC  21601A  	        LD HL,$1A60  ; ROM $12DC: 21 60 1A
+1305:	12DF  CAE512  	        JP Z,$12E5  ; ROM $12DF: CA E5 12
+1306:	12E2  216A1A  	        LD HL,$1A6A  ; ROM $12E2: 21 6A 1A
+1307:	12E5          	NATIVE_12E5:
+1308:	12E5  19      	        ADD HL,DE  ; ROM $12E5: 19
+1309:	12E6  19      	        ADD HL,DE  ; ROM $12E6: 19
+1310:	12E7  5E      	        LD E,(HL)  ; ROM $12E7: 5E
+1311:	12E8  23      	        INC HL  ; ROM $12E8: 23
+1312:	12E9  56      	        LD D,(HL)  ; ROM $12E9: 56
+1313:	12EA  F1      	        POP AF  ; ROM $12EA: F1
+1314:	12EB  E1      	        POP HL  ; ROM $12EB: E1
+1315:	12EC  BB      	        CP E  ; ROM $12EC: BB
+1316:	12ED  D8      	        RET C  ; ROM $12ED: D8
+1317:	12EE  BA      	        CP D  ; ROM $12EE: BA
+1318:	12EF  D0      	        RET NC  ; ROM $12EF: D0
+1319:	12F0  77      	        LD (HL),A  ; ROM $12F0: 77
+1320:	12F1  0C      	        INC C  ; ROM $12F1: 0C
+1321:	12F2  C9      	        RET  ; ROM $12F2: C9
+1322:	12F3          	NATIVE_12F3:
+1323:	12F3  215B20  	        LD HL,$205B  ; ROM $12F3: 21 5B 20
+1324:	12F6  7E      	        LD A,(HL)  ; ROM $12F6: 7E
+1325:	12F7  A7      	        AND A  ; ROM $12F7: A7
+1326:	12F8  F21013  	        JP P,$1310  ; ROM $12F8: F2 10 13
+1327:	12FB  CD3913  	        CALL $1339  ; ROM $12FB: CD 39 13
+1328:	12FE  11461A  	        LD DE,$1A46  ; ROM $12FE: 11 46 1A
+1329:	1301  3A5C20  	        LD A,($205C)  ; ROM $1301: 3A 5C 20
+1330:	1304  CD5013  	        CALL $1350  ; ROM $1304: CD 50 13
+1331:	1307  219819  	        LD HL,$1998  ; ROM $1307: 21 98 19
+1332:	130A  CD9913  	        CALL $1399  ; ROM $130A: CD 99 13
+1333:	130D  226520  	        LD ($2065),HL  ; ROM $130D: 22 65 20
+1334:	1310          	NATIVE_1310:
+1335:	1310  216D20  	        LD HL,$206D  ; ROM $1310: 21 6D 20
+1336:	1313  7E      	        LD A,(HL)  ; ROM $1313: 7E
+1337:	1314  A7      	        AND A  ; ROM $1314: A7
+1338:	1315  F22D13  	        JP P,$132D  ; ROM $1315: F2 2D 13
+1339:	1318  CD3913  	        CALL $1339  ; ROM $1318: CD 39 13
+1340:	131B  11531A  	        LD DE,$1A53  ; ROM $131B: 11 53 1A
+1341:	131E  3A6E20  	        LD A,($206E)  ; ROM $131E: 3A 6E 20
+1342:	1321  CD5013  	        CALL $1350  ; ROM $1321: CD 50 13
+1343:	1324  21A419  	        LD HL,$19A4  ; ROM $1324: 21 A4 19
+1344:	1327  CD9913  	        CALL $1399  ; ROM $1327: CD 99 13
+1345:	132A  227720  	        LD ($2077),HL  ; ROM $132A: 22 77 20
+1346:	132D          	NATIVE_132D:
+1347:	132D  217F20  	        LD HL,$207F  ; ROM $132D: 21 7F 20
+1348:	1330  7E      	        LD A,(HL)  ; ROM $1330: 7E
+1349:	1331  A7      	        AND A  ; ROM $1331: A7
+1350:	1332  F0      	        RET P  ; ROM $1332: F0
+1351:	1333  CD3913  	        CALL $1339  ; ROM $1333: CD 39 13
+1352:	1336  23      	        INC HL  ; ROM $1336: 23
+1353:	1337  71      	        LD (HL),C  ; ROM $1337: 71
+1354:	1338  C9      	        RET  ; ROM $1338: C9
+1355:	1339          	NATIVE_1339:
+1356:	1339  23      	        INC HL  ; ROM $1339: 23
+1357:	133A  23      	        INC HL  ; ROM $133A: 23
+1358:	133B  225020  	        LD ($2050),HL  ; ROM $133B: 22 50 20
+1359:	133E  23      	        INC HL  ; ROM $133E: 23
+1360:	133F  7E      	        LD A,(HL)  ; ROM $133F: 7E
+1361:	1340  23      	        INC HL  ; ROM $1340: 23
+1362:	1341  EB      	        EX DE,HL  ; ROM $1341: EB
+1363:	1342  217319  	        LD HL,$1973  ; ROM $1342: 21 73 19
+1364:	1345  01FF00  	        LD BC,$00FF  ; ROM $1345: 01 FF 00
+1365:	1348          	NATIVE_1348:
+1366:	1348  0C      	        INC C  ; ROM $1348: 0C
+1367:	1349  BE      	        CP (HL)  ; ROM $1349: BE
+1368:	134A  23      	        INC HL  ; ROM $134A: 23
+1369:	134B  DA4813  	        JP C,$1348  ; ROM $134B: DA 48 13
+1370:	134E  EB      	        EX DE,HL  ; ROM $134E: EB
+1371:	134F  C9      	        RET  ; ROM $134F: C9
+1372:	1350          	NATIVE_1350:
+1373:	1350  1F      	        RRA  ; ROM $1350: 1F
+1374:	1351  1F      	        RRA  ; ROM $1351: 1F
+1375:	1352  1F      	        RRA  ; ROM $1352: 1F
+1376:	1353  1F      	        RRA  ; ROM $1353: 1F
+1377:	1354  E60F    	        AND $0F  ; ROM $1354: E6 0F
+1378:	1356  C25B13  	        JP NZ,$135B  ; ROM $1356: C2 5B 13
+1379:	1359  3E01    	        LD A,$01  ; ROM $1359: 3E 01
+1380:	135B          	NATIVE_135B:
+1381:	135B  77      	        LD (HL),A  ; ROM $135B: 77
+1382:	135C  23      	        INC HL  ; ROM $135C: 23
+1383:	135D  F5      	        PUSH AF  ; ROM $135D: F5
+1384:	135E  E5      	        PUSH HL  ; ROM $135E: E5
+1385:	135F  46      	        LD B,(HL)  ; ROM $135F: 46
+1386:	1360  71      	        LD (HL),C  ; ROM $1360: 71
+1387:	1361  CD7A13  	        CALL $137A  ; ROM $1361: CD 7A 13
+1388:	1364  E1      	        POP HL  ; ROM $1364: E1
+1389:	1365  F1      	        POP AF  ; ROM $1365: F1
+1390:	1366  110800  	        LD DE,$0008  ; ROM $1366: 11 08 00
+1391:	1369  42      	        LD B,D  ; ROM $1369: 42
+1392:	136A  19      	        ADD HL,DE  ; ROM $136A: 19
+1393:	136B  71      	        LD (HL),C  ; ROM $136B: 71
+1394:	136C  FE0B    	        CP $0B  ; ROM $136C: FE 0B
+1395:	136E  FA7313  	        JP M,$1373  ; ROM $136E: FA 73 13
+1396:	1371  0E05    	        LD C,$05  ; ROM $1371: 0E 05
+1397:	1373          	NATIVE_1373:
+1398:	1373  2B      	        DEC HL  ; ROM $1373: 2B
+1399:	1374  7E      	        LD A,(HL)  ; ROM $1374: 7E
+1400:	1375  A7      	        AND A  ; ROM $1375: A7
+1401:	1376  C0      	        RET NZ  ; ROM $1376: C0
+1402:	1377  3608    	        LD (HL),$08  ; ROM $1377: 36 08
+1403:	1379  C9      	        RET  ; ROM $1379: C9
+1404:	137A          	NATIVE_137A:
+1405:	137A  212C1A  	        LD HL,$1A2C  ; ROM $137A: 21 2C 1A
+1406:	137D          	NATIVE_137D:
+1407:	137D  78      	        LD A,B  ; ROM $137D: 78
+1408:	137E  BE      	        CP (HL)  ; ROM $137E: BE
+1409:	137F  C28F13  	        JP NZ,$138F  ; ROM $137F: C2 8F 13
+1410:	1382  23      	        INC HL  ; ROM $1382: 23
+1411:	1383  79      	        LD A,C  ; ROM $1383: 79
+1412:	1384  BE      	        CP (HL)  ; ROM $1384: BE
+1413:	1385  C29013  	        JP NZ,$1390  ; ROM $1385: C2 90 13
+1414:	1388  1A      	        LD A,(DE)  ; ROM $1388: 1A
+1415:	1389  2A5020  	        LD HL,($2050)  ; ROM $1389: 2A 50 20
+1416:	138C  86      	        ADD A,(HL)  ; ROM $138C: 86
+1417:	138D  77      	        LD (HL),A  ; ROM $138D: 77
+1418:	138E  C9      	        RET  ; ROM $138E: C9
+1419:	138F          	NATIVE_138F:
+1420:	138F  23      	        INC HL  ; ROM $138F: 23
+1421:	1390          	NATIVE_1390:
+1422:	1390  23      	        INC HL  ; ROM $1390: 23
+1423:	1391  13      	        INC DE  ; ROM $1391: 13
+1424:	1392  7D      	        LD A,L  ; ROM $1392: 7D
+1425:	1393  FE06    	        CP $06  ; ROM $1393: FE 06
+1426:	1395  C27D13  	        JP NZ,$137D  ; ROM $1395: C2 7D 13
+1427:	1398  C9      	        RET  ; ROM $1398: C9
+1428:	1399          	NATIVE_1399:
+1429:	1399  09      	        ADD HL,BC  ; ROM $1399: 09
+1430:	139A  09      	        ADD HL,BC  ; ROM $139A: 09
+1431:	139B  5E      	        LD E,(HL)  ; ROM $139B: 5E
+1432:	139C  23      	        INC HL  ; ROM $139C: 23
+1433:	139D  56      	        LD D,(HL)  ; ROM $139D: 56
+1434:	139E  EB      	        EX DE,HL  ; ROM $139E: EB
+1435:	139F  C9      	        RET  ; ROM $139F: C9
+1436:	13A0          	NATIVE_13A0:
+1437:	13A0  3A4320  	        LD A,($2043)  ; ROM $13A0: 3A 43 20
+1438:	13A3  A7      	        AND A  ; ROM $13A3: A7
+1439:	13A4  C0      	        RET NZ  ; ROM $13A4: C0
+1440:	13A5  219120  	        LD HL,$2091  ; ROM $13A5: 21 91 20
+1441:	13A8  CDBD13  	        CALL $13BD  ; ROM $13A8: CD BD 13
+1442:	13AB  219C20  	        LD HL,$209C  ; ROM $13AB: 21 9C 20
+1443:	13AE  CDBD13  	        CALL $13BD  ; ROM $13AE: CD BD 13
+1444:	13B1  21A720  	        LD HL,$20A7  ; ROM $13B1: 21 A7 20
+1445:	13B4  CDF013  	        CALL $13F0  ; ROM $13B4: CD F0 13
+1446:	13B7  21B220  	        LD HL,$20B2  ; ROM $13B7: 21 B2 20
+1447:	13BA  C3F013  	        JP $13F0  ; ROM $13BA: C3 F0 13
+1448:	13BD          	NATIVE_13BD:
+1449:	13BD  7E      	        LD A,(HL)  ; ROM $13BD: 7E
+1450:	13BE  A7      	        AND A  ; ROM $13BE: A7
+1451:	13BF  F0      	        RET P  ; ROM $13BF: F0
+1452:	13C0  CD9514  	        CALL $1495  ; ROM $13C0: CD 95 14
+1453:	13C3  C8      	        RET Z  ; ROM $13C3: C8
+1454:	13C4  CD6C14  	        CALL $146C  ; ROM $13C4: CD 6C 14
+1455:	13C7  FE07    	        CP $07  ; ROM $13C7: FE 07
+1456:	13C9  F8      	        RET M  ; ROM $13C9: F8
+1457:	13CA  CD5A14  	        CALL $145A  ; ROM $13CA: CD 5A 14
+1458:	13CD  FE0A    	        CP $0A  ; ROM $13CD: FE 0A
+1459:	13CF  F8      	        RET M  ; ROM $13CF: F8
+1460:	13D0  D609    	        SUB $09  ; ROM $13D0: D6 09
+1461:	13D2  219019  	        LD HL,$1990  ; ROM $13D2: 21 90 19
+1462:	13D5  FE04    	        CP $04  ; ROM $13D5: FE 04
+1463:	13D7  FAA014  	        JP M,$14A0  ; ROM $13D7: FA A0 14
+1464:	13DA  216E20  	        LD HL,$206E  ; ROM $13DA: 21 6E 20
+1465:	13DD  3E30    	        LD A,$30  ; ROM $13DD: 3E 30
+1466:	13DF  77      	        LD (HL),A  ; ROM $13DF: 77
+1467:	13E0  325C20  	        LD ($205C),A  ; ROM $13E0: 32 5C 20
+1468:	13E3  23      	        INC HL  ; ROM $13E3: 23
+1469:	13E4  7E      	        LD A,(HL)  ; ROM $13E4: 7E
+1470:	13E5  FEDE    	        CP $DE  ; ROM $13E5: FE DE
+1471:	13E7  DAEC13  	        JP C,$13EC  ; ROM $13E7: DA EC 13
+1472:	13EA  36DE    	        LD (HL),$DE  ; ROM $13EA: 36 DE
+1473:	13EC          	NATIVE_13EC:
+1474:	13EC  AF      	        XOR A  ; ROM $13EC: AF
+1475:	13ED  C31F14  	        JP $141F  ; ROM $13ED: C3 1F 14
+1476:	13F0          	NATIVE_13F0:
+1477:	13F0  7E      	        LD A,(HL)  ; ROM $13F0: 7E
+1478:	13F1  A7      	        AND A  ; ROM $13F1: A7
+1479:	13F2  F0      	        RET P  ; ROM $13F2: F0
+1480:	13F3  CD9514  	        CALL $1495  ; ROM $13F3: CD 95 14
+1481:	13F6  C8      	        RET Z  ; ROM $13F6: C8
+1482:	13F7  CD6C14  	        CALL $146C  ; ROM $13F7: CD 6C 14
+1483:	13FA  FE0A    	        CP $0A  ; ROM $13FA: FE 0A
+1484:	13FC  F0      	        RET P  ; ROM $13FC: F0
+1485:	13FD  CD5A14  	        CALL $145A  ; ROM $13FD: CD 5A 14
+1486:	1400  FE07    	        CP $07  ; ROM $1400: FE 07
+1487:	1402  F0      	        RET P  ; ROM $1402: F0
+1488:	1403  D603    	        SUB $03  ; ROM $1403: D6 03
+1489:	1405  FE01    	        CP $01  ; ROM $1405: FE 01
+1490:	1407  218A19  	        LD HL,$198A  ; ROM $1407: 21 8A 19
+1491:	140A  F2A014  	        JP P,$14A0  ; ROM $140A: F2 A0 14
+1492:	140D  215C20  	        LD HL,$205C  ; ROM $140D: 21 5C 20
+1493:	1410  3E30    	        LD A,$30  ; ROM $1410: 3E 30
+1494:	1412  77      	        LD (HL),A  ; ROM $1412: 77
+1495:	1413  326E20  	        LD ($206E),A  ; ROM $1413: 32 6E 20
+1496:	1416  23      	        INC HL  ; ROM $1416: 23
+1497:	1417  7E      	        LD A,(HL)  ; ROM $1417: 7E
+1498:	1418  FE30    	        CP $30  ; ROM $1418: FE 30
+1499:	141A  DA1F14  	        JP C,$141F  ; ROM $141A: DA 1F 14
+1500:	141D  3630    	        LD (HL),$30  ; ROM $141D: 36 30
+1501:	141F          	NATIVE_141F:
+1502:	141F  325520  	        LD ($2055),A  ; ROM $141F: 32 55 20
+1503:	1422  AF      	        XOR A  ; ROM $1422: AF
+1504:	1423  322520  	        LD ($2025),A  ; ROM $1423: 32 25 20
+1505:	1426  322720  	        LD ($2027),A  ; ROM $1426: 32 27 20
+1506:	1429  322820  	        LD ($2028),A  ; ROM $1429: 32 28 20
+1507:	142C  325720  	        LD ($2057),A  ; ROM $142C: 32 57 20
+1508:	142F  325820  	        LD ($2058),A  ; ROM $142F: 32 58 20
+1509:	1432  322220  	        LD ($2022),A  ; ROM $1432: 32 22 20
+1510:	1435  3C      	        INC A  ; ROM $1435: 3C
+1511:	1436  324920  	        LD ($2049),A  ; ROM $1436: 32 49 20
+1512:	1439  324520  	        LD ($2045),A  ; ROM $1439: 32 45 20
+1513:	143C  322420  	        LD ($2024),A  ; ROM $143C: 32 24 20
+1514:	143F  324320  	        LD ($2043),A  ; ROM $143F: 32 43 20
+1515:	1442  3A0A20  	        LD A,($200A)  ; ROM $1442: 3A 0A 20
+1516:	1445  A7      	        AND A  ; ROM $1445: A7
+1517:	1446  C8      	        RET Z  ; ROM $1446: C8
+1518:	1447  3E04    	        LD A,$04  ; ROM $1447: 3E 04
+1519:	1449  322620  	        LD ($2026),A  ; ROM $1449: 32 26 20
+1520:	144C  3A5520  	        LD A,($2055)  ; ROM $144C: 3A 55 20
+1521:	144F  A7      	        AND A  ; ROM $144F: A7
+1522:	1450  3E48    	        LD A,$48  ; ROM $1450: 3E 48
+1523:	1452  CA5714  	        JP Z,$1457  ; ROM $1452: CA 57 14
+1524:	1455  3E88    	        LD A,$88  ; ROM $1455: 3E 88
+1525:	1457          	NATIVE_1457:
+1526:	1457  D303    	        OUT ($03),A  ; ROM $1457: D3 03
+1527:	1459  C9      	        RET  ; ROM $1459: C9
+1528:	145A          	NATIVE_145A:
+1529:	145A  7E      	        LD A,(HL)  ; ROM $145A: 7E
+1530:	145B  E6BF    	        AND $BF  ; ROM $145B: E6 BF
+1531:	145D  77      	        LD (HL),A  ; ROM $145D: 77
+1532:	145E  110700  	        LD DE,$0007  ; ROM $145E: 11 07 00
+1533:	1461  19      	        ADD HL,DE  ; ROM $1461: 19
+1534:	1462  AF      	        XOR A  ; ROM $1462: AF
+1535:	1463  77      	        LD (HL),A  ; ROM $1463: 77
+1536:	1464  23      	        INC HL  ; ROM $1464: 23
+1537:	1465  77      	        LD (HL),A  ; ROM $1465: 77
+1538:	1466  23      	        INC HL  ; ROM $1466: 23
+1539:	1467  77      	        LD (HL),A  ; ROM $1467: 77
+1540:	1468  23      	        INC HL  ; ROM $1468: 23
+1541:	1469  77      	        LD (HL),A  ; ROM $1469: 77
+1542:	146A  78      	        LD A,B  ; ROM $146A: 78
+1543:	146B  C9      	        RET  ; ROM $146B: C9
+1544:	146C          	NATIVE_146C:
+1545:	146C  E5      	        PUSH HL  ; ROM $146C: E5
+1546:	146D  23      	        INC HL  ; ROM $146D: 23
+1547:	146E  23      	        INC HL  ; ROM $146E: 23
+1548:	146F  7E      	        LD A,(HL)  ; ROM $146F: 7E
+1549:	1470  E5      	        PUSH HL  ; ROM $1470: E5
+1550:	1471  218119  	        LD HL,$1981  ; ROM $1471: 21 81 19
+1551:	1474  0601    	        LD B,$01  ; ROM $1474: 06 01
+1552:	1476          	NATIVE_1476:
+1553:	1476  04      	        INC B  ; ROM $1476: 04
+1554:	1477  04      	        INC B  ; ROM $1477: 04
+1555:	1478  04      	        INC B  ; ROM $1478: 04
+1556:	1479  BE      	        CP (HL)  ; ROM $1479: BE
+1557:	147A  23      	        INC HL  ; ROM $147A: 23
+1558:	147B  D27614  	        JP NC,$1476  ; ROM $147B: D2 76 14
+1559:	147E  E1      	        POP HL  ; ROM $147E: E1
+1560:	147F  23      	        INC HL  ; ROM $147F: 23
+1561:	1480  23      	        INC HL  ; ROM $1480: 23
+1562:	1481  7E      	        LD A,(HL)  ; ROM $1481: 7E
+1563:	1482  218519  	        LD HL,$1985  ; ROM $1482: 21 85 19
+1564:	1485  118819  	        LD DE,$1988  ; ROM $1485: 11 88 19
+1565:	1488          	NATIVE_1488:
+1566:	1488  05      	        DEC B  ; ROM $1488: 05
+1567:	1489  13      	        INC DE  ; ROM $1489: 13
+1568:	148A  23      	        INC HL  ; ROM $148A: 23
+1569:	148B  BE      	        CP (HL)  ; ROM $148B: BE
+1570:	148C  DA8814  	        JP C,$1488  ; ROM $148C: DA 88 14
+1571:	148F  EB      	        EX DE,HL  ; ROM $148F: EB
+1572:	1490  96      	        SUB (HL)  ; ROM $1490: 96
+1573:	1491  4F      	        LD C,A  ; ROM $1491: 4F
+1574:	1492  78      	        LD A,B  ; ROM $1492: 78
+1575:	1493  E1      	        POP HL  ; ROM $1493: E1
+1576:	1494  C9      	        RET  ; ROM $1494: C9
+1577:	1495          	NATIVE_1495:
+1578:	1495  E5      	        PUSH HL  ; ROM $1495: E5
+1579:	1496  110700  	        LD DE,$0007  ; ROM $1496: 11 07 00
+1580:	1499  19      	        ADD HL,DE  ; ROM $1499: 19
+1581:	149A  7E      	        LD A,(HL)  ; ROM $149A: 7E
+1582:	149B  23      	        INC HL  ; ROM $149B: 23
+1583:	149C  23      	        INC HL  ; ROM $149C: 23
+1584:	149D  B6      	        OR (HL)  ; ROM $149D: B6
+1585:	149E  E1      	        POP HL  ; ROM $149E: E1
+1586:	149F  C9      	        RET  ; ROM $149F: C9
+1587:	14A0          	NATIVE_14A0:
+1588:	14A0  23      	        INC HL  ; ROM $14A0: 23
+1589:	14A1  23      	        INC HL  ; ROM $14A1: 23
+1590:	14A2  3D      	        DEC A  ; ROM $14A2: 3D
+1591:	14A3  C2A014  	        JP NZ,$14A0  ; ROM $14A3: C2 A0 14
+1592:	14A6  5E      	        LD E,(HL)  ; ROM $14A6: 5E
+1593:	14A7  23      	        INC HL  ; ROM $14A7: 23
+1594:	14A8  56      	        LD D,(HL)  ; ROM $14A8: 56
+1595:	14A9  2E01    	        LD L,$01  ; ROM $14A9: 2E 01
+1596:	14AB  61      	        LD H,C  ; ROM $14AB: 61
+1597:	14AC  EB      	        EX DE,HL  ; ROM $14AC: EB
+1598:	14AD  C3F610  	        JP $10F6  ; ROM $14AD: C3 F6 10
+1599:	14B0          	NATIVE_14B0:
+1600:	14B0  218620  	        LD HL,$2086  ; ROM $14B0: 21 86 20
+1601:	14B3          	NATIVE_14B3:
+1602:	14B3  110B00  	        LD DE,$000B  ; ROM $14B3: 11 0B 00
+1603:	14B6  19      	        ADD HL,DE  ; ROM $14B6: 19
+1604:	14B7  E5      	        PUSH HL  ; ROM $14B7: E5
+1605:	14B8  CDC314  	        CALL $14C3  ; ROM $14B8: CD C3 14
+1606:	14BB  E1      	        POP HL  ; ROM $14BB: E1
+1607:	14BC  7D      	        LD A,L  ; ROM $14BC: 7D
+1608:	14BD  FEB2    	        CP $B2  ; ROM $14BD: FE B2
+1609:	14BF  C2B314  	        JP NZ,$14B3  ; ROM $14BF: C2 B3 14
+1610:	14C2  C9      	        RET  ; ROM $14C2: C9
+1611:	14C3          	NATIVE_14C3:
+1612:	14C3  7E      	        LD A,(HL)  ; ROM $14C3: 7E
+1613:	14C4  A7      	        AND A  ; ROM $14C4: A7
+1614:	14C5  F0      	        RET P  ; ROM $14C5: F0
+1615:	14C6  23      	        INC HL  ; ROM $14C6: 23
+1616:	14C7  23      	        INC HL  ; ROM $14C7: 23
+1617:	14C8  7E      	        LD A,(HL)  ; ROM $14C8: 7E
+1618:	14C9  FE08    	        CP $08  ; ROM $14C9: FE 08
+1619:	14CB  DAE414  	        JP C,$14E4  ; ROM $14CB: DA E4 14
+1620:	14CE  FEF8    	        CP $F8  ; ROM $14CE: FE F8
+1621:	14D0  D2E414  	        JP NC,$14E4  ; ROM $14D0: D2 E4 14
+1622:	14D3  23      	        INC HL  ; ROM $14D3: 23
+1623:	14D4  23      	        INC HL  ; ROM $14D4: 23
+1624:	14D5  7E      	        LD A,(HL)  ; ROM $14D5: 7E
+1625:	14D6  FE10    	        CP $10  ; ROM $14D6: FE 10
+1626:	14D8  DADE14  	        JP C,$14DE  ; ROM $14D8: DA DE 14
+1627:	14DB  FECC    	        CP $CC  ; ROM $14DB: FE CC
+1628:	14DD  D8      	        RET C  ; ROM $14DD: D8
+1629:	14DE          	NATIVE_14DE:
+1630:	14DE  2B      	        DEC HL  ; ROM $14DE: 2B
+1631:	14DF  7E      	        LD A,(HL)  ; ROM $14DF: 7E
+1632:	14E0  2F      	        CPL  ; ROM $14E0: 2F
+1633:	14E1  3C      	        INC A  ; ROM $14E1: 3C
+1634:	14E2  77      	        LD (HL),A  ; ROM $14E2: 77
+1635:	14E3  C9      	        RET  ; ROM $14E3: C9
+1636:	14E4          	NATIVE_14E4:
+1637:	14E4  2B      	        DEC HL  ; ROM $14E4: 2B
+1638:	14E5  2B      	        DEC HL  ; ROM $14E5: 2B
+1639:	14E6  7E      	        LD A,(HL)  ; ROM $14E6: 7E
+1640:	14E7  E6BF    	        AND $BF  ; ROM $14E7: E6 BF
+1641:	14E9  77      	        LD (HL),A  ; ROM $14E9: 77
+1642:	14EA  C9      	        RET  ; ROM $14EA: C9
+1643:	14EB          	NATIVE_14EB:
+1644:	14EB  216D20  	        LD HL,$206D  ; ROM $14EB: 21 6D 20
+1645:	14EE  110D20  	        LD DE,$200D  ; ROM $14EE: 11 0D 20
+1646:	14F1  CDFA14  	        CALL $14FA  ; ROM $14F1: CD FA 14
+1647:	14F4  215B20  	        LD HL,$205B  ; ROM $14F4: 21 5B 20
+1648:	14F7  110E20  	        LD DE,$200E  ; ROM $14F7: 11 0E 20
+1649:	14FA          	NATIVE_14FA:
+1650:	14FA  7E      	        LD A,(HL)  ; ROM $14FA: 7E
+1651:	14FB  A7      	        AND A  ; ROM $14FB: A7
+1652:	14FC  F0      	        RET P  ; ROM $14FC: F0
+1653:	14FD  E601    	        AND $01  ; ROM $14FD: E6 01
+1654:	14FF  C8      	        RET Z  ; ROM $14FF: C8
+1655:	1500  23      	        INC HL  ; ROM $1500: 23
+1656:	1501  23      	        INC HL  ; ROM $1501: 23
+1657:	1502  23      	        INC HL  ; ROM $1502: 23
+1658:	1503  7E      	        LD A,(HL)  ; ROM $1503: 7E
+1659:	1504  FE17    	        CP $17  ; ROM $1504: FE 17
+1660:	1506  D0      	        RET NC  ; ROM $1506: D0
+1661:	1507  AF      	        XOR A  ; ROM $1507: AF
+1662:	1508  324520  	        LD ($2045),A  ; ROM $1508: 32 45 20
+1663:	150B  2B      	        DEC HL  ; ROM $150B: 2B
+1664:	150C  2B      	        DEC HL  ; ROM $150C: 2B
+1665:	150D  7E      	        LD A,(HL)  ; ROM $150D: 7E
+1666:	150E  E60F    	        AND $0F  ; ROM $150E: E6 0F
+1667:	1510  F6E0    	        OR $E0  ; ROM $1510: F6 E0
+1668:	1512  77      	        LD (HL),A  ; ROM $1512: 77
+1669:	1513  2B      	        DEC HL  ; ROM $1513: 2B
+1670:	1514  7E      	        LD A,(HL)  ; ROM $1514: 7E
+1671:	1515  E6FE    	        AND $FE  ; ROM $1515: E6 FE
+1672:	1517  77      	        LD (HL),A  ; ROM $1517: 77
+1673:	1518  3E02    	        LD A,$02  ; ROM $1518: 3E 02
+1674:	151A  322220  	        LD ($2022),A  ; ROM $151A: 32 22 20
+1675:	151D  3A0A20  	        LD A,($200A)  ; ROM $151D: 3A 0A 20
+1676:	1520  A7      	        AND A  ; ROM $1520: A7
+1677:	1521  C8      	        RET Z  ; ROM $1521: C8
+1678:	1522  1A      	        LD A,(DE)  ; ROM $1522: 1A
+1679:	1523  3C      	        INC A  ; ROM $1523: 3C
+1680:	1524  27      	        DAA  ; ROM $1524: 27
+1681:	1525  12      	        LD (DE),A  ; ROM $1525: 12
+1682:	1526  C3241C  	        JP $1C24  ; ROM $1526: C3 24 1C
+1683:	1529          	NATIVE_1529:
+1684:	1529  3A0920  	        LD A,($2009)  ; ROM $1529: 3A 09 20
+1685:	152C          	NATIVE_152C:
+1686:	152C  D605    	        SUB $05  ; ROM $152C: D6 05
+1687:	152E  F8      	        RET M  ; ROM $152E: F8
+1688:	152F  C22C15  	        JP NZ,$152C  ; ROM $152F: C2 2C 15
+1689:	1532  2A4C20  	        LD HL,($204C)  ; ROM $1532: 2A 4C 20
+1690:	1535  7D      	        LD A,L  ; ROM $1535: 7D
+1691:	1536  FE20    	        CP $20  ; ROM $1536: FE 20
+1692:	1538  D23E15  	        JP NC,$153E  ; ROM $1538: D2 3E 15
+1693:	153B  21231A  	        LD HL,$1A23  ; ROM $153B: 21 23 1A
+1694:	153E          	NATIVE_153E:
+1695:	153E  46      	        LD B,(HL)  ; ROM $153E: 46
+1696:	153F  2B      	        DEC HL  ; ROM $153F: 2B
+1697:	1540  224C20  	        LD ($204C),HL  ; ROM $1540: 22 4C 20
+1698:	1543  3A5C20  	        LD A,($205C)  ; ROM $1543: 3A 5C 20
+1699:	1546  E60F    	        AND $0F  ; ROM $1546: E6 0F
+1700:	1548  CA4F15  	        JP Z,$154F  ; ROM $1548: CA 4F 15
+1701:	154B  78      	        LD A,B  ; ROM $154B: 78
+1702:	154C  326720  	        LD ($2067),A  ; ROM $154C: 32 67 20
+1703:	154F          	NATIVE_154F:
+1704:	154F  3A6E20  	        LD A,($206E)  ; ROM $154F: 3A 6E 20
+1705:	1552  E60F    	        AND $0F  ; ROM $1552: E6 0F
+1706:	1554  C8      	        RET Z  ; ROM $1554: C8
+1707:	1555  78      	        LD A,B  ; ROM $1555: 78
+1708:	1556  327920  	        LD ($2079),A  ; ROM $1556: 32 79 20
+1709:	1559  C9      	        RET  ; ROM $1559: C9
+1710:	155A          	NATIVE_155A:
+1711:	155A  3A5720  	        LD A,($2057)  ; ROM $155A: 3A 57 20
+1712:	155D  A7      	        AND A  ; ROM $155D: A7
+1713:	155E  CA7015  	        JP Z,$1570  ; ROM $155E: CA 70 15
+1714:	1561  DB00    	        IN A,($00)  ; ROM $1561: DB 00
+1715:	1563  47      	        LD B,A  ; ROM $1563: 47
+1716:	1564  DB00    	        IN A,($00)  ; ROM $1564: DB 00
+1717:	1566  212020  	        LD HL,$2020  ; ROM $1566: 21 20 20
+1718:	1569  11B019  	        LD DE,$19B0  ; ROM $1569: 11 B0 19
+1719:	156C  B8      	        CP B  ; ROM $156C: B8
+1720:	156D  CC8215  	        CALL Z,$1582  ; ROM $156D: CC 82 15
+1721:	1570          	NATIVE_1570:
+1722:	1570  3A5820  	        LD A,($2058)  ; ROM $1570: 3A 58 20
+1723:	1573  A7      	        AND A  ; ROM $1573: A7
+1724:	1574  C8      	        RET Z  ; ROM $1574: C8
+1725:	1575  DB01    	        IN A,($01)  ; ROM $1575: DB 01
+1726:	1577  47      	        LD B,A  ; ROM $1577: 47
+1727:	1578  DB01    	        IN A,($01)  ; ROM $1578: DB 01
+1728:	157A  212120  	        LD HL,$2021  ; ROM $157A: 21 21 20
+1729:	157D  11C019  	        LD DE,$19C0  ; ROM $157D: 11 C0 19
+1730:	1580  B8      	        CP B  ; ROM $1580: B8
+1731:	1581  C0      	        RET NZ  ; ROM $1581: C0
+1732:	1582          	NATIVE_1582:
+1733:	1582  E5      	        PUSH HL  ; ROM $1582: E5
+1734:	1583  2F      	        CPL  ; ROM $1583: 2F
+1735:	1584  F5      	        PUSH AF  ; ROM $1584: F5
+1736:	1585  0F      	        RRCA  ; ROM $1585: 0F
+1737:	1586  0F      	        RRCA  ; ROM $1586: 0F
+1738:	1587  0F      	        RRCA  ; ROM $1587: 0F
+1739:	1588  0F      	        RRCA  ; ROM $1588: 0F
+1740:	1589  E607    	        AND $07  ; ROM $1589: E6 07
+1741:	158B  4F      	        LD C,A  ; ROM $158B: 4F
+1742:	158C  0600    	        LD B,$00  ; ROM $158C: 06 00
+1743:	158E  21B415  	        LD HL,$15B4  ; ROM $158E: 21 B4 15
+1744:	1591  09      	        ADD HL,BC  ; ROM $1591: 09
+1745:	1592  F1      	        POP AF  ; ROM $1592: F1
+1746:	1593  E68F    	        AND $8F  ; ROM $1593: E6 8F
+1747:	1595  B6      	        OR (HL)  ; ROM $1595: B6
+1748:	1596  E1      	        POP HL  ; ROM $1596: E1
+1749:	1597  AE      	        XOR (HL)  ; ROM $1597: AE
+1750:	1598  C8      	        RET Z  ; ROM $1598: C8
+1751:	1599  4F      	        LD C,A  ; ROM $1599: 4F
+1752:	159A  0601    	        LD B,$01  ; ROM $159A: 06 01
+1753:	159C          	NATIVE_159C:
+1754:	159C  79      	        LD A,C  ; ROM $159C: 79
+1755:	159D  0F      	        RRCA  ; ROM $159D: 0F
+1756:	159E  DAAA15  	        JP C,$15AA  ; ROM $159E: DA AA 15
+1757:	15A1  4F      	        LD C,A  ; ROM $15A1: 4F
+1758:	15A2  78      	        LD A,B  ; ROM $15A2: 78
+1759:	15A3  07      	        RLCA  ; ROM $15A3: 07
+1760:	15A4  47      	        LD B,A  ; ROM $15A4: 47
+1761:	15A5  13      	        INC DE  ; ROM $15A5: 13
+1762:	15A6  13      	        INC DE  ; ROM $15A6: 13
+1763:	15A7  C39C15  	        JP $159C  ; ROM $15A7: C3 9C 15
+1764:	15AA          	NATIVE_15AA:
+1765:	15AA  78      	        LD A,B  ; ROM $15AA: 78
+1766:	15AB  AE      	        XOR (HL)  ; ROM $15AB: AE
+1767:	15AC  77      	        LD (HL),A  ; ROM $15AC: 77
+1768:	15AD  A0      	        AND B  ; ROM $15AD: A0
+1769:	15AE  EB      	        EX DE,HL  ; ROM $15AE: EB
+1770:	15AF  4E      	        LD C,(HL)  ; ROM $15AF: 4E
+1771:	15B0  23      	        INC HL  ; ROM $15B0: 23
+1772:	15B1  66      	        LD H,(HL)  ; ROM $15B1: 66
+1773:	15B2  69      	        LD L,C  ; ROM $15B2: 69
+1774:	15B3  E9      	        JP (HL)  ; ROM $15B3: E9
+1775:	15B4  30704050	        DB $30,$70,$40,$50,$20,$50,$60,$10,$21,$5B,$20,$11 ; ROM $15B4 unclassified
+	      20506010
+	      215B2011
+1776:	15C0  2020C3CB	        DB $20,$20,$C3,$CB,$15,$21,$6D,$20,$11,$21,$20,$7E ; ROM $15C0 unclassified
+	      15216D20
+	      1121207E
+1777:	15CC  F602771A	        DB $F6,$02,$77,$1A,$E6,$7F,$23,$77,$C9 ; ROM $15CC unclassified
+	      E67F2377
+	      C9
+1778:	15D5          	NATIVE_15D5:
+1779:	15D5  C8      	        RET Z  ; ROM $15D5: C8
+1780:	15D6  219120  	        LD HL,$2091  ; ROM $15D6: 21 91 20
+1781:	15D9  7E      	        LD A,(HL)  ; ROM $15D9: 7E
+1782:	15DA  A7      	        AND A  ; ROM $15DA: A7
+1783:	15DB  F2E415  	        JP P,$15E4  ; ROM $15DB: F2 E4 15
+1784:	15DE  219C20  	        LD HL,$209C  ; ROM $15DE: 21 9C 20
+1785:	15E1  7E      	        LD A,(HL)  ; ROM $15E1: 7E
+1786:	15E2  A7      	        AND A  ; ROM $15E2: A7
+1787:	15E3  F8      	        RET M  ; ROM $15E3: F8
+1788:	15E4          	NATIVE_15E4:
+1789:	15E4  115920  	        LD DE,$2059  ; ROM $15E4: 11 59 20
+1790:	15E7  1A      	        LD A,(DE)  ; ROM $15E7: 1A
+1791:	15E8  FE07    	        CP $07  ; ROM $15E8: FE 07
+1792:	15EA  F0      	        RET P  ; ROM $15EA: F0
+1793:	15EB  D5      	        PUSH DE  ; ROM $15EB: D5
+1794:	15EC  3C      	        INC A  ; ROM $15EC: 3C
+1795:	15ED  12      	        LD (DE),A  ; ROM $15ED: 12
+1796:	15EE  110400  	        LD DE,$0004  ; ROM $15EE: 11 04 00
+1797:	15F1  19      	        ADD HL,DE  ; ROM $15F1: 19
+1798:	15F2  E5      	        PUSH HL  ; ROM $15F2: E5
+1799:	15F3  21281E  	        LD HL,$1E28  ; ROM $15F3: 21 28 1E
+1800:	15F6  11A23E  	        LD DE,$3EA2  ; ROM $15F6: 11 A2 3E
+1801:	15F9  CD3001  	        CALL $0130  ; ROM $15F9: CD 30 01
+1802:	15FC  215F20  	        LD HL,$205F  ; ROM $15FC: 21 5F 20
+1803:	15FF  5E      	        LD E,(HL)  ; ROM $15FF: 5E
+1804:	1600  1600    	        LD D,$00  ; ROM $1600: 16 00
+1805:	1602  2B      	        DEC HL  ; ROM $1602: 2B
+1806:	1603  E5      	        PUSH HL  ; ROM $1603: E5
+1807:	1604  21CC19  	        LD HL,$19CC  ; ROM $1604: 21 CC 19
+1808:	1607  0618    	        LD B,$18  ; ROM $1607: 06 18
+1809:	1609  3A0A20  	        LD A,($200A)  ; ROM $1609: 3A 0A 20
+1810:	160C  A7      	        AND A  ; ROM $160C: A7
+1811:	160D  CA1816  	        JP Z,$1618  ; ROM $160D: CA 18 16
+1812:	1610  78      	        LD A,B  ; ROM $1610: 78
+1813:	1611  D303    	        OUT ($03),A  ; ROM $1611: D3 03
+1814:	1613  3E04    	        LD A,$04  ; ROM $1613: 3E 04
+1815:	1615  322620  	        LD ($2026),A  ; ROM $1615: 32 26 20
+1816:	1618          	NATIVE_1618:
+1817:	1618  19      	        ADD HL,DE  ; ROM $1618: 19
+1818:	1619  19      	        ADD HL,DE  ; ROM $1619: 19
+1819:	161A  19      	        ADD HL,DE  ; ROM $161A: 19
+1820:	161B  19      	        ADD HL,DE  ; ROM $161B: 19
+1821:	161C  5E      	        LD E,(HL)  ; ROM $161C: 5E
+1822:	161D  23      	        INC HL  ; ROM $161D: 23
+1823:	161E  56      	        LD D,(HL)  ; ROM $161E: 56
+1824:	161F  23      	        INC HL  ; ROM $161F: 23
+1825:	1620  4E      	        LD C,(HL)  ; ROM $1620: 4E
+1826:	1621  23      	        INC HL  ; ROM $1621: 23
+1827:	1622  46      	        LD B,(HL)  ; ROM $1622: 46
+1828:	1623  E1      	        POP HL  ; ROM $1623: E1
+1829:	1624  7E      	        LD A,(HL)  ; ROM $1624: 7E
+1830:	1625  80      	        ADD A,B  ; ROM $1625: 80
+1831:	1626  47      	        LD B,A  ; ROM $1626: 47
+1832:	1627  2B      	        DEC HL  ; ROM $1627: 2B
+1833:	1628  7E      	        LD A,(HL)  ; ROM $1628: 7E
+1834:	1629  81      	        ADD A,C  ; ROM $1629: 81
+1835:	162A  4F      	        LD C,A  ; ROM $162A: 4F
+1836:	162B  E1      	        POP HL  ; ROM $162B: E1
+1837:	162C  70      	        LD (HL),B  ; ROM $162C: 70
+1838:	162D  2B      	        DEC HL  ; ROM $162D: 2B
+1839:	162E  72      	        LD (HL),D  ; ROM $162E: 72
+1840:	162F  2B      	        DEC HL  ; ROM $162F: 2B
+1841:	1630  71      	        LD (HL),C  ; ROM $1630: 71
+1842:	1631  2B      	        DEC HL  ; ROM $1631: 2B
+1843:	1632  73      	        LD (HL),E  ; ROM $1632: 73
+1844:	1633  2B      	        DEC HL  ; ROM $1633: 2B
+1845:	1634  36C0    	        LD (HL),$C0  ; ROM $1634: 36 C0
+1846:	1636  D1      	        POP DE  ; ROM $1636: D1
+1847:	1637  1A      	        LD A,(DE)  ; ROM $1637: 1A
+1848:	1638  FE06    	        CP $06  ; ROM $1638: FE 06
+1849:	163A  C0      	        RET NZ  ; ROM $163A: C0
+1850:	163B  3C      	        INC A  ; ROM $163B: 3C
+1851:	163C  12      	        LD (DE),A  ; ROM $163C: 12
+1852:	163D  13      	        INC DE  ; ROM $163D: 13
+1853:	163E  7B      	        LD A,E  ; ROM $163E: 7B
+1854:	163F  FE5A    	        CP $5A  ; ROM $163F: FE 5A
+1855:	1641  CA4616  	        JP Z,$1646  ; ROM $1641: CA 46 16
+1856:	1644  1B      	        DEC DE  ; ROM $1644: 1B
+1857:	1645  1B      	        DEC DE  ; ROM $1645: 1B
+1858:	1646          	NATIVE_1646:
+1859:	1646  060A    	        LD B,$0A  ; ROM $1646: 06 0A
+1860:	1648  3A1120  	        LD A,($2011)  ; ROM $1648: 3A 11 20
+1861:	164B  A7      	        AND A  ; ROM $164B: A7
+1862:	164C  CA5116  	        JP Z,$1651  ; ROM $164C: CA 51 16
+1863:	164F  0605    	        LD B,$05  ; ROM $164F: 06 05
+1864:	1651          	NATIVE_1651:
+1865:	1651  1A      	        LD A,(DE)  ; ROM $1651: 1A
+1866:	1652  FE06    	        CP $06  ; ROM $1652: FE 06
+1867:	1654  FA5916  	        JP M,$1659  ; ROM $1654: FA 59 16
+1868:	1657  0602    	        LD B,$02  ; ROM $1657: 06 02
+1869:	1659          	NATIVE_1659:
+1870:	1659  78      	        LD A,B  ; ROM $1659: 78
+1871:	165A  322520  	        LD ($2025),A  ; ROM $165A: 32 25 20
+1872:	165D  324A20  	        LD ($204A),A  ; ROM $165D: 32 4A 20
+1873:	1660  C9      	        RET  ; ROM $1660: C9
+1874:	1661  C821A720	        DB $C8,$21,$A7,$20,$7E,$A7,$F2,$70,$16,$21,$B2,$20 ; ROM $1661 unclassified
+	      7EA7F270
+	      1621B220
+1875:	166D  7EA7F811	        DB $7E,$A7,$F8,$11,$5A,$20,$1A,$FE,$07,$F0,$D5,$3C ; ROM $166D unclassified
+	      5A201AFE
+	      07F0D53C
+1876:	1679  12110400	        DB $12,$11,$04,$00,$19,$E5,$21,$28,$1E,$11,$B8,$3E ; ROM $1679 unclassified
+	      19E52128
+	      1E11B83E
+1877:	1685  CD300121	        DB $CD,$30,$01,$21,$71,$20,$5E,$16,$00,$2B,$E5,$21 ; ROM $1685 unclassified
+	      71205E16
+	      002BE521
+1878:	1691  E8190628	        DB $E8,$19,$06,$28,$C3,$09,$16 ; ROM $1691 unclassified
+	      C30916
+1879:	1698          	NATIVE_1698:
+1880:	1698  210C20  	        LD HL,$200C  ; ROM $1698: 21 0C 20
+1881:	169B  DB02    	        IN A,($02)  ; ROM $169B: DB 02
+1882:	169D  2F      	        CPL  ; ROM $169D: 2F
+1883:	169E  47      	        LD B,A  ; ROM $169E: 47
+1884:	169F  DB02    	        IN A,($02)  ; ROM $169F: DB 02
+1885:	16A1  2F      	        CPL  ; ROM $16A1: 2F
+1886:	16A2  B8      	        CP B  ; ROM $16A2: B8
+1887:	16A3  C0      	        RET NZ  ; ROM $16A3: C0
+1888:	16A4  E640    	        AND $40  ; ROM $16A4: E6 40
+1889:	16A6  47      	        LD B,A  ; ROM $16A6: 47
+1890:	16A7  AE      	        XOR (HL)  ; ROM $16A7: AE
+1891:	16A8  C8      	        RET Z  ; ROM $16A8: C8
+1892:	16A9  70      	        LD (HL),B  ; ROM $16A9: 70
+1893:	16AA  78      	        LD A,B  ; ROM $16AA: 78
+1894:	16AB  A7      	        AND A  ; ROM $16AB: A7
+1895:	16AC  C8      	        RET Z  ; ROM $16AC: C8
+1896:	16AD  3E0C    	        LD A,$0C  ; ROM $16AD: 3E 0C
+1897:	16AF  D303    	        OUT ($03),A  ; ROM $16AF: D3 03
+1898:	16B1  016400  	        LD BC,$0064  ; ROM $16B1: 01 64 00
+1899:	16B4          	NATIVE_16B4:
+1900:	16B4  D304    	        OUT ($04),A  ; ROM $16B4: D3 04
+1901:	16B6  05      	        DEC B  ; ROM $16B6: 05
+1902:	16B7  C2B416  	        JP NZ,$16B4  ; ROM $16B7: C2 B4 16
+1903:	16BA  0D      	        DEC C  ; ROM $16BA: 0D
+1904:	16BB  C2B416  	        JP NZ,$16B4  ; ROM $16BB: C2 B4 16
+1905:	16BE  3E08    	        LD A,$08  ; ROM $16BE: 3E 08
+1906:	16C0  D303    	        OUT ($03),A  ; ROM $16C0: D3 03
+1907:	16C2  211220  	        LD HL,$2012  ; ROM $16C2: 21 12 20
+1908:	16C5  34      	        INC (HL)  ; ROM $16C5: 34
+1909:	16C6  21BA1D  	        LD HL,$1DBA  ; ROM $16C6: 21 BA 1D
+1910:	16C9  CD871C  	        CALL $1C87  ; ROM $16C9: CD 87 1C
+1911:	16CC  3A0A20  	        LD A,($200A)  ; ROM $16CC: 3A 0A 20
+1912:	16CF  A7      	        AND A  ; ROM $16CF: A7
+1913:	16D0  C0      	        RET NZ  ; ROM $16D0: C0
+1914:	16D1  21E71A  	        LD HL,$1AE7  ; ROM $16D1: 21 E7 1A
+1915:	16D4  220620  	        LD ($2006),HL  ; ROM $16D4: 22 06 20
+1916:	16D7  310024  	        LD SP,$2400  ; ROM $16D7: 31 00 24
+1917:	16DA  C37E0F  	        JP $0F7E  ; ROM $16DA: C3 7E 0F
+1918:	16DD          	NATIVE_16DD:
+1919:	16DD  3A4420  	        LD A,($2044)  ; ROM $16DD: 3A 44 20
+1920:	16E0  A7      	        AND A  ; ROM $16E0: A7
+1921:	16E1  C8      	        RET Z  ; ROM $16E1: C8
+1922:	16E2  110820  	        LD DE,$2008  ; ROM $16E2: 11 08 20
+1923:	16E5  012920  	        LD BC,$2029  ; ROM $16E5: 01 29 20
+1924:	16E8  CD441C  	        CALL $1C44  ; ROM $16E8: CD 44 1C
+1925:	16EB  212920  	        LD HL,$2029  ; ROM $16EB: 21 29 20
+1926:	16EE  110F24  	        LD DE,$240F  ; ROM $16EE: 11 0F 24
+1927:	16F1  3E02    	        LD A,$02  ; ROM $16F1: 3E 02
+1928:	16F3  C33001  	        JP $0130  ; ROM $16F3: C3 30 01
+1929:	16F6          	NATIVE_16F6:
+1930:	16F6  217F20  	        LD HL,$207F  ; ROM $16F6: 21 7F 20
+1931:	16F9  7E      	        LD A,(HL)  ; ROM $16F9: 7E
+1932:	16FA  A7      	        AND A  ; ROM $16FA: A7
+1933:	16FB  F0      	        RET P  ; ROM $16FB: F0
+1934:	16FC  23      	        INC HL  ; ROM $16FC: 23
+1935:	16FD  23      	        INC HL  ; ROM $16FD: 23
+1936:	16FE  23      	        INC HL  ; ROM $16FE: 23
+1937:	16FF  7E      	        LD A,(HL)  ; ROM $16FF: 7E
+1938:	1700  FE17    	        CP $17  ; ROM $1700: FE 17
+1939:	1702  D20817  	        JP NC,$1708  ; ROM $1702: D2 08 17
+1940:	1705  3EB6    	        LD A,$B6  ; ROM $1705: 3E B6
+1941:	1707  77      	        LD (HL),A  ; ROM $1707: 77
+1942:	1708          	NATIVE_1708:
+1943:	1708  EB      	        EX DE,HL  ; ROM $1708: EB
+1944:	1709  217219  	        LD HL,$1972  ; ROM $1709: 21 72 19
+1945:	170C  017719  	        LD BC,$1977  ; ROM $170C: 01 77 19
+1946:	170F          	NATIVE_170F:
+1947:	170F  23      	        INC HL  ; ROM $170F: 23
+1948:	1710  03      	        INC BC  ; ROM $1710: 03
+1949:	1711  BE      	        CP (HL)  ; ROM $1711: BE
+1950:	1712  DA0F17  	        JP C,$170F  ; ROM $1712: DA 0F 17
+1951:	1715  EB      	        EX DE,HL  ; ROM $1715: EB
+1952:	1716  0A      	        LD A,(BC)  ; ROM $1716: 0A
+1953:	1717  2B      	        DEC HL  ; ROM $1717: 2B
+1954:	1718  77      	        LD (HL),A  ; ROM $1718: 77
+1955:	1719  C9      	        RET  ; ROM $1719: C9
+1956:	171A          	NATIVE_171A:
+1957:	171A  214B20  	        LD HL,$204B  ; ROM $171A: 21 4B 20
+1958:	171D  7E      	        LD A,(HL)  ; ROM $171D: 7E
+1959:	171E  A7      	        AND A  ; ROM $171E: A7
+1960:	171F  C8      	        RET Z  ; ROM $171F: C8
+1961:	1720  3600    	        LD (HL),$00  ; ROM $1720: 36 00
+1962:	1722  1F      	        RRA  ; ROM $1722: 1F
+1963:	1723  F5      	        PUSH AF  ; ROM $1723: F5
+1964:	1724  DC5417  	        CALL C,$1754  ; ROM $1724: DC 54 17
+1965:	1727  F1      	        POP AF  ; ROM $1727: F1
+1966:	1728  1F      	        RRA  ; ROM $1728: 1F
+1967:	1729  F5      	        PUSH AF  ; ROM $1729: F5
+1968:	172A  DCA817  	        CALL C,$17A8  ; ROM $172A: DC A8 17
+1969:	172D  F1      	        POP AF  ; ROM $172D: F1
+1970:	172E  1F      	        RRA  ; ROM $172E: 1F
+1971:	172F  F5      	        PUSH AF  ; ROM $172F: F5
+1972:	1730  DC4F17  	        CALL C,$174F  ; ROM $1730: DC 4F 17
+1973:	1733  F1      	        POP AF  ; ROM $1733: F1
+1974:	1734  1F      	        RRA  ; ROM $1734: 1F
+1975:	1735  F5      	        PUSH AF  ; ROM $1735: F5
+1976:	1736  DC4918  	        CALL C,$1849  ; ROM $1736: DC 49 18
+1977:	1739  F1      	        POP AF  ; ROM $1739: F1
+1978:	173A  1F      	        RRA  ; ROM $173A: 1F
+1979:	173B  F5      	        PUSH AF  ; ROM $173B: F5
+1980:	173C  DC8A18  	        CALL C,$188A  ; ROM $173C: DC 8A 18
+1981:	173F  F1      	        POP AF  ; ROM $173F: F1
+1982:	1740  1F      	        RRA  ; ROM $1740: 1F
+1983:	1741  DC1B19  	        CALL C,$191B  ; ROM $1741: DC 1B 19
+1984:	1744  1F      	        RRA  ; ROM $1744: 1F
+1985:	1745  F5      	        PUSH AF  ; ROM $1745: F5
+1986:	1746  DC1019  	        CALL C,$1910  ; ROM $1746: DC 10 19
+1987:	1749  F1      	        POP AF  ; ROM $1749: F1
+1988:	174A  1F      	        RRA  ; ROM $174A: 1F
+1989:	174B  DC2319  	        CALL C,$1923  ; ROM $174B: DC 23 19
+1990:	174E  C9      	        RET  ; ROM $174E: C9
+1991:	174F          	NATIVE_174F:
+1992:	174F  3E08    	        LD A,$08  ; ROM $174F: 3E 08
+1993:	1751  D303    	        OUT ($03),A  ; ROM $1751: D3 03
+1994:	1753  C9      	        RET  ; ROM $1753: C9
+1995:	1754          	NATIVE_1754:
+1996:	1754  211320  	        LD HL,$2013  ; ROM $1754: 21 13 20
+1997:	1757  0608    	        LD B,$08  ; ROM $1757: 06 08
+1998:	1759          	NATIVE_1759:
+1999:	1759  7E      	        LD A,(HL)  ; ROM $1759: 7E
+2000:	175A  07      	        RLCA  ; ROM $175A: 07
+2001:	175B  07      	        RLCA  ; ROM $175B: 07
+2002:	175C  07      	        RLCA  ; ROM $175C: 07
+2003:	175D  AE      	        XOR (HL)  ; ROM $175D: AE
+2004:	175E  17      	        RLA  ; ROM $175E: 17
+2005:	175F  17      	        RLA  ; ROM $175F: 17
+2006:	1760  211320  	        LD HL,$2013  ; ROM $1760: 21 13 20
+2007:	1763  7E      	        LD A,(HL)  ; ROM $1763: 7E
+2008:	1764  17      	        RLA  ; ROM $1764: 17
+2009:	1765  77      	        LD (HL),A  ; ROM $1765: 77
+2010:	1766  23      	        INC HL  ; ROM $1766: 23
+2011:	1767  7E      	        LD A,(HL)  ; ROM $1767: 7E
+2012:	1768  17      	        RLA  ; ROM $1768: 17
+2013:	1769  77      	        LD (HL),A  ; ROM $1769: 77
+2014:	176A  05      	        DEC B  ; ROM $176A: 05
+2015:	176B  C25917  	        JP NZ,$1759  ; ROM $176B: C2 59 17
+2016:	176E  F602    	        OR $02  ; ROM $176E: F6 02
+2017:	1770  E61F    	        AND $1F  ; ROM $1770: E6 1F
+2018:	1772  322820  	        LD ($2028),A  ; ROM $1772: 32 28 20
+2019:	1775  E607    	        AND $07  ; ROM $1775: E6 07
+2020:	1777  4F      	        LD C,A  ; ROM $1777: 4F
+2021:	1778  0600    	        LD B,$00  ; ROM $1778: 06 00
+2022:	177A  21741A  	        LD HL,$1A74  ; ROM $177A: 21 74 1A
+2023:	177D  09      	        ADD HL,BC  ; ROM $177D: 09
+2024:	177E  46      	        LD B,(HL)  ; ROM $177E: 46
+2025:	177F  215E20  	        LD HL,$205E  ; ROM $177F: 21 5E 20
+2026:	1782  7E      	        LD A,(HL)  ; ROM $1782: 7E
+2027:	1783  FEA0    	        CP $A0  ; ROM $1783: FE A0
+2028:	1785  DA8A17  	        JP C,$178A  ; ROM $1785: DA 8A 17
+2029:	1788  0601    	        LD B,$01  ; ROM $1788: 06 01
+2030:	178A          	NATIVE_178A:
+2031:	178A  FE18    	        CP $18  ; ROM $178A: FE 18
+2032:	178C  D29117  	        JP NC,$1791  ; ROM $178C: D2 91 17
+2033:	178F  0602    	        LD B,$02  ; ROM $178F: 06 02
+2034:	1791          	NATIVE_1791:
+2035:	1791  2B      	        DEC HL  ; ROM $1791: 2B
+2036:	1792  7E      	        LD A,(HL)  ; ROM $1792: 7E
+2037:	1793  FE38    	        CP $38  ; ROM $1793: FE 38
+2038:	1795  DA9A17  	        JP C,$179A  ; ROM $1795: DA 9A 17
+2039:	1798  0604    	        LD B,$04  ; ROM $1798: 06 04
+2040:	179A          	NATIVE_179A:
+2041:	179A  FE10    	        CP $10  ; ROM $179A: FE 10
+2042:	179C  D2A117  	        JP NC,$17A1  ; ROM $179C: D2 A1 17
+2043:	179F  0608    	        LD B,$08  ; ROM $179F: 06 08
+2044:	17A1          	NATIVE_17A1:
+2045:	17A1  2B      	        DEC HL  ; ROM $17A1: 2B
+2046:	17A2  7E      	        LD A,(HL)  ; ROM $17A2: 7E
+2047:	17A3  E6F0    	        AND $F0  ; ROM $17A3: E6 F0
+2048:	17A5  B0      	        OR B  ; ROM $17A5: B0
+2049:	17A6  77      	        LD (HL),A  ; ROM $17A6: 77
+2050:	17A7  C9      	        RET  ; ROM $17A7: C9
+2051:	17A8          	NATIVE_17A8:
+2052:	17A8  3A0920  	        LD A,($2009)  ; ROM $17A8: 3A 09 20
+2053:	17AB  F620    	        OR $20  ; ROM $17AB: F6 20
+2054:	17AD  322720  	        LD ($2027),A  ; ROM $17AD: 32 27 20
+2055:	17B0  AF      	        XOR A  ; ROM $17B0: AF
+2056:	17B1  CDC217  	        CALL $17C2  ; ROM $17B1: CD C2 17
+2057:	17B4  325F20  	        LD ($205F),A  ; ROM $17B4: 32 5F 20
+2058:	17B7  215C20  	        LD HL,$205C  ; ROM $17B7: 21 5C 20
+2059:	17BA  7E      	        LD A,(HL)  ; ROM $17BA: 7E
+2060:	17BB  E60F    	        AND $0F  ; ROM $17BB: E6 0F
+2061:	17BD  B0      	        OR B  ; ROM $17BD: B0
+2062:	17BE  77      	        LD (HL),A  ; ROM $17BE: 77
+2063:	17BF  C3D515  	        JP $15D5  ; ROM $17BF: C3 D5 15
+2064:	17C2          	NATIVE_17C2:
+2065:	17C2  F5      	        PUSH AF  ; ROM $17C2: F5
+2066:	17C3  215D20  	        LD HL,$205D  ; ROM $17C3: 21 5D 20
+2067:	17C6  4E      	        LD C,(HL)  ; ROM $17C6: 4E
+2068:	17C7  23      	        INC HL  ; ROM $17C7: 23
+2069:	17C8  5E      	        LD E,(HL)  ; ROM $17C8: 5E
+2070:	17C9  216F20  	        LD HL,$206F  ; ROM $17C9: 21 6F 20
+2071:	17CC  46      	        LD B,(HL)  ; ROM $17CC: 46
+2072:	17CD  23      	        INC HL  ; ROM $17CD: 23
+2073:	17CE  56      	        LD D,(HL)  ; ROM $17CE: 56
+2074:	17CF  CDEF17  	        CALL $17EF  ; ROM $17CF: CD EF 17
+2075:	17D2  C614    	        ADD A,$14  ; ROM $17D2: C6 14
+2076:	17D4  217A1A  	        LD HL,$1A7A  ; ROM $17D4: 21 7A 1A
+2077:	17D7          	NATIVE_17D7:
+2078:	17D7  23      	        INC HL  ; ROM $17D7: 23
+2079:	17D8  23      	        INC HL  ; ROM $17D8: 23
+2080:	17D9  BE      	        CP (HL)  ; ROM $17D9: BE
+2081:	17DA  23      	        INC HL  ; ROM $17DA: 23
+2082:	17DB  DAD717  	        JP C,$17D7  ; ROM $17DB: DA D7 17
+2083:	17DE  F1      	        POP AF  ; ROM $17DE: F1
+2084:	17DF  A7      	        AND A  ; ROM $17DF: A7
+2085:	17E0  CAE417  	        JP Z,$17E4  ; ROM $17E0: CA E4 17
+2086:	17E3  23      	        INC HL  ; ROM $17E3: 23
+2087:	17E4          	NATIVE_17E4:
+2088:	17E4  7E      	        LD A,(HL)  ; ROM $17E4: 7E
+2089:	17E5  4F      	        LD C,A  ; ROM $17E5: 4F
+2090:	17E6  17      	        RLA  ; ROM $17E6: 17
+2091:	17E7  17      	        RLA  ; ROM $17E7: 17
+2092:	17E8  17      	        RLA  ; ROM $17E8: 17
+2093:	17E9  17      	        RLA  ; ROM $17E9: 17
+2094:	17EA  E6F0    	        AND $F0  ; ROM $17EA: E6 F0
+2095:	17EC  47      	        LD B,A  ; ROM $17EC: 47
+2096:	17ED  79      	        LD A,C  ; ROM $17ED: 79
+2097:	17EE  C9      	        RET  ; ROM $17EE: C9
+2098:	17EF          	NATIVE_17EF:
+2099:	17EF  7A      	        LD A,D  ; ROM $17EF: 7A
+2100:	17F0  93      	        SUB E  ; ROM $17F0: 93
+2101:	17F1  C8      	        RET Z  ; ROM $17F1: C8
+2102:	17F2  5F      	        LD E,A  ; ROM $17F2: 5F
+2103:	17F3  9F      	        SBC A,A  ; ROM $17F3: 9F
+2104:	17F4  57      	        LD D,A  ; ROM $17F4: 57
+2105:	17F5  210000  	        LD HL,$0000  ; ROM $17F5: 21 00 00
+2106:	17F8  3E06    	        LD A,$06  ; ROM $17F8: 3E 06
+2107:	17FA          	NATIVE_17FA:
+2108:	17FA  19      	        ADD HL,DE  ; ROM $17FA: 19
+2109:	17FB  3D      	        DEC A  ; ROM $17FB: 3D
+2110:	17FC  C2FA17  	        JP NZ,$17FA  ; ROM $17FC: C2 FA 17
+2111:	17FF  7C      	        LD A,H  ; ROM $17FF: 7C
+2112:			
+2113:	1800          	        ORG $1800
+2114:			; Device rome.cpu, SHA1 18c57b79df0c66052eef40a694779a5ade15d0e0
+2115:	1800  A7      	        AND A  ; ROM $1800: A7
+2116:	1801  324820  	        LD ($2048),A  ; ROM $1801: 32 48 20
+2117:	1804  FC4118  	        CALL M,$1841  ; ROM $1804: FC 41 18
+2118:	1807  78      	        LD A,B  ; ROM $1807: 78
+2119:	1808  91      	        SUB C  ; ROM $1808: 91
+2120:	1809  C8      	        RET Z  ; ROM $1809: C8
+2121:	180A  44      	        LD B,H  ; ROM $180A: 44
+2122:	180B  4D      	        LD C,L  ; ROM $180B: 4D
+2123:	180C  6F      	        LD L,A  ; ROM $180C: 6F
+2124:	180D  9F      	        SBC A,A  ; ROM $180D: 9F
+2125:	180E  67      	        LD H,A  ; ROM $180E: 67
+2126:	180F  CD4118  	        CALL $1841  ; ROM $180F: CD 41 18
+2127:	1812  EB      	        EX DE,HL  ; ROM $1812: EB
+2128:	1813  3E11    	        LD A,$11  ; ROM $1813: 3E 11
+2129:	1815  210000  	        LD HL,$0000  ; ROM $1815: 21 00 00
+2130:	1818          	NATIVE_1818:
+2131:	1818  E5      	        PUSH HL  ; ROM $1818: E5
+2132:	1819  19      	        ADD HL,DE  ; ROM $1819: 19
+2133:	181A  D21E18  	        JP NC,$181E  ; ROM $181A: D2 1E 18
+2134:	181D  E3      	        EX (SP),HL  ; ROM $181D: E3
+2135:	181E          	NATIVE_181E:
+2136:	181E  E1      	        POP HL  ; ROM $181E: E1
+2137:	181F  F5      	        PUSH AF  ; ROM $181F: F5
+2138:	1820  79      	        LD A,C  ; ROM $1820: 79
+2139:	1821  17      	        RLA  ; ROM $1821: 17
+2140:	1822  4F      	        LD C,A  ; ROM $1822: 4F
+2141:	1823  78      	        LD A,B  ; ROM $1823: 78
+2142:	1824  17      	        RLA  ; ROM $1824: 17
+2143:	1825  47      	        LD B,A  ; ROM $1825: 47
+2144:	1826  7D      	        LD A,L  ; ROM $1826: 7D
+2145:	1827  17      	        RLA  ; ROM $1827: 17
+2146:	1828  6F      	        LD L,A  ; ROM $1828: 6F
+2147:	1829  7C      	        LD A,H  ; ROM $1829: 7C
+2148:	182A  17      	        RLA  ; ROM $182A: 17
+2149:	182B  67      	        LD H,A  ; ROM $182B: 67
+2150:	182C  F1      	        POP AF  ; ROM $182C: F1
+2151:	182D  3D      	        DEC A  ; ROM $182D: 3D
+2152:	182E  C21818  	        JP NZ,$1818  ; ROM $182E: C2 18 18
+2153:	1831  AF      	        XOR A  ; ROM $1831: AF
+2154:	1832  7C      	        LD A,H  ; ROM $1832: 7C
+2155:	1833  1F      	        RRA  ; ROM $1833: 1F
+2156:	1834  57      	        LD D,A  ; ROM $1834: 57
+2157:	1835  7D      	        LD A,L  ; ROM $1835: 7D
+2158:	1836  1F      	        RRA  ; ROM $1836: 1F
+2159:	1837  5F      	        LD E,A  ; ROM $1837: 5F
+2160:	1838  3A4820  	        LD A,($2048)  ; ROM $1838: 3A 48 20
+2161:	183B  A7      	        AND A  ; ROM $183B: A7
+2162:	183C  79      	        LD A,C  ; ROM $183C: 79
+2163:	183D  F0      	        RET P  ; ROM $183D: F0
+2164:	183E  2F      	        CPL  ; ROM $183E: 2F
+2165:	183F  3C      	        INC A  ; ROM $183F: 3C
+2166:	1840  C9      	        RET  ; ROM $1840: C9
+2167:	1841          	NATIVE_1841:
+2168:	1841  7C      	        LD A,H  ; ROM $1841: 7C
+2169:	1842  2F      	        CPL  ; ROM $1842: 2F
+2170:	1843  67      	        LD H,A  ; ROM $1843: 67
+2171:	1844  7D      	        LD A,L  ; ROM $1844: 7D
+2172:	1845  2F      	        CPL  ; ROM $1845: 2F
+2173:	1846  6F      	        LD L,A  ; ROM $1846: 6F
+2174:	1847  23      	        INC HL  ; ROM $1847: 23
+2175:	1848  C9      	        RET  ; ROM $1848: C9
+2176:	1849          	NATIVE_1849:
+2177:	1849  114A20  	        LD DE,$204A  ; ROM $1849: 11 4A 20
+2178:	184C  1A      	        LD A,(DE)  ; ROM $184C: 1A
+2179:	184D  3D      	        DEC A  ; ROM $184D: 3D
+2180:	184E  CA6618  	        JP Z,$1866  ; ROM $184E: CA 66 18
+2181:	1851  12      	        LD (DE),A  ; ROM $1851: 12
+2182:	1852  F630    	        OR $30  ; ROM $1852: F6 30
+2183:	1854  212920  	        LD HL,$2029  ; ROM $1854: 21 29 20
+2184:	1857  77      	        LD (HL),A  ; ROM $1857: 77
+2185:	1858  11B03E  	        LD DE,$3EB0  ; ROM $1858: 11 B0 3E
+2186:	185B  3E01    	        LD A,$01  ; ROM $185B: 3E 01
+2187:	185D  CD3001  	        CALL $0130  ; ROM $185D: CD 30 01
+2188:	1860          	NATIVE_1860:
+2189:	1860  3E1E    	        LD A,$1E  ; ROM $1860: 3E 1E
+2190:	1862  322520  	        LD ($2025),A  ; ROM $1862: 32 25 20
+2191:	1865  C9      	        RET  ; ROM $1865: C9
+2192:	1866          	NATIVE_1866:
+2193:	1866  AF      	        XOR A  ; ROM $1866: AF
+2194:	1867  325720  	        LD ($2057),A  ; ROM $1867: 32 57 20
+2195:	186A  325820  	        LD ($2058),A  ; ROM $186A: 32 58 20
+2196:	186D  322720  	        LD ($2027),A  ; ROM $186D: 32 27 20
+2197:	1870  CD7918  	        CALL $1879  ; ROM $1870: CD 79 18
+2198:	1873  FA6018  	        JP M,$1860  ; ROM $1873: FA 60 18
+2199:	1876  C31019  	        JP $1910  ; ROM $1876: C3 10 19
+2200:	1879          	NATIVE_1879:
+2201:	1879  218620  	        LD HL,$2086  ; ROM $1879: 21 86 20
+2202:	187C  110B00  	        LD DE,$000B  ; ROM $187C: 11 0B 00
+2203:	187F          	NATIVE_187F:
+2204:	187F  19      	        ADD HL,DE  ; ROM $187F: 19
+2205:	1880  7E      	        LD A,(HL)  ; ROM $1880: 7E
+2206:	1881  A7      	        AND A  ; ROM $1881: A7
+2207:	1882  F8      	        RET M  ; ROM $1882: F8
+2208:	1883  7D      	        LD A,L  ; ROM $1883: 7D
+2209:	1884  FEB2    	        CP $B2  ; ROM $1884: FE B2
+2210:	1886  C27F18  	        JP NZ,$187F  ; ROM $1886: C2 7F 18
+2211:	1889  C9      	        RET  ; ROM $1889: C9
+2212:	188A          	NATIVE_188A:
+2213:	188A  215520  	        LD HL,$2055  ; ROM $188A: 21 55 20
+2214:	188D  7E      	        LD A,(HL)  ; ROM $188D: 7E
+2215:	188E  A7      	        AND A  ; ROM $188E: A7
+2216:	188F  115E20  	        LD DE,$205E  ; ROM $188F: 11 5E 20
+2217:	1892  C29818  	        JP NZ,$1898  ; ROM $1892: C2 98 18
+2218:	1895  117020  	        LD DE,$2070  ; ROM $1895: 11 70 20
+2219:	1898          	NATIVE_1898:
+2220:	1898  23      	        INC HL  ; ROM $1898: 23
+2221:	1899  34      	        INC (HL)  ; ROM $1899: 34
+2222:	189A  4E      	        LD C,(HL)  ; ROM $189A: 4E
+2223:	189B  0600    	        LD B,$00  ; ROM $189B: 06 00
+2224:	189D  217C19  	        LD HL,$197C  ; ROM $189D: 21 7C 19
+2225:	18A0  09      	        ADD HL,BC  ; ROM $18A0: 09
+2226:	18A1  7E      	        LD A,(HL)  ; ROM $18A1: 7E
+2227:	18A2  EB      	        EX DE,HL  ; ROM $18A2: EB
+2228:	18A3  56      	        LD D,(HL)  ; ROM $18A3: 56
+2229:	18A4  2B      	        DEC HL  ; ROM $18A4: 2B
+2230:	18A5  5E      	        LD E,(HL)  ; ROM $18A5: 5E
+2231:	18A6  2B      	        DEC HL  ; ROM $18A6: 2B
+2232:	18A7  77      	        LD (HL),A  ; ROM $18A7: 77
+2233:	18A8  2B      	        DEC HL  ; ROM $18A8: 2B
+2234:	18A9  1F      	        RRA  ; ROM $18A9: 1F
+2235:	18AA  3E47    	        LD A,$47  ; ROM $18AA: 3E 47
+2236:	18AC  DAB018  	        JP C,$18B0  ; ROM $18AC: DA B0 18
+2237:	18AF  3D      	        DEC A  ; ROM $18AF: 3D
+2238:	18B0          	NATIVE_18B0:
+2239:	18B0  B6      	        OR (HL)  ; ROM $18B0: B6
+2240:	18B1  77      	        LD (HL),A  ; ROM $18B1: 77
+2241:	18B2  21221A  	        LD HL,$1A22  ; ROM $18B2: 21 22 1A
+2242:	18B5  09      	        ADD HL,BC  ; ROM $18B5: 09
+2243:	18B6  09      	        ADD HL,BC  ; ROM $18B6: 09
+2244:	18B7  7E      	        LD A,(HL)  ; ROM $18B7: 7E
+2245:	18B8  23      	        INC HL  ; ROM $18B8: 23
+2246:	18B9  66      	        LD H,(HL)  ; ROM $18B9: 66
+2247:	18BA  6F      	        LD L,A  ; ROM $18BA: 6F
+2248:	18BB  E9      	        JP (HL)  ; ROM $18BB: E9
+2249:	18BC  3E0F3224	        DB $3E,$0F,$32,$24,$20,$CD,$D9,$11,$D6,$04,$FE,$25 ; ROM $18BC unclassified
+	      20CDD911
+	      D604FE25
+2250:	18C8  D2CD18C6	        DB $D2,$CD,$18,$C6,$07,$57,$EB,$22,$4E,$20,$EB,$3A ; ROM $18C8 unclassified
+	      0757EB22
+	      4E20EB3A
+2251:	18D4  0920E61C	        DB $09,$20,$E6,$1C,$4F,$06,$00,$21,$2E,$1E,$09,$3E ; ROM $18D4 unclassified
+	      4F060021
+	      2E1E093E
+2252:	18E0  04C33001	        DB $04,$C3,$30,$01,$21,$C8,$1D,$3A,$55,$20,$A7,$CA ; ROM $18E0 unclassified
+	      21C81D3A
+	      5520A7CA
+2253:	18EC  F11821E0	        DB $F1,$18,$21,$E0,$1D,$CD,$82,$1C,$3E,$0A,$32,$24 ; ROM $18EC unclassified
+	      1DCD821C
+	      3E0A3224
+2254:	18F8  202A4E20	        DB $20,$2A,$4E,$20,$EB,$3E,$0F,$C3,$6E,$1B,$3E,$0F ; ROM $18F8 unclassified
+	      EB3E0FC3
+	      6E1B3E0F
+2255:	1904  3224202A	        DB $32,$24,$20,$2A,$4E,$20,$EB,$3E,$10,$C3,$6E,$1B ; ROM $1904 unclassified
+	      4E20EB3E
+	      10C36E1B
+2256:	1910          	NATIVE_1910:
+2257:	1910  AF      	        XOR A  ; ROM $1910: AF
+2258:	1911  322320  	        LD ($2023),A  ; ROM $1911: 32 23 20
+2259:	1914  2A0F20  	        LD HL,($200F)  ; ROM $1914: 2A 0F 20
+2260:	1917  220620  	        LD ($2006),HL  ; ROM $1917: 22 06 20
+2261:	191A  C9      	        RET  ; ROM $191A: C9
+2262:	191B          	NATIVE_191B:
+2263:	191B  2A0620  	        LD HL,($2006)  ; ROM $191B: 2A 06 20
+2264:	191E  23      	        INC HL  ; ROM $191E: 23
+2265:	191F  220620  	        LD ($2006),HL  ; ROM $191F: 22 06 20
+2266:	1922  C9      	        RET  ; ROM $1922: C9
+2267:	1923          	NATIVE_1923:
+2268:	1923  AF      	        XOR A  ; ROM $1923: AF
+2269:	1924  325720  	        LD ($2057),A  ; ROM $1924: 32 57 20
+2270:	1927  325820  	        LD ($2058),A  ; ROM $1927: 32 58 20
+2271:	192A  322720  	        LD ($2027),A  ; ROM $192A: 32 27 20
+2272:	192D  322520  	        LD ($2025),A  ; ROM $192D: 32 25 20
+2273:	1930  CD7918  	        CALL $1879  ; ROM $1930: CD 79 18
+2274:	1933  FA4D19  	        JP M,$194D  ; ROM $1933: FA 4D 19
+2275:	1936  3A0620  	        LD A,($2006)  ; ROM $1936: 3A 06 20
+2276:	1939  D667    	        SUB $67  ; ROM $1939: D6 67
+2277:	193B  C24D19  	        JP NZ,$194D  ; ROM $193B: C2 4D 19
+2278:	193E  320A20  	        LD ($200A),A  ; ROM $193E: 32 0A 20
+2279:	1941  21911A  	        LD HL,$1A91  ; ROM $1941: 21 91 1A
+2280:	1944  220620  	        LD ($2006),HL  ; ROM $1944: 22 06 20
+2281:	1947  21F61D  	        LD HL,$1DF6  ; ROM $1947: 21 F6 1D
+2282:	194A  C3871C  	        JP $1C87  ; ROM $194A: C3 87 1C
+2283:	194D          	NATIVE_194D:
+2284:	194D  3E01    	        LD A,$01  ; ROM $194D: 3E 01
+2285:	194F  320820  	        LD ($2008),A  ; ROM $194F: 32 08 20
+2286:	1952  C9      	        RET  ; ROM $1952: C9
+2287:	1953  8A1B681B	        DB $8A,$1B,$68,$1B,$81,$1B,$8B,$1B,$9D,$1B,$A6,$1B ; ROM $1953 unclassified
+	      811B8B1B
+	      9D1BA61B
+2288:	195F  B21B4912	        DB $B2,$1B,$49,$12,$11,$1C,$24,$1C,$5C,$1C,$6F,$1C ; ROM $195F unclassified
+	      111C241C
+	      5C1C6F1C
+2289:	196B  2B1D481D	        DB $2B,$1D,$48,$1D,$7B,$1C,$7F,$1C,$A0,$80,$60,$30 ; ROM $196B unclassified
+	      7B1C7F1C
+	      A0806030
+2290:	1977  0E747478	        DB $0E,$74,$74,$78,$78,$7A,$B0,$C0,$D0,$D1,$58,$71 ; ROM $1977 unclassified
+	      787AB0C0
+	      D0D15871
+2291:	1983  8FA8FF80	        DB $8F,$A8,$FF,$80,$50,$0E,$9E,$5E,$2E,$0D,$2A,$0C ; ROM $1983 unclassified
+	      500E9E5E
+	      2E0D2A0C
+2292:	198F  300B3812	        DB $30,$0B,$38,$12,$2A,$13,$30,$14,$38,$15,$00,$12 ; ROM $198F unclassified
+	      2A133014
+	      38150012
+2293:	199B  0011000F	        DB $00,$11,$00,$0F,$00,$0E,$00,$00,$00,$15,$01,$12 ; ROM $199B unclassified
+	      000E0000
+	      00150112
+2294:	19A7  0111000F	        DB $01,$11,$00,$0F,$00,$0E,$01,$00,$00,$BC,$15,$BC ; ROM $19A7 unclassified
+	      000E0100
+	      00BC15BC
+2295:	19B3  15BC15BC	        DB $15,$BC,$15,$BC,$15,$BC,$15,$BC,$15,$BC,$15,$D5 ; ROM $19B3 unclassified
+	      15BC15BC
+	      15BC15D5
+2296:	19BF  15C515C5	        DB $15,$C5,$15,$C5,$15,$C5,$15,$C5,$15,$C5,$15,$C5 ; ROM $19BF unclassified
+	      15C515C5
+	      15C515C5
+2297:	19CB  15C51561	        DB $15,$C5,$15,$61,$16,$06,$06,$1A,$15,$06,$FE,$1A ; ROM $19CB unclassified
+	      1606061A
+	      1506FE1A
+2298:	19D7  0406001A	        DB $04,$06,$00,$1A,$09,$06,$FA,$1A,$FE,$06,$04,$1A ; ROM $19D7 unclassified
+	      0906FA1A
+	      FE06041A
+2299:	19E3  1106FC1A	        DB $11,$06,$FC,$1A,$02,$06,$02,$1A,$0E,$FA,$06,$FC ; ROM $19E3 unclassified
+	      0206021A
+	      0EFA06FC
+2300:	19EF  15FAFEFC	        DB $15,$FA,$FE,$FC,$04,$FA,$00,$FC,$09,$FA,$FA,$FC ; ROM $19EF unclassified
+	      04FA00FC
+	      09FAFAFC
+2301:	19FB  FEFA04FC	        DB $FE,$FA,$04,$FC,$11,$FA,$FC,$FC,$02,$FA,$02,$FC ; ROM $19FB unclassified
+	      11FAFCFC
+	      02FA02FC
+2302:	1A07  0EE40A0B	        DB $0E,$E4,$0A,$0B,$38,$00,$0B,$0C,$30,$17,$0B,$0D ; ROM $1A07 unclassified
+	      38000B0C
+	      30170B0D
+2303:	1A13  2AE40A14	        DB $2A,$E4,$0A,$14,$38,$00,$0B,$13,$30,$17,$0B,$12 ; ROM $1A13 unclassified
+	      38000B13
+	      30170B12
+2304:	1A1F  2A08090A	        DB $2A,$08,$09,$0A,$09,$BC,$18,$E4,$18,$02,$19,$8A ; ROM $1A1F unclassified
+	      09BC18E4
+	      1802198A
+2305:	1A2B  1B000000	        DB $1B,$00,$00,$00,$01,$01,$00,$01,$01,$01,$02,$02 ; ROM $1A2B unclassified
+	      01010001
+	      01010202
+2306:	1A37  01020202	        DB $01,$02,$02,$02,$03,$03,$02,$03,$03,$03,$04,$04 ; ROM $1A37 unclassified
+	      03030203
+	      03030404
+2307:	1A43  03040400	        DB $03,$04,$04,$00,$02,$FE,$00,$02,$FE,$00,$01,$FF ; ROM $1A43 unclassified
+	      02FE0002
+	      FE0001FF
+2308:	1A4F  0001FF00	        DB $00,$01,$FF,$00,$00,$FE,$02,$00,$06,$FA,$00,$FF ; ROM $1A4F unclassified
+	      00FE0200
+	      06FA00FF
+2309:	1A5B  0100FF01	        DB $01,$00,$FF,$01,$00,$01,$40,$03,$42,$05,$44,$06 ; ROM $1A5B unclassified
+	      00014003
+	      42054406
+2310:	1A67  450746A8	        DB $45,$07,$46,$A8,$E8,$AA,$E8,$AC,$E8,$AD,$E8,$AE ; ROM $1A67 unclassified
+	      E8AAE8AC
+	      E8ADE8AE
+2311:	1A73  E8050205	        DB $E8,$05,$02,$05,$06,$09,$06,$01,$0A,$19,$01,$04 ; ROM $1A73 unclassified
+	      06090601
+	      0A190104
+2312:	1A7F  17050615	        DB $17,$05,$06,$15,$07,$02,$13,$03,$03,$11,$02,$07 ; ROM $1A7F unclassified
+	      07021303
+	      03110207
+2313:	1A8B  0F060501	        DB $0F,$06,$05,$01,$04,$01,$06,$01,$11,$20,$06,$00 ; ROM $1A8B unclassified
+	      04010601
+	      11200600
+2314:	1A97  4420040A	        DB $44,$20,$04,$0A,$AE,$1A,$02,$0E,$00,$24,$03,$1E ; ROM $1A97 unclassified
+	      AE1A020E
+	      0024031E
+2315:	1AA3  00020700	        DB $00,$02,$07,$00,$24,$03,$1E,$00,$05,$9D,$1A,$0E ; ROM $1AA3 unclassified
+	      24031E00
+	      059D1A0E
+2316:	1AAF  080A0209	        DB $08,$0A,$02,$09,$00,$28,$03,$3C,$00,$02,$11,$00 ; ROM $1AAF unclassified
+	      0028033C
+	      00021100
+2317:	1ABB  30033C00	        DB $30,$03,$3C,$00,$02,$0A,$00,$3C,$03,$3C,$00,$08 ; ROM $1ABB unclassified
+	      020A003C
+	      033C0008
+2318:	1AC7  0A095F20	        DB $0A,$09,$5F,$20,$00,$10,$08,$32,$80,$09,$71,$20 ; ROM $1AC7 unclassified
+	      00100832
+	      80097120
+2319:	1AD3  0010DE36	        DB $00,$10,$DE,$36,$88,$04,$00,$AE,$1A,$06,$01,$28 ; ROM $1AD3 unclassified
+	      880400AE
+	      1A060128
+2320:	1ADF  20035A00	        DB $20,$03,$5A,$00,$0D,$05,$E0,$1A,$08,$0F,$95,$1C ; ROM $1ADF unclassified
+	      0D05E01A
+	      080F951C
+2321:	1AEB  08109C1D	        DB $08,$10,$9C,$1D,$0B,$11,$20,$FB,$1A,$02,$12,$00 ; ROM $1AEB unclassified
+	      0B1120FB
+	      1A021200
+2322:	1AF7  2C05FF1A	        DB $2C,$05,$FF,$1A,$02,$13,$00,$30,$03,$69,$00,$08 ; ROM $1AF7 unclassified
+	      02130030
+	      03690008
+2323:	1B03  06014420	        DB $06,$01,$44,$20,$0A,$07,$09,$5F,$20,$01,$B0,$01 ; ROM $1B03 unclassified
+	      0A07095F
+	      2001B001
+2324:	1B0F  38800B11	        DB $38,$80,$0B,$11,$20,$26,$1B,$06,$84,$5B,$20,$06 ; ROM $1B0F unclassified
+	      20261B06
+	      845B2006
+2325:	1B1B  355C2006	        DB $35,$5C,$20,$06,$1E,$28,$20,$06,$50,$27,$20,$09 ; ROM $1B1B unclassified
+	      1E282006
+	      50272009
+2326:	1B27  712001B0	        DB $71,$20,$01,$B0,$DE,$34,$88,$02,$0B,$A0,$34,$03 ; ROM $1B27 unclassified
+	      DE348802
+	      0BA03403
+2327:	1B33  1E00020C	        DB $1E,$00,$02,$0C,$A0,$34,$03,$0F,$00,$02,$08,$A0 ; ROM $1B33 unclassified
+	      A034030F
+	      000208A0
+2328:	1B3F  34020DA2	        DB $34,$02,$0D,$A2,$3E,$0B,$47,$20,$52,$1B,$0C,$09 ; ROM $1B3F unclassified
+	      3E0B4720
+	      521B0C09
+2329:	1B4B  832000B0	        DB $83,$20,$00,$B0,$74,$01,$80,$06,$01,$58,$20,$06 ; ROM $1B4B unclassified
+	      74018006
+	      01582006
+2330:	1B57  0157200B	        DB $01,$57,$20,$0B,$11,$20,$63,$1B,$06,$00,$57,$20 ; ROM $1B57 unclassified
+	      1120631B
+	      06005720
+2331:	1B63  0400021B	        DB $04,$00,$02,$1B,$00,$1A,$13,$CD,$8B,$1C,$EB,$4F ; ROM $1B63 unclassified
+	      001A13CD
+	      8B1CEB4F
+2332:	1B6F  214E1E7E	        DB $21,$4E,$1E,$7E,$23,$A7,$F2,$72,$1B,$0D,$C2,$72 ; ROM $1B6F unclassified
+	      23A7F272
+	      1B0DC272
+2333:	1B7B  1BE67FC3	        DB $1B,$E6,$7F,$C3,$30,$01,$EB,$7E,$32,$23,$20,$23 ; ROM $1B7B unclassified
+	      3001EB7E
+	      32232023
+2334:	1B87  220620C9	        DB $22,$06,$20,$C9,$EB,$7E,$32,$22,$20,$23,$5E,$23 ; ROM $1B87 unclassified
+	      EB7E3222
+	      20235E23
+2335:	1B93  56232206	        DB $56,$23,$22,$06,$20,$EB,$22,$0F,$20,$C9,$EB,$5E ; ROM $1B93 unclassified
+	      20EB220F
+	      20C9EB5E
+2336:	1B9F  2356EB22	        DB $23,$56,$EB,$22,$06,$20,$C9,$EB,$7E,$23,$5E,$23 ; ROM $1B9F unclassified
+	      0620C9EB
+	      7E235E23
+2337:	1BAB  56232206	        DB $56,$23,$22,$06,$20,$12,$C9,$21,$0D,$20,$7E,$23 ; ROM $1BAB unclassified
+	      2012C921
+	      0D207E23
+2338:	1BB7  B6FE04F2	        DB $B6,$FE,$04,$F2,$BE,$1B,$AF,$32,$47,$20,$21,$AF ; ROM $1BB7 unclassified
+	      BE1BAF32
+	      472021AF
+2339:	1BC3  0D110D3A	        DB $0D,$11,$0D,$3A,$CD,$F7,$1B,$21,$14,$1A,$3A,$0D ; ROM $1BC3 unclassified
+	      CDF71B21
+	      141A3A0D
+2340:	1BCF  20CDD91B	        DB $20,$CD,$D9,$1B,$21,$08,$1A,$3A,$0E,$20,$A7,$C8 ; ROM $1BCF unclassified
+	      21081A3A
+	      0E20A7C8
+2341:	1BDB  FE03FAE2	        DB $FE,$03,$FA,$E2,$1B,$3E,$03,$F5,$5E,$23,$56,$23 ; ROM $1BDB unclassified
+	      1B3E03F5
+	      5E235623
+2342:	1BE7  D55E2356	        DB $D5,$5E,$23,$56,$23,$E3,$CD,$F7,$1B,$E1,$F1,$3D ; ROM $1BE7 unclassified
+	      23E3CDF7
+	      1BE1F13D
+2343:	1BF3  C2E21BC9	        DB $C2,$E2,$1B,$C9,$4E,$23,$46,$23,$EB,$C5,$E5,$1A ; ROM $1BF3 unclassified
+	      4E234623
+	      EBC5E51A
+2344:	1BFF  1377230D	        DB $13,$77,$23,$0D,$C2,$FE,$1B,$E1,$01,$20,$00,$09 ; ROM $1BFF unclassified
+	      C2FE1BE1
+	      01200009
+2345:	1C0B  C105C2FC	        DB $C1,$05,$C2,$FC,$1B,$C9,$EB,$5E,$23,$56,$23,$0E ; ROM $1C0B unclassified
+	      1BC9EB5E
+	      2356230E
+2346:	1C17  057E2312	        DB $05,$7E,$23,$12,$1B,$0D,$C2,$18,$1C,$22,$06,$20 ; ROM $1C17 unclassified
+	      1B0DC218
+	      1C220620
+2347:	1C23  C9      	        DB $C9 ; ROM $1C23 unclassified
+2348:	1C24          	NATIVE_1C24:
+2349:	1C24  110D20  	        LD DE,$200D  ; ROM $1C24: 11 0D 20
+2350:	1C27  012920  	        LD BC,$2029  ; ROM $1C27: 01 29 20
+2351:	1C2A  CD441C  	        CALL $1C44  ; ROM $1C2A: CD 44 1C
+2352:	1C2D  13      	        INC DE  ; ROM $1C2D: 13
+2353:	1C2E  CD441C  	        CALL $1C44  ; ROM $1C2E: CD 44 1C
+2354:	1C31  110024  	        LD DE,$2400  ; ROM $1C31: 11 00 24
+2355:	1C34  212920  	        LD HL,$2029  ; ROM $1C34: 21 29 20
+2356:	1C37  3E02    	        LD A,$02  ; ROM $1C37: 3E 02
+2357:	1C39  CD3001  	        CALL $0130  ; ROM $1C39: CD 30 01
+2358:	1C3C  111E24  	        LD DE,$241E  ; ROM $1C3C: 11 1E 24
+2359:	1C3F  3E02    	        LD A,$02  ; ROM $1C3F: 3E 02
+2360:	1C41  C33001  	        JP $0130  ; ROM $1C41: C3 30 01
+2361:	1C44          	NATIVE_1C44:
+2362:	1C44  1A      	        LD A,(DE)  ; ROM $1C44: 1A
+2363:	1C45  1F      	        RRA  ; ROM $1C45: 1F
+2364:	1C46  1F      	        RRA  ; ROM $1C46: 1F
+2365:	1C47  1F      	        RRA  ; ROM $1C47: 1F
+2366:	1C48  1F      	        RRA  ; ROM $1C48: 1F
+2367:	1C49  E60F    	        AND $0F  ; ROM $1C49: E6 0F
+2368:	1C4B  C2501C  	        JP NZ,$1C50  ; ROM $1C4B: C2 50 1C
+2369:	1C4E  3E10    	        LD A,$10  ; ROM $1C4E: 3E 10
+2370:	1C50          	NATIVE_1C50:
+2371:	1C50  C630    	        ADD A,$30  ; ROM $1C50: C6 30
+2372:	1C52  02      	        LD (BC),A  ; ROM $1C52: 02
+2373:	1C53  03      	        INC BC  ; ROM $1C53: 03
+2374:	1C54  1A      	        LD A,(DE)  ; ROM $1C54: 1A
+2375:	1C55  E60F    	        AND $0F  ; ROM $1C55: E6 0F
+2376:	1C57  C630    	        ADD A,$30  ; ROM $1C57: C6 30
+2377:	1C59  02      	        LD (BC),A  ; ROM $1C59: 02
+2378:	1C5A  03      	        INC BC  ; ROM $1C5A: 03
+2379:	1C5B  C9      	        RET  ; ROM $1C5B: C9
+2380:	1C5C  EB4E2346	        DB $EB,$4E,$23,$46,$23,$5E,$23,$56,$23,$0A,$A7,$C2 ; ROM $1C5C unclassified
+	      235E2356
+	      230AA7C2
+2381:	1C68  6B1CEB22	        DB $6B,$1C,$EB,$22,$06,$20,$C9,$21,$0D,$3A,$11,$BD ; ROM $1C68 unclassified
+	      0620C921
+	      0D3A11BD
+2382:	1C74  20010624	        DB $20,$01,$06,$24,$C3,$FC,$1B,$CD,$8B,$1C,$E9,$CD ; ROM $1C74 unclassified
+	      C3FC1BCD
+	      8B1CE9CD
+2383:	1C80  8B1C3A0A	        DB $8B,$1C,$3A,$0A,$20,$A7,$C8 ; ROM $1C80 unclassified
+	      20A7C8
+2384:	1C87          	NATIVE_1C87:
+2385:	1C87  220020  	        LD ($2000),HL  ; ROM $1C87: 22 00 20
+2386:	1C8A  C9      	        RET  ; ROM $1C8A: C9
+2387:	1C8B  EB5E2356	        DB $EB,$5E,$23,$56,$23,$22,$06,$20,$EB,$C9,$3A,$12 ; ROM $1C8B unclassified
+	      23220620
+	      EBC93A12
+2388:	1C97  200E05FE	        DB $20,$0E,$05,$FE,$04,$D2,$B0,$1C,$3D,$07,$07,$47 ; ROM $1C97 unclassified
+	      04D2B01C
+	      3D070747
+2389:	1CA3  DB02E603	        DB $DB,$02,$E6,$03,$B0,$4F,$06,$00,$21,$17,$1D,$09 ; ROM $1CA3 unclassified
+	      B04F0600
+	      21171D09
+2390:	1CAF  4E110028	        DB $4E,$11,$00,$28,$11,$00,$28,$04,$79,$A7,$1F,$4F ; ROM $1CAF unclassified
+	      11002804
+	      79A71F4F
+2391:	1CBB  D2CE1CC5	        DB $D2,$CE,$1C,$C5,$D5,$78,$CD,$6E,$1B,$E1,$11,$00 ; ROM $1CBB unclassified
+	      D578CD6E
+	      1BE11100
+2392:	1CC7  0219EBC1	        DB $02,$19,$EB,$C1,$C3,$B6,$1C,$C2,$B6,$1C,$D3,$04 ; ROM $1CC7 unclassified
+	      C3B61CC2
+	      B61CD304
+2393:	1CD3  DB022FE6	        DB $DB,$02,$2F,$E6,$A0,$CA,$D1,$1C,$07,$E6,$01,$4F ; ROM $1CD3 unclassified
+	      A0CAD11C
+	      07E6014F
+2394:	1CDF  DB0207E6	        DB $DB,$02,$07,$E6,$06,$B1,$4F,$06,$00,$21,$23,$1D ; ROM $1CDF unclassified
+	      06B14F06
+	      0021231D
+2395:	1CEB  09462112	        DB $09,$46,$21,$12,$20,$7E,$90,$FA,$D1,$1C,$F3,$7E ; ROM $1CEB unclassified
+	      207E90FA
+	      D11CF37E
+2396:	1CF7  907779E6	        DB $90,$77,$79,$E6,$01,$3D,$32,$11,$20,$3D,$32,$0A ; ROM $1CF7 unclassified
+	      013D3211
+	      203D320A
+2397:	1D03  20DB02E6	        DB $20,$DB,$02,$E6,$0C,$07,$07,$C6,$64,$32,$08,$20 ; ROM $1D03 unclassified
+	      0C0707C6
+	      64320820
+2398:	1D0F  AF320D20	        DB $AF,$32,$0D,$20,$32,$0E,$20,$C9,$2B,$05,$08,$08 ; ROM $1D0F unclassified
+	      320E20C9
+	      2B050808
+2399:	1D1B  05053305	        DB $05,$05,$33,$05,$05,$05,$2B,$05,$01,$02,$01,$01 ; ROM $1D1B unclassified
+	      05052B05
+	      01020101
+2400:	1D27  02040202	        DB $02,$04,$02,$02,$3A,$49,$20,$A7,$C0,$3E,$01,$CD ; ROM $1D27 unclassified
+	      3A4920A7
+	      C03E01CD
+2401:	1D33  C2173271	        DB $C2,$17,$32,$71,$20,$21,$6E,$20,$7E,$E6,$0F,$B0 ; ROM $1D33 unclassified
+	      20216E20
+	      7EE60FB0
+2402:	1D3F  772B7EF6	        DB $77,$2B,$7E,$F6,$42,$77,$C3,$61,$16,$3A,$12,$20 ; ROM $1D3F unclassified
+	      4277C361
+	      163A1220
+2403:	1D4B  A7C2D116	        DB $A7,$C2,$D1,$16,$C9,$00,$00,$3F,$13,$1D,$16,$33 ; ROM $1D4B unclassified
+	      C900003F
+	      131D1633
+2404:	1D57  183F1A05	        DB $18,$3F,$1A,$05,$1D,$01,$1F,$39,$20,$27,$22,$11 ; ROM $1D57 unclassified
+	      1D011F39
+	      20272211
+2405:	1D63  24352513	        DB $24,$35,$25,$13,$27,$2B,$28,$3F,$29,$0F,$2B,$19 ; ROM $1D63 unclassified
+	      272B283F
+	      290F2B19
+2406:	1D6F  2C1F2D21	        DB $2C,$1F,$2D,$21,$2E,$21,$2F,$1D,$30,$15,$31,$09 ; ROM $1D6F unclassified
+	      2E212F1D
+	      30153109
+2407:	1D7B  323B3229	        DB $32,$3B,$32,$29,$33,$17,$34,$3F,$34,$27,$35,$0D ; ROM $1D7B unclassified
+	      3317343F
+	      3427350D
+2408:	1D87  36313611	        DB $36,$31,$36,$11,$37,$31,$37,$0F,$38,$2B,$38,$05 ; ROM $1D87 unclassified
+	      3731370F
+	      382B3805
+2409:	1D93  391D3935	        DB $39,$1D,$39,$35,$39,$0B,$3A,$21,$3A,$84,$06,$14 ; ROM $1D93 unclassified
+	      390B3A21
+	      3A840614
+2410:	1D9F  02120311	        DB $02,$12,$03,$11,$01,$0F,$0A,$11,$01,$08,$01,$08 ; ROM $1D9F unclassified
+	      010F0A11
+	      01080108
+2411:	1DAB  040D010D	        DB $04,$0D,$01,$0D,$01,$0D,$03,$0D,$01,$0C,$02,$0D ; ROM $1DAB unclassified
+	      010D030D
+	      010C020D
+2412:	1DB7  0A0F0084	        DB $0A,$0F,$00,$84,$01,$15,$02,$00,$02,$0E,$01,$11 ; ROM $1DB7 unclassified
+	      01150200
+	      020E0111
+2413:	1DC3  0310030C	        DB $03,$10,$03,$0C,$00,$84,$04,$0F,$03,$0F,$01,$0F ; ROM $1DC3 unclassified
+	      0084040F
+	      030F010F
+2414:	1DCF  040F0312	        DB $04,$0F,$03,$12,$01,$11,$03,$11,$01,$0F,$03,$0F ; ROM $1DCF unclassified
+	      01110311
+	      010F030F
+2415:	1DDB  010E080F	        DB $01,$0E,$08,$0F,$00,$84,$02,$08,$01,$0D,$01,$0D ; ROM $1DDB unclassified
+	      00840208
+	      010D010D
+2416:	1DE7  02110A14	        DB $02,$11,$0A,$14,$01,$14,$01,$14,$02,$11,$02,$0D ; ROM $1DE7 unclassified
+	      01140114
+	      0211020D
+2417:	1DF3  0A110086	        DB $0A,$11,$00,$86,$03,$0A,$01,$0A,$06,$0F,$03,$0A ; ROM $1DF3 unclassified
+	      030A010A
+	      060F030A
+2418:	1DFF  010F0613	        DB $01,$0F,$06,$13,$03,$0A,$01,$0F,$02,$13,$03,$0A ; ROM $1DFF unclassified
+	      030A010F
+	      0213030A
+2419:	1E0B  010F0213	        DB $01,$0F,$02,$13,$03,$0A,$01,$0F,$06,$13,$03,$0F ; ROM $1E0B unclassified
+	      030A010F
+	      0613030F
+2420:	1E17  01130416	        DB $01,$13,$04,$16,$02,$13,$02,$0F,$06,$0A,$03,$0A ; ROM $1E17 unclassified
+	      0213020F
+	      060A030A
+2421:	1E23  010A060F	        DB $01,$0A,$06,$0F,$00,$40,$40,$40,$40,$40,$40,$55 ; ROM $1E23 unclassified
+	      00404040
+	      40404055
+2422:	1E2F  47485B50	        DB $47,$48,$5B,$50,$4F,$57,$5B,$5A,$41,$50,$5B,$57 ; ROM $1E2F unclassified
+	      4F575B5A
+	      41505B57
+2423:	1E3B  414D5B42	        DB $41,$4D,$5B,$42,$41,$4D,$5B,$54,$48,$55,$44,$55 ; ROM $1E3B unclassified
+	      414D5B54
+	      48554455
+2424:	1E47  4D465B41	        DB $4D,$46,$5B,$41,$52,$47,$5B,$8D,$27,$54,$4F,$40 ; ROM $1E47 unclassified
+	      52475B8D
+	      27544F40
+2425:	1E53  53544152	        DB $53,$54,$41,$52,$54,$40,$47,$41,$4D,$45,$95,$2B ; ROM $1E53 unclassified
+	      54404741
+	      4D45952B
+2426:	1E5F  50524553	        DB $50,$52,$45,$53,$53,$40,$31,$40,$50,$4C,$41,$59 ; ROM $1E5F unclassified
+	      53403140
+	      504C4159
+2427:	1E6B  45524042	        DB $45,$52,$40,$42,$55,$54,$54,$4F,$4E,$9A,$2D,$50 ; ROM $1E6B unclassified
+	      5554544F
+	      4E9A2D50
+2428:	1E77  52455353	        DB $52,$45,$53,$53,$40,$31,$40,$4F,$52,$40,$32,$40 ; ROM $1E77 unclassified
+	      4031404F
+	      52403240
+2429:	1E83  504C4159	        DB $50,$4C,$41,$59,$45,$52,$40,$42,$55,$54,$54,$4F ; ROM $1E83 unclassified
+	      45524042
+	      5554544F
+2430:	1E8F  4E922949	        DB $4E,$92,$29,$49,$4E,$53,$45,$52,$54,$40,$31,$40 ; ROM $1E8F unclassified
+	      4E534552
+	      54403140
+2431:	1E9B  4D4F5245	        DB $4D,$4F,$52,$45,$40,$43,$4F,$49,$4E,$93,$2A,$49 ; ROM $1E9B unclassified
+	      40434F49
+	      4E932A49
+2432:	1EA7  4E534552	        DB $4E,$53,$45,$52,$54,$40,$32,$40,$4D,$4F,$52,$45 ; ROM $1EA7 unclassified
+	      54403240
+	      4D4F5245
+2433:	1EB3  40434F49	        DB $40,$43,$4F,$49,$4E,$53,$93,$2A,$46,$4F,$52,$40 ; ROM $1EB3 unclassified
+	      4E53932A
+	      464F5240
+2434:	1EBF  54574F40	        DB $54,$57,$4F,$40,$50,$4C,$41,$59,$45,$52,$40,$47 ; ROM $1EBF unclassified
+	      504C4159
+	      45524047
+2435:	1ECB  414D4589	        DB $41,$4D,$45,$89,$89,$24,$40,$40,$40,$40,$40,$40 ; ROM $1ECB unclassified
+	      89244040
+	      40404040
+2436:	1ED7  40404089	        DB $40,$40,$40,$89,$25,$42,$4F,$4F,$54,$40,$48,$49 ; ROM $1ED7 unclassified
+	      25424F4F
+	      54404849
+2437:	1EE3  4C4C8B26	        DB $4C,$4C,$8B,$26,$49,$4E,$53,$45,$52,$54,$40,$43 ; ROM $1EE3 unclassified
+	      494E5345
+	      52544043
+2438:	1EEF  4F494E40	        DB $4F,$49,$4E,$40,$89,$24,$47,$45,$54,$40,$52,$45 ; ROM $1EEF unclassified
+	      89244745
+	      54405245
+2439:	1EFB  41445989	        DB $41,$44,$59,$89,$24,$40,$40,$44,$52,$41,$57,$5B ; ROM $1EFB unclassified
+	      24404044
+	      5241575B
+2440:	1F07  40408C5C	        DB $40,$40,$8C,$5C,$5C,$5C,$5C,$5C,$5C,$20,$5C,$5C ; ROM $1F07 unclassified
+	      5C5C5C5C
+	      5C205C5C
+2441:	1F13  5C5C5C5C	        DB $5C,$5C,$5C,$5C,$89,$24,$47,$41,$4D,$45,$40,$4F ; ROM $1F13 unclassified
+	      89244741
+	      4D45404F
+2442:	1F1F  56455287	        DB $56,$45,$52,$87,$53,$48,$4F,$54,$13,$4D,$45,$5B ; ROM $1F1F unclassified
+	      53484F54
+	      134D455B
+2443:	1F2B  87404040	        DB $87,$40,$40,$40,$40,$13,$40,$40,$40,$9A,$27,$54 ; ROM $1F2B unclassified
+	      40134040
+	      409A2754
+2444:	1F37  574F4050	        DB $57,$4F,$40,$50,$4C,$41,$59,$45,$52,$40,$4F,$52 ; ROM $1F37 unclassified
+	      4C415945
+	      52404F52
+2445:	1F43  1D53494E	        DB $1D,$53,$49,$4E,$47,$4C,$45,$40,$50,$4C,$41,$59 ; ROM $1F43 unclassified
+	      474C4540
+	      504C4159
+2446:	1F4F  4552B22A	        DB $45,$52,$B2,$2A,$55,$53,$45,$40,$50,$4C,$41,$59 ; ROM $1F4F unclassified
+	      55534540
+	      504C4159
+2447:	1F5B  45524031	        DB $45,$52,$40,$31,$40,$48,$41,$4E,$44,$4C,$45,$53 ; ROM $1F5B unclassified
+	      4048414E
+	      444C4553
+2448:	1F67  28434F4D	        DB $28,$43,$4F,$4D,$50,$55,$54,$45,$52,$40,$43,$4F ; ROM $1F67 unclassified
+	      50555445
+	      5240434F
+2449:	1F73  4E54524F	        DB $4E,$54,$52,$4F,$4C,$53,$40,$4F,$54,$48,$45,$52 ; ROM $1F73 unclassified
+	      4C53404F
+	      54484552
+2450:	1F7F  40434F57	        DB $40,$43,$4F,$57,$42,$4F,$59,$99,$2D,$4D,$41,$59 ; ROM $1F7F unclassified
+	      424F5999
+	      2D4D4159
+2451:	1F8B  40544845	        DB $40,$54,$48,$45,$40,$42,$45,$54,$54,$45,$52,$40 ; ROM $1F8B unclassified
+	      40424554
+	      54455240
+2452:	1F97  434F5742	        DB $43,$4F,$57,$42,$4F,$59,$40,$57,$49,$4E,$00,$FF ; ROM $1F97 unclassified
+	      4F594057
+	      494E00FF
+2453:	1FA3  FFFFFFFF	        DB $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF ; ROM $1FA3 unclassified
+	      FFFFFFFF
+	      FFFFFFFF
+2454:	1FAF  FFFFFFFF	        DB $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF ; ROM $1FAF unclassified
+	      FFFFFFFF
+	      FFFFFFFF
+2455:	1FBB  FFFFFFFF	        DB $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF ; ROM $1FBB unclassified
+	      FFFFFFFF
+	      FFFFFFFF
+2456:	1FC7  FFFFFFFF	        DB $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF ; ROM $1FC7 unclassified
+	      FFFFFFFF
+	      FFFFFFFF
+2457:	1FD3  FFFFFFFF	        DB $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF ; ROM $1FD3 unclassified
+	      FFFFFFFF
+	      FFFFFFFF
+2458:	1FDF  FFFFFFFF	        DB $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF ; ROM $1FDF unclassified
+	      FFFFFFFF
+	      FFFFFFFF
+2459:	1FEB  FFFFFFFF	        DB $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF ; ROM $1FEB unclassified
+	      FFFFFFFF
+	      FFFFFFFF
+2460:	1FF7  FFFFFFFF	        DB $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF ; ROM $1FF7 unclassified
+	      FFFFFFFF
+	      FF
+**** src/boothill.asm ****
+
+
+
+Statistics:
+
+   187	symbols
+  8192	bytes
+
+
+
+Symbol Table:
+
+native_0000        0+    native_1091     1091+    native_14b0     14b0+    
+native_0008        8+    native_10a6     10a6+    native_14b3     14b3+    
+native_0010       10+    native_10b9     10b9+    native_14c3     14c3+    
+native_0017       17+    native_10c8     10c8+    native_14de     14de+    
+native_0023       23+    native_10d0     10d0+    native_14e4     14e4+    
+native_0026       26+    native_10f6     10f6+    native_14eb     14eb+    
+native_003b       3b+    native_10f9     10f9+    native_14fa     14fa+    
+native_003d       3d+    native_10fb     10fb+    native_1529     1529+    
+native_0044       44+    native_1109     1109+    native_152c     152c+    
+native_005f       5f+    native_110c     110c+    native_153e     153e+    
+native_0061       61+    native_112d     112d+    native_154f     154f+    
+native_0075       75+    native_1146     1146+    native_155a     155a+    
+native_0077       77+    native_1171     1171+    native_1570     1570+    
+native_007a       7a+    native_1187     1187+    native_1582     1582+    
+native_0096       96+    native_1194     1194+    native_159c     159c+    
+native_0098       98+    native_1196     1196+    native_15aa     15aa+    
+native_009d       9d+    native_11b3     11b3+    native_15d5     15d5+    
+native_00af       af+    native_11d4     11d4+    native_15e4     15e4+    
+native_00b5       b5+    native_11d9     11d9+    native_1618     1618+    
+native_00bb       bb+    native_11db     11db+    native_1646     1646+    
+native_00cc       cc+    native_11eb     11eb+    native_1651     1651+    
+native_00d7       d7+    native_11ee     11ee+    native_1659     1659+    
+native_00d8       d8+    native_11f0     11f0+    native_1698     1698+    
+native_00f7       f7+    native_120d     120d+    native_16b4     16b4+    
+native_011a      11a+    native_1232     1232+    native_16dd     16dd+    
+native_0130      130+    native_1249     1249+    native_16f6     16f6+    
+native_0131      131+    native_1256     1256+    native_1708     1708+    
+native_013d      13d+    native_1260     1260+    native_170f     170f+    
+native_0146      146+    native_1271     1271+    native_171a     171a+    
+native_014d      14d+    native_127d     127d+    native_174f     174f+    
+native_0157      157+    native_1282     1282+    native_1754     1754+    
+native_015d      15d+    native_1287     1287+    native_1759     1759+    
+native_0168      168+    native_128c     128c+    native_178a     178a+    
+native_0e9a      e9a+    native_12a2     12a2+    native_1791     1791+    
+native_0eb0      eb0+    native_12a9     12a9+    native_179a     179a+    
+native_0ede      ede+    native_12c6     12c6+    native_17a1     17a1+    
+native_0eec      eec+    native_12d0     12d0+    native_17a8     17a8+    
+native_0ef5      ef5+    native_12e5     12e5+    native_17c2     17c2+    
+native_0eff      eff+    native_12f3     12f3+    native_17d7     17d7+    
+native_0f0c      f0c+    native_1310     1310+    native_17e4     17e4+    
+native_0f18      f18+    native_132d     132d+    native_17ef     17ef+    
+native_0f1b      f1b+    native_1339     1339+    native_17fa     17fa+    
+native_0f2c      f2c+    native_1348     1348+    native_1818     1818+    
+native_0f3b      f3b+    native_1350     1350+    native_181e     181e+    
+native_0f62      f62+    native_135b     135b+    native_1841     1841+    
+native_0f6e      f6e+    native_1373     1373+    native_1849     1849+    
+native_0f7e      f7e+    native_137a     137a+    native_1860     1860+    
+native_0f9f      f9f+    native_137d     137d+    native_1866     1866+    
+native_0fb7      fb7+    native_138f     138f+    native_1879     1879+    
+native_0fba      fba+    native_1390     1390+    native_187f     187f+    
+native_0fcd      fcd+    native_1399     1399+    native_188a     188a+    
+native_0fd8      fd8+    native_13a0     13a0+    native_1898     1898+    
+native_0fe6      fe6+    native_13bd     13bd+    native_18b0     18b0+    
+native_100e     100e+    native_13ec     13ec+    native_1910     1910+    
+native_1014     1014+    native_13f0     13f0+    native_191b     191b+    
+native_1032     1032+    native_141f     141f+    native_1923     1923+    
+native_103c     103c+    native_1457     1457+    native_194d     194d+    
+native_1040     1040+    native_145a     145a+    native_1c24     1c24+    
+native_1043     1043+    native_146c     146c+    native_1c44     1c44+    
+native_1063     1063+    native_1476     1476+    native_1c50     1c50+    
+native_106e     106e+    native_1488     1488+    native_1c87     1c87+    
+native_1075     1075+    native_1495     1495+    
+native_107b     107b+    native_14a0     14a0+    
