@@ -1,0 +1,1232 @@
+{
+  "game": "boothill",
+  "cpu": "Intel 8080",
+  "rom_size": 8192,
+  "sha256": "e414ef1f3f563478ff448633258e9117c29d48f767a7f465a82a7b2d33a8d4c5",
+  "devices": [
+    {
+      "name": "romh.cpu",
+      "base": 0,
+      "size": 2048,
+      "sha1": "e59a26c2f2fc67ab24301e22d2e3f33043acdf72"
+    },
+    {
+      "name": "romg.cpu",
+      "base": 2048,
+      "size": 2048,
+      "sha1": "9f36c44b5ae5b912cdbbeb9ff11a42221b8362d2"
+    },
+    {
+      "name": "romf.cpu",
+      "base": 4096,
+      "size": 2048,
+      "sha1": "b18e8ac9df40c4687ac1acd5174eb99f2ef60081"
+    },
+    {
+      "name": "rome.cpu",
+      "base": 6144,
+      "size": 2048,
+      "sha1": "18c57b79df0c66052eef40a694779a5ade15d0e0"
+    }
+  ],
+  "native_instruction_count": 1820,
+  "native_byte_count": 2994,
+  "edges": [
+    {
+      "source": 5,
+      "target": 23,
+      "type": "jump"
+    },
+    {
+      "source": 12,
+      "target": 3738,
+      "type": "jump"
+    },
+    {
+      "source": 20,
+      "target": 3760,
+      "type": "jump"
+    },
+    {
+      "source": 27,
+      "target": 3938,
+      "type": "branch"
+    },
+    {
+      "source": 43,
+      "target": 61,
+      "type": "branch"
+    },
+    {
+      "source": 51,
+      "target": 59,
+      "type": "branch"
+    },
+    {
+      "source": 56,
+      "target": 61,
+      "type": "jump"
+    },
+    {
+      "source": 3738,
+      "target": 3829,
+      "type": "call"
+    },
+    {
+      "source": 3748,
+      "target": 3820,
+      "type": "branch"
+    },
+    {
+      "source": 3751,
+      "target": 4160,
+      "type": "call"
+    },
+    {
+      "source": 3754,
+      "target": 4070,
+      "type": "call"
+    },
+    {
+      "source": 3757,
+      "target": 3820,
+      "type": "jump"
+    },
+    {
+      "source": 3764,
+      "target": 3806,
+      "type": "branch"
+    },
+    {
+      "source": 3767,
+      "target": 4160,
+      "type": "call"
+    },
+    {
+      "source": 3770,
+      "target": 5024,
+      "type": "call"
+    },
+    {
+      "source": 3773,
+      "target": 4023,
+      "type": "call"
+    },
+    {
+      "source": 3776,
+      "target": 5296,
+      "type": "call"
+    },
+    {
+      "source": 3779,
+      "target": 5417,
+      "type": "call"
+    },
+    {
+      "source": 3782,
+      "target": 4195,
+      "type": "call"
+    },
+    {
+      "source": 3788,
+      "target": 4704,
+      "type": "call"
+    },
+    {
+      "source": 3800,
+      "target": 4397,
+      "type": "call"
+    },
+    {
+      "source": 3803,
+      "target": 3820,
+      "type": "jump"
+    },
+    {
+      "source": 3941,
+      "target": 4681,
+      "type": "call"
+    },
+    {
+      "source": 3953,
+      "target": 3950,
+      "type": "branch"
+    },
+    {
+      "source": 3978,
+      "target": 3999,
+      "type": "branch"
+    },
+    {
+      "source": 65,
+      "target": 38,
+      "type": "branch"
+    },
+    {
+      "source": 74,
+      "target": 122,
+      "type": "branch"
+    },
+    {
+      "source": 79,
+      "target": 97,
+      "type": "branch"
+    },
+    {
+      "source": 87,
+      "target": 95,
+      "type": "branch"
+    },
+    {
+      "source": 92,
+      "target": 97,
+      "type": "jump"
+    },
+    {
+      "source": 3834,
+      "target": 3839,
+      "type": "branch"
+    },
+    {
+      "source": 3820,
+      "target": 5784,
+      "type": "call"
+    },
+    {
+      "source": 4169,
+      "target": 4262,
+      "type": "call"
+    },
+    {
+      "source": 4176,
+      "target": 4163,
+      "type": "branch"
+    },
+    {
+      "source": 4180,
+      "target": 4621,
+      "type": "call"
+    },
+    {
+      "source": 4184,
+      "target": 4621,
+      "type": "call"
+    },
+    {
+      "source": 4188,
+      "target": 4621,
+      "type": "call"
+    },
+    {
+      "source": 4192,
+      "target": 4621,
+      "type": "jump"
+    },
+    {
+      "source": 4081,
+      "target": 4116,
+      "type": "branch"
+    },
+    {
+      "source": 4090,
+      "target": 4110,
+      "type": "branch"
+    },
+    {
+      "source": 4098,
+      "target": 4110,
+      "type": "branch"
+    },
+    {
+      "source": 4105,
+      "target": 4110,
+      "type": "branch"
+    },
+    {
+      "source": 4113,
+      "target": 4146,
+      "type": "call"
+    },
+    {
+      "source": 4119,
+      "target": 4146,
+      "type": "call"
+    },
+    {
+      "source": 4123,
+      "target": 4146,
+      "type": "call"
+    },
+    {
+      "source": 4127,
+      "target": 4146,
+      "type": "call"
+    },
+    {
+      "source": 4131,
+      "target": 4146,
+      "type": "call"
+    },
+    {
+      "source": 4135,
+      "target": 4146,
+      "type": "call"
+    },
+    {
+      "source": 4139,
+      "target": 4146,
+      "type": "call"
+    },
+    {
+      "source": 3810,
+      "target": 4304,
+      "type": "call"
+    },
+    {
+      "source": 3813,
+      "target": 4361,
+      "type": "call"
+    },
+    {
+      "source": 3817,
+      "target": 4219,
+      "type": "call"
+    },
+    {
+      "source": 5032,
+      "target": 5053,
+      "type": "call"
+    },
+    {
+      "source": 5038,
+      "target": 5053,
+      "type": "call"
+    },
+    {
+      "source": 5044,
+      "target": 5104,
+      "type": "call"
+    },
+    {
+      "source": 5050,
+      "target": 5104,
+      "type": "jump"
+    },
+    {
+      "source": 4031,
+      "target": 4056,
+      "type": "call"
+    },
+    {
+      "source": 4040,
+      "target": 4045,
+      "type": "branch"
+    },
+    {
+      "source": 4052,
+      "target": 4026,
+      "type": "branch"
+    },
+    {
+      "source": 5304,
+      "target": 5315,
+      "type": "call"
+    },
+    {
+      "source": 5311,
+      "target": 5299,
+      "type": "branch"
+    },
+    {
+      "source": 5423,
+      "target": 5420,
+      "type": "branch"
+    },
+    {
+      "source": 5432,
+      "target": 5438,
+      "type": "branch"
+    },
+    {
+      "source": 5448,
+      "target": 5455,
+      "type": "branch"
+    },
+    {
+      "source": 4202,
+      "target": 4206,
+      "type": "branch"
+    },
+    {
+      "source": 4215,
+      "target": 4213,
+      "type": "branch"
+    },
+    {
+      "source": 4715,
+      "target": 4721,
+      "type": "branch"
+    },
+    {
+      "source": 4725,
+      "target": 4777,
+      "type": "branch"
+    },
+    {
+      "source": 4729,
+      "target": 4733,
+      "type": "branch"
+    },
+    {
+      "source": 4734,
+      "target": 4738,
+      "type": "branch"
+    },
+    {
+      "source": 4739,
+      "target": 4743,
+      "type": "branch"
+    },
+    {
+      "source": 4744,
+      "target": 4748,
+      "type": "branch"
+    },
+    {
+      "source": 4753,
+      "target": 4816,
+      "type": "call"
+    },
+    {
+      "source": 4759,
+      "target": 4806,
+      "type": "call"
+    },
+    {
+      "source": 4766,
+      "target": 4777,
+      "type": "branch"
+    },
+    {
+      "source": 4418,
+      "target": 4422,
+      "type": "branch"
+    },
+    {
+      "source": 4430,
+      "target": 4569,
+      "type": "call"
+    },
+    {
+      "source": 4439,
+      "target": 4531,
+      "type": "call"
+    },
+    {
+      "source": 4450,
+      "target": 4487,
+      "type": "call"
+    },
+    {
+      "source": 4467,
+      "target": 4465,
+      "type": "branch"
+    },
+    {
+      "source": 4481,
+      "target": 4531,
+      "type": "call"
+    },
+    {
+      "source": 4697,
+      "target": 4694,
+      "type": "branch"
+    },
+    {
+      "source": 3999,
+      "target": 4851,
+      "type": "call"
+    },
+    {
+      "source": 4002,
+      "target": 5914,
+      "type": "call"
+    },
+    {
+      "source": 4005,
+      "target": 5878,
+      "type": "call"
+    },
+    {
+      "source": 4008,
+      "target": 5355,
+      "type": "call"
+    },
+    {
+      "source": 4016,
+      "target": 5466,
+      "type": "call"
+    },
+    {
+      "source": 4019,
+      "target": 5853,
+      "type": "call"
+    },
+    {
+      "source": 128,
+      "target": 157,
+      "type": "branch"
+    },
+    {
+      "source": 134,
+      "target": 152,
+      "type": "branch"
+    },
+    {
+      "source": 142,
+      "target": 150,
+      "type": "branch"
+    },
+    {
+      "source": 147,
+      "target": 152,
+      "type": "jump"
+    },
+    {
+      "source": 101,
+      "target": 68,
+      "type": "branch"
+    },
+    {
+      "source": 109,
+      "target": 117,
+      "type": "branch"
+    },
+    {
+      "source": 114,
+      "target": 119,
+      "type": "jump"
+    },
+    {
+      "source": 3842,
+      "target": 3852,
+      "type": "branch"
+    },
+    {
+      "source": 5815,
+      "target": 5812,
+      "type": "branch"
+    },
+    {
+      "source": 5819,
+      "target": 5812,
+      "type": "branch"
+    },
+    {
+      "source": 5833,
+      "target": 7303,
+      "type": "call"
+    },
+    {
+      "source": 5850,
+      "target": 3966,
+      "type": "jump"
+    },
+    {
+      "source": 4276,
+      "target": 4281,
+      "type": "branch"
+    },
+    {
+      "source": 4290,
+      "target": 4296,
+      "type": "call"
+    },
+    {
+      "source": 4643,
+      "target": 4564,
+      "type": "call"
+    },
+    {
+      "source": 4651,
+      "target": 4658,
+      "type": "call"
+    },
+    {
+      "source": 4148,
+      "target": 4156,
+      "type": "branch"
+    },
+    {
+      "source": 4152,
+      "target": 4156,
+      "type": "branch"
+    },
+    {
+      "source": 4326,
+      "target": 4342,
+      "type": "call"
+    },
+    {
+      "source": 4351,
+      "target": 4347,
+      "type": "branch"
+    },
+    {
+      "source": 4357,
+      "target": 4345,
+      "type": "branch"
+    },
+    {
+      "source": 4387,
+      "target": 4500,
+      "type": "call"
+    },
+    {
+      "source": 4390,
+      "target": 4587,
+      "type": "call"
+    },
+    {
+      "source": 4394,
+      "target": 4364,
+      "type": "jump"
+    },
+    {
+      "source": 4234,
+      "target": 4241,
+      "type": "call"
+    },
+    {
+      "source": 5056,
+      "target": 5269,
+      "type": "call"
+    },
+    {
+      "source": 5060,
+      "target": 5228,
+      "type": "call"
+    },
+    {
+      "source": 5066,
+      "target": 5210,
+      "type": "call"
+    },
+    {
+      "source": 5079,
+      "target": 5280,
+      "type": "branch"
+    },
+    {
+      "source": 5095,
+      "target": 5100,
+      "type": "branch"
+    },
+    {
+      "source": 5101,
+      "target": 5151,
+      "type": "jump"
+    },
+    {
+      "source": 5107,
+      "target": 5269,
+      "type": "call"
+    },
+    {
+      "source": 5111,
+      "target": 5228,
+      "type": "call"
+    },
+    {
+      "source": 5117,
+      "target": 5210,
+      "type": "call"
+    },
+    {
+      "source": 5130,
+      "target": 5280,
+      "type": "branch"
+    },
+    {
+      "source": 5146,
+      "target": 5151,
+      "type": "branch"
+    },
+    {
+      "source": 5202,
+      "target": 5207,
+      "type": "branch"
+    },
+    {
+      "source": 5323,
+      "target": 5348,
+      "type": "branch"
+    },
+    {
+      "source": 5328,
+      "target": 5348,
+      "type": "branch"
+    },
+    {
+      "source": 5336,
+      "target": 5342,
+      "type": "branch"
+    },
+    {
+      "source": 4781,
+      "target": 4770,
+      "type": "branch"
+    },
+    {
+      "source": 4831,
+      "target": 4837,
+      "type": "branch"
+    },
+    {
+      "source": 4579,
+      "target": 4571,
+      "type": "branch"
+    },
+    {
+      "source": 4856,
+      "target": 4880,
+      "type": "branch"
+    },
+    {
+      "source": 4859,
+      "target": 4921,
+      "type": "call"
+    },
+    {
+      "source": 4868,
+      "target": 4944,
+      "type": "call"
+    },
+    {
+      "source": 4874,
+      "target": 5017,
+      "type": "call"
+    },
+    {
+      "source": 4885,
+      "target": 4909,
+      "type": "branch"
+    },
+    {
+      "source": 4888,
+      "target": 4921,
+      "type": "call"
+    },
+    {
+      "source": 4897,
+      "target": 4944,
+      "type": "call"
+    },
+    {
+      "source": 4903,
+      "target": 5017,
+      "type": "call"
+    },
+    {
+      "source": 4915,
+      "target": 4921,
+      "type": "call"
+    },
+    {
+      "source": 5924,
+      "target": 5972,
+      "type": "call"
+    },
+    {
+      "source": 5930,
+      "target": 6056,
+      "type": "call"
+    },
+    {
+      "source": 5936,
+      "target": 5967,
+      "type": "call"
+    },
+    {
+      "source": 5942,
+      "target": 6217,
+      "type": "call"
+    },
+    {
+      "source": 5948,
+      "target": 6282,
+      "type": "call"
+    },
+    {
+      "source": 5953,
+      "target": 6427,
+      "type": "call"
+    },
+    {
+      "source": 5958,
+      "target": 6416,
+      "type": "call"
+    },
+    {
+      "source": 5963,
+      "target": 6435,
+      "type": "call"
+    },
+    {
+      "source": 5890,
+      "target": 5896,
+      "type": "branch"
+    },
+    {
+      "source": 5906,
+      "target": 5903,
+      "type": "branch"
+    },
+    {
+      "source": 5361,
+      "target": 5370,
+      "type": "call"
+    },
+    {
+      "source": 5414,
+      "target": 7204,
+      "type": "jump"
+    },
+    {
+      "source": 5470,
+      "target": 5488,
+      "type": "branch"
+    },
+    {
+      "source": 5485,
+      "target": 5506,
+      "type": "call"
+    },
+    {
+      "source": 5534,
+      "target": 5546,
+      "type": "branch"
+    },
+    {
+      "source": 5543,
+      "target": 5532,
+      "type": "jump"
+    },
+    {
+      "source": 5864,
+      "target": 7236,
+      "type": "call"
+    },
+    {
+      "source": 5875,
+      "target": 304,
+      "type": "jump"
+    },
+    {
+      "source": 160,
+      "target": 35,
+      "type": "branch"
+    },
+    {
+      "source": 165,
+      "target": 204,
+      "type": "branch"
+    },
+    {
+      "source": 183,
+      "target": 187,
+      "type": "branch"
+    },
+    {
+      "source": 194,
+      "target": 181,
+      "type": "branch"
+    },
+    {
+      "source": 198,
+      "target": 175,
+      "type": "branch"
+    },
+    {
+      "source": 201,
+      "target": 282,
+      "type": "jump"
+    },
+    {
+      "source": 154,
+      "target": 122,
+      "type": "jump"
+    },
+    {
+      "source": 119,
+      "target": 68,
+      "type": "jump"
+    },
+    {
+      "source": 3855,
+      "target": 3864,
+      "type": "branch"
+    },
+    {
+      "source": 4511,
+      "target": 4502,
+      "type": "branch"
+    },
+    {
+      "source": 4527,
+      "target": 4500,
+      "type": "branch"
+    },
+    {
+      "source": 4601,
+      "target": 4592,
+      "type": "branch"
+    },
+    {
+      "source": 4617,
+      "target": 4590,
+      "type": "branch"
+    },
+    {
+      "source": 5243,
+      "target": 5238,
+      "type": "branch"
+    },
+    {
+      "source": 5260,
+      "target": 5256,
+      "type": "branch"
+    },
+    {
+      "source": 5283,
+      "target": 5280,
+      "type": "branch"
+    },
+    {
+      "source": 5293,
+      "target": 4342,
+      "type": "jump"
+    },
+    {
+      "source": 4939,
+      "target": 4936,
+      "type": "branch"
+    },
+    {
+      "source": 4950,
+      "target": 4955,
+      "type": "branch"
+    },
+    {
+      "source": 4961,
+      "target": 4986,
+      "type": "call"
+    },
+    {
+      "source": 4974,
+      "target": 4979,
+      "type": "branch"
+    },
+    {
+      "source": 5995,
+      "target": 5977,
+      "type": "branch"
+    },
+    {
+      "source": 6021,
+      "target": 6026,
+      "type": "branch"
+    },
+    {
+      "source": 6028,
+      "target": 6033,
+      "type": "branch"
+    },
+    {
+      "source": 6037,
+      "target": 6042,
+      "type": "branch"
+    },
+    {
+      "source": 6044,
+      "target": 6049,
+      "type": "branch"
+    },
+    {
+      "source": 6065,
+      "target": 6082,
+      "type": "call"
+    },
+    {
+      "source": 6079,
+      "target": 5589,
+      "type": "jump"
+    },
+    {
+      "source": 6222,
+      "target": 6246,
+      "type": "branch"
+    },
+    {
+      "source": 6237,
+      "target": 304,
+      "type": "call"
+    },
+    {
+      "source": 6290,
+      "target": 6296,
+      "type": "branch"
+    },
+    {
+      "source": 6316,
+      "target": 6320,
+      "type": "branch"
+    },
+    {
+      "source": 6448,
+      "target": 6265,
+      "type": "call"
+    },
+    {
+      "source": 6451,
+      "target": 6477,
+      "type": "branch"
+    },
+    {
+      "source": 6459,
+      "target": 6477,
+      "type": "branch"
+    },
+    {
+      "source": 6474,
+      "target": 7303,
+      "type": "jump"
+    },
+    {
+      "source": 7210,
+      "target": 7236,
+      "type": "call"
+    },
+    {
+      "source": 7214,
+      "target": 7236,
+      "type": "call"
+    },
+    {
+      "source": 7225,
+      "target": 304,
+      "type": "call"
+    },
+    {
+      "source": 7233,
+      "target": 304,
+      "type": "jump"
+    },
+    {
+      "source": 7243,
+      "target": 7248,
+      "type": "branch"
+    },
+    {
+      "source": 308,
+      "target": 305,
+      "type": "branch"
+    },
+    {
+      "source": 313,
+      "target": 333,
+      "type": "branch"
+    },
+    {
+      "source": 321,
+      "target": 326,
+      "type": "branch"
+    },
+    {
+      "source": 327,
+      "target": 317,
+      "type": "branch"
+    },
+    {
+      "source": 330,
+      "target": 305,
+      "type": "jump"
+    },
+    {
+      "source": 224,
+      "target": 216,
+      "type": "branch"
+    },
+    {
+      "source": 235,
+      "target": 247,
+      "type": "branch"
+    },
+    {
+      "source": 261,
+      "target": 215,
+      "type": "branch"
+    },
+    {
+      "source": 271,
+      "target": 0,
+      "type": "branch"
+    },
+    {
+      "source": 279,
+      "target": 304,
+      "type": "call"
+    },
+    {
+      "source": 284,
+      "target": 282,
+      "type": "jump"
+    },
+    {
+      "source": 3869,
+      "target": 3884,
+      "type": "branch"
+    },
+    {
+      "source": 4991,
+      "target": 5007,
+      "type": "branch"
+    },
+    {
+      "source": 4997,
+      "target": 5008,
+      "type": "branch"
+    },
+    {
+      "source": 6095,
+      "target": 6127,
+      "type": "call"
+    },
+    {
+      "source": 6107,
+      "target": 6103,
+      "type": "branch"
+    },
+    {
+      "source": 6112,
+      "target": 6116,
+      "type": "branch"
+    },
+    {
+      "source": 5595,
+      "target": 5604,
+      "type": "branch"
+    },
+    {
+      "source": 5625,
+      "target": 304,
+      "type": "call"
+    },
+    {
+      "source": 5645,
+      "target": 5656,
+      "type": "branch"
+    },
+    {
+      "source": 5697,
+      "target": 5702,
+      "type": "branch"
+    },
+    {
+      "source": 5708,
+      "target": 5713,
+      "type": "branch"
+    },
+    {
+      "source": 5716,
+      "target": 5721,
+      "type": "branch"
+    },
+    {
+      "source": 6256,
+      "target": 6265,
+      "type": "call"
+    },
+    {
+      "source": 6259,
+      "target": 6240,
+      "type": "branch"
+    },
+    {
+      "source": 6262,
+      "target": 6416,
+      "type": "jump"
+    },
+    {
+      "source": 6278,
+      "target": 6271,
+      "type": "branch"
+    },
+    {
+      "source": 338,
+      "target": 343,
+      "type": "branch"
+    },
+    {
+      "source": 351,
+      "target": 349,
+      "type": "branch"
+    },
+    {
+      "source": 367,
+      "target": 360,
+      "type": "branch"
+    },
+    {
+      "source": 375,
+      "target": 304,
+      "type": "branch"
+    },
+    {
+      "source": 3884,
+      "target": 3899,
+      "type": "branch"
+    },
+    {
+      "source": 3896,
+      "target": 3867,
+      "type": "jump"
+    },
+    {
+      "source": 5013,
+      "target": 4989,
+      "type": "branch"
+    },
+    {
+      "source": 6140,
+      "target": 6138,
+      "type": "branch"
+    },
+    {
+      "source": 6148,
+      "target": 6209,
+      "type": "call"
+    },
+    {
+      "source": 6159,
+      "target": 6209,
+      "type": "call"
+    },
+    {
+      "source": 6170,
+      "target": 6174,
+      "type": "branch"
+    },
+    {
+      "source": 6190,
+      "target": 6168,
+      "type": "branch"
+    }
+  ],
+  "indexed_dispatch_signatures": [
+    {
+      "tail": 3989,
+      "vector_base": 6481
+    }
+  ]
+}

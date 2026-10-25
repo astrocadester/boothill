@@ -1,0 +1,33 @@
+{
+  "game": "boothill",
+  "sha256": "e414ef1f3f563478ff448633258e9117c29d48f767a7f465a82a7b2d33a8d4c5",
+  "dispatch_tail_hits": [
+    3989
+  ],
+  "script_pc_ram": 8198,
+  "zero_opcode": "frame scheduler",
+  "frame_scheduler": 3999,
+  "vector_base": 6481,
+  "valid_opcode_interval": [
+    1,
+    16
+  ],
+  "vectors": {
+    "01": 7050,
+    "02": 7016,
+    "03": 7041,
+    "04": 7051,
+    "05": 7069,
+    "06": 7078,
+    "07": 7090,
+    "08": 4681,
+    "09": 7185,
+    "0A": 7204,
+    "0B": 7260,
+    "0C": 7279,
+    "0D": 7467,
+    "0E": 7496,
+    "0F": 7291,
+    "10": 7295
+  }
+}
