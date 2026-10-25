@@ -1,0 +1,189 @@
+{
+  "source": "original Boot Hill ROM image",
+  "program_range": [
+    6801,
+    7016
+  ],
+  "roots": [
+    6801,
+    6887,
+    6907
+  ],
+  "handler_payload_widths": {
+    "1": 0,
+    "2": 3,
+    "3": 1,
+    "4": 3,
+    "5": 2,
+    "6": 3,
+    "7": 0,
+    "8": 0,
+    "9": 7,
+    "10": 0,
+    "11": 4,
+    "12": 0,
+    "13": 0,
+    "14": 0,
+    "15": 2,
+    "16": 2
+  },
+  "commands": [
+    {
+      "address": 6801,
+      "opcode": 6,
+      "name": "STORE_BYTE",
+      "raw": "06011120",
+      "operands": {
+        "value": 1,
+        "ram_address": 8209
+      }
+    },
+    {
+      "address": 6805,
+      "opcode": 6,
+      "name": "STORE_BYTE",
+      "raw": "06004420",
+      "operands": {
+        "value": 0,
+        "ram_address": 8260
+      }
+    },
+    {
+      "address": 6809,
+      "opcode": 4,
+      "name": "SET_EVENT_AND_CALLBACK",
+      "raw": "040AAE1A",
+      "operands": {
+        "event_byte": 10,
+        "callback_address": 6830
+      }
+    },
+    {
+      "address": 6813,
+      "opcode": 2,
+      "name": "DRAW_INDEXED_GLYPH",
+      "raw": "020E0024",
+      "operands": {
+        "glyph_index": 14,
+        "pointer": 9216
+      }
+    },
+    {
+      "address": 6817,
+      "opcode": 3,
+      "name": "SET_2023_BYTE",
+      "raw": "031E",
+      "operands": {
+        "state_byte": 30,
+        "destination": 8227
+      }
+    },
+    {
+      "address": 6819,
+      "opcode": 0,
+      "name": "FRAME_YIELD",
+      "raw": "00",
+      "operands": {}
+    },
+    {
+      "address": 6887,
+      "opcode": 8,
+      "name": "RESET_NATIVE_STATE",
+      "raw": "08",
+      "operands": {}
+    },
+    {
+      "address": 6888,
+      "opcode": 15,
+      "name": "NATIVE_TRANSFER",
+      "raw": "0F951C",
+      "operands": {
+        "address": 7317
+      }
+    },
+    {
+      "address": 6891,
+      "opcode": 8,
+      "name": "RESET_NATIVE_STATE",
+      "raw": "08",
+      "operands": {}
+    },
+    {
+      "address": 6892,
+      "opcode": 16,
+      "name": "ARM_NATIVE_CALLBACK",
+      "raw": "109C1D",
+      "operands": {
+        "address": 7580
+      }
+    },
+    {
+      "address": 6895,
+      "opcode": 11,
+      "name": "IF_RAM_ZERO",
+      "raw": "0B1120FB1A",
+      "operands": {
+        "test_ram": 8209,
+        "branch_address": 6907
+      }
+    },
+    {
+      "address": 6900,
+      "opcode": 2,
+      "name": "DRAW_INDEXED_GLYPH",
+      "raw": "0212002C",
+      "operands": {
+        "glyph_index": 18,
+        "pointer": 11264
+      }
+    },
+    {
+      "address": 6904,
+      "opcode": 5,
+      "name": "JUMP_SCRIPT",
+      "raw": "05FF1A",
+      "operands": {
+        "address": 6911
+      }
+    },
+    {
+      "address": 6907,
+      "opcode": 2,
+      "name": "DRAW_INDEXED_GLYPH",
+      "raw": "02130030",
+      "operands": {
+        "glyph_index": 19,
+        "pointer": 12288
+      }
+    },
+    {
+      "address": 6911,
+      "opcode": 3,
+      "name": "SET_2023_BYTE",
+      "raw": "0369",
+      "operands": {
+        "state_byte": 105,
+        "destination": 8227
+      }
+    },
+    {
+      "address": 6913,
+      "opcode": 0,
+      "name": "FRAME_YIELD",
+      "raw": "00",
+      "operands": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": 6895,
+      "to": 6907,
+      "opcode": 11
+    },
+    {
+      "from": 6904,
+      "to": 6911,
+      "opcode": 5
+    }
+  ]
+}

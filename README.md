@@ -1,2 +1,57 @@
-# boothill
-Boot Hill ブート・ヒル
+# Boot Hill — 8080 disassembly and DNA interpreter research
+
+Reverse engineering of the original Midway **Boot Hill** arcade ROMs, focused on their native Intel 8080 code and the evolution of Dave Nutting Associates' pre-TERSE interpreted game framework.
+
+## Verified reconstruction
+
+The original `boothill.zip` contains four **2 KB** program devices mapped contiguously at CPU `$0000–$1FFF`. The project recovers **1,820 native 8080 instructions** across **2,994 program bytes**; every remaining byte is retained as original data, not silently classified as code.
+
+The native assembly at [src/boothill.asm](src/boothill.asm), original-source listing in `src/zout/boothill.lst`, and rebuilt binary/device files under `roms/build/` are generated using the bundled **zmac v1.3** assembler and checked against every original ROM byte.
+
+## DNA interpreter finding
+
+Boot Hill has a distinct early 8080 indexed-bytecode runtime.
+
+| Component | Original ROM / RAM |
+|---|---|
+| Opcode fetch and dispatch | `$0F85–$0F9E` |
+| Native frame scheduler | `$0F9F` |
+| Interpreted program pointer | RAM `$2006` |
+| Handler vector base | ROM `$1951` |
+| Callable native dictionary | **16 entries**, opcode `$01–$10` |
+| Opcode `$00` | Frame scheduler handoff, not dictionary word |
+| Native-installed script roots | `$1A91`, `$1AE7` |
+
+The 16 original vectors are checked directly against the ROM, and a separate bytecode decoder reconstructs instruction packets using operand widths recovered from the actual handler instructions. It does **not** reuse the later baseball interpreter's opcode numbers.
+
+The main architectural comparison is against Tornado Baseball's 26-entry VM, Double Play and Extra Inning's 28-entry VMs, and Sea Wolf II's later Z80 direct-threaded TERSE system. Similar design alone is not proof of identical historical source code.
+
+## Memory map
+
+| CPU range | Original device / region |
+|---|---|
+| `$0000–$07FF` | `romh.cpu` |
+| `$0800–$0FFF` | `romg.cpu` |
+| `$1000–$17FF` | `romf.cpu` |
+| `$1800–$1FFF` | `rome.cpu` |
+| `$2000–$23FF` | Candidate work RAM; board decoding not yet verified |
+| `$2400–$3FFF` | Candidate display RAM; board decoding not yet verified |
+
+See [memory map SVG](docs/memory-map.svg), [map details](docs/memory-map.md), [native machine-code trace](docs/recovery.json), [dictionary and chronology](docs/framework-lineage.md), and [decoded bytecode programs](docs/bytecode-programs.md).
+
+## Rebuild and verify
+
+```bash
+chmod +x tools/zmac
+bash build.sh
+```
+
+The build regenerates original-byte native assembler source, memory maps and interpreter evidence, assembles with `tools/zmac -c -o -x` (v1.3), and refuses success unless the combined image and every bank match the original ROM devices exactly.
+
+Outputs include `roms/build/boothill.bin`, `roms/build/boothill.zip`, four reconstructed `.cpu` files, and `src/zout/boothill.lst`.
+
+The automatic checks are in [.github/workflows/native-re.yml](.github/workflows/native-re.yml). The original ROM ZIP is preserved unchanged in [roms/original/boothill.zip](roms/original/boothill.zip).
+
+## Continued research
+
+The 16 native word bodies are not yet all understood at the gameplay level. Next: recover additional script entry paths and annotate each native handler's machine-state effects; compare mechanisms rather than matching word names speculatively.
