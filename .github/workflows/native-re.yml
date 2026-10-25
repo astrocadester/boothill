@@ -21,6 +21,8 @@ jobs:
         run: chmod +x tools/zmac
       - name: Reconstruct native 8080, original ROM and machine map
         run: bash build.sh
+      - name: Decode 16-word Boot Hill bytecode and original native handlers
+        run: python3 tools/recover_bytecode.py
       - name: Verify original indexed-VM ancestry independently
         run: python3 tools/framework_lineage.py
       - name: Publish original RE, disassembly and rebuilt ROMs on PR branch
@@ -28,7 +30,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/*.asm docs/recovery.json docs/memory-map.svg docs/memory-map.md docs/framework-lineage.md docs/framework-lineage.json roms/build/
+          git add src/*.asm docs/recovery.json docs/memory-map.svg docs/memory-map.md docs/framework-lineage.md docs/framework-lineage.json docs/bytecode-programs.md docs/bytecode-programs.json roms/build/
           if ! git diff --cached --quiet; then
             git commit -m "re: original native 8080 disassembly and byte-verified ROM artifacts [skip ci]"
             git pull --rebase origin "$GITHUB_REF_NAME"
