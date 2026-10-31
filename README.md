@@ -1,12 +1,12 @@
 # Boot Hill — 8080 disassembly and DNA interpreter research
 
-**Research revision:** v20261031-0001
+**Research revision:** v20261031-0002
 
 Reverse engineering of the original Midway **Boot Hill** arcade ROMs, focused on their native Intel 8080 code and the evolution of Dave Nutting Associates' pre-TERSE interpreted game framework.
 
 ## Verified reconstruction
 
-The original `boothill.zip` contains four **2 KB** program devices mapped contiguously at CPU `$0000–$1FFF`. The project recovers **1,820 native 8080 instructions** across **2,994 program bytes**; every remaining byte is retained as original data, not silently classified as code.
+The original `boothill.zip` contains four **2 KB** program devices mapped contiguously at CPU `$0000–$1FFF`. The project recovers **2,024 native 8080 instructions** across **3,327 program bytes**; every remaining byte is retained as original data, not silently classified as code.
 
 The native assembly at [src/boothill.asm](src/boothill.asm), original-source listing in `src/zout/boothill.lst`, and rebuilt binary/device files under `roms/build/` are generated using the bundled **zmac v1.3** assembler and checked against every original ROM byte.
 
@@ -14,7 +14,7 @@ The native assembly at [src/boothill.asm](src/boothill.asm), original-source lis
 
 The [new lineage and source-quality audit](docs/interpreter-lineage-audit.md) identifies Boot Hill's exact 10-byte dispatcher tail `07 4F 06 00 09 7E 23 66 6F E9` at `$0F95`, also present in Sea Wolf, Tornado Baseball, Double Play and Extra Inning. The comparison separates the shared 8080 dispatcher from the different Astrocade BIOS macro interpreter and the later TERSE stack/thread model.
 
-**Source quality:** This is a byte-preserving reconstruction, **not yet a fully semantic disassembly**. The main assembly still contains 438 `DB` records spanning actual bitmap/text data and incompletely traced native handler paths. Important interpreter addresses now have named aliases and inline comments; the generator carries those annotations forward. See the audit for the remaining 16-handler recovery work and verification limits.
+**Source quality:** This is a byte-preserving reconstruction, **not yet a fully semantic disassembly**. The main assembly now contains 411 `DB` records spanning actual bitmap/text data and incompletely traced native handler paths. All sixteen native handler entry points are now included in the native recovery roots; important interpreter addresses have semantic aliases and inline comments. The generator carries those annotations forward. See the audit for remaining computed-transfer/data classification work and local assembler verification limits.
 
 
 
