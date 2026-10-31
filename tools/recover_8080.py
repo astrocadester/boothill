@@ -274,6 +274,25 @@ def main():
         0x1C5C:"WORD_IF_RAM_ZERO",0x1C6F:"WORD_RENDER_2",
         0x1D2B:"WORD_SCORE_SOUND",0x1D48:"WORD_CHECK_STATUS",
         0x1C7B:"WORD_NATIVE_TRANSFER",0x1C7F:"WORD_ARM_CALLBACK"}
+    # Original handler payload widths and side effects: verified from native code.
+    word_abi={
+        0x1B8A:("$01",0,"RET through native 8080 stack; no independent TERSE return stack"),
+        0x1B68:("$02",3,"Inline glyph index and 16-bit destination; draw via encoded character renderer"),
+        0x1B81:("$03",1,"Store inline byte in RAM $2023; advance RAM script PC $2006"),
+        0x1B8B:("$04",3,"Store event byte $2022, native callback pointer $200F; advance script"),
+        0x1B9D:("$05",2,"Replace RAM script PC $2006 with inline 16-bit destination"),
+        0x1BA6:("$06",3,"Write literal byte to inline 16-bit RAM destination; advance script PC"),
+        0x1BB2:("$07",0,"Combine event bytes $200D/$200E and store state in RAM $2047"),
+        0x1249:("$08",0,"Reset native register/stack state, not a TERSE stack operation"),
+        0x1C11:("$09",7,"Read destination word and copy five inline bytes to RAM"),
+        0x1C24:("$0A",0,"Format two native display fields using $200D/$2029 and $2400"),
+        0x1C5C:("$0B",4,"Conditional script branch: RAM test address and target address"),
+        0x1C6F:("$0C",0,"Configure native copy/render operation for screen state"),
+        0x1D2B:("$0D",0,"Update score/sound state after testing $2049"),
+        0x1D48:("$0E",0,"Test game status RAM $2012; native branch to $16D1"),
+        0x1C7B:("$0F",2,"Fetch inline native entry address and JP (HL)"),
+        0x1C7F:("$10",2,"Conditional store of inline native callback to RAM $2000"),
+    }
     # Every data byte is kept; display art is only an annotation of ROM bits.
     def bitmap_note(raw):
         return " | ".join("".join("#" if b & (0x80>>n) else "."
@@ -307,6 +326,9 @@ def main():
                 elif game=="boothill":
                     asm.append(f"; NATIVE BLOCK ${pc:04X} | preserve control-flow label")
                 asm.append(f"{named or ('NATIVE_'+format(pc,'04X'))}:")
+                if game=="boothill" and pc in word_abi:
+                    token,width,note=word_abi[pc]
+                    asm.append(f"; OPCODE {token} | {width} inline payload byte(s) | {note}")
             if game=="boothill" and pc==0x1A24:
                 # $18B2 loads $1A22 then doubles an index. The four
                 # actual native destinations are at $1A24-$1A2B.
