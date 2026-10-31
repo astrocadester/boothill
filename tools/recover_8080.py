@@ -27,6 +27,7 @@ BOOTHILL_ALIASES = (
 BOOTHILL_DATA = (
     (0x0200, 0x0E9A, "packed game graphics / animation rows"),
     (0x1953, 0x1973, "16 little-endian opcode handler vectors"),
+    (0x19B0, 0x19D0, "two 8-word joystick callback tables"),
     (0x1D50, 0x1D9B, "native coordinate / timing lookup pairs"),
     (0x1E4E, 0x1F9E, "encoded game prompts and instructions"),
     (0x017B, 0x0200, "Packed bitmap glyph / shape rows"),
@@ -117,7 +118,7 @@ def main():
         # Both targets are present in original data/script references:
         # $18BC appears in a control table; script $1AE8 encodes
         # token $0F with native-transfer target $1C95.
-        native_roots+=(0x18BC,0x1C95)
+        native_roots+=(0x18BC,0x1C95,0x15BC,0x15C5,0x15CB)
     code,owned,entries,edges=recover(mem,native_roots)
     signatures=[]
     dispatch_tail=bytes.fromhex("07 4F 06 00 09 7E 23 66 6F E9")
@@ -150,6 +151,8 @@ def main():
         0x0000:"RESET_ENTRY",0x0008:"IRQ_ENTRY_08",0x0010:"IRQ_ENTRY_10",
         0x0F85:"SCRIPT_NEXT",0x0F9F:"FRAME_SCHEDULER",
         0x18BC:"GAME_STATE_DISPATCH_TARGET",0x1C95:"SCRIPT_NATIVE_TRANSFER_1C95",
+        0x15BC:"PLAYER_1_INPUT_CALLBACK",0x15C5:"PLAYER_2_INPUT_CALLBACK",
+        0x15CB:"SHARED_INPUT_UPDATE",
         0x1B8A:"WORD_RETURN_NATIVE",0x1B68:"WORD_DRAW_INDEXED_GLYPH",
         0x1B81:"WORD_SET_STATE_BYTE",0x1B8B:"WORD_SET_EVENT_CALLBACK",
         0x1B9D:"WORD_JUMP_SCRIPT",0x1BA6:"WORD_STORE_RAM_BYTE",
@@ -164,7 +167,8 @@ def main():
                             for n in range(8)) for b in raw)
     data_labels={0x017B:"GFX_FONT_ROWS",0x0200:"GFX_PACKED_IMAGES",
                  0x0800:"GFX_ANIMATION_FRAMES",0x1953:"BYTECODE_NATIVE_VECTORS",
-                 0x1D50:"GAME_LOOKUP_PAIRS",0x1E4E:"GAME_MESSAGE_STREAM"}
+                 0x1D50:"GAME_LOOKUP_PAIRS",0x1E4E:"GAME_MESSAGE_STREAM",
+                 0x19B0:"PLAYER_1_CALLBACK_TABLE",0x19C0:"PLAYER_2_CALLBACK_TABLE"}
     for part,name in enumerate(names):
         lo=part*size;hi=lo+size
         asm.extend(["",f"        ORG ${lo:04X}",f"; Device {name}, SHA1 {hashlib.sha1(parts[part]).hexdigest()}"])
@@ -186,6 +190,16 @@ def main():
                 elif game=="boothill":
                     asm.append(f"; NATIVE BLOCK ${pc:04X} | preserve control-flow label")
                 asm.append(f"{named or ('NATIVE_'+format(pc,'04X'))}:")
+            if game=="boothill" and pc in (0x19B0,0x19C0):
+                # These *native* vector cells are reached via JP (HL) in the
+                # controller-event handler $15AA-$15B3. Each cell is a word.
+                for i in range(8):
+                    at=pc+i*2
+                    target=mem[at]|mem[at+1]<<8
+                    label=func_names.get(target,f"NATIVE_{target:04X}")
+                    asm.append(f"        DW {label} ; controller bit {i}, ROM ${at:04X}")
+                pc+=16
+                continue
             if game=="boothill" and pc==0x1953:
                 # The dispatch table begins at $1953, not $1951:
                 # opcode $01 is indexed at ($1951+2), since $1951 is part
