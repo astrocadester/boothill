@@ -2937,11 +2937,13 @@ BYTECODE_NATIVE_VECTORS:
         DW WORD_CHECK_STATUS ; opcode $0E -> $1D48
         DW WORD_NATIVE_TRANSFER ; opcode $0F -> $1C7B
         DW WORD_ARM_CALLBACK ; opcode $10 -> $1C7F
-        DB $A0,$80,$60,$30,$0E,$74,$74,$78,$78,$7A,$B0,$C0 ; $1973 unresolved ROM data / indirect code
-        DB $D0,$D1,$58,$71,$8F,$A8,$FF,$80,$50,$0E,$9E,$5E ; $197F unresolved ROM data / indirect code
-        DB $2E,$0D,$2A,$0C,$30,$0B,$38,$12,$2A,$13,$30,$14 ; $198B unresolved ROM data / indirect code
-        DB $38,$15,$00,$12,$00,$11,$00,$0F,$00,$0E,$00,$00 ; $1997 unresolved ROM data / indirect code
-        DB $00,$15,$01,$12,$01,$11,$00,$0F,$00,$0E,$01,$00 ; $19A3 unresolved ROM data / indirect code
+; Game state, movement and presentation parameters referenced from native code.
+GAME_PARAMETER_TABLES:
+        DB $A0,$80,$60,$30,$0E,$74,$74,$78,$78,$7A,$B0,$C0 ; $1973 game state / animation parameter tables
+        DB $D0,$D1,$58,$71,$8F,$A8,$FF,$80,$50,$0E,$9E,$5E ; $197F game state / animation parameter tables
+        DB $2E,$0D,$2A,$0C,$30,$0B,$38,$12,$2A,$13,$30,$14 ; $198B game state / animation parameter tables
+        DB $38,$15,$00,$12,$00,$11,$00,$0F,$00,$0E,$00,$00 ; $1997 game state / animation parameter tables
+        DB $00,$15,$01,$12,$01,$11,$00,$0F,$00,$0E,$01,$00 ; $19A3 game state / animation parameter tables
         DB $00 ; $19AF gameplay lookup terminator
 
 ; Eight native destinations for controller/player 1, indexed by set input bit.
@@ -2966,28 +2968,28 @@ PLAYER_2_CALLBACK_TABLE:
         DW PLAYER_2_INPUT_CALLBACK ; bit 6, ROM $19CC
         DW NATIVE_1661 ; bit 7, ROM $19CE
         DB $06,$06,$1A ; $19D0 start of following data block
-        DB $15,$06,$FE,$1A,$04,$06,$00,$1A,$09,$06,$FA,$1A ; $19D3 unresolved ROM data / indirect code
-        DB $FE,$06,$04,$1A,$11,$06,$FC,$1A,$02,$06,$02,$1A ; $19DF unresolved ROM data / indirect code
-        DB $0E,$FA,$06,$FC,$15,$FA,$FE,$FC,$04,$FA,$00,$FC ; $19EB unresolved ROM data / indirect code
-        DB $09,$FA,$FA,$FC,$FE,$FA,$04,$FC,$11,$FA,$FC,$FC ; $19F7 unresolved ROM data / indirect code
-        DB $02,$FA,$02,$FC,$0E,$E4,$0A,$0B,$38,$00,$0B,$0C ; $1A03 unresolved ROM data / indirect code
-        DB $30,$17,$0B,$0D,$2A,$E4,$0A,$14,$38,$00,$0B,$13 ; $1A0F unresolved ROM data / indirect code
+        DB $15,$06,$FE,$1A,$04,$06,$00,$1A,$09,$06,$FA,$1A ; $19D3 game state / animation parameter tables
+        DB $FE,$06,$04,$1A,$11,$06,$FC,$1A,$02,$06,$02,$1A ; $19DF game state / animation parameter tables
+        DB $0E,$FA,$06,$FC,$15,$FA,$FE,$FC,$04,$FA,$00,$FC ; $19EB game state / animation parameter tables
+        DB $09,$FA,$FA,$FC,$FE,$FA,$04,$FC,$11,$FA,$FC,$FC ; $19F7 game state / animation parameter tables
+        DB $02,$FA,$02,$FC,$0E,$E4,$0A,$0B,$38,$00,$0B,$0C ; $1A03 game state / animation parameter tables
+        DB $30,$17,$0B,$0D,$2A,$E4,$0A,$14,$38,$00,$0B,$13 ; $1A0F game state / animation parameter tables
         DB $30,$17,$0B,$12,$2A,$08,$09,$0A,$09 ; $1A1B state data preceding native vectors
 ; $18B2 uses base $1A22 + 2*index to load one of these destinations.
 GAME_STATE_JUMP_TABLE:
-        DW GAME_STATE_DISPATCH_TARGET ; index 0, ROM $1A24
-        DW GAME_STATE_ALTERNATE ; index 1, ROM $1A26
-        DW GAME_STATE_ALT_2 ; index 2, ROM $1A28
-        DW WORD_RETURN_NATIVE ; index 3, ROM $1A2A
+        DW GAME_STATE_DISPATCH_TARGET ; state 1, ROM $1A24
+        DW GAME_STATE_ALTERNATE ; state 2, ROM $1A26
+        DW GAME_STATE_ALT_2 ; state 3, ROM $1A28
+        DW WORD_RETURN_NATIVE ; state 4, ROM $1A2A
         DB $00,$00,$00,$01,$01,$00,$01 ; $1A2C following state data
-        DB $01,$01,$02,$02,$01,$02,$02,$02,$03,$03,$02,$03 ; $1A33 unresolved ROM data / indirect code
-        DB $03,$03,$04,$04,$03,$04,$04,$00,$02,$FE,$00,$02 ; $1A3F unresolved ROM data / indirect code
-        DB $FE,$00,$01,$FF,$00,$01,$FF,$00,$00,$FE,$02,$00 ; $1A4B unresolved ROM data / indirect code
-        DB $06,$FA,$00,$FF,$01,$00,$FF,$01,$00,$01,$40,$03 ; $1A57 unresolved ROM data / indirect code
-        DB $42,$05,$44,$06,$45,$07,$46,$A8,$E8,$AA,$E8,$AC ; $1A63 unresolved ROM data / indirect code
-        DB $E8,$AD,$E8,$AE,$E8,$05,$02,$05,$06,$09,$06,$01 ; $1A6F unresolved ROM data / indirect code
-        DB $0A,$19,$01,$04,$17,$05,$06,$15,$07,$02,$13,$03 ; $1A7B unresolved ROM data / indirect code
-        DB $03,$11,$02,$07,$0F,$06,$05,$01,$04,$01 ; $1A87 unresolved ROM data / indirect code
+        DB $01,$01,$02,$02,$01,$02,$02,$02,$03,$03,$02,$03 ; $1A33 game state / animation parameter tables
+        DB $03,$03,$04,$04,$03,$04,$04,$00,$02,$FE,$00,$02 ; $1A3F game state / animation parameter tables
+        DB $FE,$00,$01,$FF,$00,$01,$FF,$00,$00,$FE,$02,$00 ; $1A4B game state / animation parameter tables
+        DB $06,$FA,$00,$FF,$01,$00,$FF,$01,$00,$01,$40,$03 ; $1A57 game state / animation parameter tables
+        DB $42,$05,$44,$06,$45,$07,$46,$A8,$E8,$AA,$E8,$AC ; $1A63 game state / animation parameter tables
+        DB $E8,$AD,$E8,$AE,$E8,$05,$02,$05,$06,$09,$06,$01 ; $1A6F game state / animation parameter tables
+        DB $0A,$19,$01,$04,$17,$05,$06,$15,$07,$02,$13,$03 ; $1A7B game state / animation parameter tables
+        DB $03,$11,$02,$07,$0F,$06,$05,$01,$04,$01 ; $1A87 game state / animation parameter tables
 
 ; === SCRIPT_1A91 | $1A91 ===
 SCRIPT_1A91:
@@ -3371,8 +3373,12 @@ NATIVE_1CD1:
         LD ($200D),A ; ROM $1D10: 32 0D 20
         LD ($200E),A ; ROM $1D13: 32 0E 20
         RET ; ROM $1D16: C9
-        DB $2B,$05,$08,$08,$05,$05,$33,$05,$05,$05,$2B,$05 ; $1D17 unresolved ROM data / indirect code
-        DB $01,$02,$01,$01,$02,$04,$02,$02 ; $1D23 unresolved ROM data / indirect code
+; Controller-direction values indexed by input handler $1C95.
+CONTROLLER_DIRECTION_TABLE_A:
+        DB $2B,$05,$08,$08,$05,$05,$33,$05,$05,$05,$2B,$05 ; $1D17 controller direction lookup bytes
+; Alternate controller-direction values from $1C95.
+CONTROLLER_DIRECTION_TABLE_B:
+        DB $01,$02,$01,$01,$02,$04,$02,$02 ; $1D23 controller direction lookup bytes
 
 ; FUNCTION WORD_SCORE_SOUND @ $1D2B | original ROM
 WORD_SCORE_SOUND:
