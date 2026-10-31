@@ -2221,9 +2221,31 @@ NATIVE_15AA:
         LD H,(HL) ; ROM $15B1: 66
         LD L,C ; ROM $15B2: 69
         JP (HL) ; ROM $15B3: E9
-        DB $30,$70,$40,$50,$20,$50,$60,$10,$21,$5B,$20,$11 ; $15B4 unresolved ROM data / indirect code
-        DB $20,$20,$C3,$CB,$15,$21,$6D,$20,$11,$21,$20,$7E ; $15C0 unresolved ROM data / indirect code
-        DB $F6,$02,$77,$1A,$E6,$7F,$23,$77,$C9 ; $15CC unresolved ROM data / indirect code
+; Eight-button mask/shift lookup referenced by controller read at $158E.
+INPUT_BIT_MASK_TABLE:
+        DB $30,$70,$40,$50,$20,$50,$60,$10 ; $15B4 controller mask bytes
+
+; FUNCTION PLAYER_1_INPUT_CALLBACK @ $15BC | invoked by JP (HL) via $19B0
+PLAYER_1_INPUT_CALLBACK:
+        LD HL,$205B ; ROM $15BC: 21 5B 20
+        LD DE,$2020 ; ROM $15BF: 11 20 20
+        JP SHARED_INPUT_UPDATE ; ROM $15C2: C3 CB 15
+
+; FUNCTION PLAYER_2_INPUT_CALLBACK @ $15C5 | invoked by JP (HL) via $19C0
+PLAYER_2_INPUT_CALLBACK:
+        LD HL,$206D ; ROM $15C5: 21 6D 20
+        LD DE,$2021 ; ROM $15C8: 11 21 20
+
+; FUNCTION SHARED_INPUT_UPDATE @ $15CB | sets state flag and input byte
+SHARED_INPUT_UPDATE:
+        LD A,(HL) ; ROM $15CB: 7E
+        OR $02 ; ROM $15CC: F6 02
+        LD (HL),A ; ROM $15CE: 77
+        LD A,(DE) ; ROM $15CF: 1A
+        AND $7F ; ROM $15D0: E6 7F
+        INC HL ; ROM $15D2: 23
+        LD (HL),A ; ROM $15D3: 77
+        RET ; ROM $15D4: C9
 
 ; FUNCTION NATIVE_15D5 @ $15D5 | original ROM
 NATIVE_15D5:
@@ -2898,9 +2920,30 @@ BYTECODE_NATIVE_VECTORS:
         DB $2E,$0D,$2A,$0C,$30,$0B,$38,$12,$2A,$13,$30,$14 ; $198B unresolved ROM data / indirect code
         DB $38,$15,$00,$12,$00,$11,$00,$0F,$00,$0E,$00,$00 ; $1997 unresolved ROM data / indirect code
         DB $00,$15,$01,$12,$01,$11,$00,$0F,$00,$0E,$01,$00 ; $19A3 unresolved ROM data / indirect code
-        DB $00,$BC,$15,$BC,$15,$BC,$15,$BC,$15,$BC,$15,$BC ; $19AF unresolved ROM data / indirect code
-        DB $15,$BC,$15,$D5,$15,$C5,$15,$C5,$15,$C5,$15,$C5 ; $19BB unresolved ROM data / indirect code
-        DB $15,$C5,$15,$C5,$15,$C5,$15,$61,$16,$06,$06,$1A ; $19C7 unresolved ROM data / indirect code
+        DB $00 ; $19AF gameplay lookup terminator
+
+; Eight native destinations for controller/player 1, indexed by set input bit.
+PLAYER_1_CALLBACK_TABLE:
+        DW PLAYER_1_INPUT_CALLBACK ; bit 0, ROM $19B0
+        DW PLAYER_1_INPUT_CALLBACK ; bit 1, ROM $19B2
+        DW PLAYER_1_INPUT_CALLBACK ; bit 2, ROM $19B4
+        DW PLAYER_1_INPUT_CALLBACK ; bit 3, ROM $19B6
+        DW PLAYER_1_INPUT_CALLBACK ; bit 4, ROM $19B8
+        DW PLAYER_1_INPUT_CALLBACK ; bit 5, ROM $19BA
+        DW PLAYER_1_INPUT_CALLBACK ; bit 6, ROM $19BC
+        DW NATIVE_15D5 ; bit 7, ROM $19BE
+
+; Eight native destinations for controller/player 2.
+PLAYER_2_CALLBACK_TABLE:
+        DW PLAYER_2_INPUT_CALLBACK ; bit 0, ROM $19C0
+        DW PLAYER_2_INPUT_CALLBACK ; bit 1, ROM $19C2
+        DW PLAYER_2_INPUT_CALLBACK ; bit 2, ROM $19C4
+        DW PLAYER_2_INPUT_CALLBACK ; bit 3, ROM $19C6
+        DW PLAYER_2_INPUT_CALLBACK ; bit 4, ROM $19C8
+        DW PLAYER_2_INPUT_CALLBACK ; bit 5, ROM $19CA
+        DW PLAYER_2_INPUT_CALLBACK ; bit 6, ROM $19CC
+        DW NATIVE_1661 ; bit 7, ROM $19CE
+        DB $06,$06,$1A ; $19D0 start of following data block
         DB $15,$06,$FE,$1A,$04,$06,$00,$1A,$09,$06,$FA,$1A ; $19D3 unresolved ROM data / indirect code
         DB $FE,$06,$04,$1A,$11,$06,$FC,$1A,$02,$06,$02,$1A ; $19DF unresolved ROM data / indirect code
         DB $0E,$FA,$06,$FC,$15,$FA,$FE,$FC,$04,$FA,$00,$FC ; $19EB unresolved ROM data / indirect code
