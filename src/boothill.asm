@@ -775,14 +775,14 @@ GFX_ANIMATION_FRAMES:
 ; FUNCTION IRQ_FRAME_PHASE_A @ $0E9A
 ; Frame interrupt phase toggling $200B, timed updates and exit
 IRQ_FRAME_PHASE_A:
-        CALL PATH_IRQ_0EF5 ; ROM $0E9A: CD F5 0E
+        CALL SUB_IRQ_0EF5 ; ROM $0E9A: CD F5 0E
         LD DE,$200B ; ROM $0E9D: 11 0B 20
         LD A,(DE) ; ROM $0EA0: 1A
         XOR $FF ; ROM $0EA1: EE FF
         LD (DE),A ; ROM $0EA3: 12
         JP NZ, RESTORE_INTERRUPT_CONTEXT ; ROM $0EA4: C2 EC 0E
-        CALL PATH_FRAME_1040 ; ROM $0EA7: CD 40 10
-        CALL PATH_FRAME_0FE6 ; ROM $0EAA: CD E6 0F
+        CALL SUB_FRAME_1040 ; ROM $0EA7: CD 40 10
+        CALL SUB_FRAME_0FE6 ; ROM $0EAA: CD E6 0F
         JP RESTORE_INTERRUPT_CONTEXT ; ROM $0EAD: C3 EC 0E
 
 ; FUNCTION IRQ_FRAME_PHASE_B @ $0EB0
@@ -791,33 +791,33 @@ IRQ_FRAME_PHASE_B:
         LD A,($200B) ; ROM $0EB0: 3A 0B 20
         AND A ; ROM $0EB3: A7
         JP Z, PATH_IRQ_0EDE ; ROM $0EB4: CA DE 0E
-        CALL PATH_FRAME_1040 ; ROM $0EB7: CD 40 10
+        CALL SUB_FRAME_1040 ; ROM $0EB7: CD 40 10
         CALL PROCESS_ENTITY_RECORD_SET ; ROM $0EBA: CD A0 13
-        CALL PATH_FRAME_0FB7 ; ROM $0EBD: CD B7 0F
-        CALL PATH_GAME_14B0 ; ROM $0EC0: CD B0 14
-        CALL PATH_GAME_1529 ; ROM $0EC3: CD 29 15
-        CALL PATH_FRAME_1063 ; ROM $0EC6: CD 63 10
+        CALL SUB_FRAME_0FB7 ; ROM $0EBD: CD B7 0F
+        CALL SUB_GAME_14B0 ; ROM $0EC0: CD B0 14
+        CALL SUB_GAME_1529 ; ROM $0EC3: CD 29 15
+        CALL SUB_FRAME_1063 ; ROM $0EC6: CD 63 10
         LD ($2052),HL ; ROM $0EC9: 22 52 20
-        CALL PATH_GAME_1260 ; ROM $0ECC: CD 60 12
+        CALL SUB_GAME_1260 ; ROM $0ECC: CD 60 12
         LD HL,$0000 ; ROM $0ECF: 21 00 00
         LD ($2033),HL ; ROM $0ED2: 22 33 20
         LD HL,($2052) ; ROM $0ED5: 2A 52 20
-        CALL PATH_FRAME_112D ; ROM $0ED8: CD 2D 11
+        CALL SUB_FRAME_112D ; ROM $0ED8: CD 2D 11
         JP RESTORE_INTERRUPT_CONTEXT ; ROM $0EDB: C3 EC 0E
 
 ; CONTROL-FLOW BLOCK PATH_IRQ_0EDE @ $0EDE; branch/call target in native execution
 PATH_IRQ_0EDE:
         LD HL,($2052) ; ROM $0EDE: 2A 52 20
         PUSH HL ; ROM $0EE1: E5
-        CALL PATH_FRAME_10D0 ; ROM $0EE2: CD D0 10
-        CALL PATH_FRAME_1109 ; ROM $0EE5: CD 09 11
+        CALL SUB_FRAME_10D0 ; ROM $0EE2: CD D0 10
+        CALL SUB_FRAME_1109 ; ROM $0EE5: CD 09 11
         POP HL ; ROM $0EE8: E1
-        CALL PATH_FRAME_107B ; ROM $0EE9: CD 7B 10
+        CALL SUB_FRAME_107B ; ROM $0EE9: CD 7B 10
 
 ; FUNCTION RESTORE_INTERRUPT_CONTEXT @ $0EEC
 ; Restore stacked registers and enable interrupts
 RESTORE_INTERRUPT_CONTEXT:
-        CALL PATH_INPUT_1698 ; ROM $0EEC: CD 98 16
+        CALL SUB_INPUT_1698 ; ROM $0EEC: CD 98 16
         POP HL ; ROM $0EEF: E1
         POP DE ; ROM $0EF0: D1
         POP BC ; ROM $0EF1: C1
@@ -825,8 +825,8 @@ RESTORE_INTERRUPT_CONTEXT:
         EI ; ROM $0EF3: FB
         RET ; ROM $0EF4: C9
 
-; CONTROL-FLOW BLOCK PATH_IRQ_0EF5 @ $0EF5; branch/call target in native execution
-PATH_IRQ_0EF5:
+; SUBROUTINE SUB_IRQ_0EF5 @ $0EF5; branch/call target in native execution
+SUB_IRQ_0EF5:
         LD HL,$2002 ; ROM $0EF5: 21 02 20
         LD A,(HL) ; ROM $0EF8: 7E
         AND A ; ROM $0EF9: A7
@@ -965,19 +965,19 @@ SCRIPT_NEXT:
 ; Run native per-frame work after zero token
 FRAME_SCHEDULER:
 ; Script opcode $00 yields to native frame update.
-        CALL PATH_GAME_12F3 ; ROM $0F9F: CD F3 12
-        CALL PATH_INPUT_171A ; ROM $0FA2: CD 1A 17
-        CALL PATH_INPUT_16F6 ; ROM $0FA5: CD F6 16
-        CALL PATH_GAME_14EB ; ROM $0FA8: CD EB 14
+        CALL SUB_GAME_12F3 ; ROM $0F9F: CD F3 12
+        CALL SUB_INPUT_171A ; ROM $0FA2: CD 1A 17
+        CALL SUB_INPUT_16F6 ; ROM $0FA5: CD F6 16
+        CALL SUB_GAME_14EB ; ROM $0FA8: CD EB 14
         LD A,($200A) ; ROM $0FAB: 3A 0A 20
         AND A ; ROM $0FAE: A7
         RET Z ; ROM $0FAF: C8
         CALL POLL_PLAYER_INPUTS ; ROM $0FB0: CD 5A 15
-        CALL PATH_INPUT_16DD ; ROM $0FB3: CD DD 16
+        CALL SUB_INPUT_16DD ; ROM $0FB3: CD DD 16
         RET ; ROM $0FB6: C9
 
-; CONTROL-FLOW BLOCK PATH_FRAME_0FB7 @ $0FB7; branch/call target in native execution
-PATH_FRAME_0FB7:
+; SUBROUTINE SUB_FRAME_0FB7 @ $0FB7; branch/call target in native execution
+SUB_FRAME_0FB7:
         LD HL,$2086 ; ROM $0FB7: 21 86 20
 
 ; BACKEDGE LOOP LOOP_FRAME_0FBA @ $0FBA; branch/call target in native execution
@@ -985,7 +985,7 @@ LOOP_FRAME_0FBA:
         LD DE,$000B ; ROM $0FBA: 11 0B 00
         ADD HL,DE ; ROM $0FBD: 19
         PUSH HL ; ROM $0FBE: E5
-        CALL PATH_FRAME_0FD8 ; ROM $0FBF: CD D8 0F
+        CALL SUB_FRAME_0FD8 ; ROM $0FBF: CD D8 0F
         POP HL ; ROM $0FC2: E1
         LD BC,$00EF ; ROM $0FC3: 01 EF 00
         CP $70 ; ROM $0FC6: FE 70
@@ -1003,8 +1003,8 @@ PATH_FRAME_0FCD:
         JP NZ, LOOP_FRAME_0FBA ; ROM $0FD4: C2 BA 0F
         RET ; ROM $0FD7: C9
 
-; CONTROL-FLOW BLOCK PATH_FRAME_0FD8 @ $0FD8; branch/call target in native execution
-PATH_FRAME_0FD8:
+; SUBROUTINE SUB_FRAME_0FD8 @ $0FD8; branch/call target in native execution
+SUB_FRAME_0FD8:
         LD A,(HL) ; ROM $0FD8: 7E
         AND A ; ROM $0FD9: A7
         RET P ; ROM $0FDA: F0
@@ -1020,8 +1020,8 @@ PATH_FRAME_0FD8:
         LD (HL),A ; ROM $0FE4: 77
         RET ; ROM $0FE5: C9
 
-; CONTROL-FLOW BLOCK PATH_FRAME_0FE6 @ $0FE6; branch/call target in native execution
-PATH_FRAME_0FE6:
+; SUBROUTINE SUB_FRAME_0FE6 @ $0FE6; branch/call target in native execution
+SUB_FRAME_0FE6:
         LD HL,$204B ; ROM $0FE6: 21 4B 20
         LD A,(HL) ; ROM $0FE9: 7E
         AND A ; ROM $0FEA: A7
@@ -1086,8 +1086,8 @@ COUNTER_FLAG_ROL_RESULT:
         LD B,A ; ROM $103E: 47
         RET ; ROM $103F: C9
 
-; CONTROL-FLOW BLOCK PATH_FRAME_1040 @ $1040; branch/call target in native execution
-PATH_FRAME_1040:
+; SUBROUTINE SUB_FRAME_1040 @ $1040; branch/call target in native execution
+SUB_FRAME_1040:
         LD HL,$2086 ; ROM $1040: 21 86 20
 
 ; BACKEDGE LOOP LOOP_FRAME_1043 @ $1043; branch/call target in native execution
@@ -1096,22 +1096,22 @@ LOOP_FRAME_1043:
         ADD HL,DE ; ROM $1046: 19
         PUSH HL ; ROM $1047: E5
         PUSH HL ; ROM $1048: E5
-        CALL PATH_FRAME_10A6 ; ROM $1049: CD A6 10
+        CALL SUB_FRAME_10A6 ; ROM $1049: CD A6 10
         POP HL ; ROM $104C: E1
         LD A,L ; ROM $104D: 7D
         CP $B2 ; ROM $104E: FE B2
         JP NZ, LOOP_FRAME_1043 ; ROM $1050: C2 43 10
         POP HL ; ROM $1053: E1
-        CALL PATH_GAME_120D ; ROM $1054: CD 0D 12
+        CALL SUB_GAME_120D ; ROM $1054: CD 0D 12
         POP HL ; ROM $1057: E1
-        CALL PATH_GAME_120D ; ROM $1058: CD 0D 12
+        CALL SUB_GAME_120D ; ROM $1058: CD 0D 12
         POP HL ; ROM $105B: E1
-        CALL PATH_GAME_120D ; ROM $105C: CD 0D 12
+        CALL SUB_GAME_120D ; ROM $105C: CD 0D 12
         POP HL ; ROM $105F: E1
-        JP PATH_GAME_120D ; ROM $1060: C3 0D 12
+        JP SUB_GAME_120D ; ROM $1060: C3 0D 12
 
-; CONTROL-FLOW BLOCK PATH_FRAME_1063 @ $1063; branch/call target in native execution
-PATH_FRAME_1063:
+; SUBROUTINE SUB_FRAME_1063 @ $1063; branch/call target in native execution
+SUB_FRAME_1063:
         LD DE,$2054 ; ROM $1063: 11 54 20
         LD A,(DE) ; ROM $1066: 1A
         INC A ; ROM $1067: 3C
@@ -1132,8 +1132,8 @@ LOOP_FRAME_1075:
         JP P, LOOP_FRAME_1075 ; ROM $1077: F2 75 10
         RET ; ROM $107A: C9
 
-; CONTROL-FLOW BLOCK PATH_FRAME_107B @ $107B; branch/call target in native execution
-PATH_FRAME_107B:
+; SUBROUTINE SUB_FRAME_107B @ $107B; branch/call target in native execution
+SUB_FRAME_107B:
         LD A,(HL) ; ROM $107B: 7E
         AND $20 ; ROM $107C: E6 20
         RET Z ; ROM $107E: C8
@@ -1143,14 +1143,14 @@ PATH_FRAME_107B:
         LD BC,$0006 ; ROM $1083: 01 06 00
         ADD HL,BC ; ROM $1086: 09
         LD DE,$2033 ; ROM $1087: 11 33 20
-        CALL PATH_FRAME_1091 ; ROM $108A: CD 91 10
+        CALL SUB_FRAME_1091 ; ROM $108A: CD 91 10
         INC HL ; ROM $108D: 23
         INC HL ; ROM $108E: 23
         INC HL ; ROM $108F: 23
         INC HL ; ROM $1090: 23
 
-; CONTROL-FLOW BLOCK PATH_FRAME_1091 @ $1091; branch/call target in native execution
-PATH_FRAME_1091:
+; SUBROUTINE SUB_FRAME_1091 @ $1091; branch/call target in native execution
+SUB_FRAME_1091:
         LD A,(DE) ; ROM $1091: 1A
         INC DE ; ROM $1092: 13
         LD (HL),A ; ROM $1093: 77
@@ -1173,8 +1173,8 @@ PATH_FRAME_1091:
         INC HL ; ROM $10A4: 23
         RET ; ROM $10A5: C9
 
-; CONTROL-FLOW BLOCK PATH_FRAME_10A6 @ $10A6; branch/call target in native execution
-PATH_FRAME_10A6:
+; SUBROUTINE SUB_FRAME_10A6 @ $10A6; branch/call target in native execution
+SUB_FRAME_10A6:
         LD A,($200B) ; ROM $10A6: 3A 0B 20
         XOR (HL) ; ROM $10A9: AE
         AND $10 ; ROM $10AA: E6 10
@@ -1196,12 +1196,12 @@ PATH_FRAME_10B9:
         LD D,(HL) ; ROM $10BF: 56
         INC HL ; ROM $10C0: 23
         EX DE,HL ; ROM $10C1: EB
-        CALL PATH_FRAME_10C8 ; ROM $10C2: CD C8 10
+        CALL SUB_FRAME_10C8 ; ROM $10C2: CD C8 10
         LD C,$1F ; ROM $10C5: 0E 1F
         ADD HL,BC ; ROM $10C7: 09
 
-; CONTROL-FLOW BLOCK PATH_FRAME_10C8 @ $10C8; branch/call target in native execution
-PATH_FRAME_10C8:
+; SUBROUTINE SUB_FRAME_10C8 @ $10C8; branch/call target in native execution
+SUB_FRAME_10C8:
         LD A,(DE) ; ROM $10C8: 1A
         INC DE ; ROM $10C9: 13
         LD (HL),A ; ROM $10CA: 77
@@ -1211,8 +1211,8 @@ PATH_FRAME_10C8:
         LD (HL),A ; ROM $10CE: 77
         RET ; ROM $10CF: C9
 
-; CONTROL-FLOW BLOCK PATH_FRAME_10D0 @ $10D0; branch/call target in native execution
-PATH_FRAME_10D0:
+; SUBROUTINE SUB_FRAME_10D0 @ $10D0; branch/call target in native execution
+SUB_FRAME_10D0:
         LD A,(HL) ; ROM $10D0: 7E
         AND $20 ; ROM $10D1: E6 20
         RET Z ; ROM $10D3: C8
@@ -1232,7 +1232,7 @@ PATH_FRAME_10D0:
         LD D,(HL) ; ROM $10E3: 56
         ADD HL,BC ; ROM $10E4: 09
         EX (SP),HL ; ROM $10E5: E3
-        CALL PATH_FRAME_10F6 ; ROM $10E6: CD F6 10
+        CALL SUB_FRAME_10F6 ; ROM $10E6: CD F6 10
         POP HL ; ROM $10E9: E1
         LD E,(HL) ; ROM $10EA: 5E
         INC HL ; ROM $10EB: 23
@@ -1247,8 +1247,8 @@ PATH_FRAME_10D0:
         LD D,(HL) ; ROM $10F4: 56
         POP HL ; ROM $10F5: E1
 
-; CONTROL-FLOW BLOCK PATH_FRAME_10F6 @ $10F6; branch/call target in native execution
-PATH_FRAME_10F6:
+; SUBROUTINE SUB_FRAME_10F6 @ $10F6; branch/call target in native execution
+SUB_FRAME_10F6:
         LD BC,$0020 ; ROM $10F6: 01 20 00
 
 ; BACKEDGE LOOP LOOP_FRAME_10F9 @ $10F9; branch/call target in native execution
@@ -1268,8 +1268,8 @@ LOOP_FRAME_10FB:
         JP NZ, LOOP_FRAME_10F9 ; ROM $1105: C2 F9 10
         RET ; ROM $1108: C9
 
-; CONTROL-FLOW BLOCK PATH_FRAME_1109 @ $1109; branch/call target in native execution
-PATH_FRAME_1109:
+; SUBROUTINE SUB_FRAME_1109 @ $1109; branch/call target in native execution
+SUB_FRAME_1109:
         LD HL,$2033 ; ROM $1109: 21 33 20
 
 ; CONTROL-FLOW BLOCK PATH_FRAME_110C @ $110C; branch/call target in native execution
@@ -1300,8 +1300,8 @@ PATH_FRAME_110C:
         POP HL ; ROM $1129: E1
         JP PATH_FRAME_110C ; ROM $112A: C3 0C 11
 
-; CONTROL-FLOW BLOCK PATH_FRAME_112D @ $112D; branch/call target in native execution
-PATH_FRAME_112D:
+; SUBROUTINE SUB_FRAME_112D @ $112D; branch/call target in native execution
+SUB_FRAME_112D:
         LD A,(HL) ; ROM $112D: 7E
         AND $40 ; ROM $112E: E6 40
         RET Z ; ROM $1130: C8
@@ -1327,7 +1327,7 @@ PATH_FRAME_1146:
         LD ($203C),A ; ROM $1149: 32 3C 20
         LD D,(HL) ; ROM $114C: 56
         INC HL ; ROM $114D: 23
-        CALL PATH_FRAME_11D9 ; ROM $114E: CD D9 11
+        CALL SUB_FRAME_11D9 ; ROM $114E: CD D9 11
         EX DE,HL ; ROM $1151: EB
         LD ($2033),HL ; ROM $1152: 22 33 20
         EX DE,HL ; ROM $1155: EB
@@ -1339,7 +1339,7 @@ PATH_FRAME_1146:
         INC HL ; ROM $115D: 23
         PUSH HL ; ROM $115E: E5
         LD HL,$2036 ; ROM $115F: 21 36 20
-        CALL PATH_FRAME_1187 ; ROM $1162: CD 87 11
+        CALL SUB_FRAME_1187 ; ROM $1162: CD 87 11
         POP HL ; ROM $1165: E1
         POP BC ; ROM $1166: C1
         LD E,(HL) ; ROM $1167: 5E
@@ -1368,8 +1368,8 @@ LOOP_FRAME_1171:
         CALL RESOLVE_INDEXED_GRAPHIC_POINTER ; ROM $1181: CD B3 11
         LD HL,$203D ; ROM $1184: 21 3D 20
 
-; CONTROL-FLOW BLOCK PATH_FRAME_1187 @ $1187; branch/call target in native execution
-PATH_FRAME_1187:
+; SUBROUTINE SUB_FRAME_1187 @ $1187; branch/call target in native execution
+SUB_FRAME_1187:
         LD (HL),E ; ROM $1187: 73
         INC HL ; ROM $1188: 23
         LD (HL),D ; ROM $1189: 72
@@ -1444,14 +1444,14 @@ RESOLVE_INDEXED_GRAPHIC_POINTER:
         EX DE,HL ; ROM $11D2: EB
         RET ; ROM $11D3: C9
 
-; CONTROL-FLOW BLOCK PATH_FRAME_11D4 @ $11D4; branch/call target in native execution
-PATH_FRAME_11D4:
+; SUBROUTINE SUB_FRAME_11D4 @ $11D4; branch/call target in native execution
+SUB_FRAME_11D4:
         LD A,E ; ROM $11D4: 7B
         AND $07 ; ROM $11D5: E6 07
         OUT ($01),A ; ROM $11D7: D3 01
 
-; CONTROL-FLOW BLOCK PATH_FRAME_11D9 @ $11D9; branch/call target in native execution
-PATH_FRAME_11D9:
+; SUBROUTINE SUB_FRAME_11D9 @ $11D9; branch/call target in native execution
+SUB_FRAME_11D9:
         LD B,$03 ; ROM $11D9: 06 03
 
 ; BACKEDGE LOOP LOOP_FRAME_11DB @ $11DB; branch/call target in native execution
@@ -1503,8 +1503,8 @@ LOOP_FRAME_11F0:
         JP NZ, LOOP_FRAME_11EE ; ROM $1209: C2 EE 11
         RET ; ROM $120C: C9
 
-; CONTROL-FLOW BLOCK PATH_GAME_120D @ $120D; branch/call target in native execution
-PATH_GAME_120D:
+; SUBROUTINE SUB_GAME_120D @ $120D; branch/call target in native execution
+SUB_GAME_120D:
         LD A,($200B) ; ROM $120D: 3A 0B 20
         XOR (HL) ; ROM $1210: AE
         AND $10 ; ROM $1211: E6 10
@@ -1522,18 +1522,18 @@ PATH_GAME_120D:
         INC HL ; ROM $1220: 23
         LD D,(HL) ; ROM $1221: 56
         INC HL ; ROM $1222: 23
-        CALL PATH_FRAME_11D4 ; ROM $1223: CD D4 11
+        CALL SUB_FRAME_11D4 ; ROM $1223: CD D4 11
         LD (HL),E ; ROM $1226: 73
         INC HL ; ROM $1227: 23
         LD (HL),D ; ROM $1228: 72
         INC HL ; ROM $1229: 23
         EX DE,HL ; ROM $122A: EB
-        CALL PATH_GAME_1232 ; ROM $122B: CD 32 12
+        CALL SUB_GAME_1232 ; ROM $122B: CD 32 12
         LD BC,$001F ; ROM $122E: 01 1F 00
         ADD HL,BC ; ROM $1231: 09
 
-; CONTROL-FLOW BLOCK PATH_GAME_1232 @ $1232; branch/call target in native execution
-PATH_GAME_1232:
+; SUBROUTINE SUB_GAME_1232 @ $1232; branch/call target in native execution
+SUB_GAME_1232:
         LD A,(HL) ; ROM $1232: 7E
         LD (DE),A ; ROM $1233: 12
         INC DE ; ROM $1234: 13
@@ -1571,8 +1571,8 @@ RESET_STACK_FILL_LOOP:
         LD SP,$2400 ; ROM $125C: 31 00 24
         JP (HL) ; ROM $125F: E9
 
-; CONTROL-FLOW BLOCK PATH_GAME_1260 @ $1260; branch/call target in native execution
-PATH_GAME_1260:
+; SUBROUTINE SUB_GAME_1260 @ $1260; branch/call target in native execution
+SUB_GAME_1260:
         LD A,(HL) ; ROM $1260: 7E
         AND A ; ROM $1261: A7
         RET P ; ROM $1262: F0
@@ -1703,16 +1703,16 @@ PATH_GAME_12E5:
         INC C ; ROM $12F1: 0C
         RET ; ROM $12F2: C9
 
-; CONTROL-FLOW BLOCK PATH_GAME_12F3 @ $12F3; branch/call target in native execution
-PATH_GAME_12F3:
+; SUBROUTINE SUB_GAME_12F3 @ $12F3; branch/call target in native execution
+SUB_GAME_12F3:
         LD HL,$205B ; ROM $12F3: 21 5B 20
         LD A,(HL) ; ROM $12F6: 7E
         AND A ; ROM $12F7: A7
         JP P, PATH_GAME_1310 ; ROM $12F8: F2 10 13
-        CALL PATH_GAME_1339 ; ROM $12FB: CD 39 13
+        CALL SUB_GAME_1339 ; ROM $12FB: CD 39 13
         LD DE,$1A46 ; ROM $12FE: 11 46 1A
         LD A,($205C) ; ROM $1301: 3A 5C 20
-        CALL PATH_GAME_1350 ; ROM $1304: CD 50 13
+        CALL SUB_GAME_1350 ; ROM $1304: CD 50 13
         LD HL,$1998 ; ROM $1307: 21 98 19
         CALL LOOKUP_WORD_POINTER_BY_INDEX ; ROM $130A: CD 99 13
         LD ($2065),HL ; ROM $130D: 22 65 20
@@ -1723,10 +1723,10 @@ PATH_GAME_1310:
         LD A,(HL) ; ROM $1313: 7E
         AND A ; ROM $1314: A7
         JP P, PATH_GAME_132D ; ROM $1315: F2 2D 13
-        CALL PATH_GAME_1339 ; ROM $1318: CD 39 13
+        CALL SUB_GAME_1339 ; ROM $1318: CD 39 13
         LD DE,$1A53 ; ROM $131B: 11 53 1A
         LD A,($206E) ; ROM $131E: 3A 6E 20
-        CALL PATH_GAME_1350 ; ROM $1321: CD 50 13
+        CALL SUB_GAME_1350 ; ROM $1321: CD 50 13
         LD HL,$19A4 ; ROM $1324: 21 A4 19
         CALL LOOKUP_WORD_POINTER_BY_INDEX ; ROM $1327: CD 99 13
         LD ($2077),HL ; ROM $132A: 22 77 20
@@ -1737,13 +1737,13 @@ PATH_GAME_132D:
         LD A,(HL) ; ROM $1330: 7E
         AND A ; ROM $1331: A7
         RET P ; ROM $1332: F0
-        CALL PATH_GAME_1339 ; ROM $1333: CD 39 13
+        CALL SUB_GAME_1339 ; ROM $1333: CD 39 13
         INC HL ; ROM $1336: 23
         LD (HL),C ; ROM $1337: 71
         RET ; ROM $1338: C9
 
-; CONTROL-FLOW BLOCK PATH_GAME_1339 @ $1339; branch/call target in native execution
-PATH_GAME_1339:
+; SUBROUTINE SUB_GAME_1339 @ $1339; branch/call target in native execution
+SUB_GAME_1339:
         INC HL ; ROM $1339: 23
         INC HL ; ROM $133A: 23
         LD ($2050),HL ; ROM $133B: 22 50 20
@@ -1763,8 +1763,8 @@ LOOP_GAME_1348:
         EX DE,HL ; ROM $134E: EB
         RET ; ROM $134F: C9
 
-; CONTROL-FLOW BLOCK PATH_GAME_1350 @ $1350; branch/call target in native execution
-PATH_GAME_1350:
+; SUBROUTINE SUB_GAME_1350 @ $1350; branch/call target in native execution
+SUB_GAME_1350:
         RRA ; ROM $1350: 1F
         RRA ; ROM $1351: 1F
         RRA ; ROM $1352: 1F
@@ -1781,7 +1781,7 @@ PATH_GAME_135B:
         PUSH HL ; ROM $135E: E5
         LD B,(HL) ; ROM $135F: 46
         LD (HL),C ; ROM $1360: 71
-        CALL PATH_GAME_137A ; ROM $1361: CD 7A 13
+        CALL SUB_GAME_137A ; ROM $1361: CD 7A 13
         POP HL ; ROM $1364: E1
         POP AF ; ROM $1365: F1
         LD DE,$0008 ; ROM $1366: 11 08 00
@@ -1801,8 +1801,8 @@ PATH_GAME_1373:
         LD (HL),$08 ; ROM $1377: 36 08
         RET ; ROM $1379: C9
 
-; CONTROL-FLOW BLOCK PATH_GAME_137A @ $137A; branch/call target in native execution
-PATH_GAME_137A:
+; SUBROUTINE SUB_GAME_137A @ $137A; branch/call target in native execution
+SUB_GAME_137A:
         LD HL,$1A2C ; ROM $137A: 21 2C 1A
 
 ; BACKEDGE LOOP LOOP_GAME_137D @ $137D; branch/call target in native execution
@@ -1851,22 +1851,22 @@ PROCESS_ENTITY_RECORD_SET:
         AND A ; ROM $13A3: A7
         RET NZ ; ROM $13A4: C0
         LD HL,$2091 ; ROM $13A5: 21 91 20
-        CALL PATH_GAME_13BD ; ROM $13A8: CD BD 13
+        CALL SUB_GAME_13BD ; ROM $13A8: CD BD 13
         LD HL,$209C ; ROM $13AB: 21 9C 20
-        CALL PATH_GAME_13BD ; ROM $13AE: CD BD 13
+        CALL SUB_GAME_13BD ; ROM $13AE: CD BD 13
         LD HL,$20A7 ; ROM $13B1: 21 A7 20
-        CALL PATH_GAME_13F0 ; ROM $13B4: CD F0 13
+        CALL SUB_GAME_13F0 ; ROM $13B4: CD F0 13
         LD HL,$20B2 ; ROM $13B7: 21 B2 20
-        JP PATH_GAME_13F0 ; ROM $13BA: C3 F0 13
+        JP SUB_GAME_13F0 ; ROM $13BA: C3 F0 13
 
-; CONTROL-FLOW BLOCK PATH_GAME_13BD @ $13BD; branch/call target in native execution
-PATH_GAME_13BD:
+; SUBROUTINE SUB_GAME_13BD @ $13BD; branch/call target in native execution
+SUB_GAME_13BD:
         LD A,(HL) ; ROM $13BD: 7E
         AND A ; ROM $13BE: A7
         RET P ; ROM $13BF: F0
         CALL TEST_ENTITY_MOTION_FIELDS ; ROM $13C0: CD 95 14
         RET Z ; ROM $13C3: C8
-        CALL PATH_GAME_146C ; ROM $13C4: CD 6C 14
+        CALL SUB_GAME_146C ; ROM $13C4: CD 6C 14
         CP $07 ; ROM $13C7: FE 07
         RET M ; ROM $13C9: F8
         CALL CLEAR_ENTITY_FLAGS_AND_MOTION ; ROM $13CA: CD 5A 14
@@ -1891,14 +1891,14 @@ PATH_GAME_13EC:
         XOR A ; ROM $13EC: AF
         JP PATH_GAME_141F ; ROM $13ED: C3 1F 14
 
-; CONTROL-FLOW BLOCK PATH_GAME_13F0 @ $13F0; branch/call target in native execution
-PATH_GAME_13F0:
+; SUBROUTINE SUB_GAME_13F0 @ $13F0; branch/call target in native execution
+SUB_GAME_13F0:
         LD A,(HL) ; ROM $13F0: 7E
         AND A ; ROM $13F1: A7
         RET P ; ROM $13F2: F0
         CALL TEST_ENTITY_MOTION_FIELDS ; ROM $13F3: CD 95 14
         RET Z ; ROM $13F6: C8
-        CALL PATH_GAME_146C ; ROM $13F7: CD 6C 14
+        CALL SUB_GAME_146C ; ROM $13F7: CD 6C 14
         CP $0A ; ROM $13FA: FE 0A
         RET P ; ROM $13FC: F0
         CALL CLEAR_ENTITY_FLAGS_AND_MOTION ; ROM $13FD: CD 5A 14
@@ -1968,8 +1968,8 @@ CLEAR_ENTITY_FLAGS_AND_MOTION:
         LD A,B ; ROM $146A: 78
         RET ; ROM $146B: C9
 
-; CONTROL-FLOW BLOCK PATH_GAME_146C @ $146C; branch/call target in native execution
-PATH_GAME_146C:
+; SUBROUTINE SUB_GAME_146C @ $146C; branch/call target in native execution
+SUB_GAME_146C:
         PUSH HL ; ROM $146C: E5
         INC HL ; ROM $146D: 23
         INC HL ; ROM $146E: 23
@@ -2032,10 +2032,10 @@ LOOP_GAME_14A0:
         LD L,$01 ; ROM $14A9: 2E 01
         LD H,C ; ROM $14AB: 61
         EX DE,HL ; ROM $14AC: EB
-        JP PATH_FRAME_10F6 ; ROM $14AD: C3 F6 10
+        JP SUB_FRAME_10F6 ; ROM $14AD: C3 F6 10
 
-; CONTROL-FLOW BLOCK PATH_GAME_14B0 @ $14B0; branch/call target in native execution
-PATH_GAME_14B0:
+; SUBROUTINE SUB_GAME_14B0 @ $14B0; branch/call target in native execution
+SUB_GAME_14B0:
         LD HL,$2086 ; ROM $14B0: 21 86 20
 
 ; BACKEDGE LOOP LOOP_GAME_14B3 @ $14B3; branch/call target in native execution
@@ -2043,15 +2043,15 @@ LOOP_GAME_14B3:
         LD DE,$000B ; ROM $14B3: 11 0B 00
         ADD HL,DE ; ROM $14B6: 19
         PUSH HL ; ROM $14B7: E5
-        CALL PATH_GAME_14C3 ; ROM $14B8: CD C3 14
+        CALL SUB_GAME_14C3 ; ROM $14B8: CD C3 14
         POP HL ; ROM $14BB: E1
         LD A,L ; ROM $14BC: 7D
         CP $B2 ; ROM $14BD: FE B2
         JP NZ, LOOP_GAME_14B3 ; ROM $14BF: C2 B3 14
         RET ; ROM $14C2: C9
 
-; CONTROL-FLOW BLOCK PATH_GAME_14C3 @ $14C3; branch/call target in native execution
-PATH_GAME_14C3:
+; SUBROUTINE SUB_GAME_14C3 @ $14C3; branch/call target in native execution
+SUB_GAME_14C3:
         LD A,(HL) ; ROM $14C3: 7E
         AND A ; ROM $14C4: A7
         RET P ; ROM $14C5: F0
@@ -2088,16 +2088,16 @@ PATH_GAME_14E4:
         LD (HL),A ; ROM $14E9: 77
         RET ; ROM $14EA: C9
 
-; CONTROL-FLOW BLOCK PATH_GAME_14EB @ $14EB; branch/call target in native execution
-PATH_GAME_14EB:
+; SUBROUTINE SUB_GAME_14EB @ $14EB; branch/call target in native execution
+SUB_GAME_14EB:
         LD HL,$206D ; ROM $14EB: 21 6D 20
         LD DE,$200D ; ROM $14EE: 11 0D 20
-        CALL PATH_GAME_14FA ; ROM $14F1: CD FA 14
+        CALL SUB_GAME_14FA ; ROM $14F1: CD FA 14
         LD HL,$205B ; ROM $14F4: 21 5B 20
         LD DE,$200E ; ROM $14F7: 11 0E 20
 
-; CONTROL-FLOW BLOCK PATH_GAME_14FA @ $14FA; branch/call target in native execution
-PATH_GAME_14FA:
+; SUBROUTINE SUB_GAME_14FA @ $14FA; branch/call target in native execution
+SUB_GAME_14FA:
         LD A,(HL) ; ROM $14FA: 7E
         AND A ; ROM $14FB: A7
         RET P ; ROM $14FC: F0
@@ -2132,8 +2132,8 @@ PATH_GAME_14FA:
         LD (DE),A ; ROM $1525: 12
         JP WORD_RENDER ; ROM $1526: C3 24 1C
 
-; CONTROL-FLOW BLOCK PATH_GAME_1529 @ $1529; branch/call target in native execution
-PATH_GAME_1529:
+; SUBROUTINE SUB_GAME_1529 @ $1529; branch/call target in native execution
+SUB_GAME_1529:
         LD A,($2009) ; ROM $1529: 3A 09 20
 
 ; BACKEDGE LOOP LOOP_GAME_152C @ $152C; branch/call target in native execution
@@ -2414,8 +2414,8 @@ PATH_INPUT_1670:
         LD B,$28 ; ROM $1693: 06 28
         JP PATH_INPUT_1609 ; ROM $1695: C3 09 16
 
-; CONTROL-FLOW BLOCK PATH_INPUT_1698 @ $1698; branch/call target in native execution
-PATH_INPUT_1698:
+; SUBROUTINE SUB_INPUT_1698 @ $1698; branch/call target in native execution
+SUB_INPUT_1698:
         LD HL,$200C ; ROM $1698: 21 0C 20
         IN A,($02) ; ROM $169B: DB 02
         CPL ; ROM $169D: 2F
@@ -2460,8 +2460,8 @@ LOOP_INPUT_16D1:
         LD SP,$2400 ; ROM $16D7: 31 00 24
         JP ENTER_SCRIPT_DISPATCH_TICK ; ROM $16DA: C3 7E 0F
 
-; CONTROL-FLOW BLOCK PATH_INPUT_16DD @ $16DD; branch/call target in native execution
-PATH_INPUT_16DD:
+; SUBROUTINE SUB_INPUT_16DD @ $16DD; branch/call target in native execution
+SUB_INPUT_16DD:
         LD A,($2044) ; ROM $16DD: 3A 44 20
         AND A ; ROM $16E0: A7
         RET Z ; ROM $16E1: C8
@@ -2473,8 +2473,8 @@ PATH_INPUT_16DD:
         LD A,$02 ; ROM $16F1: 3E 02
         JP DISPLAY_ENCODED_TEXT ; ROM $16F3: C3 30 01
 
-; CONTROL-FLOW BLOCK PATH_INPUT_16F6 @ $16F6; branch/call target in native execution
-PATH_INPUT_16F6:
+; SUBROUTINE SUB_INPUT_16F6 @ $16F6; branch/call target in native execution
+SUB_INPUT_16F6:
         LD HL,$207F ; ROM $16F6: 21 7F 20
         LD A,(HL) ; ROM $16F9: 7E
         AND A ; ROM $16FA: A7
@@ -2506,8 +2506,8 @@ LOOP_INPUT_170F:
         LD (HL),A ; ROM $1718: 77
         RET ; ROM $1719: C9
 
-; CONTROL-FLOW BLOCK PATH_INPUT_171A @ $171A; branch/call target in native execution
-PATH_INPUT_171A:
+; SUBROUTINE SUB_INPUT_171A @ $171A; branch/call target in native execution
+SUB_INPUT_171A:
         LD HL,$204B ; ROM $171A: 21 4B 20
         LD A,(HL) ; ROM $171D: 7E
         AND A ; ROM $171E: A7
@@ -2623,7 +2623,7 @@ SUB_INPUT_17A8:
         OR $20 ; ROM $17AB: F6 20
         LD ($2027),A ; ROM $17AD: 32 27 20
         XOR A ; ROM $17B0: AF
-        CALL PATH_INPUT_17C2 ; ROM $17B1: CD C2 17
+        CALL SUB_INPUT_17C2 ; ROM $17B1: CD C2 17
         LD ($205F),A ; ROM $17B4: 32 5F 20
         LD HL,$205C ; ROM $17B7: 21 5C 20
         LD A,(HL) ; ROM $17BA: 7E
@@ -2632,8 +2632,8 @@ SUB_INPUT_17A8:
         LD (HL),A ; ROM $17BE: 77
         JP PATH_INPUT_15D5 ; ROM $17BF: C3 D5 15
 
-; CONTROL-FLOW BLOCK PATH_INPUT_17C2 @ $17C2; branch/call target in native execution
-PATH_INPUT_17C2:
+; SUBROUTINE SUB_INPUT_17C2 @ $17C2; branch/call target in native execution
+SUB_INPUT_17C2:
         PUSH AF ; ROM $17C2: F5
         LD HL,$205D ; ROM $17C3: 21 5D 20
         LD C,(HL) ; ROM $17C6: 4E
@@ -2643,7 +2643,7 @@ PATH_INPUT_17C2:
         LD B,(HL) ; ROM $17CC: 46
         INC HL ; ROM $17CD: 23
         LD D,(HL) ; ROM $17CE: 56
-        CALL PATH_INPUT_17EF ; ROM $17CF: CD EF 17
+        CALL SUB_INPUT_17EF ; ROM $17CF: CD EF 17
         ADD A,$14 ; ROM $17D2: C6 14
         LD HL,$1A7A ; ROM $17D4: 21 7A 1A
 
@@ -2672,8 +2672,8 @@ PATH_INPUT_17E4:
         LD A,C ; ROM $17ED: 79
         RET ; ROM $17EE: C9
 
-; CONTROL-FLOW BLOCK PATH_INPUT_17EF @ $17EF; branch/call target in native execution
-PATH_INPUT_17EF:
+; SUBROUTINE SUB_INPUT_17EF @ $17EF; branch/call target in native execution
+SUB_INPUT_17EF:
         LD A,D ; ROM $17EF: 7A
         SUB E ; ROM $17F0: 93
         RET Z ; ROM $17F1: C8
@@ -2854,7 +2854,7 @@ PATH_STATE_18B0:
 GAME_STATE_DISPATCH_TARGET:
         LD A,$0F ; ROM $18BC: 3E 0F
         LD ($2024),A ; ROM $18BE: 32 24 20
-        CALL PATH_FRAME_11D9 ; ROM $18C1: CD D9 11
+        CALL SUB_FRAME_11D9 ; ROM $18C1: CD D9 11
         SUB $04 ; ROM $18C4: D6 04
         CP $25 ; ROM $18C6: FE 25
         JP NC, PATH_STATE_18CD ; ROM $18C8: D2 CD 18
@@ -3128,12 +3128,12 @@ PATH_SCRIPT_1BBE:
         CALL LOAD_COPY_COUNT_FROM_STREAM ; ROM $1BC7: CD F7 1B
         LD HL,$1A14 ; ROM $1BCA: 21 14 1A
         LD A,($200D) ; ROM $1BCD: 3A 0D 20
-        CALL PATH_SCRIPT_1BD9 ; ROM $1BD0: CD D9 1B
+        CALL SUB_SCRIPT_1BD9 ; ROM $1BD0: CD D9 1B
         LD HL,$1A08 ; ROM $1BD3: 21 08 1A
         LD A,($200E) ; ROM $1BD6: 3A 0E 20
 
-; CONTROL-FLOW BLOCK PATH_SCRIPT_1BD9 @ $1BD9; branch/call target in native execution
-PATH_SCRIPT_1BD9:
+; SUBROUTINE SUB_SCRIPT_1BD9 @ $1BD9; branch/call target in native execution
+SUB_SCRIPT_1BD9:
         AND A ; ROM $1BD9: A7
         RET Z ; ROM $1BDA: C8
         CP $03 ; ROM $1BDB: FE 03
@@ -3413,7 +3413,7 @@ WORD_SCORE_SOUND:
         AND A ; ROM $1D2E: A7
         RET NZ ; ROM $1D2F: C0
         LD A,$01 ; ROM $1D30: 3E 01
-        CALL PATH_INPUT_17C2 ; ROM $1D32: CD C2 17
+        CALL SUB_INPUT_17C2 ; ROM $1D32: CD C2 17
         LD ($2071),A ; ROM $1D35: 32 71 20
         LD HL,$206E ; ROM $1D38: 21 6E 20
         LD A,(HL) ; ROM $1D3B: 7E
