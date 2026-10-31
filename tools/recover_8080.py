@@ -110,9 +110,9 @@ def semantic_label_refinement(text):
     instruction operands; original DB/DW/instruction bytes remain unchanged.
     """
     all_labels=set(re.findall(r"^NATIVE_([0-9A-F]{4}):$",text,re.M))
-    calls=set(re.findall(r"^\s*CALL(?: [A-Z]+,)?\$([0-9A-F]{4})\s*;",text,re.M))
+    calls=set(re.findall(r"^\s*CALL\s+(?:[A-Z]+,)?\$([0-9A-F]{4})\s*;",text,re.M))
     backedges=set()
-    for match in re.finditer(r"^\s*JP(?: [A-Z]+,)?\$([0-9A-F]{4})\s*;\s*ROM \$([0-9A-F]{4})",text,re.M):
+    for match in re.finditer(r"^\s*JP\s+(?:[A-Z]+,)?\$([0-9A-F]{4})\s*;\s*ROM \$([0-9A-F]{4})",text,re.M):
         if int(match[1],16)<=int(match[2],16):
             backedges.add(match[1])
     def zone(at):
