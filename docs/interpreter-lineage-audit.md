@@ -1,6 +1,6 @@
 # Boot Hill — DNA Interpreter Lineage and Source Audit
 
-**Revision:** v20261031-0001  
+**Revision:** v20261031-0002  
 **Target:** original Midway Boot Hill 1977 Intel 8080 program, MAME `boothill`, four 2 KB ROM devices, CPU `$0000–$1FFF`.
 
 ## Result
@@ -77,37 +77,37 @@ Extra Bases still uses compact one-byte word indexes through a 172-entry native 
 
 Gorf, Sea Wolf II and the later console cartridge prototypes use 16-bit direct-threaded words; the Cosmic Raiders and Coloring Book prototypes use TERSE **and call the existing console BIOS** through native service bridges. Thus the Boot Hill line informs the history of interpreted dispatch but does not constitute a verified direct ancestor of every TERSE primitive.
 
-## 5. Assembly audit: current state
+## 5. Assembly audit: updated recovered native code
 
 The prior reconstruction was designed to **retain every original ROM byte**, not to claim the entire ROM had been identified semantically.
 
 | Finding | Prior source | This cycle |
 | --- | --- | --- |
-| Identified native instructions | 1,820 / 2,994 bytes | Preserved without speculative code conversion |
-| Unclassified / `DB` records | 438 | Preserved byte-for-byte; provenance comments improved where justified |
-| Named native labels | Mostly `NATIVE_XXXX` | Added **stable semantic EQU aliases** for key interpreter/runtime addresses |
+| Identified native instructions | 1,820 / 2,994 bytes | **2,024 native instructions / 3,327 executable bytes** recovered by vector-root traversal; +204 instructions and +333 bytes |
+| Unclassified / `DB` records | 438 | **411 `DB` records** retained for bitmap/text, bytecode scripts, padding and still-untraced regions |
+| Named native labels | Mostly `NATIVE_XXXX` | Added **stable semantic EQU aliases**, **16 recognized handler-entry comments**, and two explicit interpreted-program root labels |
 | Dispatcher commentary | Individual hexadecimal byte annotation | Added token-scaling, RAM script PC, zero-token scheduler explanations |
 | Bitmap/text areas | Mostly called “unclassified” | Explicitly tagged supported glyph and instruction-text spans; remaining unknown bytes retain cautious labels |
 | Bytecode packets | Decoded in separate script file | Preserved; indexed from native-installed roots |
 | Generated source consistency | Python recovery script regenerates the `.asm` | Updated the generator so semantic aliases/classification survive rebuilds |
 
-**Important limitation:** the old generator starts from reset/IRQ addresses `0`, `8` and `16`. Its reachability traversal does not follow indirect jumps through the 16-word table. Some valid native handler bytes consequently remain in `DB` form, especially near `$1B68–$1Dxx`. These are **not all graphics/data**, and converting them indiscriminately to `NOP`, invented mnemonics or filler would misrepresent the original ROM. Full cleanup needs to seed all 16 native dictionary handler targets, follow their actual operand consumption and control flow, and reverify output device-by-device.
+**Important limitation:** the old generator starts from reset/IRQ addresses `0`, `8` and `16`. Its reachability traversal does not follow indirect jumps through the 16-word table. **This cycle corrected that central weakness:** all 16 handler addresses were read from the original vector table at `$1951`, then supplied as additional roots to the native recovery traversal. All 16 now have recovered entry instructions. The extra 204 native instructions were recovered without pretending unrelated bytes are executable. The remaining `DB` regions include original interpreted bytecode and game data, plus gaps whose control flow has not yet been demonstrated.
 
 The source's existing `DB` records also include **real packed bitmap/text and filler regions**, where `DB` is the proper assembler representation. “No raw DBs” should mean **no unexplained executable bytes left raw**, not forcing graphics/strings into fake CPU instructions.
 
 ### Byte preservation and verification
 
-The edited `src/boothill.asm` changes **comments and zero-byte EQU aliases only**. Its 2,449 non-comment assembler statements were compared with `main` and are unchanged and in the same order. **No actual zmac rebuild was run in this cycle**; the exact-byte rebuilt output reported in the existing README belongs to the prior baseline.
+The regenerated `src/boothill.asm` now converts 333 previously raw bytes to native instructions by following the real 16-entry vector table and traces. A separate independent, memory-based reconstruction covered **all 8,192 address bytes** of the original assembly, generated the updated source, and verified its reconstructed byte output **against the original 8,192 bytes with zero differences**. This is a byte-preservation check of source statements and original ROM contents, **not a zmac assembler execution**. The existing baseline's successful zmac build remains the previously recorded assembly verification. Run `build.sh` locally to complete an external assembler-roundtrip test.
 
 The build pipeline currently regenerates `src/boothill.asm` from `tools/recover_8080.py` and uses Python helpers. The generator was updated, rather than relying on manual changes that would be overwritten. Existing build scripts were left unchanged in this cycle.
 
 ## 6. Next disassembly recovery pass
 
-1. **Decode native handler table entries** at `$1951` and add all valid target entry points to the recovery traversal, keeping opcode `$00` as a scheduler event. Include explicitly reachable nested native routines.
-2. **Split interleaved code, graphics, strings and tables** at verified references, adding semantic labels and inline comments for each instruction/block.
-3. **Eliminate raw DB for *confirmed executable paths*** and retain data directives for actual constants, bitmaps and encoded message streams.
-4. **Run the local zmac v1.3 rebuild and compare all four 2 KB ROM banks**, before declaring the expanded instruction coverage byte exact.
-5. Compare function-level scheduler and rendering routines to Sea Wolf and the DNA baseball code, then to the 3159/3164 console BIOS. Report exact instruction sequences and addresses.
+1. **Trace additional computed call sites and indirect native transfers** now that all sixteen interpreter handler roots are decoded; continue classifying previously unknown ranges.
+2. **Split interleaved graphics, text, scripts and native tables** with stronger field-level types, functional labels, and exact boundaries.
+3. **Replace raw DB only where executable paths are proven**; retain proper data directives for sprites, instruction strings, tables, padding and interpreter scripts.
+4. **Run local zmac v1.3 rebuild and four-bank compare**. This pass verified source-to-ROM bytes independently but did not execute zmac.
+5. Compare game-loop scheduler and drawing algorithms to Sea Wolf, the 8080 baseball lineage, and the 3159/3164 console BIOS; test full routines rather than generic opcode fragments.
 
 ## Primary links
 
