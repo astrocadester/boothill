@@ -139,8 +139,8 @@ def semantic_label_refinement(text):
     for old,new in aliases.items():
         address=old.split("_")[-1]
         kind="SUBROUTINE" if new.startswith("SUB_") else ("BACKEDGE LOOP" if new.startswith("LOOP_") else "CONTROL-FLOW BLOCK")
-        text=text.replace(f"; NATIVE BLOCK \${address} | preserve control-flow label",
-                          f"; {kind} {new} @ \${address}; native branch/call destination")
+        text=text.replace(f"; NATIVE BLOCK ${address} | preserve control-flow label",
+                          f"; {kind} {new} @ ${address}; native branch/call destination")
     text=text.replace("DB $00 ; ROM $000F unclassified gap (data or unrecovered code)",
                       "DB $00 ; ROM $000F interrupt-vector padding")
     # $011F is referenced by the ROM integrity/checksum comparison at $00E4.
@@ -202,6 +202,28 @@ def main():
         0x1C7B:"NATIVE_TRANSFER",0x1C7F:"ARM_NATIVE_CALLBACK"}
     # Semantic entry names are assigned only to verified control-flow roots.
     func_names={
+        0x0023:"BOOT_RAM_FORWARD_BEGIN",
+        0x0026:"BOOT_RAM_FORWARD_WRITE_TEST",
+        0x003B:"BOOT_RAM_ACCUMULATE_LOW_BYTE",
+        0x003D:"BOOT_RAM_ADVANCE_FORWARD",
+        0x0044:"BOOT_RAM_REVERSE_SWEEP",
+        0x005F:"BOOT_RAM_REVERSE_LOW_BYTE",
+        0x0061:"BOOT_RAM_INVERT_TEST_PATTERN",
+        0x0075:"BOOT_RAM_TRACK_LOW_BYTE",
+        0x0077:"BOOT_RAM_REVERSE_CONTINUE",
+        0x007A:"BOOT_RAM_CLEAR_SWEEP",
+        0x0096:"BOOT_RAM_CLEAR_LOW_BYTE",
+        0x0098:"BOOT_RAM_CLEAR_CELL",
+        0x009D:"BOOT_RAM_TEST_COMPLETE",
+        0x00AF:"BOOT_CHECKSUM_WORD_BEGIN",
+        0x00B5:"BOOT_CHECKSUM_SHIFT",
+        0x00BB:"BOOT_CHECKSUM_EMIT_BIT",
+        0x00CC:"BOOT_ROM_CHECK_BEGIN",
+        0x00F7:"BOOT_ROM_COMPARE_CONTINUE",
+        0x103C:"COUNTER_FLAG_ROL_RESULT",
+        0x1256:"RESET_STACK_FILL_LOOP",
+        0x1B72:"GLYPH_STREAM_SCAN_LOOP",
+        0x1BFE:"COPY_BYTES_LOOP",
         0x0F62:"INITIALIZE_RUNTIME_AND_SCRIPT",
         0x0F6E:"CLEAR_INITIAL_WORK_RAM",
         0x0F7E:"ENTER_SCRIPT_DISPATCH_TICK",
