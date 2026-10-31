@@ -1,12 +1,12 @@
 # Boot Hill — 8080 disassembly and DNA interpreter research
 
-**Research revision:** v20261031-0002
+**Research revision:** v20261031-0003
 
 Reverse engineering of the original Midway **Boot Hill** arcade ROMs, focused on their native Intel 8080 code and the evolution of Dave Nutting Associates' pre-TERSE interpreted game framework.
 
 ## Verified reconstruction
 
-The original `boothill.zip` contains four **2 KB** program devices mapped contiguously at CPU `$0000–$1FFF`. The project recovers **2,024 native 8080 instructions** across **3,327 program bytes**; every remaining byte is retained as original data, not silently classified as code.
+The original `boothill.zip` contains four **2 KB** program devices mapped contiguously at CPU `$0000–$1FFF`. The project recovers **2,150 native 8080 instructions** across **3,566 program bytes**; every remaining byte is retained as original data, not silently classified as code.
 
 The native assembly at [src/boothill.asm](src/boothill.asm), original-source listing in `src/zout/boothill.lst`, and rebuilt binary/device files under `roms/build/` are generated using the bundled **zmac v1.3** assembler and checked against every original ROM byte.
 
@@ -14,7 +14,7 @@ The native assembly at [src/boothill.asm](src/boothill.asm), original-source lis
 
 The [new lineage and source-quality audit](docs/interpreter-lineage-audit.md) identifies Boot Hill's exact 10-byte dispatcher tail `07 4F 06 00 09 7E 23 66 6F E9` at `$0F95`, also present in Sea Wolf, Tornado Baseball, Double Play and Extra Inning. The comparison separates the shared 8080 dispatcher from the different Astrocade BIOS macro interpreter and the later TERSE stack/thread model.
 
-**Source quality:** This is a byte-preserving reconstruction, **not yet a fully semantic disassembly**. The main assembly now contains 411 `DB` records spanning actual bitmap/text data and incompletely traced native handler paths. All sixteen native handler entry points are now included in the native recovery roots; important interpreter addresses have semantic aliases and inline comments. The generator carries those annotations forward. See the audit for remaining computed-transfer/data classification work and local assembler verification limits.
+**Source quality:** This is a byte-preserving reconstruction, **not yet a fully semantic disassembly**. The main assembly contains 528 annotated `DB` records (graphics displayed in shorter visual rows) spanning actual bitmap/text data and incompletely traced native handler paths. All sixteen bytecode handlers, game-state destinations and dual joystick callback paths now have recovered native bodies. The source includes functional entry labels, handler-vector `DW` tables, and inline bit-art for 3,359 bytes of packed graphics. The generator carries those annotations forward. See the audit for remaining 18 unclassified ROM bytes, support-routine labels and local zmac assembler verification.
 
 
 
@@ -33,6 +33,10 @@ Boot Hill has a distinct early 8080 indexed-bytecode runtime.
 The 16 original vectors are checked directly against the ROM, and a separate bytecode decoder reconstructs instruction packets using operand widths recovered from the actual handler instructions. It does **not** reuse the later baseball interpreter's opcode numbers.
 
 The main architectural comparison is against Tornado Baseball's 26-entry VM, Double Play and Extra Inning's 28-entry VMs, and Sea Wolf II's later Z80 direct-threaded TERSE system. Similar design alone is not proof of identical historical source code.
+
+## Hard-RE update (v20261031-0003)
+
+The [current code audit](docs/interpreter-lineage-audit.md#7-hard-rom-backed-recovery-cycle--v20261031-0003) covers all 8,192 bytes: **3,566 recovered native code bytes**, **72 bytes of typed pointer tables**, and **4,554 preserved graphics/script/text/data bytes**. Only **18 bytes** retain an unclassified designation. Byte-preservation was checked independently across the full original image; a new local zmac build was **not run** for this revision. Source and generator were both updated.
 
 ## Memory map
 
