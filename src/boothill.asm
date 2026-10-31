@@ -775,14 +775,14 @@ GFX_ANIMATION_FRAMES:
 ; FUNCTION IRQ_FRAME_PHASE_A @ $0E9A
 ; Frame interrupt phase toggling $200B, timed updates and exit
 IRQ_FRAME_PHASE_A:
-        CALL SUB_IRQ_0EF5 ; ROM $0E9A: CD F5 0E
+        CALL TICK_IRQ_DELAY_COUNTER ; ROM $0E9A: CD F5 0E
         LD DE,$200B ; ROM $0E9D: 11 0B 20
         LD A,(DE) ; ROM $0EA0: 1A
         XOR $FF ; ROM $0EA1: EE FF
         LD (DE),A ; ROM $0EA3: 12
         JP NZ, RESTORE_INTERRUPT_CONTEXT ; ROM $0EA4: C2 EC 0E
-        CALL SUB_FRAME_1040 ; ROM $0EA7: CD 40 10
-        CALL SUB_FRAME_0FE6 ; ROM $0EAA: CD E6 0F
+        CALL START_ENTITY_RECORD_ITERATOR ; ROM $0EA7: CD 40 10
+        CALL ADVANCE_FRAME_TIMERS ; ROM $0EAA: CD E6 0F
         JP RESTORE_INTERRUPT_CONTEXT ; ROM $0EAD: C3 EC 0E
 
 ; FUNCTION IRQ_FRAME_PHASE_B @ $0EB0
@@ -791,33 +791,33 @@ IRQ_FRAME_PHASE_B:
         LD A,($200B) ; ROM $0EB0: 3A 0B 20
         AND A ; ROM $0EB3: A7
         JP Z, PATH_IRQ_0EDE ; ROM $0EB4: CA DE 0E
-        CALL SUB_FRAME_1040 ; ROM $0EB7: CD 40 10
+        CALL START_ENTITY_RECORD_ITERATOR ; ROM $0EB7: CD 40 10
         CALL PROCESS_ENTITY_RECORD_SET ; ROM $0EBA: CD A0 13
-        CALL SUB_FRAME_0FB7 ; ROM $0EBD: CD B7 0F
-        CALL SUB_GAME_14B0 ; ROM $0EC0: CD B0 14
+        CALL BEGIN_ENTITY_RECORD_SCAN ; ROM $0EBD: CD B7 0F
+        CALL SCAN_PLAYFIELD_ENTITIES ; ROM $0EC0: CD B0 14
         CALL SUB_GAME_1529 ; ROM $0EC3: CD 29 15
-        CALL SUB_FRAME_1063 ; ROM $0EC6: CD 63 10
+        CALL ADVANCE_THREE_STATE_COUNTER ; ROM $0EC6: CD 63 10
         LD ($2052),HL ; ROM $0EC9: 22 52 20
-        CALL SUB_GAME_1260 ; ROM $0ECC: CD 60 12
+        CALL PROCESS_SIGNED_ENTITY_STATE ; ROM $0ECC: CD 60 12
         LD HL,$0000 ; ROM $0ECF: 21 00 00
         LD ($2033),HL ; ROM $0ED2: 22 33 20
         LD HL,($2052) ; ROM $0ED5: 2A 52 20
-        CALL SUB_FRAME_112D ; ROM $0ED8: CD 2D 11
+        CALL UPDATE_ENTITY_RENDER_FLAGS ; ROM $0ED8: CD 2D 11
         JP RESTORE_INTERRUPT_CONTEXT ; ROM $0EDB: C3 EC 0E
 
 ; CONTROL-FLOW BLOCK PATH_IRQ_0EDE @ $0EDE; branch/call target in native execution
 PATH_IRQ_0EDE:
         LD HL,($2052) ; ROM $0EDE: 2A 52 20
         PUSH HL ; ROM $0EE1: E5
-        CALL SUB_FRAME_10D0 ; ROM $0EE2: CD D0 10
-        CALL SUB_FRAME_1109 ; ROM $0EE5: CD 09 11
+        CALL PROCESS_PENDING_ENTITY_LINKS ; ROM $0EE2: CD D0 10
+        CALL SETUP_ENTITY_FRAME_PARAMETERS ; ROM $0EE5: CD 09 11
         POP HL ; ROM $0EE8: E1
-        CALL SUB_FRAME_107B ; ROM $0EE9: CD 7B 10
+        CALL APPLY_PENDING_ENTITY_UPDATE ; ROM $0EE9: CD 7B 10
 
 ; FUNCTION RESTORE_INTERRUPT_CONTEXT @ $0EEC
 ; Restore stacked registers and enable interrupts
 RESTORE_INTERRUPT_CONTEXT:
-        CALL SUB_INPUT_1698 ; ROM $0EEC: CD 98 16
+        CALL DEBOUNCE_INPUT_PORT_02 ; ROM $0EEC: CD 98 16
         POP HL ; ROM $0EEF: E1
         POP DE ; ROM $0EF0: D1
         POP BC ; ROM $0EF1: C1
@@ -825,8 +825,9 @@ RESTORE_INTERRUPT_CONTEXT:
         EI ; ROM $0EF3: FB
         RET ; ROM $0EF4: C9
 
-; SUBROUTINE SUB_IRQ_0EF5 @ $0EF5; branch/call target in native execution
-SUB_IRQ_0EF5:
+; FUNCTION TICK_IRQ_DELAY_COUNTER @ $0EF5
+; Decrement RAM $2002 when nonzero
+TICK_IRQ_DELAY_COUNTER:
         LD HL,$2002 ; ROM $0EF5: 21 02 20
         LD A,(HL) ; ROM $0EF8: 7E
         AND A ; ROM $0EF9: A7
@@ -965,19 +966,20 @@ SCRIPT_NEXT:
 ; Run native per-frame work after zero token
 FRAME_SCHEDULER:
 ; Script opcode $00 yields to native frame update.
-        CALL SUB_GAME_12F3 ; ROM $0F9F: CD F3 12
-        CALL SUB_INPUT_171A ; ROM $0FA2: CD 1A 17
-        CALL SUB_INPUT_16F6 ; ROM $0FA5: CD F6 16
-        CALL SUB_GAME_14EB ; ROM $0FA8: CD EB 14
+        CALL UPDATE_PLAYER_ENTITY_STATE ; ROM $0F9F: CD F3 12
+        CALL DISPATCH_PENDING_GAME_FLAGS ; ROM $0FA2: CD 1A 17
+        CALL LIMIT_ENTITY_POSITION ; ROM $0FA5: CD F6 16
+        CALL CHECK_DUAL_PLAYER_EVENTS ; ROM $0FA8: CD EB 14
         LD A,($200A) ; ROM $0FAB: 3A 0A 20
         AND A ; ROM $0FAE: A7
         RET Z ; ROM $0FAF: C8
         CALL POLL_PLAYER_INPUTS ; ROM $0FB0: CD 5A 15
-        CALL SUB_INPUT_16DD ; ROM $0FB3: CD DD 16
+        CALL DRAW_SCORE_DISPLAY_FIELD ; ROM $0FB3: CD DD 16
         RET ; ROM $0FB6: C9
 
-; SUBROUTINE SUB_FRAME_0FB7 @ $0FB7; branch/call target in native execution
-SUB_FRAME_0FB7:
+; FUNCTION BEGIN_ENTITY_RECORD_SCAN @ $0FB7
+; Start entity scan at $2086 with 11-byte records
+BEGIN_ENTITY_RECORD_SCAN:
         LD HL,$2086 ; ROM $0FB7: 21 86 20
 
 ; BACKEDGE LOOP LOOP_FRAME_0FBA @ $0FBA; branch/call target in native execution
@@ -985,7 +987,7 @@ LOOP_FRAME_0FBA:
         LD DE,$000B ; ROM $0FBA: 11 0B 00
         ADD HL,DE ; ROM $0FBD: 19
         PUSH HL ; ROM $0FBE: E5
-        CALL SUB_FRAME_0FD8 ; ROM $0FBF: CD D8 0F
+        CALL ACCUMULATE_ENTITY_COORDINATES ; ROM $0FBF: CD D8 0F
         POP HL ; ROM $0FC2: E1
         LD BC,$00EF ; ROM $0FC3: 01 EF 00
         CP $70 ; ROM $0FC6: FE 70
@@ -1003,8 +1005,9 @@ PATH_FRAME_0FCD:
         JP NZ, LOOP_FRAME_0FBA ; ROM $0FD4: C2 BA 0F
         RET ; ROM $0FD7: C9
 
-; SUBROUTINE SUB_FRAME_0FD8 @ $0FD8; branch/call target in native execution
-SUB_FRAME_0FD8:
+; FUNCTION ACCUMULATE_ENTITY_COORDINATES @ $0FD8
+; Update entity coordinate bytes using adjacent motion components
+ACCUMULATE_ENTITY_COORDINATES:
         LD A,(HL) ; ROM $0FD8: 7E
         AND A ; ROM $0FD9: A7
         RET P ; ROM $0FDA: F0
@@ -1020,8 +1023,9 @@ SUB_FRAME_0FD8:
         LD (HL),A ; ROM $0FE4: 77
         RET ; ROM $0FE5: C9
 
-; SUBROUTINE SUB_FRAME_0FE6 @ $0FE6; branch/call target in native execution
-SUB_FRAME_0FE6:
+; FUNCTION ADVANCE_FRAME_TIMERS @ $0FE6
+; Advance game timers and frame state at $2009/$204B
+ADVANCE_FRAME_TIMERS:
         LD HL,$204B ; ROM $0FE6: 21 4B 20
         LD A,(HL) ; ROM $0FE9: 7E
         AND A ; ROM $0FEA: A7
@@ -1086,8 +1090,9 @@ COUNTER_FLAG_ROL_RESULT:
         LD B,A ; ROM $103E: 47
         RET ; ROM $103F: C9
 
-; SUBROUTINE SUB_FRAME_1040 @ $1040; branch/call target in native execution
-SUB_FRAME_1040:
+; FUNCTION START_ENTITY_RECORD_ITERATOR @ $1040
+; Start loop at entity table $2086
+START_ENTITY_RECORD_ITERATOR:
         LD HL,$2086 ; ROM $1040: 21 86 20
 
 ; BACKEDGE LOOP LOOP_FRAME_1043 @ $1043; branch/call target in native execution
@@ -1096,22 +1101,23 @@ LOOP_FRAME_1043:
         ADD HL,DE ; ROM $1046: 19
         PUSH HL ; ROM $1047: E5
         PUSH HL ; ROM $1048: E5
-        CALL SUB_FRAME_10A6 ; ROM $1049: CD A6 10
+        CALL CHECK_ENTITY_RENDER_PHASE ; ROM $1049: CD A6 10
         POP HL ; ROM $104C: E1
         LD A,L ; ROM $104D: 7D
         CP $B2 ; ROM $104E: FE B2
         JP NZ, LOOP_FRAME_1043 ; ROM $1050: C2 43 10
         POP HL ; ROM $1053: E1
-        CALL SUB_GAME_120D ; ROM $1054: CD 0D 12
+        CALL UPDATE_PHASE_MATCHED_ENTITY ; ROM $1054: CD 0D 12
         POP HL ; ROM $1057: E1
-        CALL SUB_GAME_120D ; ROM $1058: CD 0D 12
+        CALL UPDATE_PHASE_MATCHED_ENTITY ; ROM $1058: CD 0D 12
         POP HL ; ROM $105B: E1
-        CALL SUB_GAME_120D ; ROM $105C: CD 0D 12
+        CALL UPDATE_PHASE_MATCHED_ENTITY ; ROM $105C: CD 0D 12
         POP HL ; ROM $105F: E1
-        JP SUB_GAME_120D ; ROM $1060: C3 0D 12
+        JP UPDATE_PHASE_MATCHED_ENTITY ; ROM $1060: C3 0D 12
 
-; SUBROUTINE SUB_FRAME_1063 @ $1063; branch/call target in native execution
-SUB_FRAME_1063:
+; FUNCTION ADVANCE_THREE_STATE_COUNTER @ $1063
+; Increment state $2054 and wrap on three
+ADVANCE_THREE_STATE_COUNTER:
         LD DE,$2054 ; ROM $1063: 11 54 20
         LD A,(DE) ; ROM $1066: 1A
         INC A ; ROM $1067: 3C
@@ -1132,8 +1138,9 @@ LOOP_FRAME_1075:
         JP P, LOOP_FRAME_1075 ; ROM $1077: F2 75 10
         RET ; ROM $107A: C9
 
-; SUBROUTINE SUB_FRAME_107B @ $107B; branch/call target in native execution
-SUB_FRAME_107B:
+; FUNCTION APPLY_PENDING_ENTITY_UPDATE @ $107B
+; Check bit $20 and transfer pending entity state
+APPLY_PENDING_ENTITY_UPDATE:
         LD A,(HL) ; ROM $107B: 7E
         AND $20 ; ROM $107C: E6 20
         RET Z ; ROM $107E: C8
@@ -1143,14 +1150,15 @@ SUB_FRAME_107B:
         LD BC,$0006 ; ROM $1083: 01 06 00
         ADD HL,BC ; ROM $1086: 09
         LD DE,$2033 ; ROM $1087: 11 33 20
-        CALL SUB_FRAME_1091 ; ROM $108A: CD 91 10
+        CALL COPY_ENTITY_STATE_FIELDS ; ROM $108A: CD 91 10
         INC HL ; ROM $108D: 23
         INC HL ; ROM $108E: 23
         INC HL ; ROM $108F: 23
         INC HL ; ROM $1090: 23
 
-; SUBROUTINE SUB_FRAME_1091 @ $1091; branch/call target in native execution
-SUB_FRAME_1091:
+; FUNCTION COPY_ENTITY_STATE_FIELDS @ $1091
+; Copy selected position and status bytes from DE to HL
+COPY_ENTITY_STATE_FIELDS:
         LD A,(DE) ; ROM $1091: 1A
         INC DE ; ROM $1092: 13
         LD (HL),A ; ROM $1093: 77
@@ -1173,8 +1181,9 @@ SUB_FRAME_1091:
         INC HL ; ROM $10A4: 23
         RET ; ROM $10A5: C9
 
-; SUBROUTINE SUB_FRAME_10A6 @ $10A6; branch/call target in native execution
-SUB_FRAME_10A6:
+; FUNCTION CHECK_ENTITY_RENDER_PHASE @ $10A6
+; Compare phase $200B and entity flag bits
+CHECK_ENTITY_RENDER_PHASE:
         LD A,($200B) ; ROM $10A6: 3A 0B 20
         XOR (HL) ; ROM $10A9: AE
         AND $10 ; ROM $10AA: E6 10
@@ -1196,12 +1205,13 @@ PATH_FRAME_10B9:
         LD D,(HL) ; ROM $10BF: 56
         INC HL ; ROM $10C0: 23
         EX DE,HL ; ROM $10C1: EB
-        CALL SUB_FRAME_10C8 ; ROM $10C2: CD C8 10
+        CALL COPY_ENTITY_POSITION_PAIR ; ROM $10C2: CD C8 10
         LD C,$1F ; ROM $10C5: 0E 1F
         ADD HL,BC ; ROM $10C7: 09
 
-; SUBROUTINE SUB_FRAME_10C8 @ $10C8; branch/call target in native execution
-SUB_FRAME_10C8:
+; FUNCTION COPY_ENTITY_POSITION_PAIR @ $10C8
+; Copy two bytes from DE to HL
+COPY_ENTITY_POSITION_PAIR:
         LD A,(DE) ; ROM $10C8: 1A
         INC DE ; ROM $10C9: 13
         LD (HL),A ; ROM $10CA: 77
@@ -1211,8 +1221,9 @@ SUB_FRAME_10C8:
         LD (HL),A ; ROM $10CE: 77
         RET ; ROM $10CF: C9
 
-; SUBROUTINE SUB_FRAME_10D0 @ $10D0; branch/call target in native execution
-SUB_FRAME_10D0:
+; FUNCTION PROCESS_PENDING_ENTITY_LINKS @ $10D0
+; Test bit $20 and follow two saved pointers
+PROCESS_PENDING_ENTITY_LINKS:
         LD A,(HL) ; ROM $10D0: 7E
         AND $20 ; ROM $10D1: E6 20
         RET Z ; ROM $10D3: C8
@@ -1232,7 +1243,7 @@ SUB_FRAME_10D0:
         LD D,(HL) ; ROM $10E3: 56
         ADD HL,BC ; ROM $10E4: 09
         EX (SP),HL ; ROM $10E5: E3
-        CALL SUB_FRAME_10F6 ; ROM $10E6: CD F6 10
+        CALL SET_SCREEN_ROW_STRIDE ; ROM $10E6: CD F6 10
         POP HL ; ROM $10E9: E1
         LD E,(HL) ; ROM $10EA: 5E
         INC HL ; ROM $10EB: 23
@@ -1247,8 +1258,9 @@ SUB_FRAME_10D0:
         LD D,(HL) ; ROM $10F4: 56
         POP HL ; ROM $10F5: E1
 
-; SUBROUTINE SUB_FRAME_10F6 @ $10F6; branch/call target in native execution
-SUB_FRAME_10F6:
+; FUNCTION SET_SCREEN_ROW_STRIDE @ $10F6
+; Load 32-byte row step into BC
+SET_SCREEN_ROW_STRIDE:
         LD BC,$0020 ; ROM $10F6: 01 20 00
 
 ; BACKEDGE LOOP LOOP_FRAME_10F9 @ $10F9; branch/call target in native execution
@@ -1268,8 +1280,9 @@ LOOP_FRAME_10FB:
         JP NZ, LOOP_FRAME_10F9 ; ROM $1105: C2 F9 10
         RET ; ROM $1108: C9
 
-; SUBROUTINE SUB_FRAME_1109 @ $1109; branch/call target in native execution
-SUB_FRAME_1109:
+; FUNCTION SETUP_ENTITY_FRAME_PARAMETERS @ $1109
+; Initialize frame parameters from $2033
+SETUP_ENTITY_FRAME_PARAMETERS:
         LD HL,$2033 ; ROM $1109: 21 33 20
 
 ; CONTROL-FLOW BLOCK PATH_FRAME_110C @ $110C; branch/call target in native execution
@@ -1300,8 +1313,9 @@ PATH_FRAME_110C:
         POP HL ; ROM $1129: E1
         JP PATH_FRAME_110C ; ROM $112A: C3 0C 11
 
-; SUBROUTINE SUB_FRAME_112D @ $112D; branch/call target in native execution
-SUB_FRAME_112D:
+; FUNCTION UPDATE_ENTITY_RENDER_FLAGS @ $112D
+; Test bit $40, clear/mark render flag and update entity
+UPDATE_ENTITY_RENDER_FLAGS:
         LD A,(HL) ; ROM $112D: 7E
         AND $40 ; ROM $112E: E6 40
         RET Z ; ROM $1130: C8
@@ -1339,7 +1353,7 @@ PATH_FRAME_1146:
         INC HL ; ROM $115D: 23
         PUSH HL ; ROM $115E: E5
         LD HL,$2036 ; ROM $115F: 21 36 20
-        CALL SUB_FRAME_1187 ; ROM $1162: CD 87 11
+        CALL WRITE_ENTITY_STATE_RECORD ; ROM $1162: CD 87 11
         POP HL ; ROM $1165: E1
         POP BC ; ROM $1166: C1
         LD E,(HL) ; ROM $1167: 5E
@@ -1368,8 +1382,9 @@ LOOP_FRAME_1171:
         CALL RESOLVE_INDEXED_GRAPHIC_POINTER ; ROM $1181: CD B3 11
         LD HL,$203D ; ROM $1184: 21 3D 20
 
-; SUBROUTINE SUB_FRAME_1187 @ $1187; branch/call target in native execution
-SUB_FRAME_1187:
+; FUNCTION WRITE_ENTITY_STATE_RECORD @ $1187
+; Store DE and BC words then clear two following bytes
+WRITE_ENTITY_STATE_RECORD:
         LD (HL),E ; ROM $1187: 73
         INC HL ; ROM $1188: 23
         LD (HL),D ; ROM $1189: 72
@@ -1444,8 +1459,9 @@ RESOLVE_INDEXED_GRAPHIC_POINTER:
         EX DE,HL ; ROM $11D2: EB
         RET ; ROM $11D3: C9
 
-; SUBROUTINE SUB_FRAME_11D4 @ $11D4; branch/call target in native execution
-SUB_FRAME_11D4:
+; FUNCTION OUTPUT_CONTROL_PORT_01 @ $11D4
+; Write low three E bits to output port $01
+OUTPUT_CONTROL_PORT_01:
         LD A,E ; ROM $11D4: 7B
         AND $07 ; ROM $11D5: E6 07
         OUT ($01),A ; ROM $11D7: D3 01
@@ -1503,8 +1519,9 @@ LOOP_FRAME_11F0:
         JP NZ, LOOP_FRAME_11EE ; ROM $1209: C2 EE 11
         RET ; ROM $120C: C9
 
-; SUBROUTINE SUB_GAME_120D @ $120D; branch/call target in native execution
-SUB_GAME_120D:
+; FUNCTION UPDATE_PHASE_MATCHED_ENTITY @ $120D
+; Check phase bits and update a flagged entity
+UPDATE_PHASE_MATCHED_ENTITY:
         LD A,($200B) ; ROM $120D: 3A 0B 20
         XOR (HL) ; ROM $1210: AE
         AND $10 ; ROM $1211: E6 10
@@ -1522,18 +1539,19 @@ SUB_GAME_120D:
         INC HL ; ROM $1220: 23
         LD D,(HL) ; ROM $1221: 56
         INC HL ; ROM $1222: 23
-        CALL SUB_FRAME_11D4 ; ROM $1223: CD D4 11
+        CALL OUTPUT_CONTROL_PORT_01 ; ROM $1223: CD D4 11
         LD (HL),E ; ROM $1226: 73
         INC HL ; ROM $1227: 23
         LD (HL),D ; ROM $1228: 72
         INC HL ; ROM $1229: 23
         EX DE,HL ; ROM $122A: EB
-        CALL SUB_GAME_1232 ; ROM $122B: CD 32 12
+        CALL SAMPLE_MUX_AND_MERGE_STATE ; ROM $122B: CD 32 12
         LD BC,$001F ; ROM $122E: 01 1F 00
         ADD HL,BC ; ROM $1231: 09
 
-; SUBROUTINE SUB_GAME_1232 @ $1232; branch/call target in native execution
-SUB_GAME_1232:
+; FUNCTION SAMPLE_MUX_AND_MERGE_STATE @ $1232
+; Select input multiplexers using OUT $02 and IN $03
+SAMPLE_MUX_AND_MERGE_STATE:
         LD A,(HL) ; ROM $1232: 7E
         LD (DE),A ; ROM $1233: 12
         INC DE ; ROM $1234: 13
@@ -1572,8 +1590,9 @@ RESET_STACK_FILL_LOOP:
         LD SP,$2400 ; ROM $125C: 31 00 24
         JP (HL) ; ROM $125F: E9
 
-; SUBROUTINE SUB_GAME_1260 @ $1260; branch/call target in native execution
-SUB_GAME_1260:
+; FUNCTION PROCESS_SIGNED_ENTITY_STATE @ $1260
+; Test entity sign and configure movement vectors
+PROCESS_SIGNED_ENTITY_STATE:
         LD A,(HL) ; ROM $1260: 7E
         AND A ; ROM $1261: A7
         RET P ; ROM $1262: F0
@@ -1704,16 +1723,17 @@ PATH_GAME_12E5:
         INC C ; ROM $12F1: 0C
         RET ; ROM $12F2: C9
 
-; SUBROUTINE SUB_GAME_12F3 @ $12F3; branch/call target in native execution
-SUB_GAME_12F3:
+; FUNCTION UPDATE_PLAYER_ENTITY_STATE @ $12F3
+; Update player-related entity and lookup values
+UPDATE_PLAYER_ENTITY_STATE:
         LD HL,$205B ; ROM $12F3: 21 5B 20
         LD A,(HL) ; ROM $12F6: 7E
         AND A ; ROM $12F7: A7
         JP P, PATH_GAME_1310 ; ROM $12F8: F2 10 13
-        CALL SUB_GAME_1339 ; ROM $12FB: CD 39 13
+        CALL ACCESS_GAME_PARAMETER_RECORD ; ROM $12FB: CD 39 13
         LD DE,$1A46 ; ROM $12FE: 11 46 1A
         LD A,($205C) ; ROM $1301: 3A 5C 20
-        CALL SUB_GAME_1350 ; ROM $1304: CD 50 13
+        CALL DECODE_UPPER_STATUS_NIBBLE ; ROM $1304: CD 50 13
         LD HL,$1998 ; ROM $1307: 21 98 19
         CALL LOOKUP_WORD_POINTER_BY_INDEX ; ROM $130A: CD 99 13
         LD ($2065),HL ; ROM $130D: 22 65 20
@@ -1724,10 +1744,10 @@ PATH_GAME_1310:
         LD A,(HL) ; ROM $1313: 7E
         AND A ; ROM $1314: A7
         JP P, PATH_GAME_132D ; ROM $1315: F2 2D 13
-        CALL SUB_GAME_1339 ; ROM $1318: CD 39 13
+        CALL ACCESS_GAME_PARAMETER_RECORD ; ROM $1318: CD 39 13
         LD DE,$1A53 ; ROM $131B: 11 53 1A
         LD A,($206E) ; ROM $131E: 3A 6E 20
-        CALL SUB_GAME_1350 ; ROM $1321: CD 50 13
+        CALL DECODE_UPPER_STATUS_NIBBLE ; ROM $1321: CD 50 13
         LD HL,$19A4 ; ROM $1324: 21 A4 19
         CALL LOOKUP_WORD_POINTER_BY_INDEX ; ROM $1327: CD 99 13
         LD ($2077),HL ; ROM $132A: 22 77 20
@@ -1738,13 +1758,14 @@ PATH_GAME_132D:
         LD A,(HL) ; ROM $1330: 7E
         AND A ; ROM $1331: A7
         RET P ; ROM $1332: F0
-        CALL SUB_GAME_1339 ; ROM $1333: CD 39 13
+        CALL ACCESS_GAME_PARAMETER_RECORD ; ROM $1333: CD 39 13
         INC HL ; ROM $1336: 23
         LD (HL),C ; ROM $1337: 71
         RET ; ROM $1338: C9
 
-; SUBROUTINE SUB_GAME_1339 @ $1339; branch/call target in native execution
-SUB_GAME_1339:
+; FUNCTION ACCESS_GAME_PARAMETER_RECORD @ $1339
+; Advance pointer, save RAM $2050 and inspect ROM parameter table
+ACCESS_GAME_PARAMETER_RECORD:
         INC HL ; ROM $1339: 23
         INC HL ; ROM $133A: 23
         LD ($2050),HL ; ROM $133B: 22 50 20
@@ -1764,8 +1785,9 @@ LOOP_GAME_1348:
         EX DE,HL ; ROM $134E: EB
         RET ; ROM $134F: C9
 
-; SUBROUTINE SUB_GAME_1350 @ $1350; branch/call target in native execution
-SUB_GAME_1350:
+; FUNCTION DECODE_UPPER_STATUS_NIBBLE @ $1350
+; Rotate upper nibble into low nibble for parameter lookup
+DECODE_UPPER_STATUS_NIBBLE:
         RRA ; ROM $1350: 1F
         RRA ; ROM $1351: 1F
         RRA ; ROM $1352: 1F
@@ -1782,7 +1804,7 @@ PATH_GAME_135B:
         PUSH HL ; ROM $135E: E5
         LD B,(HL) ; ROM $135F: 46
         LD (HL),C ; ROM $1360: 71
-        CALL SUB_GAME_137A ; ROM $1361: CD 7A 13
+        CALL READ_GAME_STATE_PARAMETER ; ROM $1361: CD 7A 13
         POP HL ; ROM $1364: E1
         POP AF ; ROM $1365: F1
         LD DE,$0008 ; ROM $1366: 11 08 00
@@ -1802,8 +1824,9 @@ PATH_GAME_1373:
         LD (HL),$08 ; ROM $1377: 36 08
         RET ; ROM $1379: C9
 
-; SUBROUTINE SUB_GAME_137A @ $137A; branch/call target in native execution
-SUB_GAME_137A:
+; FUNCTION READ_GAME_STATE_PARAMETER @ $137A
+; Start lookup in state table at $1A2C
+READ_GAME_STATE_PARAMETER:
         LD HL,$1A2C ; ROM $137A: 21 2C 1A
 
 ; BACKEDGE LOOP LOOP_GAME_137D @ $137D; branch/call target in native execution
@@ -1852,22 +1875,23 @@ PROCESS_ENTITY_RECORD_SET:
         AND A ; ROM $13A3: A7
         RET NZ ; ROM $13A4: C0
         LD HL,$2091 ; ROM $13A5: 21 91 20
-        CALL SUB_GAME_13BD ; ROM $13A8: CD BD 13
+        CALL UPDATE_FIRST_ACTIVE_ENTITY ; ROM $13A8: CD BD 13
         LD HL,$209C ; ROM $13AB: 21 9C 20
-        CALL SUB_GAME_13BD ; ROM $13AE: CD BD 13
+        CALL UPDATE_FIRST_ACTIVE_ENTITY ; ROM $13AE: CD BD 13
         LD HL,$20A7 ; ROM $13B1: 21 A7 20
-        CALL SUB_GAME_13F0 ; ROM $13B4: CD F0 13
+        CALL UPDATE_SECOND_ACTIVE_ENTITY ; ROM $13B4: CD F0 13
         LD HL,$20B2 ; ROM $13B7: 21 B2 20
-        JP SUB_GAME_13F0 ; ROM $13BA: C3 F0 13
+        JP UPDATE_SECOND_ACTIVE_ENTITY ; ROM $13BA: C3 F0 13
 
-; SUBROUTINE SUB_GAME_13BD @ $13BD; branch/call target in native execution
-SUB_GAME_13BD:
+; FUNCTION UPDATE_FIRST_ACTIVE_ENTITY @ $13BD
+; Update entity at RAM record $2091 and related score state
+UPDATE_FIRST_ACTIVE_ENTITY:
         LD A,(HL) ; ROM $13BD: 7E
         AND A ; ROM $13BE: A7
         RET P ; ROM $13BF: F0
         CALL TEST_ENTITY_MOTION_FIELDS ; ROM $13C0: CD 95 14
         RET Z ; ROM $13C3: C8
-        CALL SUB_GAME_146C ; ROM $13C4: CD 6C 14
+        CALL DECODE_ENTITY_ACTION_INDEX ; ROM $13C4: CD 6C 14
         CP $07 ; ROM $13C7: FE 07
         RET M ; ROM $13C9: F8
         CALL CLEAR_ENTITY_FLAGS_AND_MOTION ; ROM $13CA: CD 5A 14
@@ -1892,14 +1916,15 @@ PATH_GAME_13EC:
         XOR A ; ROM $13EC: AF
         JP PATH_GAME_141F ; ROM $13ED: C3 1F 14
 
-; SUBROUTINE SUB_GAME_13F0 @ $13F0; branch/call target in native execution
-SUB_GAME_13F0:
+; FUNCTION UPDATE_SECOND_ACTIVE_ENTITY @ $13F0
+; Update entity at RAM record $209C and related score state
+UPDATE_SECOND_ACTIVE_ENTITY:
         LD A,(HL) ; ROM $13F0: 7E
         AND A ; ROM $13F1: A7
         RET P ; ROM $13F2: F0
         CALL TEST_ENTITY_MOTION_FIELDS ; ROM $13F3: CD 95 14
         RET Z ; ROM $13F6: C8
-        CALL SUB_GAME_146C ; ROM $13F7: CD 6C 14
+        CALL DECODE_ENTITY_ACTION_INDEX ; ROM $13F7: CD 6C 14
         CP $0A ; ROM $13FA: FE 0A
         RET P ; ROM $13FC: F0
         CALL CLEAR_ENTITY_FLAGS_AND_MOTION ; ROM $13FD: CD 5A 14
@@ -1969,8 +1994,9 @@ CLEAR_ENTITY_FLAGS_AND_MOTION:
         LD A,B ; ROM $146A: 78
         RET ; ROM $146B: C9
 
-; SUBROUTINE SUB_GAME_146C @ $146C; branch/call target in native execution
-SUB_GAME_146C:
+; FUNCTION DECODE_ENTITY_ACTION_INDEX @ $146C
+; Resolve action byte through table at $1981
+DECODE_ENTITY_ACTION_INDEX:
         PUSH HL ; ROM $146C: E5
         INC HL ; ROM $146D: 23
         INC HL ; ROM $146E: 23
@@ -2033,10 +2059,11 @@ LOOP_GAME_14A0:
         LD L,$01 ; ROM $14A9: 2E 01
         LD H,C ; ROM $14AB: 61
         EX DE,HL ; ROM $14AC: EB
-        JP SUB_FRAME_10F6 ; ROM $14AD: C3 F6 10
+        JP SET_SCREEN_ROW_STRIDE ; ROM $14AD: C3 F6 10
 
-; SUBROUTINE SUB_GAME_14B0 @ $14B0; branch/call target in native execution
-SUB_GAME_14B0:
+; FUNCTION SCAN_PLAYFIELD_ENTITIES @ $14B0
+; Begin scan over entity records from $2086
+SCAN_PLAYFIELD_ENTITIES:
         LD HL,$2086 ; ROM $14B0: 21 86 20
 
 ; BACKEDGE LOOP LOOP_GAME_14B3 @ $14B3; branch/call target in native execution
@@ -2044,15 +2071,16 @@ LOOP_GAME_14B3:
         LD DE,$000B ; ROM $14B3: 11 0B 00
         ADD HL,DE ; ROM $14B6: 19
         PUSH HL ; ROM $14B7: E5
-        CALL SUB_GAME_14C3 ; ROM $14B8: CD C3 14
+        CALL TEST_ENTITY_SCREEN_LIMITS ; ROM $14B8: CD C3 14
         POP HL ; ROM $14BB: E1
         LD A,L ; ROM $14BC: 7D
         CP $B2 ; ROM $14BD: FE B2
         JP NZ, LOOP_GAME_14B3 ; ROM $14BF: C2 B3 14
         RET ; ROM $14C2: C9
 
-; SUBROUTINE SUB_GAME_14C3 @ $14C3; branch/call target in native execution
-SUB_GAME_14C3:
+; FUNCTION TEST_ENTITY_SCREEN_LIMITS @ $14C3
+; Test entity coordinates against screen bounds
+TEST_ENTITY_SCREEN_LIMITS:
         LD A,(HL) ; ROM $14C3: 7E
         AND A ; ROM $14C4: A7
         RET P ; ROM $14C5: F0
@@ -2089,16 +2117,18 @@ PATH_GAME_14E4:
         LD (HL),A ; ROM $14E9: 77
         RET ; ROM $14EA: C9
 
-; SUBROUTINE SUB_GAME_14EB @ $14EB; branch/call target in native execution
-SUB_GAME_14EB:
+; FUNCTION CHECK_DUAL_PLAYER_EVENTS @ $14EB
+; Handle event records at $206D and $205B
+CHECK_DUAL_PLAYER_EVENTS:
         LD HL,$206D ; ROM $14EB: 21 6D 20
         LD DE,$200D ; ROM $14EE: 11 0D 20
-        CALL SUB_GAME_14FA ; ROM $14F1: CD FA 14
+        CALL HANDLE_ENTITY_EVENT_FLAG ; ROM $14F1: CD FA 14
         LD HL,$205B ; ROM $14F4: 21 5B 20
         LD DE,$200E ; ROM $14F7: 11 0E 20
 
-; SUBROUTINE SUB_GAME_14FA @ $14FA; branch/call target in native execution
-SUB_GAME_14FA:
+; FUNCTION HANDLE_ENTITY_EVENT_FLAG @ $14FA
+; Process active event flag in entity record and update $2022
+HANDLE_ENTITY_EVENT_FLAG:
         LD A,(HL) ; ROM $14FA: 7E
         AND A ; ROM $14FB: A7
         RET P ; ROM $14FC: F0
@@ -2415,8 +2445,9 @@ PATH_INPUT_1670:
         LD B,$28 ; ROM $1693: 06 28
         JP PATH_INPUT_1609 ; ROM $1695: C3 09 16
 
-; SUBROUTINE SUB_INPUT_1698 @ $1698; branch/call target in native execution
-SUB_INPUT_1698:
+; FUNCTION DEBOUNCE_INPUT_PORT_02 @ $1698
+; Read port $02 twice and process switch bit $40
+DEBOUNCE_INPUT_PORT_02:
         LD HL,$200C ; ROM $1698: 21 0C 20
         IN A,($02) ; ROM $169B: DB 02
         CPL ; ROM $169D: 2F
@@ -2461,8 +2492,9 @@ LOOP_INPUT_16D1:
         LD SP,$2400 ; ROM $16D7: 31 00 24
         JP ENTER_SCRIPT_DISPATCH_TICK ; ROM $16DA: C3 7E 0F
 
-; SUBROUTINE SUB_INPUT_16DD @ $16DD; branch/call target in native execution
-SUB_INPUT_16DD:
+; FUNCTION DRAW_SCORE_DISPLAY_FIELD @ $16DD
+; Format score data and render at screen address $240F
+DRAW_SCORE_DISPLAY_FIELD:
         LD A,($2044) ; ROM $16DD: 3A 44 20
         AND A ; ROM $16E0: A7
         RET Z ; ROM $16E1: C8
@@ -2474,8 +2506,9 @@ SUB_INPUT_16DD:
         LD A,$02 ; ROM $16F1: 3E 02
         JP DISPLAY_ENCODED_TEXT ; ROM $16F3: C3 30 01
 
-; SUBROUTINE SUB_INPUT_16F6 @ $16F6; branch/call target in native execution
-SUB_INPUT_16F6:
+; FUNCTION LIMIT_ENTITY_POSITION @ $16F6
+; Clamp entity coordinate when status is active
+LIMIT_ENTITY_POSITION:
         LD HL,$207F ; ROM $16F6: 21 7F 20
         LD A,(HL) ; ROM $16F9: 7E
         AND A ; ROM $16FA: A7
@@ -2507,8 +2540,9 @@ LOOP_INPUT_170F:
         LD (HL),A ; ROM $1718: 77
         RET ; ROM $1719: C9
 
-; SUBROUTINE SUB_INPUT_171A @ $171A; branch/call target in native execution
-SUB_INPUT_171A:
+; FUNCTION DISPATCH_PENDING_GAME_FLAGS @ $171A
+; Test bits of RAM $204B and call action handlers
+DISPATCH_PENDING_GAME_FLAGS:
         LD HL,$204B ; ROM $171A: 21 4B 20
         LD A,(HL) ; ROM $171D: 7E
         AND A ; ROM $171E: A7
@@ -2520,19 +2554,19 @@ SUB_INPUT_171A:
         POP AF ; ROM $1727: F1
         RRA ; ROM $1728: 1F
         PUSH AF ; ROM $1729: F5
-        CALL C, SUB_INPUT_17A8 ; ROM $172A: DC A8 17
+        CALL C, ARM_GAMEPLAY_ACTION ; ROM $172A: DC A8 17
         POP AF ; ROM $172D: F1
         RRA ; ROM $172E: 1F
         PUSH AF ; ROM $172F: F5
-        CALL C, SUB_INPUT_174F ; ROM $1730: DC 4F 17
+        CALL C, PULSE_OUTPUT_PORT_03 ; ROM $1730: DC 4F 17
         POP AF ; ROM $1733: F1
         RRA ; ROM $1734: 1F
         PUSH AF ; ROM $1735: F5
-        CALL C, SUB_STATE_1849 ; ROM $1736: DC 49 18
+        CALL C, UPDATE_COUNTDOWN_DISPLAY ; ROM $1736: DC 49 18
         POP AF ; ROM $1739: F1
         RRA ; ROM $173A: 1F
         PUSH AF ; ROM $173B: F5
-        CALL C, SUB_STATE_188A ; ROM $173C: DC 8A 18
+        CALL C, SELECT_STATUS_MESSAGE_PARAMETERS ; ROM $173C: DC 8A 18
         POP AF ; ROM $173F: F1
         RRA ; ROM $1740: 1F
         CALL C,$191B ; ROM $1741: DC 1B 19
@@ -2544,8 +2578,9 @@ SUB_INPUT_171A:
         CALL C,$1923 ; ROM $174B: DC 23 19
         RET ; ROM $174E: C9
 
-; SUBROUTINE SUB_INPUT_174F @ $174F; branch/call target in native execution
-SUB_INPUT_174F:
+; FUNCTION PULSE_OUTPUT_PORT_03 @ $174F
+; Write control value $08 to port $03
+PULSE_OUTPUT_PORT_03:
         LD A,$08 ; ROM $174F: 3E 08
         OUT ($03),A ; ROM $1751: D3 03
         RET ; ROM $1753: C9
@@ -2618,13 +2653,14 @@ PATH_INPUT_17A1:
         LD (HL),A ; ROM $17A6: 77
         RET ; ROM $17A7: C9
 
-; SUBROUTINE SUB_INPUT_17A8 @ $17A8; branch/call target in native execution
-SUB_INPUT_17A8:
+; FUNCTION ARM_GAMEPLAY_ACTION @ $17A8
+; Set action bit in RAM $2027 and update player state
+ARM_GAMEPLAY_ACTION:
         LD A,($2009) ; ROM $17A8: 3A 09 20
         OR $20 ; ROM $17AB: F6 20
         LD ($2027),A ; ROM $17AD: 32 27 20
         XOR A ; ROM $17B0: AF
-        CALL SUB_INPUT_17C2 ; ROM $17B1: CD C2 17
+        CALL CALCULATE_PLAYER_POSITION_DELTA ; ROM $17B1: CD C2 17
         LD ($205F),A ; ROM $17B4: 32 5F 20
         LD HL,$205C ; ROM $17B7: 21 5C 20
         LD A,(HL) ; ROM $17BA: 7E
@@ -2633,8 +2669,9 @@ SUB_INPUT_17A8:
         LD (HL),A ; ROM $17BE: 77
         JP PATH_INPUT_15D5 ; ROM $17BF: C3 D5 15
 
-; SUBROUTINE SUB_INPUT_17C2 @ $17C2; branch/call target in native execution
-SUB_INPUT_17C2:
+; FUNCTION CALCULATE_PLAYER_POSITION_DELTA @ $17C2
+; Read two player positions and call signed-delta routine
+CALCULATE_PLAYER_POSITION_DELTA:
         PUSH AF ; ROM $17C2: F5
         LD HL,$205D ; ROM $17C3: 21 5D 20
         LD C,(HL) ; ROM $17C6: 4E
@@ -2644,7 +2681,7 @@ SUB_INPUT_17C2:
         LD B,(HL) ; ROM $17CC: 46
         INC HL ; ROM $17CD: 23
         LD D,(HL) ; ROM $17CE: 56
-        CALL SUB_INPUT_17EF ; ROM $17CF: CD EF 17
+        CALL CALCULATE_SIGNED_COORDINATE_DIFF ; ROM $17CF: CD EF 17
         ADD A,$14 ; ROM $17D2: C6 14
         LD HL,$1A7A ; ROM $17D4: 21 7A 1A
 
@@ -2673,8 +2710,9 @@ PATH_INPUT_17E4:
         LD A,C ; ROM $17ED: 79
         RET ; ROM $17EE: C9
 
-; SUBROUTINE SUB_INPUT_17EF @ $17EF; branch/call target in native execution
-SUB_INPUT_17EF:
+; FUNCTION CALCULATE_SIGNED_COORDINATE_DIFF @ $17EF
+; Subtract coordinates and produce signed delta
+CALCULATE_SIGNED_COORDINATE_DIFF:
         LD A,D ; ROM $17EF: 7A
         SUB E ; ROM $17F0: 93
         RET Z ; ROM $17F1: C8
@@ -2695,7 +2733,7 @@ LOOP_INPUT_17FA:
 ; ROM device rome.cpu | $1800–$1FFF
         AND A ; ROM $1800: A7
         LD ($2048),A ; ROM $1801: 32 48 20
-        CALL M, SUB_STATE_1841 ; ROM $1804: FC 41 18
+        CALL M, NEGATE_HL_TWOS_COMPLEMENT ; ROM $1804: FC 41 18
         LD A,B ; ROM $1807: 78
         SUB C ; ROM $1808: 91
         RET Z ; ROM $1809: C8
@@ -2704,7 +2742,7 @@ LOOP_INPUT_17FA:
         LD L,A ; ROM $180C: 6F
         SBC A,A ; ROM $180D: 9F
         LD H,A ; ROM $180E: 67
-        CALL SUB_STATE_1841 ; ROM $180F: CD 41 18
+        CALL NEGATE_HL_TWOS_COMPLEMENT ; ROM $180F: CD 41 18
         EX DE,HL ; ROM $1812: EB
         LD A,$11 ; ROM $1813: 3E 11
         LD HL,$0000 ; ROM $1815: 21 00 00
@@ -2750,8 +2788,9 @@ PATH_STATE_181E:
         INC A ; ROM $183F: 3C
         RET ; ROM $1840: C9
 
-; SUBROUTINE SUB_STATE_1841 @ $1841; branch/call target in native execution
-SUB_STATE_1841:
+; FUNCTION NEGATE_HL_TWOS_COMPLEMENT @ $1841
+; Invert HL bytes and increment to form two's complement
+NEGATE_HL_TWOS_COMPLEMENT:
         LD A,H ; ROM $1841: 7C
         CPL ; ROM $1842: 2F
         LD H,A ; ROM $1843: 67
@@ -2761,8 +2800,9 @@ SUB_STATE_1841:
         INC HL ; ROM $1847: 23
         RET ; ROM $1848: C9
 
-; SUBROUTINE SUB_STATE_1849 @ $1849; branch/call target in native execution
-SUB_STATE_1849:
+; FUNCTION UPDATE_COUNTDOWN_DISPLAY @ $1849
+; Decrement RAM $204A and write formatted display
+UPDATE_COUNTDOWN_DISPLAY:
         LD DE,$204A ; ROM $1849: 11 4A 20
         LD A,(DE) ; ROM $184C: 1A
         DEC A ; ROM $184D: 3D
@@ -2808,8 +2848,9 @@ LOOP_STATE_187F:
         JP NZ, LOOP_STATE_187F ; ROM $1886: C2 7F 18
         RET ; ROM $1889: C9
 
-; SUBROUTINE SUB_STATE_188A @ $188A; branch/call target in native execution
-SUB_STATE_188A:
+; FUNCTION SELECT_STATUS_MESSAGE_PARAMETERS @ $188A
+; Select state-dependent data table from RAM $2055
+SELECT_STATUS_MESSAGE_PARAMETERS:
         LD HL,$2055 ; ROM $188A: 21 55 20
         LD A,(HL) ; ROM $188D: 7E
         AND A ; ROM $188E: A7
@@ -3136,12 +3177,13 @@ PATH_SCRIPT_1BBE:
         CALL LOAD_COPY_COUNT_FROM_STREAM ; ROM $1BC7: CD F7 1B
         LD HL,$1A14 ; ROM $1BCA: 21 14 1A
         LD A,($200D) ; ROM $1BCD: 3A 0D 20
-        CALL SUB_SCRIPT_1BD9 ; ROM $1BD0: CD D9 1B
+        CALL LIMIT_EVENT_CODE_TO_THREE ; ROM $1BD0: CD D9 1B
         LD HL,$1A08 ; ROM $1BD3: 21 08 1A
         LD A,($200E) ; ROM $1BD6: 3A 0E 20
 
-; SUBROUTINE SUB_SCRIPT_1BD9 @ $1BD9; branch/call target in native execution
-SUB_SCRIPT_1BD9:
+; FUNCTION LIMIT_EVENT_CODE_TO_THREE @ $1BD9
+; Reduce nonzero event value to at most $03
+LIMIT_EVENT_CODE_TO_THREE:
         AND A ; ROM $1BD9: A7
         RET Z ; ROM $1BDA: C8
         CP $03 ; ROM $1BDB: FE 03
@@ -3428,7 +3470,7 @@ WORD_SCORE_SOUND:
         AND A ; ROM $1D2E: A7
         RET NZ ; ROM $1D2F: C0
         LD A,$01 ; ROM $1D30: 3E 01
-        CALL SUB_INPUT_17C2 ; ROM $1D32: CD C2 17
+        CALL CALCULATE_PLAYER_POSITION_DELTA ; ROM $1D32: CD C2 17
         LD ($2071),A ; ROM $1D35: 32 71 20
         LD HL,$206E ; ROM $1D38: 21 6E 20
         LD A,(HL) ; ROM $1D3B: 7E
