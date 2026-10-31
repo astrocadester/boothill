@@ -1,5 +1,5 @@
-; Boot Hill (Midway 1977) Intel 8080 ROM | RE v20261031-0003
-; Native paths traced from vectors plus indirect script/table references.
+; Boot Hill (Midway 1977) Intel 8080 ROM | RE v20261031-0004
+; ROM-backed native paths, semantic call targets, local blocks and 16 bytecode words.
 ; DB below denotes packed art, text, interpreted script, lookup data or unresolved bytes.
 ; Bitmap comments show MSB-left rows of eight bits; row/group boundaries need not be sprite boundaries.
 ; This listing is generated from original bytes; source generator: tools/recover_8080.py.
@@ -51,160 +51,160 @@ BOOT_TEST_VIDEO_RAM:
         LD B,$01 ; ROM $001E: 06 01
         LD DE,$0000 ; ROM $0020: 11 00 00
 
-; BACKEDGE LOOP LOOP_STARTUP_0023 @ $0023; branch/call target in native execution
-LOOP_STARTUP_0023:
+; BACKEDGE LOOP BOOT_RAM_FORWARD_BEGIN @ $0023; branch/call target in native execution
+BOOT_RAM_FORWARD_BEGIN:
         LD HL,$2000 ; ROM $0023: 21 00 20
 
-; BACKEDGE LOOP LOOP_STARTUP_0026 @ $0026; branch/call target in native execution
-LOOP_STARTUP_0026:
+; BACKEDGE LOOP BOOT_RAM_FORWARD_WRITE_TEST @ $0026; branch/call target in native execution
+BOOT_RAM_FORWARD_WRITE_TEST:
         OUT ($04),A ; ROM $0026: D3 04
         LD (HL),B ; ROM $0028: 70
         LD A,(HL) ; ROM $0029: 7E
         XOR B ; ROM $002A: A8
-        JP Z, PATH_STARTUP_003D ; ROM $002B: CA 3D 00
+        JP Z, BOOT_RAM_ADVANCE_FORWARD ; ROM $002B: CA 3D 00
         LD C,A ; ROM $002E: 4F
         LD A,L ; ROM $002F: 7D
         AND $01 ; ROM $0030: E6 01
         LD A,C ; ROM $0032: 79
-        JP NZ, PATH_STARTUP_003B ; ROM $0033: C2 3B 00
+        JP NZ, BOOT_RAM_ACCUMULATE_LOW_BYTE ; ROM $0033: C2 3B 00
         OR D ; ROM $0036: B2
         LD D,A ; ROM $0037: 57
-        JP PATH_STARTUP_003D ; ROM $0038: C3 3D 00
+        JP BOOT_RAM_ADVANCE_FORWARD ; ROM $0038: C3 3D 00
 
-; CONTROL-FLOW BLOCK PATH_STARTUP_003B @ $003B; branch/call target in native execution
-PATH_STARTUP_003B:
+; CONTROL-FLOW BLOCK BOOT_RAM_ACCUMULATE_LOW_BYTE @ $003B; branch/call target in native execution
+BOOT_RAM_ACCUMULATE_LOW_BYTE:
         OR E ; ROM $003B: B3
         LD E,A ; ROM $003C: 5F
 
-; CONTROL-FLOW BLOCK PATH_STARTUP_003D @ $003D; branch/call target in native execution
-PATH_STARTUP_003D:
+; CONTROL-FLOW BLOCK BOOT_RAM_ADVANCE_FORWARD @ $003D; branch/call target in native execution
+BOOT_RAM_ADVANCE_FORWARD:
         INC HL ; ROM $003D: 23
         LD A,H ; ROM $003E: 7C
         CP $40 ; ROM $003F: FE 40
-        JP NZ, LOOP_STARTUP_0026 ; ROM $0041: C2 26 00
+        JP NZ, BOOT_RAM_FORWARD_WRITE_TEST ; ROM $0041: C2 26 00
 
-; BACKEDGE LOOP LOOP_STARTUP_0044 @ $0044; branch/call target in native execution
-LOOP_STARTUP_0044:
+; BACKEDGE LOOP BOOT_RAM_REVERSE_SWEEP @ $0044; branch/call target in native execution
+BOOT_RAM_REVERSE_SWEEP:
         OUT ($04),A ; ROM $0044: D3 04
         DEC HL ; ROM $0046: 2B
         LD A,H ; ROM $0047: 7C
         CP $1F ; ROM $0048: FE 1F
-        JP Z, PATH_STARTUP_007A ; ROM $004A: CA 7A 00
+        JP Z, BOOT_RAM_CLEAR_SWEEP ; ROM $004A: CA 7A 00
         LD A,(HL) ; ROM $004D: 7E
         XOR B ; ROM $004E: A8
-        JP Z, PATH_STARTUP_0061 ; ROM $004F: CA 61 00
+        JP Z, BOOT_RAM_INVERT_TEST_PATTERN ; ROM $004F: CA 61 00
         LD C,A ; ROM $0052: 4F
         LD A,L ; ROM $0053: 7D
         AND $01 ; ROM $0054: E6 01
         LD A,C ; ROM $0056: 79
-        JP NZ, PATH_STARTUP_005F ; ROM $0057: C2 5F 00
+        JP NZ, BOOT_RAM_REVERSE_LOW_BYTE ; ROM $0057: C2 5F 00
         OR D ; ROM $005A: B2
         LD D,A ; ROM $005B: 57
-        JP PATH_STARTUP_0061 ; ROM $005C: C3 61 00
+        JP BOOT_RAM_INVERT_TEST_PATTERN ; ROM $005C: C3 61 00
 
-; CONTROL-FLOW BLOCK PATH_STARTUP_005F @ $005F; branch/call target in native execution
-PATH_STARTUP_005F:
+; CONTROL-FLOW BLOCK BOOT_RAM_REVERSE_LOW_BYTE @ $005F; branch/call target in native execution
+BOOT_RAM_REVERSE_LOW_BYTE:
         OR E ; ROM $005F: B3
         LD E,A ; ROM $0060: 5F
 
-; CONTROL-FLOW BLOCK PATH_STARTUP_0061 @ $0061; branch/call target in native execution
-PATH_STARTUP_0061:
+; CONTROL-FLOW BLOCK BOOT_RAM_INVERT_TEST_PATTERN @ $0061; branch/call target in native execution
+BOOT_RAM_INVERT_TEST_PATTERN:
         LD A,B ; ROM $0061: 78
         CPL ; ROM $0062: 2F
         LD (HL),A ; ROM $0063: 77
         XOR (HL) ; ROM $0064: AE
-        JP Z, LOOP_STARTUP_0044 ; ROM $0065: CA 44 00
+        JP Z, BOOT_RAM_REVERSE_SWEEP ; ROM $0065: CA 44 00
         LD C,A ; ROM $0068: 4F
         LD A,L ; ROM $0069: 7D
         AND $01 ; ROM $006A: E6 01
         LD A,C ; ROM $006C: 79
-        JP NZ, PATH_STARTUP_0075 ; ROM $006D: C2 75 00
+        JP NZ, BOOT_RAM_TRACK_LOW_BYTE ; ROM $006D: C2 75 00
         OR D ; ROM $0070: B2
         LD D,A ; ROM $0071: 57
-        JP PATH_STARTUP_0077 ; ROM $0072: C3 77 00
+        JP BOOT_RAM_REVERSE_CONTINUE ; ROM $0072: C3 77 00
 
-; CONTROL-FLOW BLOCK PATH_STARTUP_0075 @ $0075; branch/call target in native execution
-PATH_STARTUP_0075:
+; CONTROL-FLOW BLOCK BOOT_RAM_TRACK_LOW_BYTE @ $0075; branch/call target in native execution
+BOOT_RAM_TRACK_LOW_BYTE:
         OR E ; ROM $0075: B3
         LD E,A ; ROM $0076: 5F
 
-; CONTROL-FLOW BLOCK PATH_STARTUP_0077 @ $0077; branch/call target in native execution
-PATH_STARTUP_0077:
-        JP LOOP_STARTUP_0044 ; ROM $0077: C3 44 00
+; CONTROL-FLOW BLOCK BOOT_RAM_REVERSE_CONTINUE @ $0077; branch/call target in native execution
+BOOT_RAM_REVERSE_CONTINUE:
+        JP BOOT_RAM_REVERSE_SWEEP ; ROM $0077: C3 44 00
 
-; CONTROL-FLOW BLOCK PATH_STARTUP_007A @ $007A; branch/call target in native execution
-PATH_STARTUP_007A:
+; CONTROL-FLOW BLOCK BOOT_RAM_CLEAR_SWEEP @ $007A; branch/call target in native execution
+BOOT_RAM_CLEAR_SWEEP:
         OUT ($04),A ; ROM $007A: D3 04
         INC HL ; ROM $007C: 23
         LD A,H ; ROM $007D: 7C
         CP $40 ; ROM $007E: FE 40
-        JP Z, PATH_STARTUP_009D ; ROM $0080: CA 9D 00
+        JP Z, BOOT_RAM_TEST_COMPLETE ; ROM $0080: CA 9D 00
         LD A,B ; ROM $0083: 78
         CPL ; ROM $0084: 2F
         XOR (HL) ; ROM $0085: AE
-        JP Z, PATH_STARTUP_0098 ; ROM $0086: CA 98 00
+        JP Z, BOOT_RAM_CLEAR_CELL ; ROM $0086: CA 98 00
         LD C,A ; ROM $0089: 4F
         LD A,L ; ROM $008A: 7D
         AND $01 ; ROM $008B: E6 01
         LD A,C ; ROM $008D: 79
-        JP NZ, PATH_STARTUP_0096 ; ROM $008E: C2 96 00
+        JP NZ, BOOT_RAM_CLEAR_LOW_BYTE ; ROM $008E: C2 96 00
         OR D ; ROM $0091: B2
         LD D,A ; ROM $0092: 57
-        JP PATH_STARTUP_0098 ; ROM $0093: C3 98 00
+        JP BOOT_RAM_CLEAR_CELL ; ROM $0093: C3 98 00
 
-; CONTROL-FLOW BLOCK PATH_STARTUP_0096 @ $0096; branch/call target in native execution
-PATH_STARTUP_0096:
+; CONTROL-FLOW BLOCK BOOT_RAM_CLEAR_LOW_BYTE @ $0096; branch/call target in native execution
+BOOT_RAM_CLEAR_LOW_BYTE:
         OR E ; ROM $0096: B3
         LD E,A ; ROM $0097: 5F
 
-; CONTROL-FLOW BLOCK PATH_STARTUP_0098 @ $0098; branch/call target in native execution
-PATH_STARTUP_0098:
+; CONTROL-FLOW BLOCK BOOT_RAM_CLEAR_CELL @ $0098; branch/call target in native execution
+BOOT_RAM_CLEAR_CELL:
         XOR A ; ROM $0098: AF
         LD (HL),A ; ROM $0099: 77
-        JP PATH_STARTUP_007A ; ROM $009A: C3 7A 00
+        JP BOOT_RAM_CLEAR_SWEEP ; ROM $009A: C3 7A 00
 
-; CONTROL-FLOW BLOCK PATH_STARTUP_009D @ $009D; branch/call target in native execution
-PATH_STARTUP_009D:
+; CONTROL-FLOW BLOCK BOOT_RAM_TEST_COMPLETE @ $009D; branch/call target in native execution
+BOOT_RAM_TEST_COMPLETE:
         LD A,B ; ROM $009D: 78
         RLCA ; ROM $009E: 07
         LD B,A ; ROM $009F: 47
-        JP NC, LOOP_STARTUP_0023 ; ROM $00A0: D2 23 00
+        JP NC, BOOT_RAM_FORWARD_BEGIN ; ROM $00A0: D2 23 00
         LD A,D ; ROM $00A3: 7A
         OR E ; ROM $00A4: B3
-        JP Z, PATH_STARTUP_00CC ; ROM $00A5: CA CC 00
+        JP Z, BOOT_ROM_CHECK_BEGIN ; ROM $00A5: CA CC 00
         EX DE,HL ; ROM $00A8: EB
         LD SP,HL ; ROM $00A9: F9
         LD DE,$2000 ; ROM $00AA: 11 00 20
         LD B,$00 ; ROM $00AD: 06 00
 
-; BACKEDGE LOOP LOOP_STARTUP_00AF @ $00AF; branch/call target in native execution
-LOOP_STARTUP_00AF:
+; BACKEDGE LOOP BOOT_CHECKSUM_WORD_BEGIN @ $00AF; branch/call target in native execution
+BOOT_CHECKSUM_WORD_BEGIN:
         LD HL,$0000 ; ROM $00AF: 21 00 00
         ADD HL,SP ; ROM $00B2: 39
         LD C,$10 ; ROM $00B3: 0E 10
 
-; BACKEDGE LOOP LOOP_STARTUP_00B5 @ $00B5; branch/call target in native execution
-LOOP_STARTUP_00B5:
+; BACKEDGE LOOP BOOT_CHECKSUM_SHIFT @ $00B5; branch/call target in native execution
+BOOT_CHECKSUM_SHIFT:
         XOR A ; ROM $00B5: AF
         ADD HL,HL ; ROM $00B6: 29
-        JP C, PATH_STARTUP_00BB ; ROM $00B7: DA BB 00
+        JP C, BOOT_CHECKSUM_EMIT_BIT ; ROM $00B7: DA BB 00
         CPL ; ROM $00BA: 2F
 
-; CONTROL-FLOW BLOCK PATH_STARTUP_00BB @ $00BB; branch/call target in native execution
-PATH_STARTUP_00BB:
+; CONTROL-FLOW BLOCK BOOT_CHECKSUM_EMIT_BIT @ $00BB; branch/call target in native execution
+BOOT_CHECKSUM_EMIT_BIT:
         LD (DE),A ; ROM $00BB: 12
         INC DE ; ROM $00BC: 13
         LD A,$08 ; ROM $00BD: 3E 08
         LD (DE),A ; ROM $00BF: 12
         INC DE ; ROM $00C0: 13
         DEC C ; ROM $00C1: 0D
-        JP NZ, LOOP_STARTUP_00B5 ; ROM $00C2: C2 B5 00
+        JP NZ, BOOT_CHECKSUM_SHIFT ; ROM $00C2: C2 B5 00
         DEC B ; ROM $00C5: 05
-        JP NZ, LOOP_STARTUP_00AF ; ROM $00C6: C2 AF 00
+        JP NZ, BOOT_CHECKSUM_WORD_BEGIN ; ROM $00C6: C2 AF 00
         JP ERROR_OUTPUT_HALT_LOOP ; ROM $00C9: C3 1A 01
 
-; CONTROL-FLOW BLOCK PATH_STARTUP_00CC @ $00CC; branch/call target in native execution
-PATH_STARTUP_00CC:
+; CONTROL-FLOW BLOCK BOOT_ROM_CHECK_BEGIN @ $00CC; branch/call target in native execution
+BOOT_ROM_CHECK_BEGIN:
         LD SP,$2400 ; ROM $00CC: 31 00 24
         LD HL,$0000 ; ROM $00CF: 21 00 00
         LD DE,$0000 ; ROM $00D2: 11 00 00
@@ -230,15 +230,15 @@ ACCUMULATE_ROM_CHECKSUM:
         ADD HL,DE ; ROM $00E7: 19
         CP (HL) ; ROM $00E8: BE
         LD A,$40 ; ROM $00E9: 3E 40
-        JP Z, PATH_STARTUP_00F7 ; ROM $00EB: CA F7 00
+        JP Z, BOOT_ROM_COMPARE_CONTINUE ; ROM $00EB: CA F7 00
         LD HL,$2000 ; ROM $00EE: 21 00 20
         INC (HL) ; ROM $00F1: 34
         LD HL,$0128 ; ROM $00F2: 21 28 01
         ADD HL,DE ; ROM $00F5: 19
         LD A,(HL) ; ROM $00F6: 7E
 
-; CONTROL-FLOW BLOCK PATH_STARTUP_00F7 @ $00F7; branch/call target in native execution
-PATH_STARTUP_00F7:
+; CONTROL-FLOW BLOCK BOOT_ROM_COMPARE_CONTINUE @ $00F7; branch/call target in native execution
+BOOT_ROM_COMPARE_CONTINUE:
         LD HL,$2029 ; ROM $00F7: 21 29 20
         ADD HL,DE ; ROM $00FA: 19
         LD (HL),A ; ROM $00FB: 77
@@ -1074,13 +1074,13 @@ PATH_FRAME_1014:
 DECREMENT_COUNTER_WITH_FLAG:
         LD A,(HL) ; ROM $1032: 7E
         AND A ; ROM $1033: A7
-        JP Z, PATH_FRAME_103C ; ROM $1034: CA 3C 10
+        JP Z, COUNTER_FLAG_ROL_RESULT ; ROM $1034: CA 3C 10
         DEC (HL) ; ROM $1037: 35
-        JP NZ, PATH_FRAME_103C ; ROM $1038: C2 3C 10
+        JP NZ, COUNTER_FLAG_ROL_RESULT ; ROM $1038: C2 3C 10
         SCF ; ROM $103B: 37
 
-; CONTROL-FLOW BLOCK PATH_FRAME_103C @ $103C; branch/call target in native execution
-PATH_FRAME_103C:
+; CONTROL-FLOW BLOCK COUNTER_FLAG_ROL_RESULT @ $103C; branch/call target in native execution
+COUNTER_FLAG_ROL_RESULT:
         LD A,B ; ROM $103C: 78
         RLA ; ROM $103D: 17
         LD B,A ; ROM $103E: 47
@@ -1562,12 +1562,12 @@ WORD_RESET_NATIVE:
         LD SP,$4020 ; ROM $1251: 31 20 40
         LD A,$10 ; ROM $1254: 3E 10
 
-; BACKEDGE LOOP LOOP_GAME_1256 @ $1256; branch/call target in native execution
-LOOP_GAME_1256:
+; BACKEDGE LOOP RESET_STACK_FILL_LOOP @ $1256; branch/call target in native execution
+RESET_STACK_FILL_LOOP:
         PUSH BC ; ROM $1256: C5
         INC DE ; ROM $1257: 13
         CP D ; ROM $1258: BA
-        JP NZ, LOOP_GAME_1256 ; ROM $1259: C2 56 12
+        JP NZ, RESET_STACK_FILL_LOOP ; ROM $1259: C2 56 12
         LD SP,$2400 ; ROM $125C: 31 00 24
         JP (HL) ; ROM $125F: E9
 
@@ -3049,14 +3049,14 @@ DRAW_INDEXED_CHARACTER:
         LD C,A ; ROM $1B6E: 4F
         LD HL,$1E4E ; ROM $1B6F: 21 4E 1E
 
-; BACKEDGE LOOP LOOP_SCRIPT_1B72 @ $1B72; branch/call target in native execution
-LOOP_SCRIPT_1B72:
+; BACKEDGE LOOP GLYPH_STREAM_SCAN_LOOP @ $1B72; branch/call target in native execution
+GLYPH_STREAM_SCAN_LOOP:
         LD A,(HL) ; ROM $1B72: 7E
         INC HL ; ROM $1B73: 23
         AND A ; ROM $1B74: A7
-        JP P, LOOP_SCRIPT_1B72 ; ROM $1B75: F2 72 1B
+        JP P, GLYPH_STREAM_SCAN_LOOP ; ROM $1B75: F2 72 1B
         DEC C ; ROM $1B78: 0D
-        JP NZ, LOOP_SCRIPT_1B72 ; ROM $1B79: C2 72 1B
+        JP NZ, GLYPH_STREAM_SCAN_LOOP ; ROM $1B79: C2 72 1B
         AND $7F ; ROM $1B7C: E6 7F
         JP DISPLAY_ENCODED_TEXT ; ROM $1B7E: C3 30 01
 
@@ -3175,14 +3175,14 @@ COPY_COUNTED_BYTES:
         PUSH BC ; ROM $1BFC: C5
         PUSH HL ; ROM $1BFD: E5
 
-; BACKEDGE LOOP LOOP_SCRIPT_1BFE @ $1BFE; branch/call target in native execution
-LOOP_SCRIPT_1BFE:
+; BACKEDGE LOOP COPY_BYTES_LOOP @ $1BFE; branch/call target in native execution
+COPY_BYTES_LOOP:
         LD A,(DE) ; ROM $1BFE: 1A
         INC DE ; ROM $1BFF: 13
         LD (HL),A ; ROM $1C00: 77
         INC HL ; ROM $1C01: 23
         DEC C ; ROM $1C02: 0D
-        JP NZ, LOOP_SCRIPT_1BFE ; ROM $1C03: C2 FE 1B
+        JP NZ, COPY_BYTES_LOOP ; ROM $1C03: C2 FE 1B
         POP HL ; ROM $1C06: E1
         LD BC,$0020 ; ROM $1C07: 01 20 00
         ADD HL,BC ; ROM $1C0A: 09
