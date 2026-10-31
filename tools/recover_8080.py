@@ -32,6 +32,8 @@ BOOTHILL_DATA = (
     (0x1D17, 0x1D2B, "controller direction lookup bytes"),
     (0x1D50, 0x1D9B, "native coordinate / timing lookup pairs"),
     (0x1E4E, 0x1F9E, "encoded game prompts and instructions"),
+    (0x000F, 0x0010, "interrupt-vector padding"),
+    (0x011F, 0x0130, "boot ROM-check comparison reference"),
     (0x017B, 0x0200, "Packed bitmap glyph / shape rows"),
     (0x1F13, 0x1F9D, "Encoded attract/instruction text with high-bit controls"),
     (0x1F9E, 0x2000, "Trailing FF ROM padding"),
@@ -98,6 +100,56 @@ def recover(mem,roots):
             pc+=size
     return code,owned,entries,edges
 
+
+def semantic_label_refinement(text):
+    """Read-only symbol normalization over the existing ROM-mapped listing.
+
+    Unnamed CALL targets are SUB; backedge branch targets are LOOP; remaining
+    branch blocks are PATH. The region prefix identifies ownership, not an
+    unverified gameplay function. All edits are labels, comments and symbolic
+    instruction operands; original DB/DW/instruction bytes remain unchanged.
+    """
+    all_labels=set(re.findall(r"^NATIVE_([0-9A-F]{4}):$",text,re.M))
+    calls=set(re.findall(r"^\s*CALL(?: [A-Z]+,)?\$([0-9A-F]{4})\s*;",text,re.M))
+    backedges=set()
+    for match in re.finditer(r"^\s*JP(?: [A-Z]+,)?\$([0-9A-F]{4})\s*;\s*ROM \$([0-9A-F]{4})",text,re.M):
+        if int(match[1],16)<=int(match[2],16):
+            backedges.add(match[1])
+    def zone(at):
+        if at<0x0130:return "STARTUP"
+        if at<0x017B:return "TEXT"
+        if at<0x0F85:return "IRQ"
+        if at<0x1200:return "FRAME"
+        if at<0x155A:return "GAME"
+        if at<0x1800:return "INPUT"
+        if at<0x1953:return "STATE"
+        if at<0x1B68:return "TABLE"
+        if at<0x1D50:return "SCRIPT"
+        return "DATA"
+    aliases={}
+    for address in all_labels:
+        role="SUB" if address in calls else "LOOP" if address in backedges else "PATH"
+        aliases["NATIVE_"+address]=f"{role}_{zone(int(address,16))}_{address}"
+    for old,new in aliases.items():
+        text=text.replace(old,new)
+        # Numeric branch/call operands reference the new semantic symbols.
+        address=old.split("_")[-1]
+        text=re.sub(r"(\b(?:CALL(?: [A-Z]+,)?|JP(?: [A-Z]+,)?))\s*\$"+address+r"(?=\s*;)",
+                    lambda m:m[1]+" "+new,text)
+    for old,new in aliases.items():
+        address=old.split("_")[-1]
+        kind="SUBROUTINE" if new.startswith("SUB_") else ("BACKEDGE LOOP" if new.startswith("LOOP_") else "CONTROL-FLOW BLOCK")
+        text=text.replace(f"; NATIVE BLOCK \${address} | preserve control-flow label",
+                          f"; {kind} {new} @ \${address}; native branch/call destination")
+    text=text.replace("DB $00 ; ROM $000F unclassified gap (data or unrecovered code)",
+                      "DB $00 ; ROM $000F interrupt-vector padding")
+    # $011F is referenced by the ROM integrity/checksum comparison at $00E4.
+    text=text.replace("ROM $011F unclassified gap (data or unrecovered code)",
+                      "ROM $011F startup ROM-check reference bytes")
+    text=text.replace("ROM $012B unclassified gap (data or unrecovered code)",
+                      "ROM $012B startup ROM-check reference bytes")
+    return text
+
 def main():
     args=argparse.ArgumentParser()
     args.add_argument("game",choices=CFG.keys())
@@ -150,6 +202,32 @@ def main():
         0x1C7B:"NATIVE_TRANSFER",0x1C7F:"ARM_NATIVE_CALLBACK"}
     # Semantic entry names are assigned only to verified control-flow roots.
     func_names={
+        0x0F62:"INITIALIZE_RUNTIME_AND_SCRIPT",
+        0x0F6E:"CLEAR_INITIAL_WORK_RAM",
+        0x0F7E:"ENTER_SCRIPT_DISPATCH_TICK",
+        0x0E9A:"IRQ_FRAME_PHASE_A",
+        0x0EB0:"IRQ_FRAME_PHASE_B",
+        0x0EEC:"RESTORE_INTERRUPT_CONTEXT",
+        0x0017:"BOOT_TEST_VIDEO_RAM",
+        0x011A:"ERROR_OUTPUT_HALT_LOOP",
+        0x00D8:"ACCUMULATE_ROM_CHECKSUM",
+        0x1032:"DECREMENT_COUNTER_WITH_FLAG",
+        0x1399:"LOOKUP_WORD_POINTER_BY_INDEX",
+        0x145A:"CLEAR_ENTITY_FLAGS_AND_MOTION",
+        0x1495:"TEST_ENTITY_MOTION_FIELDS",
+        0x1879:"SCAN_ENTITY_RECORD_STATUS",
+        0x11B3:"RESOLVE_INDEXED_GRAPHIC_POINTER",
+        0x1C44:"FORMAT_TWO_SCORE_NIBBLES",
+        0x1BF7:"LOAD_COPY_COUNT_FROM_STREAM",
+        0x1BFC:"COPY_COUNTED_BYTES",
+        0x1C87:"STORE_PENDING_NATIVE_ADDRESS",
+        0x13A0:"PROCESS_ENTITY_RECORD_SET",
+        0x1C18:"COPY_FIVE_BYTES_LOOP",
+        0x1C50:"FORMAT_SCORE_NIBBLE_TAIL",
+        0x0F95:"INDEX_BYTECODE_HANDLER",
+        0x0F9E:"JUMP_TO_BYTECODE_HANDLER",
+        0x0F9F:"FRAME_SCHEDULER",
+        0x1C95:"POLL_DIRECTION_AND_OUTPUT",
         0x0000:"RESET_ENTRY",0x0008:"IRQ_ENTRY_08",0x0010:"IRQ_ENTRY_10",
         0x0F85:"SCRIPT_NEXT",0x0F9F:"FRAME_SCHEDULER",
         0x18BC:"GAME_STATE_DISPATCH_TARGET",0x1C95:"SCRIPT_NATIVE_TRANSFER_1C95",
@@ -278,7 +356,9 @@ def main():
                     note+=" | text "+"".join(chr(b) if 0x40<=b<=0x5A else "." for b in raw)
                 asm.append("        DB "+",".join(f"${b:02X}" for b in raw)+f" ; ROM ${pc:04X} {tag}"+note)
                 pc=stop
-    (ROOT/"src"/(game+".asm")).write_text("\n".join(asm)+"\n")
+    source="\n".join(asm)+"\n"
+    if game=="boothill":source=semantic_label_refinement(source)
+    (ROOT/"src"/(game+".asm")).write_text(source)
     report={"game":game,"cpu":"Intel 8080","rom_size":len(mem),"sha256":digest,
         "handler_vector_roots":handler_vectors,
         "native_recovery_roots":list(native_roots),
