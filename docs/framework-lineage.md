@@ -1,5 +1,10 @@
 # DNA interpreter ancestry: boothill
 
+**Revision:** v20261031-0001
+
+**Exact shared dispatcher:** Boot Hill ROM `$0F95` contains `07 4F 06 00 09 7E 23 66 6F E9`, the same 10-byte handler-table lookup tail seen in Sea Wolf (`$0482`), Tornado Baseball (`$05D0`), Double Play (`$068C`) and Extra Inning (`$074F`). This is a concrete common 8080 implementation pattern; their bytecode vocabularies and handler tables differ. [Full comparative audit](interpreter-lineage-audit.md).
+
+
 Recovered from the original Intel 8080 ROM image.
 
 Boot Hill uses RAM $2006 for its interpreted program counter.
