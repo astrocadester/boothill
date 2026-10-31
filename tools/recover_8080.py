@@ -28,6 +28,8 @@ BOOTHILL_DATA = (
     (0x0200, 0x0E9A, "packed game graphics / animation rows"),
     (0x1953, 0x1973, "16 little-endian opcode handler vectors"),
     (0x19B0, 0x19D0, "two 8-word joystick callback tables"),
+    (0x1973, 0x1A91, "game state / animation parameter tables"),
+    (0x1D17, 0x1D2B, "controller direction lookup bytes"),
     (0x1D50, 0x1D9B, "native coordinate / timing lookup pairs"),
     (0x1E4E, 0x1F9E, "encoded game prompts and instructions"),
     (0x017B, 0x0200, "Packed bitmap glyph / shape rows"),
@@ -170,7 +172,10 @@ def main():
                  0x0800:"GFX_ANIMATION_FRAMES",0x1953:"BYTECODE_NATIVE_VECTORS",
                  0x1D50:"GAME_LOOKUP_PAIRS",0x1E4E:"GAME_MESSAGE_STREAM",
                  0x19B0:"PLAYER_1_CALLBACK_TABLE",0x19C0:"PLAYER_2_CALLBACK_TABLE",
-                 0x1A24:"GAME_STATE_JUMP_TABLE"}
+                 0x1A24:"GAME_STATE_JUMP_TABLE",
+                 0x1973:"GAME_PARAMETER_TABLES",
+                 0x1D17:"CONTROLLER_DIRECTION_TABLE_A",
+                 0x1D23:"CONTROLLER_DIRECTION_TABLE_B"}
     for part,name in enumerate(names):
         lo=part*size;hi=lo+size
         asm.extend(["",f"        ORG ${lo:04X}",f"; Device {name}, SHA1 {hashlib.sha1(parts[part]).hexdigest()}"])
