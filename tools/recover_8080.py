@@ -32,6 +32,8 @@ BOOTHILL_DATA = (
     (0x1D17, 0x1D2B, "controller direction lookup bytes"),
     (0x1D50, 0x1D9B, "native coordinate / timing lookup pairs"),
     (0x1E4E, 0x1F9E, "encoded game prompts and instructions"),
+    (0x000F, 0x0010, "interrupt-vector padding"),
+    (0x011F, 0x0130, "boot ROM-check comparison reference"),
     (0x017B, 0x0200, "Packed bitmap glyph / shape rows"),
     (0x1F13, 0x1F9D, "Encoded attract/instruction text with high-bit controls"),
     (0x1F9E, 0x2000, "Trailing FF ROM padding"),
@@ -98,6 +100,56 @@ def recover(mem,roots):
             pc+=size
     return code,owned,entries,edges
 
+
+def semantic_label_refinement(text):
+    """Read-only symbol normalization over the existing ROM-mapped listing.
+
+    Unnamed CALL targets are SUB; backedge branch targets are LOOP; remaining
+    branch blocks are PATH. The region prefix identifies ownership, not an
+    unverified gameplay function. All edits are labels, comments and symbolic
+    instruction operands; original DB/DW/instruction bytes remain unchanged.
+    """
+    all_labels=set(re.findall(r"^NATIVE_([0-9A-F]{4}):$",text,re.M))
+    calls=set(re.findall(r"^\s*CALL\s+(?:[A-Z]+,)?\$([0-9A-F]{4})\s*;",text,re.M))
+    backedges=set()
+    for match in re.finditer(r"^\s*JP\s+(?:[A-Z]+,)?\$([0-9A-F]{4})\s*;\s*ROM \$([0-9A-F]{4})",text,re.M):
+        if int(match[1],16)<=int(match[2],16):
+            backedges.add(match[1])
+    def zone(at):
+        if at<0x0130:return "STARTUP"
+        if at<0x017B:return "TEXT"
+        if at<0x0F85:return "IRQ"
+        if at<0x1200:return "FRAME"
+        if at<0x155A:return "GAME"
+        if at<0x1800:return "INPUT"
+        if at<0x1953:return "STATE"
+        if at<0x1B68:return "TABLE"
+        if at<0x1D50:return "SCRIPT"
+        return "DATA"
+    aliases={}
+    for address in all_labels:
+        role="SUB" if address in calls else "LOOP" if address in backedges else "PATH"
+        aliases["NATIVE_"+address]=f"{role}_{zone(int(address,16))}_{address}"
+    for old,new in aliases.items():
+        text=text.replace(old,new)
+        # Numeric branch/call operands reference the new semantic symbols.
+        address=old.split("_")[-1]
+        text=re.sub(r"(\b(?:CALL(?: [A-Z]+,)?|JP(?: [A-Z]+,)?))\s*\$"+address+r"(?=\s*;)",
+                    lambda m:m[1]+" "+new,text)
+    for old,new in aliases.items():
+        address=old.split("_")[-1]
+        kind="SUBROUTINE" if new.startswith("SUB_") else ("BACKEDGE LOOP" if new.startswith("LOOP_") else "CONTROL-FLOW BLOCK")
+        text=text.replace(f"; NATIVE BLOCK ${address} | preserve control-flow label",
+                          f"; {kind} {new} @ ${address}; native branch/call destination")
+    text=text.replace("DB $00 ; ROM $000F unclassified gap (data or unrecovered code)",
+                      "DB $00 ; ROM $000F interrupt-vector padding")
+    # $011F is referenced by the ROM integrity/checksum comparison at $00E4.
+    text=text.replace("ROM $011F unclassified gap (data or unrecovered code)",
+                      "ROM $011F startup ROM-check reference bytes")
+    text=text.replace("ROM $012B unclassified gap (data or unrecovered code)",
+                      "ROM $012B startup ROM-check reference bytes")
+    return text
+
 def main():
     args=argparse.ArgumentParser()
     args.add_argument("game",choices=CFG.keys())
@@ -150,6 +202,96 @@ def main():
         0x1C7B:"NATIVE_TRANSFER",0x1C7F:"ARM_NATIVE_CALLBACK"}
     # Semantic entry names are assigned only to verified control-flow roots.
     func_names={
+        0x0EF5:"TICK_IRQ_DELAY_COUNTER",
+        0x0FB7:"BEGIN_ENTITY_RECORD_SCAN",
+        0x0FD8:"ACCUMULATE_ENTITY_COORDINATES",
+        0x0FE6:"ADVANCE_FRAME_TIMERS",
+        0x1040:"START_ENTITY_RECORD_ITERATOR",
+        0x1063:"ADVANCE_THREE_STATE_COUNTER",
+        0x107B:"APPLY_PENDING_ENTITY_UPDATE",
+        0x1091:"COPY_ENTITY_STATE_FIELDS",
+        0x10A6:"CHECK_ENTITY_RENDER_PHASE",
+        0x10C8:"COPY_ENTITY_POSITION_PAIR",
+        0x10D0:"PROCESS_PENDING_ENTITY_LINKS",
+        0x10F6:"SET_SCREEN_ROW_STRIDE",
+        0x1109:"SETUP_ENTITY_FRAME_PARAMETERS",
+        0x112D:"UPDATE_ENTITY_RENDER_FLAGS",
+        0x1187:"WRITE_ENTITY_STATE_RECORD",
+        0x11D4:"OUTPUT_CONTROL_PORT_01",
+        0x120D:"UPDATE_PHASE_MATCHED_ENTITY",
+        0x1232:"SAMPLE_MUX_AND_MERGE_STATE",
+        0x1260:"PROCESS_SIGNED_ENTITY_STATE",
+        0x12F3:"UPDATE_PLAYER_ENTITY_STATE",
+        0x1339:"ACCESS_GAME_PARAMETER_RECORD",
+        0x1350:"DECODE_UPPER_STATUS_NIBBLE",
+        0x137A:"READ_GAME_STATE_PARAMETER",
+        0x13BD:"UPDATE_FIRST_ACTIVE_ENTITY",
+        0x13F0:"UPDATE_SECOND_ACTIVE_ENTITY",
+        0x146C:"DECODE_ENTITY_ACTION_INDEX",
+        0x14B0:"SCAN_PLAYFIELD_ENTITIES",
+        0x14C3:"TEST_ENTITY_SCREEN_LIMITS",
+        0x14EB:"CHECK_DUAL_PLAYER_EVENTS",
+        0x14FA:"HANDLE_ENTITY_EVENT_FLAG",
+        0x1698:"DEBOUNCE_INPUT_PORT_02",
+        0x16DD:"DRAW_SCORE_DISPLAY_FIELD",
+        0x16F6:"LIMIT_ENTITY_POSITION",
+        0x171A:"DISPATCH_PENDING_GAME_FLAGS",
+        0x174F:"PULSE_OUTPUT_PORT_03",
+        0x17A8:"ARM_GAMEPLAY_ACTION",
+        0x17C2:"CALCULATE_PLAYER_POSITION_DELTA",
+        0x17EF:"CALCULATE_SIGNED_COORDINATE_DIFF",
+        0x1841:"NEGATE_HL_TWOS_COMPLEMENT",
+        0x1849:"UPDATE_COUNTDOWN_DISPLAY",
+        0x188A:"SELECT_STATUS_MESSAGE_PARAMETERS",
+        0x1BD9:"LIMIT_EVENT_CODE_TO_THREE",
+        0x0023:"BOOT_RAM_FORWARD_BEGIN",
+        0x0026:"BOOT_RAM_FORWARD_WRITE_TEST",
+        0x003B:"BOOT_RAM_ACCUMULATE_LOW_BYTE",
+        0x003D:"BOOT_RAM_ADVANCE_FORWARD",
+        0x0044:"BOOT_RAM_REVERSE_SWEEP",
+        0x005F:"BOOT_RAM_REVERSE_LOW_BYTE",
+        0x0061:"BOOT_RAM_INVERT_TEST_PATTERN",
+        0x0075:"BOOT_RAM_TRACK_LOW_BYTE",
+        0x0077:"BOOT_RAM_REVERSE_CONTINUE",
+        0x007A:"BOOT_RAM_CLEAR_SWEEP",
+        0x0096:"BOOT_RAM_CLEAR_LOW_BYTE",
+        0x0098:"BOOT_RAM_CLEAR_CELL",
+        0x009D:"BOOT_RAM_TEST_COMPLETE",
+        0x00AF:"BOOT_CHECKSUM_WORD_BEGIN",
+        0x00B5:"BOOT_CHECKSUM_SHIFT",
+        0x00BB:"BOOT_CHECKSUM_EMIT_BIT",
+        0x00CC:"BOOT_ROM_CHECK_BEGIN",
+        0x00F7:"BOOT_ROM_COMPARE_CONTINUE",
+        0x103C:"COUNTER_FLAG_ROL_RESULT",
+        0x1256:"RESET_STACK_FILL_LOOP",
+        0x1B72:"GLYPH_STREAM_SCAN_LOOP",
+        0x1BFE:"COPY_BYTES_LOOP",
+        0x0F62:"INITIALIZE_RUNTIME_AND_SCRIPT",
+        0x0F6E:"CLEAR_INITIAL_WORK_RAM",
+        0x0F7E:"ENTER_SCRIPT_DISPATCH_TICK",
+        0x0E9A:"IRQ_FRAME_PHASE_A",
+        0x0EB0:"IRQ_FRAME_PHASE_B",
+        0x0EEC:"RESTORE_INTERRUPT_CONTEXT",
+        0x0017:"BOOT_TEST_VIDEO_RAM",
+        0x011A:"ERROR_OUTPUT_HALT_LOOP",
+        0x00D8:"ACCUMULATE_ROM_CHECKSUM",
+        0x1032:"DECREMENT_COUNTER_WITH_FLAG",
+        0x1399:"LOOKUP_WORD_POINTER_BY_INDEX",
+        0x145A:"CLEAR_ENTITY_FLAGS_AND_MOTION",
+        0x1495:"TEST_ENTITY_MOTION_FIELDS",
+        0x1879:"SCAN_ENTITY_RECORD_STATUS",
+        0x11B3:"RESOLVE_INDEXED_GRAPHIC_POINTER",
+        0x1C44:"FORMAT_TWO_SCORE_NIBBLES",
+        0x1BF7:"LOAD_COPY_COUNT_FROM_STREAM",
+        0x1BFC:"COPY_COUNTED_BYTES",
+        0x1C87:"STORE_PENDING_NATIVE_ADDRESS",
+        0x13A0:"PROCESS_ENTITY_RECORD_SET",
+        0x1C18:"COPY_FIVE_BYTES_LOOP",
+        0x1C50:"FORMAT_SCORE_NIBBLE_TAIL",
+        0x0F95:"INDEX_BYTECODE_HANDLER",
+        0x0F9E:"JUMP_TO_BYTECODE_HANDLER",
+        0x0F9F:"FRAME_SCHEDULER",
+        0x1C95:"POLL_DIRECTION_AND_OUTPUT",
         0x0000:"RESET_ENTRY",0x0008:"IRQ_ENTRY_08",0x0010:"IRQ_ENTRY_10",
         0x0F85:"SCRIPT_NEXT",0x0F9F:"FRAME_SCHEDULER",
         0x18BC:"GAME_STATE_DISPATCH_TARGET",0x1C95:"SCRIPT_NATIVE_TRANSFER_1C95",
@@ -174,6 +316,25 @@ def main():
         0x1C5C:"WORD_IF_RAM_ZERO",0x1C6F:"WORD_RENDER_2",
         0x1D2B:"WORD_SCORE_SOUND",0x1D48:"WORD_CHECK_STATUS",
         0x1C7B:"WORD_NATIVE_TRANSFER",0x1C7F:"WORD_ARM_CALLBACK"}
+    # Original handler payload widths and side effects: verified from native code.
+    word_abi={
+        0x1B8A:("$01",0,"RET through native 8080 stack; no independent TERSE return stack"),
+        0x1B68:("$02",3,"Inline glyph index and 16-bit destination; draw via encoded character renderer"),
+        0x1B81:("$03",1,"Store inline byte in RAM $2023; advance RAM script PC $2006"),
+        0x1B8B:("$04",3,"Store event byte $2022, native callback pointer $200F; advance script"),
+        0x1B9D:("$05",2,"Replace RAM script PC $2006 with inline 16-bit destination"),
+        0x1BA6:("$06",3,"Write literal byte to inline 16-bit RAM destination; advance script PC"),
+        0x1BB2:("$07",0,"Combine event bytes $200D/$200E and store state in RAM $2047"),
+        0x1249:("$08",0,"Reset native register/stack state, not a TERSE stack operation"),
+        0x1C11:("$09",7,"Read destination word and copy five inline bytes to RAM"),
+        0x1C24:("$0A",0,"Format two native display fields using $200D/$2029 and $2400"),
+        0x1C5C:("$0B",4,"Conditional script branch: RAM test address and target address"),
+        0x1C6F:("$0C",0,"Configure native copy/render operation for screen state"),
+        0x1D2B:("$0D",0,"Update score/sound state after testing $2049"),
+        0x1D48:("$0E",0,"Test game status RAM $2012; native branch to $16D1"),
+        0x1C7B:("$0F",2,"Fetch inline native entry address and JP (HL)"),
+        0x1C7F:("$10",2,"Conditional store of inline native callback to RAM $2000"),
+    }
     # Every data byte is kept; display art is only an annotation of ROM bits.
     def bitmap_note(raw):
         return " | ".join("".join("#" if b & (0x80>>n) else "."
@@ -207,6 +368,9 @@ def main():
                 elif game=="boothill":
                     asm.append(f"; NATIVE BLOCK ${pc:04X} | preserve control-flow label")
                 asm.append(f"{named or ('NATIVE_'+format(pc,'04X'))}:")
+                if game=="boothill" and pc in word_abi:
+                    token,width,note=word_abi[pc]
+                    asm.append(f"; OPCODE {token} | {width} inline payload byte(s) | {note}")
             if game=="boothill" and pc==0x1A24:
                 # $18B2 loads $1A22 then doubles an index. The four
                 # actual native destinations are at $1A24-$1A2B.
@@ -278,7 +442,9 @@ def main():
                     note+=" | text "+"".join(chr(b) if 0x40<=b<=0x5A else "." for b in raw)
                 asm.append("        DB "+",".join(f"${b:02X}" for b in raw)+f" ; ROM ${pc:04X} {tag}"+note)
                 pc=stop
-    (ROOT/"src"/(game+".asm")).write_text("\n".join(asm)+"\n")
+    source="\n".join(asm)+"\n"
+    if game=="boothill":source=semantic_label_refinement(source)
+    (ROOT/"src"/(game+".asm")).write_text(source)
     report={"game":game,"cpu":"Intel 8080","rom_size":len(mem),"sha256":digest,
         "handler_vector_roots":handler_vectors,
         "native_recovery_roots":list(native_roots),
