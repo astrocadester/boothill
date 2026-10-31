@@ -262,7 +262,6 @@ NATIVE_011A:
         DB $00,$CA,$40,$19,$47,$E8,$B8,$00,$BC,$48,$48,$47 ; $011F unresolved ROM data / indirect code
         DB $47,$46,$46,$45,$44 ; $012B unresolved ROM data / indirect code
 
-; FUNCTION NATIVE_0130 @ $0130 | original ROM
 ; FUNCTION DISPLAY_ENCODED_TEXT @ $0130 | Interpret encoded character stream into display bytes
 DISPLAY_ENCODED_TEXT:
         PUSH AF ; ROM $0130: F5
@@ -2148,7 +2147,6 @@ NATIVE_154F:
         LD ($2079),A ; ROM $1556: 32 79 20
         RET ; ROM $1559: C9
 
-; FUNCTION NATIVE_155A @ $155A | original ROM
 ; FUNCTION POLL_PLAYER_INPUTS @ $155A | Poll two controller ports, testing input state
 POLL_PLAYER_INPUTS:
         LD A,($2057) ; ROM $155A: 3A 57 20
@@ -2175,7 +2173,6 @@ NATIVE_1570:
         CP B ; ROM $1580: B8
         RET NZ ; ROM $1581: C0
 
-; FUNCTION NATIVE_1582 @ $1582 | original ROM
 ; FUNCTION DECODE_INPUT_TRANSITIONS @ $1582 | Decode changed controller bits using input mask table
 DECODE_INPUT_TRANSITIONS:
         PUSH HL ; ROM $1582: E5
@@ -2212,7 +2209,6 @@ NATIVE_159C:
         INC DE ; ROM $15A6: 13
         JP $159C ; ROM $15A7: C3 9C 15
 
-; FUNCTION NATIVE_15AA @ $15AA | original ROM
 ; FUNCTION DISPATCH_INPUT_CALLBACK @ $15AA | Resolve two-byte controller callback pointer and jump
 DISPATCH_INPUT_CALLBACK:
         LD A,B ; ROM $15AA: 78
@@ -2884,7 +2880,6 @@ GAME_STATE_ALT_2:
         LD A,$10 ; ROM $190B: 3E 10
         JP DRAW_INDEXED_CHARACTER ; ROM $190D: C3 6E 1B
 
-; FUNCTION NATIVE_1910 @ $1910 | original ROM
 ; FUNCTION RESTORE_SCRIPT_CONTINUATION @ $1910 | Restore script pointer from RAM $200F
 RESTORE_SCRIPT_CONTINUATION:
         XOR A ; ROM $1910: AF
@@ -2893,7 +2888,6 @@ RESTORE_SCRIPT_CONTINUATION:
         LD (BH_SCRIPT_PC_RAM),HL ; ROM $1917: 22 06 20
         RET ; ROM $191A: C9
 
-; FUNCTION NATIVE_191B @ $191B | original ROM
 ; FUNCTION ADVANCE_SCRIPT_POINTER @ $191B | Advance the saved bytecode pointer one byte
 ADVANCE_SCRIPT_POINTER:
         LD HL,(BH_SCRIPT_PC_RAM) ; ROM $191B: 2A 06 20
@@ -2901,7 +2895,6 @@ ADVANCE_SCRIPT_POINTER:
         LD (BH_SCRIPT_PC_RAM),HL ; ROM $191F: 22 06 20
         RET ; ROM $1922: C9
 
-; FUNCTION NATIVE_1923 @ $1923 | original ROM
 ; FUNCTION RESET_GAME_SCRIPT_STATE @ $1923 | Reset game flags and install game script root
 RESET_GAME_SCRIPT_STATE:
         XOR A ; ROM $1923: AF
@@ -2920,7 +2913,6 @@ RESET_GAME_SCRIPT_STATE:
         LD HL,$1DF6 ; ROM $1947: 21 F6 1D
         JP $1C87 ; ROM $194A: C3 87 1C
 
-; FUNCTION NATIVE_194D @ $194D | original ROM
 ; FUNCTION SET_GAME_PENDING_FLAG @ $194D | Set game state RAM $2008
 SET_GAME_PENDING_FLAG:
         LD A,$01 ; ROM $194D: 3E 01
@@ -3031,7 +3023,6 @@ WORD_DRAW_INDEXED_GLYPH:
         CALL FETCH_SCRIPT_WORD ; ROM $1B6A: CD 8B 1C
         EX DE,HL ; ROM $1B6D: EB
 
-; FUNCTION NATIVE_1B6E @ $1B6E | original ROM
 ; FUNCTION DRAW_INDEXED_CHARACTER @ $1B6E | Select encoded glyph and call drawing path
 DRAW_INDEXED_CHARACTER:
         LD C,A ; ROM $1B6E: 4F
@@ -3280,7 +3271,6 @@ NATIVE_1C87:
         LD ($2000),HL ; ROM $1C87: 22 00 20
         RET ; ROM $1C8A: C9
 
-; FUNCTION NATIVE_1C8B @ $1C8B | original ROM
 ; FUNCTION FETCH_SCRIPT_WORD @ $1C8B | Read little-endian inline script address and update $2006
 FETCH_SCRIPT_WORD:
         EX DE,HL ; ROM $1C8B: EB
