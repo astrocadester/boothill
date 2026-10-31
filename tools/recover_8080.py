@@ -25,6 +25,10 @@ BOOTHILL_ALIASES = (
 # Classify only independently recognizable data spans.  Do not convert
 # unknown bytes to instructions or assert that all remaining bytes are data.
 BOOTHILL_DATA = (
+    (0x0200, 0x0E9A, "packed game graphics / animation rows"),
+    (0x1953, 0x1973, "16 little-endian opcode handler vectors"),
+    (0x1D50, 0x1D9B, "native coordinate / timing lookup pairs"),
+    (0x1E4E, 0x1F9E, "encoded game prompts and instructions"),
     (0x017B, 0x0200, "Packed bitmap glyph / shape rows"),
     (0x1F13, 0x1F9D, "Encoded attract/instruction text with high-bit controls"),
     (0x1F9E, 0x2000, "Trailing FF ROM padding"),
@@ -110,6 +114,10 @@ def main():
                          (mem[vector_base+2*i+1]<<8) for i in range(1,17)]
         assert all(0<=x<len(mem) for x in handler_vectors),handler_vectors
         native_roots+=tuple(handler_vectors)
+        # Both targets are present in original data/script references:
+        # $18BC appears in a control table; script $1AE8 encodes
+        # token $0F with native-transfer target $1C95.
+        native_roots+=(0x18BC,0x1C95)
     code,owned,entries,edges=recover(mem,native_roots)
     signatures=[]
     dispatch_tail=bytes.fromhex("07 4F 06 00 09 7E 23 66 6F E9")
@@ -137,6 +145,23 @@ def main():
         0x1C24:"RENDER_SERVICE",0x1C5C:"IF_RAM_ZERO",0x1C6F:"RENDER_SERVICE_2",
         0x1D2B:"SCORE_OR_SOUND_SERVICE",0x1D48:"CHECK_GAME_STATUS",
         0x1C7B:"NATIVE_TRANSFER",0x1C7F:"ARM_NATIVE_CALLBACK"}
+    # Semantic entry names are assigned only to verified control-flow roots.
+    func_names={
+        0x0000:"RESET_ENTRY",0x0008:"IRQ_ENTRY_08",0x0010:"IRQ_ENTRY_10",
+        0x0F85:"SCRIPT_NEXT",0x0F9F:"FRAME_SCHEDULER",
+        0x18BC:"GAME_STATE_DISPATCH_TARGET",0x1C95:"SCRIPT_NATIVE_TRANSFER_1C95",
+        0x1B8A:"WORD_RETURN_NATIVE",0x1B68:"WORD_DRAW_INDEXED_GLYPH",
+        0x1B81:"WORD_SET_STATE_BYTE",0x1B8B:"WORD_SET_EVENT_CALLBACK",
+        0x1B9D:"WORD_JUMP_SCRIPT",0x1BA6:"WORD_STORE_RAM_BYTE",
+        0x1BB2:"WORD_CHECK_EVENT",0x1249:"WORD_RESET_NATIVE",
+        0x1C11:"WORD_COPY_FIVE_BYTES",0x1C24:"WORD_RENDER",
+        0x1C5C:"WORD_IF_RAM_ZERO",0x1C6F:"WORD_RENDER_2",
+        0x1D2B:"WORD_SCORE_SOUND",0x1D48:"WORD_CHECK_STATUS",
+        0x1C7B:"WORD_NATIVE_TRANSFER",0x1C7F:"WORD_ARM_CALLBACK"}
+    # Every data byte is kept; display art is only an annotation of ROM bits.
+    def bitmap_note(raw):
+        return " | ".join("".join("#" if b & (0x80>>n) else "."
+                            for n in range(8)) for b in raw)
     for part,name in enumerate(names):
         lo=part*size;hi=lo+size
         asm.extend(["",f"        ORG ${lo:04X}",f"; Device {name}, SHA1 {hashlib.sha1(parts[part]).hexdigest()}"])
@@ -146,9 +171,29 @@ def main():
                 for name,addr,comment in BOOTHILL_ALIASES:
                     if pc==addr and pc in code and addr<len(mem):
                         asm.append(f"; {comment}; verified entry ${pc:04X}")
+            if game=="boothill" and pc in (0x017B,0x0200,0x0800,0x1953,0x1D50,0x1E4E):
+                descr={0x017B:"DISPLAY_FONT_BITS",0x0200:"GFX_PACKED_IMAGES",
+                       0x0800:"GFX_ANIMATION_FRAMES",0x1953:"BYTECODE_WORD_TABLE",
+                       0x1D50:"GAME_LOOKUP_PAIRS",0x1E4E:"GAME_MESSAGE_STREAM"}
+                asm.append(f"{descr[pc]}:")
             if pc in handler_roles and pc in code and game=="boothill":
                 asm.append(f"; Bytecode native word: {handler_roles[pc]}")
-            if pc in entries and pc in code:asm.append(f"NATIVE_{pc:04X}:")
+            if pc in entries and pc in code:
+                named=func_names.get(pc) if game=="boothill" else None
+                if named:
+                    asm.append(f"; FUNCTION {named} | CPU ${pc:04X}; original ROM preserved")
+                asm.append(f"{named or ('NATIVE_'+format(pc,'04X'))}:")
+            if game=="boothill" and pc==0x1953:
+                # The dispatch table begins at $1953, not $1951:
+                # opcode $01 is indexed at ($1951+2), since $1951 is part
+                # of the preceding native LD ($2008),A instruction.
+                for token in range(1,17):
+                    at=0x1951+token*2
+                    target=mem[at]|(mem[at+1]<<8)
+                    label=func_names.get(target,f"NATIVE_{target:04X}")
+                    asm.append(f"        DW {label} ; opcode ${token:02X}, ROM ${at:04X} -> ${target:04X}")
+                pc=0x1973
+                continue
             if pc in code and pc+code[pc][1]<=hi:
                 inst,n,_,_=code[pc]
                 if game=="boothill":
@@ -159,6 +204,11 @@ def main():
                     if pc==0x0F8A:inst="JP Z,BH_FRAME_SCHEDULER"
                     if inst=="LD HL,$1A91":inst="LD HL,BH_SCRIPT_ROOT_A"
                     if inst=="LD HL,$1AE7":inst="LD HL,BH_SCRIPT_ROOT_B"
+                    # Use functional target names in executable operands.
+                    for dest,named in func_names.items():
+                        literal=f"${dest:04X}"
+                        for pre in ("CALL ","JP ","JP Z,","JP NZ,","JP C,","JP NC,"):
+                            inst=inst.replace(pre+literal,pre+named)
                 raw=mem[pc:pc+n].hex(" ").upper()
                 asm.append(f"        {inst}  ; ROM ${pc:04X}: {raw}")
                 pc+=n
@@ -177,7 +227,10 @@ def main():
                         if start<=pc<end and pc+len(raw)<=end:
                             tag=meaning
                             break
-                asm.append("        DB "+",".join(f"${b:02X}" for b in raw)+f" ; ROM ${pc:04X} {tag}")
+                note=""
+                if game=="boothill" and 0x017B<=pc<0x0E9A:
+                    note=" | bits "+bitmap_note(raw)
+                asm.append("        DB "+",".join(f"${b:02X}" for b in raw)+f" ; ROM ${pc:04X} {tag}"+note)
                 pc=stop
     (ROOT/"src"/(game+".asm")).write_text("\n".join(asm)+"\n")
     report={"game":game,"cpu":"Intel 8080","rom_size":len(mem),"sha256":digest,
