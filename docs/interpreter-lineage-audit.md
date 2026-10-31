@@ -183,3 +183,27 @@ Each word entry includes an assembly header with its exact opcode `$01–$10`, z
 **Independent verification:** The semantic source was parsed back into the original 8,192-address ROM map. All 8,192 bytes matched the merged baseline exactly, with no gaps, duplicates, unresolved symbols or differences. Additionally, **130 symbolic 16-bit instruction operands** were resolved and compared to their original encoded address bytes with zero mismatches. This does not replace executing the original zmac assembler; a fresh local zmac build has not been run in this pass.
 
 The existing `tools/recover_8080.py` was updated so the semantic labeling, word ABI headers and ROM-check classifications can be reproduced. The original ROM devices and game behavior were not modified.
+
+### v20261031-0004 additional call-graph analysis
+
+After the initial structural rename, a direct review of the native `CALL` targets distinguished **39 previously misclassified subroutines** from ordinary branches. A second routine-level pass examined actual instruction bodies and their immediate callers, assigning **42 more behavior-based names** in the generated and checked-in assembly. Examples:
+
+| CPU | New name | Verified basis |
+| --- | --- | --- |
+| `$0EF5` | `TICK_IRQ_DELAY_COUNTER` | Decrements RAM `$2002` when nonzero |
+| `$0FD8` | `ACCUMULATE_ENTITY_COORDINATES` | Adds motion components to adjacent entity bytes |
+| `$1063` | `ADVANCE_THREE_STATE_COUNTER` | Increments `$2054` and wraps at three |
+| `$1091` | `COPY_ENTITY_STATE_FIELDS` | Copies selected state bytes from DE to HL |
+| `$10C8` | `COPY_ENTITY_POSITION_PAIR` | Copies a two-byte position from DE to HL |
+| `$11D4` | `OUTPUT_CONTROL_PORT_01` | Writes low three bits of E to output `$01` |
+| `$1232` | `SAMPLE_MUX_AND_MERGE_STATE` | Uses OUT `$02`, IN `$03`, merges into record fields |
+| `$1339` | `ACCESS_GAME_PARAMETER_RECORD` | Saves `$2050` and uses parameter table `$1973` |
+| `$1698` | `DEBOUNCE_INPUT_PORT_02` | Compares consecutive port `$02` reads and switch bit `$40` |
+| `$16DD` | `DRAW_SCORE_DISPLAY_FIELD` | Formats score bytes and renders at `$240F` |
+| `$171A` | `DISPATCH_PENDING_GAME_FLAGS` | Tests successive bits of RAM `$204B` and calls handlers |
+| `$17EF` | `CALCULATE_SIGNED_COORDINATE_DIFF` | Subtracts position values and produces a signed difference |
+| `$1841` | `NEGATE_HL_TWOS_COMPLEMENT` | Complements both halves of HL and increments |
+
+The source now has **zero `NATIVE_XXXX` occurrences** and all sixteen interpreter word headers are annotated inline. Remaining `SUB_...`, `LOOP_...`, and `PATH_...` labels convey independently observable call/branch structure rather than an invented gameplay meaning; this is deliberate. Fully identifying every internal game-state branch requires additional runtime or functional tracing.
+
+All original `DB` regions are accounted for as ROM program data, artwork, constants, text, interpreter streams, vector padding, or ROM-check reference bytes. A `DB` directive for *real data* is not a disassembly defect. The only native addresses not given a specific functional name are structurally classified blocks whose higher-level purpose is not yet established.
