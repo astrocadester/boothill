@@ -1,6 +1,6 @@
 # Boot Hill — 8080 disassembly and DNA interpreter research
 
-**Research revision:** v20261031-0003
+**Research revision:** v20261031-0004
 
 Reverse engineering of the original Midway **Boot Hill** arcade ROMs, focused on their native Intel 8080 code and the evolution of Dave Nutting Associates' pre-TERSE interpreted game framework.
 
@@ -10,11 +10,19 @@ The original `boothill.zip` contains four **2 KB** program devices mapped contig
 
 The native assembly at [src/boothill.asm](src/boothill.asm), original-source listing in `src/zout/boothill.lst`, and rebuilt binary/device files under `roms/build/` are generated using the bundled **zmac v1.3** assembler and checked against every original ROM byte.
 
+## Interpreter hard-RE update — v20261031-0004
+
+[Word-by-word interpreter ABI](docs/boot-hill-interpreter-words-abi.md) · [Full source audit](docs/interpreter-lineage-audit.md)
+
+The native reconstruction uses named **functions**, **subroutine entry points**, **loops**, and **control-flow paths** instead of undifferentiated `NATIVE_XXXX` labels. Each of the 16 bytecode words includes an inline opcode, operand width and native-state commentary. The ROM-check reference bytes at `$011F–$012F` and interrupt-vector padding at `$000F` are identified; genuine graphics/data/script `DB` declarations are retained.
+
+An independent byte-preservation audit recovered the full 8,192 original bytes without mismatches and checked 130 symbolic address operands against their encoded machine bytes. The updated source was **not** reassembled with zmac in this pass.
+
 ## DNA interpreter finding
 
 The [new lineage and source-quality audit](docs/interpreter-lineage-audit.md) identifies Boot Hill's exact 10-byte dispatcher tail `07 4F 06 00 09 7E 23 66 6F E9` at `$0F95`, also present in Sea Wolf, Tornado Baseball, Double Play and Extra Inning. The comparison separates the shared 8080 dispatcher from the different Astrocade BIOS macro interpreter and the later TERSE stack/thread model.
 
-**Source quality:** This is a byte-preserving reconstruction, **not yet a fully semantic disassembly**. The main assembly contains 528 annotated `DB` records (graphics displayed in shorter visual rows) spanning actual bitmap/text data and incompletely traced native handler paths. All sixteen bytecode handlers, game-state destinations and dual joystick callback paths now have recovered native bodies. The source includes functional entry labels, handler-vector `DW` tables, and inline bit-art for 3,359 bytes of packed graphics. The generator carries those annotations forward. See the audit for remaining 18 unclassified ROM bytes, support-routine labels and local zmac assembler verification.
+**Source quality:** This is a byte-preserving reconstruction, **not yet a fully semantic disassembly**. The main assembly contains 528 typed and annotated `DB` records (graphics displayed in shorter visual rows) spanning actual bitmap/text data and incompletely traced native handler paths. All sixteen bytecode handlers, game-state destinations and dual joystick callback paths now have recovered native bodies. The source includes functional entry labels, handler-vector `DW` tables, and inline bit-art for 3,359 bytes of packed graphics. The generator carries those annotations forward. See the audit for remaining 18 unclassified ROM bytes, support-routine labels and local zmac assembler verification.
 
 
 
