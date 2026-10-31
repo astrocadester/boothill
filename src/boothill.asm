@@ -676,22 +676,22 @@ NATIVE_0F6E:
         LD (DE),A  ; ROM $0F75: 12
         INC DE  ; ROM $0F76: 13
         LD (DE),A  ; ROM $0F77: 12
-        LD HL,$1A91  ; ROM $0F78: 21 91 1A
-        LD ($2006),HL  ; ROM $0F7B: 22 06 20
+        LD HL,BH_SCRIPT_ROOT_A  ; ROM $0F78: 21 91 1A
+        LD (BH_SCRIPT_PC_RAM),HL  ; ROM $0F7B: 22 06 20
 NATIVE_0F7E:
         LD HL,$0F7E  ; ROM $0F7E: 21 7E 0F
         PUSH HL  ; ROM $0F81: E5
         EI  ; ROM $0F82: FB
         OUT ($04),A  ; ROM $0F83: D3 04
 ; BC/HL conventions: Boot Hill script PC is persisted in RAM $2006.
-        LD HL,($2006)  ; ROM $0F85: 2A 06 20
+        LD HL,(BH_SCRIPT_PC_RAM)  ; ROM $0F85: 2A 06 20
         LD A,(HL)  ; ROM $0F88: 7E
         AND A  ; ROM $0F89: A7
-        JP Z,$0F9F  ; ROM $0F8A: CA 9F 0F
+        JP Z,BH_FRAME_SCHEDULER  ; ROM $0F8A: CA 9F 0F
         INC HL  ; ROM $0F8D: 23
-        LD ($2006),HL  ; ROM $0F8E: 22 06 20
+        LD (BH_SCRIPT_PC_RAM),HL  ; ROM $0F8E: 22 06 20
         EX DE,HL  ; ROM $0F91: EB
-        LD HL,$1951  ; ROM $0F92: 21 51 19
+        LD HL,BH_HANDLER_VECTORS  ; ROM $0F92: 21 51 19
 ; Shared DNA 8080 opcode x2 + vector lookup: 07 4F 06 00 09 7E 23 66 6F E9.
         RLCA  ; ROM $0F95: 07
         LD C,A  ; ROM $0F96: 4F
@@ -1955,8 +1955,8 @@ NATIVE_16B4:
         AND A  ; ROM $16CF: A7
         RET NZ  ; ROM $16D0: C0
 NATIVE_16D1:
-        LD HL,$1AE7  ; ROM $16D1: 21 E7 1A
-        LD ($2006),HL  ; ROM $16D4: 22 06 20
+        LD HL,BH_SCRIPT_ROOT_B  ; ROM $16D1: 21 E7 1A
+        LD (BH_SCRIPT_PC_RAM),HL  ; ROM $16D4: 22 06 20
         LD SP,$2400  ; ROM $16D7: 31 00 24
         JP $0F7E  ; ROM $16DA: C3 7E 0F
 NATIVE_16DD:
@@ -2301,12 +2301,12 @@ NATIVE_1910:
         XOR A  ; ROM $1910: AF
         LD ($2023),A  ; ROM $1911: 32 23 20
         LD HL,($200F)  ; ROM $1914: 2A 0F 20
-        LD ($2006),HL  ; ROM $1917: 22 06 20
+        LD (BH_SCRIPT_PC_RAM),HL  ; ROM $1917: 22 06 20
         RET  ; ROM $191A: C9
 NATIVE_191B:
-        LD HL,($2006)  ; ROM $191B: 2A 06 20
+        LD HL,(BH_SCRIPT_PC_RAM)  ; ROM $191B: 2A 06 20
         INC HL  ; ROM $191E: 23
-        LD ($2006),HL  ; ROM $191F: 22 06 20
+        LD (BH_SCRIPT_PC_RAM),HL  ; ROM $191F: 22 06 20
         RET  ; ROM $1922: C9
 NATIVE_1923:
         XOR A  ; ROM $1923: AF
@@ -2320,8 +2320,8 @@ NATIVE_1923:
         SUB $67  ; ROM $1939: D6 67
         JP NZ,$194D  ; ROM $193B: C2 4D 19
         LD ($200A),A  ; ROM $193E: 32 0A 20
-        LD HL,$1A91  ; ROM $1941: 21 91 1A
-        LD ($2006),HL  ; ROM $1944: 22 06 20
+        LD HL,BH_SCRIPT_ROOT_A  ; ROM $1941: 21 91 1A
+        LD (BH_SCRIPT_PC_RAM),HL  ; ROM $1944: 22 06 20
         LD HL,$1DF6  ; ROM $1947: 21 F6 1D
         JP $1C87  ; ROM $194A: C3 87 1C
 NATIVE_194D:
@@ -2399,7 +2399,7 @@ NATIVE_1B81:
         LD A,(HL)  ; ROM $1B82: 7E
         LD ($2023),A  ; ROM $1B83: 32 23 20
         INC HL  ; ROM $1B86: 23
-        LD ($2006),HL  ; ROM $1B87: 22 06 20
+        LD (BH_SCRIPT_PC_RAM),HL  ; ROM $1B87: 22 06 20
 ; Native bytecode handler: RETURN_NATIVE
 NATIVE_1B8A:
         RET  ; ROM $1B8A: C9
@@ -2413,7 +2413,7 @@ NATIVE_1B8B:
         INC HL  ; ROM $1B92: 23
         LD D,(HL)  ; ROM $1B93: 56
         INC HL  ; ROM $1B94: 23
-        LD ($2006),HL  ; ROM $1B95: 22 06 20
+        LD (BH_SCRIPT_PC_RAM),HL  ; ROM $1B95: 22 06 20
         EX DE,HL  ; ROM $1B98: EB
         LD ($200F),HL  ; ROM $1B99: 22 0F 20
         RET  ; ROM $1B9C: C9
@@ -2424,7 +2424,7 @@ NATIVE_1B9D:
         INC HL  ; ROM $1B9F: 23
         LD D,(HL)  ; ROM $1BA0: 56
         EX DE,HL  ; ROM $1BA1: EB
-        LD ($2006),HL  ; ROM $1BA2: 22 06 20
+        LD (BH_SCRIPT_PC_RAM),HL  ; ROM $1BA2: 22 06 20
         RET  ; ROM $1BA5: C9
 ; Native bytecode handler: STORE_BYTE
 NATIVE_1BA6:
@@ -2435,7 +2435,7 @@ NATIVE_1BA6:
         INC HL  ; ROM $1BAA: 23
         LD D,(HL)  ; ROM $1BAB: 56
         INC HL  ; ROM $1BAC: 23
-        LD ($2006),HL  ; ROM $1BAD: 22 06 20
+        LD (BH_SCRIPT_PC_RAM),HL  ; ROM $1BAD: 22 06 20
         LD (DE),A  ; ROM $1BB0: 12
         RET  ; ROM $1BB1: C9
 ; Native bytecode handler: CHECK_EVENT_STATE
@@ -2519,7 +2519,7 @@ NATIVE_1C18:
         DEC DE  ; ROM $1C1B: 1B
         DEC C  ; ROM $1C1C: 0D
         JP NZ,$1C18  ; ROM $1C1D: C2 18 1C
-        LD ($2006),HL  ; ROM $1C20: 22 06 20
+        LD (BH_SCRIPT_PC_RAM),HL  ; ROM $1C20: 22 06 20
         RET  ; ROM $1C23: C9
 ; Native bytecode handler: RENDER_SERVICE
 NATIVE_1C24:
@@ -2570,7 +2570,7 @@ NATIVE_1C5C:
         JP NZ,$1C6B  ; ROM $1C67: C2 6B 1C
         EX DE,HL  ; ROM $1C6A: EB
 NATIVE_1C6B:
-        LD ($2006),HL  ; ROM $1C6B: 22 06 20
+        LD (BH_SCRIPT_PC_RAM),HL  ; ROM $1C6B: 22 06 20
         RET  ; ROM $1C6E: C9
 ; Native bytecode handler: RENDER_SERVICE_2
 NATIVE_1C6F:
@@ -2597,7 +2597,7 @@ NATIVE_1C8B:
         INC HL  ; ROM $1C8D: 23
         LD D,(HL)  ; ROM $1C8E: 56
         INC HL  ; ROM $1C8F: 23
-        LD ($2006),HL  ; ROM $1C90: 22 06 20
+        LD (BH_SCRIPT_PC_RAM),HL  ; ROM $1C90: 22 06 20
         EX DE,HL  ; ROM $1C93: EB
         RET  ; ROM $1C94: C9
         DB $3A,$12,$20,$0E,$05,$FE,$04,$D2,$B0,$1C,$3D,$07 ; ROM $1C95 unclassified gap (data or unrecovered code)
