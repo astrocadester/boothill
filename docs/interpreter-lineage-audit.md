@@ -1,6 +1,6 @@
 # Boot Hill — DNA Interpreter Lineage and Source Audit
 
-**Revision:** v20261031-0003  
+**Revision:** v20261031-0004  
 **Target:** original Midway Boot Hill 1977 Intel 8080 program, MAME `boothill`, four 2 KB ROM devices, CPU `$0000–$1FFF`.
 
 ## Result
@@ -169,3 +169,17 @@ For comparability to DNA's other projects, **the 10-byte handler lookup at `$0F9
 The existing `tools/recover_8080.py` now seeds the recovered indirect native roots, emits named functional entry points and bytecode vector words, preserves game-state and input callback tables as `DW`, and emits bit-level graphics annotations. This was an update to the pre-existing reconstruction generator, not a new build-system dependency.
 
 **Remaining targeted work:** confirm the 18 unresolved bytes with call-site/board context, improve semantic labels on non-dictionary support routines currently named `NATIVE_XXXX`, and run the original local zmac v1.3 build and bank-by-bank binary comparison. Never rewrite authentic image, text or script data into fake instructions simply to eliminate `DB`.
+
+## 8. v20261031-0004 — native label and interpreter semantic recovery
+
+This pass audits the distinction between a native **CALL subroutine**, an instruction **backedge loop**, and a local **conditional branch**. The earlier disassembly called each of these `NATIVE_XXXX`, even when no independent native function existed at that address.
+
+The source now uses proof-backed names for startup RAM testing and checksum comparison, IRQ frame phases, script initialization, entity field operations, word-pointer lookup, score-nibble formatting, native-copy helpers, and each of the 16 interpreter handlers. Other recovered blocks use structural `SUB_<region>_<address>`, `LOOP_<region>_<address>`, and `PATH_<region>_<address>` names. They are intentionally *not* assigned unsupported gameplay identities. Correcting the call-graph classification identified **39 additional callable subroutines** that had initially been marked as ordinary path labels.
+
+The startup comparator at `$00E4` loads the **ROM-check signature data** at `$011F`, indexes it with DE, and compares against the accumulator; these 17 bytes are now classified, not raw unknown. The single byte `$000F` separates the interrupt vectors. Retaining them as `DB` is the correct representation.
+
+Each word entry includes an assembly header with its exact opcode `$01–$10`, zero-to-seven-byte inline operand count and observed native side effects. Full details, including the zero-token scheduler, script state at RAM `$2006`, word vector table `$1953–$1972`, the `$0F95` shared 8080 native lookup and non-TERSE ABI comparisons, are in [Boot Hill interpreter words and ABI](boot-hill-interpreter-words-abi.md).
+
+**Independent verification:** The semantic source was parsed back into the original 8,192-address ROM map. All 8,192 bytes matched the merged baseline exactly, with no gaps, duplicates, unresolved symbols or differences. Additionally, **130 symbolic 16-bit instruction operands** were resolved and compared to their original encoded address bytes with zero mismatches. This does not replace executing the original zmac assembler; a fresh local zmac build has not been run in this pass.
+
+The existing `tools/recover_8080.py` was updated so the semantic labeling, word ABI headers and ROM-check classifications can be reproduced. The original ROM devices and game behavior were not modified.
