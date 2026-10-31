@@ -116,7 +116,7 @@ def main():
          "; zmac v1.3 must rebuild all original device bytes exactly."]
     if game=="boothill":
         asm.append("; Verified runtime addresses (no binary output from EQU):")
-        asm.extend(f"{name:<27} EQU ${addr:04X} ; {comment}".replace("\$","$")
+        asm.extend(f"{name:<27} EQU ${addr:04X} ; {comment}"
                    for name,addr,comment in BOOTHILL_ALIASES)
 
     for part,name in enumerate(names):
