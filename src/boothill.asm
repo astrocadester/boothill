@@ -1555,6 +1555,7 @@ SUB_GAME_1232:
 
 ; FUNCTION WORD_RESET_NATIVE @ $1249 | original ROM
 WORD_RESET_NATIVE:
+; OPCODE $08 | 0 inline payload bytes | Reset native register/stack state, not a TERSE stack operation
         DI ; ROM $1249: F3
         POP HL ; ROM $124A: E1
         LD BC,$0000 ; ROM $124B: 01 00 00
@@ -3039,6 +3040,7 @@ SCRIPT_1AE7:
 
 ; FUNCTION WORD_DRAW_INDEXED_GLYPH @ $1B68 | original ROM
 WORD_DRAW_INDEXED_GLYPH:
+; OPCODE $02 | 3 inline payload bytes | Inline glyph index and 16-bit destination; draw via encoded character renderer
         LD A,(DE) ; ROM $1B68: 1A
         INC DE ; ROM $1B69: 13
         CALL FETCH_SCRIPT_WORD ; ROM $1B6A: CD 8B 1C
@@ -3062,6 +3064,7 @@ GLYPH_STREAM_SCAN_LOOP:
 
 ; FUNCTION WORD_SET_STATE_BYTE @ $1B81 | original ROM
 WORD_SET_STATE_BYTE:
+; OPCODE $03 | 1 inline payload byte | Store inline byte in RAM $2023; advance RAM script PC $2006
         EX DE,HL ; ROM $1B81: EB
         LD A,(HL) ; ROM $1B82: 7E
         LD ($2023),A ; ROM $1B83: 32 23 20
@@ -3070,10 +3073,12 @@ WORD_SET_STATE_BYTE:
 
 ; FUNCTION WORD_RETURN_NATIVE @ $1B8A | original ROM
 WORD_RETURN_NATIVE:
+; OPCODE $01 | 0 inline payload bytes | RET through native 8080 stack; no independent TERSE return stack
         RET ; ROM $1B8A: C9
 
 ; FUNCTION WORD_SET_EVENT_CALLBACK @ $1B8B | original ROM
 WORD_SET_EVENT_CALLBACK:
+; OPCODE $04 | 3 inline payload bytes | Store event byte $2022, native callback pointer $200F; advance script
         EX DE,HL ; ROM $1B8B: EB
         LD A,(HL) ; ROM $1B8C: 7E
         LD ($2022),A ; ROM $1B8D: 32 22 20
@@ -3089,6 +3094,7 @@ WORD_SET_EVENT_CALLBACK:
 
 ; FUNCTION WORD_JUMP_SCRIPT @ $1B9D | original ROM
 WORD_JUMP_SCRIPT:
+; OPCODE $05 | 2 inline payload bytes | Replace RAM script PC $2006 with inline 16-bit destination
         EX DE,HL ; ROM $1B9D: EB
         LD E,(HL) ; ROM $1B9E: 5E
         INC HL ; ROM $1B9F: 23
@@ -3099,6 +3105,7 @@ WORD_JUMP_SCRIPT:
 
 ; FUNCTION WORD_STORE_RAM_BYTE @ $1BA6 | original ROM
 WORD_STORE_RAM_BYTE:
+; OPCODE $06 | 3 inline payload bytes | Write literal byte to inline 16-bit RAM destination; advance script PC
         EX DE,HL ; ROM $1BA6: EB
         LD A,(HL) ; ROM $1BA7: 7E
         INC HL ; ROM $1BA8: 23
@@ -3112,6 +3119,7 @@ WORD_STORE_RAM_BYTE:
 
 ; FUNCTION WORD_CHECK_EVENT @ $1BB2 | original ROM
 WORD_CHECK_EVENT:
+; OPCODE $07 | 0 inline payload bytes | Combine event bytes $200D/$200E and store state in RAM $2047
         LD HL,$200D ; ROM $1BB2: 21 0D 20
         LD A,(HL) ; ROM $1BB5: 7E
         INC HL ; ROM $1BB6: 23
@@ -3193,6 +3201,7 @@ COPY_BYTES_LOOP:
 
 ; FUNCTION WORD_COPY_FIVE_BYTES @ $1C11 | original ROM
 WORD_COPY_FIVE_BYTES:
+; OPCODE $09 | 7 inline payload bytes | Read destination word and copy five inline bytes to RAM
         EX DE,HL ; ROM $1C11: EB
         LD E,(HL) ; ROM $1C12: 5E
         INC HL ; ROM $1C13: 23
@@ -3214,6 +3223,7 @@ COPY_FIVE_BYTES_LOOP:
 
 ; FUNCTION WORD_RENDER @ $1C24 | original ROM
 WORD_RENDER:
+; OPCODE $0A | 0 inline payload bytes | Format two native display fields using $200D/$2029 and $2400
         LD DE,$200D ; ROM $1C24: 11 0D 20
         LD BC,$2029 ; ROM $1C27: 01 29 20
         CALL FORMAT_TWO_SCORE_NIBBLES ; ROM $1C2A: CD 44 1C
@@ -3254,6 +3264,7 @@ FORMAT_SCORE_NIBBLE_TAIL:
 
 ; FUNCTION WORD_IF_RAM_ZERO @ $1C5C | original ROM
 WORD_IF_RAM_ZERO:
+; OPCODE $0B | 4 inline payload bytes | Conditional script branch: RAM test address and target address
         EX DE,HL ; ROM $1C5C: EB
         LD C,(HL) ; ROM $1C5D: 4E
         INC HL ; ROM $1C5E: 23
@@ -3275,6 +3286,7 @@ PATH_SCRIPT_1C6B:
 
 ; FUNCTION WORD_RENDER_2 @ $1C6F | original ROM
 WORD_RENDER_2:
+; OPCODE $0C | 0 inline payload bytes | Configure native copy/render operation for screen state
         LD HL,$3A0D ; ROM $1C6F: 21 0D 3A
         LD DE,$20BD ; ROM $1C72: 11 BD 20
         LD BC,$2406 ; ROM $1C75: 01 06 24
@@ -3282,11 +3294,13 @@ WORD_RENDER_2:
 
 ; FUNCTION WORD_NATIVE_TRANSFER @ $1C7B | original ROM
 WORD_NATIVE_TRANSFER:
+; OPCODE $0F | 2 inline payload bytes | Fetch inline native entry address and JP (HL)
         CALL FETCH_SCRIPT_WORD ; ROM $1C7B: CD 8B 1C
         JP (HL) ; ROM $1C7E: E9
 
 ; FUNCTION WORD_ARM_CALLBACK @ $1C7F | original ROM
 WORD_ARM_CALLBACK:
+; OPCODE $10 | 2 inline payload bytes | Conditional store of inline native callback to RAM $2000
         CALL FETCH_SCRIPT_WORD ; ROM $1C7F: CD 8B 1C
         LD A,($200A) ; ROM $1C82: 3A 0A 20
         AND A ; ROM $1C85: A7
@@ -3409,6 +3423,7 @@ CONTROLLER_DIRECTION_TABLE_B:
 
 ; FUNCTION WORD_SCORE_SOUND @ $1D2B | original ROM
 WORD_SCORE_SOUND:
+; OPCODE $0D | 0 inline payload bytes | Update score/sound state after testing $2049
         LD A,($2049) ; ROM $1D2B: 3A 49 20
         AND A ; ROM $1D2E: A7
         RET NZ ; ROM $1D2F: C0
@@ -3428,6 +3443,7 @@ WORD_SCORE_SOUND:
 
 ; FUNCTION WORD_CHECK_STATUS @ $1D48 | original ROM
 WORD_CHECK_STATUS:
+; OPCODE $0E | 0 inline payload bytes | Test game status RAM $2012; native branch to $16D1
         LD A,($2012) ; ROM $1D48: 3A 12 20
         AND A ; ROM $1D4B: A7
         JP NZ, LOOP_INPUT_16D1 ; ROM $1D4C: C2 D1 16
