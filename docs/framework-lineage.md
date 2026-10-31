@@ -1,6 +1,8 @@
 # DNA interpreter ancestry: boothill
 
-**Revision:** v20261031-0001
+**Revision:** v20261031-0004
+
+**[Complete word-by-word native ABI and script interpretation](boot-hill-interpreter-words-abi.md).** The original ROM word table occupies `$1953–$1972`; `$1951` is its pre-index base, used with `2 * opcode`.
 
 **Exact shared dispatcher:** Boot Hill ROM `$0F95` contains `07 4F 06 00 09 7E 23 66 6F E9`, the same 10-byte handler-table lookup tail seen in Sea Wolf (`$0482`), Tornado Baseball (`$05D0`), Double Play (`$068C`) and Extra Inning (`$074F`). This is a concrete common 8080 implementation pattern; their bytecode vocabularies and handler tables differ. [Full comparative audit](interpreter-lineage-audit.md).
 
@@ -50,3 +52,11 @@ later baseball dictionary.
 
 The smaller Boot Hill VM may represent a distinct framework
 design. Similar mechanism alone does not prove inherited source.
+
+## v20261031-0004: semantic interpreter-source recovery
+
+The assembly now separates **callable subroutines** from **backedge loops** and **ordinary branch blocks**, instead of labeling all three `NATIVE_XXXX`. Instruction headers name verified behaviors such as the boot RAM test, ROM-check comparison, interrupt phases, counter-decrement helper, entity record/graphics lookup, score formatting and native script continuation. All sixteen executable dictionary words now have inline opcode, argument byte count and state-effect comments.
+
+The additional ROM-check comparison data at `$011F–$012F` is referenced from the native boot checksum routine at `$00E4`; `$000F` is vector padding. These remain data. Real graphics, lookup tables, encoded messages and compiled bytecode appropriately retain data directives, including graphics pixel comments.
+
+For the exact interpreter state, execution sequence, handler addresses, argument widths and two decoded example scripts, read [Boot Hill interpreter words and ABI](boot-hill-interpreter-words-abi.md). Bytecode opcode `$00` is a frame scheduler escape, not a 17th handler.
