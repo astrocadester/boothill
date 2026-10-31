@@ -118,7 +118,7 @@ def main():
         # Both targets are present in original data/script references:
         # $18BC appears in a control table; script $1AE8 encodes
         # token $0F with native-transfer target $1C95.
-        native_roots+=(0x18BC,0x1C95,0x15BC,0x15C5,0x15CB)
+        native_roots+=(0x18BC,0x18E4,0x1902,0x1C95,0x15BC,0x15C5,0x15CB)
     code,owned,entries,edges=recover(mem,native_roots)
     signatures=[]
     dispatch_tail=bytes.fromhex("07 4F 06 00 09 7E 23 66 6F E9")
@@ -151,6 +151,7 @@ def main():
         0x0000:"RESET_ENTRY",0x0008:"IRQ_ENTRY_08",0x0010:"IRQ_ENTRY_10",
         0x0F85:"SCRIPT_NEXT",0x0F9F:"FRAME_SCHEDULER",
         0x18BC:"GAME_STATE_DISPATCH_TARGET",0x1C95:"SCRIPT_NATIVE_TRANSFER_1C95",
+        0x18E4:"GAME_STATE_ALTERNATE",0x1902:"GAME_STATE_ALT_2",
         0x15BC:"PLAYER_1_INPUT_CALLBACK",0x15C5:"PLAYER_2_INPUT_CALLBACK",
         0x15CB:"SHARED_INPUT_UPDATE",
         0x1B8A:"WORD_RETURN_NATIVE",0x1B68:"WORD_DRAW_INDEXED_GLYPH",
@@ -168,7 +169,8 @@ def main():
     data_labels={0x017B:"GFX_FONT_ROWS",0x0200:"GFX_PACKED_IMAGES",
                  0x0800:"GFX_ANIMATION_FRAMES",0x1953:"BYTECODE_NATIVE_VECTORS",
                  0x1D50:"GAME_LOOKUP_PAIRS",0x1E4E:"GAME_MESSAGE_STREAM",
-                 0x19B0:"PLAYER_1_CALLBACK_TABLE",0x19C0:"PLAYER_2_CALLBACK_TABLE"}
+                 0x19B0:"PLAYER_1_CALLBACK_TABLE",0x19C0:"PLAYER_2_CALLBACK_TABLE",
+                 0x1A24:"GAME_STATE_JUMP_TABLE"}
     for part,name in enumerate(names):
         lo=part*size;hi=lo+size
         asm.extend(["",f"        ORG ${lo:04X}",f"; Device {name}, SHA1 {hashlib.sha1(parts[part]).hexdigest()}"])
@@ -190,6 +192,16 @@ def main():
                 elif game=="boothill":
                     asm.append(f"; NATIVE BLOCK ${pc:04X} | preserve control-flow label")
                 asm.append(f"{named or ('NATIVE_'+format(pc,'04X'))}:")
+            if game=="boothill" and pc==0x1A24:
+                # $18B2 loads $1A22 then doubles an index. The four
+                # actual native destinations are at $1A24-$1A2B.
+                for i in range(4):
+                    at=pc+i*2
+                    target=mem[at]|mem[at+1]<<8
+                    label=func_names.get(target,f"NATIVE_{target:04X}")
+                    asm.append(f"        DW {label} ; game state {i}, ROM ${at:04X}")
+                pc+=8
+                continue
             if game=="boothill" and pc in (0x19B0,0x19C0):
                 # These *native* vector cells are reached via JP (HL) in the
                 # controller-event handler $15AA-$15B3. Each cell is a word.
@@ -233,7 +245,7 @@ def main():
                 # Preserve all unclassified bytes, never misidentify as native code.
                 stop=min(hi,pc+(8 if game=="boothill" and 0x017B<=pc<0x0E9A else 12))
                 for p in range(pc+1,stop):
-                    if p in code or p in entries or p in scripts or (game=="boothill" and p in data_labels) or (game=="boothill" and p==0x1953):stop=p;break
+                    if p in code or p in entries or p in scripts or (game=="boothill" and p in data_labels) or (game=="boothill" and p in (0x1953,0x19B0,0x19C0,0x1A24)):stop=p;break
                 if pc in scripts:asm.append(f"SCRIPT_{pc:04X}:")
                 raw=mem[pc:stop]
                 tag="unclassified gap (data or unrecovered code)"
