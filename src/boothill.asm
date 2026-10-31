@@ -2853,10 +2853,32 @@ NATIVE_18CD:
         ADD HL,BC ; ROM $18DE: 09
         LD A,$04 ; ROM $18DF: 3E 04
         JP $0130 ; ROM $18E1: C3 30 01
-        DB $21,$C8,$1D,$3A,$55,$20,$A7,$CA,$F1,$18,$21,$E0 ; $18E4 unresolved ROM data / indirect code
-        DB $1D,$CD,$82,$1C,$3E,$0A,$32,$24,$20,$2A,$4E,$20 ; $18F0 unresolved ROM data / indirect code
-        DB $EB,$3E,$0F,$C3,$6E,$1B,$3E,$0F,$32,$24,$20,$2A ; $18FC unresolved ROM data / indirect code
-        DB $4E,$20,$EB,$3E,$10,$C3,$6E,$1B ; $1908 unresolved ROM data / indirect code
+; FUNCTION GAME_STATE_ALTERNATE @ $18E4 | state-specific event handler
+GAME_STATE_ALTERNATE:
+        LD HL,$1DC8 ; ROM $18E4: 21 C8 1D
+        LD A,($2055) ; ROM $18E7: 3A 55 20
+        AND A ; ROM $18EA: A7
+        JP Z,$18F1 ; ROM $18EB: CA F1 18
+        LD HL,$1DE0 ; ROM $18EE: 21 E0 1D
+
+; Branch target: choose state-dependent display/data block.
+NATIVE_18F1:
+        CALL $1C82 ; ROM $18F1: CD 82 1C
+        LD A,$0A ; ROM $18F4: 3E 0A
+        LD ($2024),A ; ROM $18F6: 32 24 20
+        LD HL,($204E) ; ROM $18F9: 2A 4E 20
+        EX DE,HL ; ROM $18FC: EB
+        LD A,$0F ; ROM $18FD: 3E 0F
+        JP $1B6E ; ROM $18FF: C3 6E 1B
+
+; FUNCTION GAME_STATE_ALT_2 @ $1902 | third native state destination
+GAME_STATE_ALT_2:
+        LD A,$0F ; ROM $1902: 3E 0F
+        LD ($2024),A ; ROM $1904: 32 24 20
+        LD HL,($204E) ; ROM $1907: 2A 4E 20
+        EX DE,HL ; ROM $190A: EB
+        LD A,$10 ; ROM $190B: 3E 10
+        JP $1B6E ; ROM $190D: C3 6E 1B
 
 ; FUNCTION NATIVE_1910 @ $1910 | original ROM
 NATIVE_1910:
@@ -2950,8 +2972,14 @@ PLAYER_2_CALLBACK_TABLE:
         DB $09,$FA,$FA,$FC,$FE,$FA,$04,$FC,$11,$FA,$FC,$FC ; $19F7 unresolved ROM data / indirect code
         DB $02,$FA,$02,$FC,$0E,$E4,$0A,$0B,$38,$00,$0B,$0C ; $1A03 unresolved ROM data / indirect code
         DB $30,$17,$0B,$0D,$2A,$E4,$0A,$14,$38,$00,$0B,$13 ; $1A0F unresolved ROM data / indirect code
-        DB $30,$17,$0B,$12,$2A,$08,$09,$0A,$09,$BC,$18,$E4 ; $1A1B unresolved ROM data / indirect code
-        DB $18,$02,$19,$8A,$1B,$00,$00,$00,$01,$01,$00,$01 ; $1A27 unresolved ROM data / indirect code
+        DB $30,$17,$0B,$12,$2A,$08,$09,$0A,$09 ; $1A1B state data preceding native vectors
+; $18B2 uses base $1A22 + 2*index to load one of these destinations.
+GAME_STATE_JUMP_TABLE:
+        DW GAME_STATE_DISPATCH_TARGET ; index 0, ROM $1A24
+        DW GAME_STATE_ALTERNATE ; index 1, ROM $1A26
+        DW GAME_STATE_ALT_2 ; index 2, ROM $1A28
+        DW WORD_RETURN_NATIVE ; index 3, ROM $1A2A
+        DB $00,$00,$00,$01,$01,$00,$01 ; $1A2C following state data
         DB $01,$01,$02,$02,$01,$02,$02,$02,$03,$03,$02,$03 ; $1A33 unresolved ROM data / indirect code
         DB $03,$03,$04,$04,$03,$04,$04,$00,$02,$FE,$00,$02 ; $1A3F unresolved ROM data / indirect code
         DB $FE,$00,$01,$FF,$00,$01,$FF,$00,$00,$FE,$02,$00 ; $1A4B unresolved ROM data / indirect code
