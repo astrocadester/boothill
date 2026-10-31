@@ -151,6 +151,14 @@ def main():
             if pc in entries and pc in code:asm.append(f"NATIVE_{pc:04X}:")
             if pc in code and pc+code[pc][1]<=hi:
                 inst,n,_,_=code[pc]
+                if game=="boothill":
+                    # Semantic target names; EQU definitions guarantee original bytes.
+                    inst=inst.replace("LD HL,($2006)","LD HL,(BH_SCRIPT_PC_RAM)")
+                    inst=inst.replace("LD ($2006),HL","LD (BH_SCRIPT_PC_RAM),HL")
+                    if pc==0x0F92:inst="LD HL,BH_HANDLER_VECTORS"
+                    if pc==0x0F8A:inst="JP Z,BH_FRAME_SCHEDULER"
+                    if inst=="LD HL,$1A91":inst="LD HL,BH_SCRIPT_ROOT_A"
+                    if inst=="LD HL,$1AE7":inst="LD HL,BH_SCRIPT_ROOT_B"
                 raw=mem[pc:pc+n].hex(" ").upper()
                 asm.append(f"        {inst}  ; ROM ${pc:04X}: {raw}")
                 pc+=n
