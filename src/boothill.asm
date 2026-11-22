@@ -366,9 +366,9 @@ COPY_TEXT_GLYPH_BITMAP:
         JP NZ,$0130
         RET
 
-; ROM font is 37 glyphs x 10 scanlines = 370 bytes ($017B-$02EC).
+; ROM font is 39 glyphs x 10 scanlines = 390 bytes ($017B-$0300).
 ; DISPLAY_ENCODED_TEXT selects a glyph with $0171 + 10 * decoded index.
-; Encoded $30-$39 select 0-9, $40 selects blank, $41-$5A select A-Z.
+; Encoded $30-$39 select 0-9, $40 selects blank, $41-$5A select A-Z; $5B-$5C select symbols.
 ; Glyph pixels are 8 bits wide, MSB at the left; rows descend top to bottom.
 GFX_FONT_ROWS:
 
@@ -816,390 +816,1538 @@ FONT_Z:
         DB $7E    ; $08 .######.
         DB $7E    ; $09 .######.
 
-; Packed bitmap and drawing data begins after the final ten-row letter glyph.
-; The old $0200 boundary was inside FONT_C and was not a separate image table.
-GFX_DRAWING_DATA:
-        DB $C0,$C0,$C0,$C0,$C0,$C0,$00,$00 ; $02ED packed raster bytes
-        DB $C0,$C0,$10,$38,$38,$38,$38,$38 ; $02F5 packed raster bytes
-        DB $38,$38,$38,$7C,$47,$03,$51,$03 ; $02FD packed raster bytes
-        DB $79,$03,$6F,$03,$8D,$03,$5B,$03 ; $0305 packed raster bytes
-        DB $83,$03,$65,$03,$97,$03,$A1,$03 ; $030D packed raster bytes
-        DB $AB,$03,$29,$03,$33,$03,$3D,$03 ; $0315 packed raster bytes
-        DB $1F,$03,$89,$0E,$89,$0E,$89,$0E ; $031D packed raster bytes
-        DB $89,$0E,$89,$0E,$81,$0D,$81,$0D ; $0325 packed raster bytes
-        DB $81,$0D,$81,$0D,$81,$0D,$2B,$0C ; $032D packed raster bytes
-        DB $2B,$0C,$8D,$0C,$8D,$0C,$C1,$0C ; $0335 packed raster bytes
-        DB $E9,$0C,$17,$0D,$3D,$0D,$57,$0D ; $033D packed raster bytes
-        DB $71,$0D,$28,$0B,$7E,$0B,$CB,$0B ; $0345 packed raster bytes
-        DB $F3,$0B,$13,$0C,$C1,$03,$D6,$05 ; $034D packed raster bytes
-        DB $B5,$07,$ED,$08,$FD,$09,$02,$04 ; $0355 packed raster bytes
-        DB $11,$06,$D9,$07,$0D,$09,$1B,$0A ; $035D packed raster bytes
-        DB $43,$04,$4C,$06,$FD,$07,$2D,$09 ; $0365 packed raster bytes
-        DB $39,$0A,$84,$04,$87,$06,$21,$08 ; $036D packed raster bytes
-        DB $4D,$09,$57,$0A,$C5,$04,$C2,$06 ; $0375 packed raster bytes
-        DB $45,$08,$6D,$09,$75,$0A,$06,$05 ; $037D packed raster bytes
-        DB $FD,$06,$69,$08,$8D,$09,$93,$0A ; $0385 packed raster bytes
-        DB $47,$05,$38,$07,$8D,$08,$AD,$09 ; $038D packed raster bytes
-        DB $B1,$0A,$88,$05,$73,$07,$B1,$08 ; $0395 packed raster bytes
-        DB $CD,$09,$CF,$0A,$A2,$05,$89,$07 ; $039D packed raster bytes
-        DB $C5,$08,$DD,$09,$D6,$0A,$BC,$05 ; $03A5 packed raster bytes
-        DB $9F,$07,$D9,$08,$ED,$09,$DD,$0A ; $03AD packed raster bytes
-        DB $CD,$09,$DD,$09,$ED,$09,$CF,$0A ; $03B5 packed raster bytes
-        DB $D6,$0A,$DD,$0A,$03,$15,$00,$05 ; $03BD packed raster bytes
-        DB $00,$80,$0D,$00,$80,$0D,$00,$80 ; $03C5 packed raster bytes
-        DB $0F,$00,$C8,$9F,$00,$F8,$FF,$00 ; $03CD packed raster bytes
-        DB $C0,$17,$00,$C0,$3F,$00,$C0,$7F ; $03D5 packed raster bytes
-        DB $00,$C0,$1F,$00,$80,$1F,$00,$00 ; $03DD packed raster bytes
-        DB $07,$00,$80,$0F,$00,$F8,$3F,$00 ; $03E5 packed raster bytes
-        DB $FC,$7F,$00,$CE,$FF,$01,$C6,$FF ; $03ED packed raster bytes
-        DB $03,$C6,$1F,$17,$C6,$1F,$0E,$C6 ; $03F5 packed raster bytes
-        DB $1F,$14,$FA,$3F,$20,$03,$15,$00 ; $03FD packed raster bytes
-        DB $05,$00,$80,$0D,$00,$80,$0D,$00 ; $0405 packed raster bytes
-        DB $80,$0F,$00,$C8,$9F,$00,$F8,$FF ; $040D packed raster bytes
-        DB $00,$C0,$17,$00,$C0,$3F,$00,$C0 ; $0415 packed raster bytes
-        DB $7F,$00,$C0,$1F,$00,$80,$1F,$00 ; $041D packed raster bytes
-        DB $00,$07,$00,$80,$0F,$00,$F8,$3F ; $0425 packed raster bytes
-        DB $00,$FC,$7F,$00,$CE,$FF,$01,$C6 ; $042D packed raster bytes
-        DB $FF,$07,$C6,$1F,$1E,$C6,$1F,$70 ; $0435 packed raster bytes
-        DB $C6,$1F,$00,$FA,$3F,$00,$03,$15 ; $043D packed raster bytes
-        DB $00,$05,$00,$80,$0D,$00,$80,$0D ; $0445 packed raster bytes
-        DB $00,$80,$0F,$00,$C8,$9F,$00,$F8 ; $044D packed raster bytes
-        DB $FF,$00,$C0,$17,$00,$C0,$3F,$00 ; $0455 packed raster bytes
-        DB $C0,$7F,$00,$C0,$1F,$00,$80,$1F ; $045D packed raster bytes
-        DB $00,$00,$07,$00,$80,$0F,$00,$F8 ; $0465 packed raster bytes
-        DB $3F,$00,$FC,$FF,$01,$CE,$FF,$0F ; $046D packed raster bytes
-        DB $C6,$1F,$7F,$C6,$1F,$00,$C6,$1F ; $0475 packed raster bytes
-        DB $00,$C6,$1F,$00,$FA,$3F,$00,$03 ; $047D packed raster bytes
-        DB $15,$00,$05,$00,$80,$0D,$00,$80 ; $0485 packed raster bytes
-        DB $0D,$00,$80,$0F,$00,$C8,$9F,$00 ; $048D packed raster bytes
-        DB $F8,$FF,$00,$C0,$17,$00,$C0,$3F ; $0495 packed raster bytes
-        DB $00,$C0,$7F,$00,$C0,$1F,$00,$80 ; $049D packed raster bytes
-        DB $1F,$00,$00,$07,$08,$80,$0F,$F0 ; $04A5 packed raster bytes
-        DB $F8,$FF,$1F,$FC,$FF,$0F,$CE,$FF ; $04AD packed raster bytes
-        DB $00,$C6,$1F,$00,$C6,$1F,$00,$C6 ; $04B5 packed raster bytes
-        DB $1F,$00,$C6,$1F,$00,$FA,$3F,$00 ; $04BD packed raster bytes
-        DB $03,$15,$00,$05,$00,$80,$0D,$00 ; $04C5 packed raster bytes
-        DB $80,$0D,$00,$80,$0F,$00,$C8,$9F ; $04CD packed raster bytes
-        DB $00,$F8,$FF,$00,$C0,$17,$00,$C0 ; $04D5 packed raster bytes
-        DB $3F,$00,$C0,$7F,$00,$C0,$1F,$00 ; $04DD packed raster bytes
-        DB $80,$1F,$C0,$00,$07,$38,$80,$0F ; $04E5 packed raster bytes
-        DB $0C,$F8,$FF,$0F,$FC,$FF,$03,$CE ; $04ED packed raster bytes
-        DB $FF,$00,$C6,$1F,$00,$C6,$1F,$00 ; $04F5 packed raster bytes
-        DB $C6,$1F,$00,$C6,$1F,$00,$FA,$3F ; $04FD packed raster bytes
-        DB $00,$03,$15,$00,$05,$00,$80,$0D ; $0505 packed raster bytes
-        DB $00,$80,$0D,$00,$80,$0F,$00,$C8 ; $050D packed raster bytes
-        DB $9F,$00,$F8,$FF,$00,$C0,$17,$00 ; $0515 packed raster bytes
-        DB $C0,$3F,$00,$C0,$7F,$00,$C0,$1F ; $051D packed raster bytes
-        DB $C0,$80,$1F,$70,$00,$07,$3C,$80 ; $0525 packed raster bytes
-        DB $0F,$0F,$F8,$FF,$03,$FC,$FF,$01 ; $052D packed raster bytes
-        DB $CE,$FF,$00,$C6,$1F,$00,$C6,$1F ; $0535 packed raster bytes
-        DB $00,$C6,$1F,$00,$C6,$1F,$00,$FA ; $053D packed raster bytes
-        DB $3F,$00,$03,$15,$00,$05,$00,$80 ; $0545 packed raster bytes
-        DB $0D,$00,$80,$0D,$00,$80,$0F,$00 ; $054D packed raster bytes
-        DB $C8,$9F,$00,$F8,$FF,$00,$C0,$17 ; $0555 packed raster bytes
-        DB $80,$C0,$3F,$50,$C0,$7F,$60,$C0 ; $055D packed raster bytes
-        DB $1F,$30,$80,$1F,$38,$00,$07,$1C ; $0565 packed raster bytes
-        DB $80,$0F,$0E,$F8,$FF,$07,$FC,$FF ; $056D packed raster bytes
-        DB $03,$CE,$FF,$01,$C6,$1F,$00,$C6 ; $0575 packed raster bytes
-        DB $1F,$00,$C6,$1F,$00,$C6,$1F,$00 ; $057D packed raster bytes
-        DB $FA,$3F,$00,$02,$0C,$F0,$3F,$F0 ; $0585 packed raster bytes
-        DB $3F,$E0,$3D,$C0,$79,$C0,$71,$C0 ; $058D packed raster bytes
-        DB $E1,$C0,$E1,$E0,$60,$70,$70,$34 ; $0595 packed raster bytes
-        DB $34,$38,$38,$F0,$F0,$02,$0C,$F0 ; $059D packed raster bytes
-        DB $3F,$E0,$3F,$C0,$1F,$C0,$1F,$C0 ; $05A5 packed raster bytes
-        DB $1F,$00,$1F,$00,$1E,$00,$1C,$00 ; $05AD packed raster bytes
-        DB $0C,$00,$0D,$00,$0E,$00,$3C,$02 ; $05B5 packed raster bytes
-        DB $0C,$F0,$3F,$F0,$3F,$E0,$1F,$C0 ; $05BD packed raster bytes
-        DB $0F,$80,$1F,$00,$3E,$C0,$7D,$E0 ; $05C5 packed raster bytes
-        DB $78,$70,$30,$34,$34,$38,$38,$F0 ; $05CD packed raster bytes
-        DB $F0,$03,$13,$40,$01,$00,$60,$03 ; $05D5 packed raster bytes
-        DB $00,$E0,$03,$00,$F4,$17,$00,$FC ; $05DD packed raster bytes
-        DB $1F,$00,$E0,$02,$00,$E0,$0F,$00 ; $05E5 packed raster bytes
-        DB $E0,$03,$00,$E0,$03,$00,$C0,$01 ; $05ED packed raster bytes
-        DB $00,$E0,$03,$00,$FC,$0F,$00,$FE ; $05F5 packed raster bytes
-        DB $3F,$00,$F3,$7F,$00,$F3,$E3,$02 ; $05FD packed raster bytes
-        DB $F3,$C3,$01,$F1,$83,$02,$FE,$03 ; $0605 packed raster bytes
-        DB $04,$FC,$07,$00,$03,$13,$40,$01 ; $060D packed raster bytes
-        DB $00,$60,$03,$00,$E0,$03,$00,$F4 ; $0615 packed raster bytes
-        DB $17,$00,$FC,$1F,$00,$E0,$02,$00 ; $061D packed raster bytes
-        DB $E0,$0F,$00,$E0,$03,$00,$E0,$03 ; $0625 packed raster bytes
-        DB $00,$C0,$01,$00,$E0,$03,$00,$FC ; $062D packed raster bytes
-        DB $0F,$00,$FE,$1F,$00,$F3,$7F,$00 ; $0635 packed raster bytes
-        DB $F3,$E3,$01,$F3,$03,$07,$F1,$03 ; $063D packed raster bytes
-        DB $00,$FE,$03,$00,$FC,$07,$00,$03 ; $0645 packed raster bytes
-        DB $13,$40,$01,$00,$60,$03,$00,$E0 ; $064D packed raster bytes
-        DB $03,$00,$F4,$17,$00,$FC,$1F,$00 ; $0655 packed raster bytes
-        DB $E0,$02,$00,$E0,$0F,$00,$E0,$03 ; $065D packed raster bytes
-        DB $00,$E0,$03,$00,$C0,$01,$00,$E0 ; $0665 packed raster bytes
-        DB $03,$00,$FC,$1F,$00,$FE,$FF,$00 ; $066D packed raster bytes
-        DB $F3,$FF,$07,$F3,$03,$00,$F3,$03 ; $0675 packed raster bytes
-        DB $00,$F1,$03,$00,$FE,$03,$00,$FC ; $067D packed raster bytes
-        DB $07,$00,$03,$13,$40,$01,$00,$60 ; $0685 packed raster bytes
-        DB $03,$00,$E0,$03,$00,$F4,$17,$00 ; $068D packed raster bytes
-        DB $FC,$1F,$00,$E0,$02,$00,$E0,$0F ; $0695 packed raster bytes
-        DB $00,$E0,$03,$00,$E0,$03,$00,$C0 ; $069D packed raster bytes
-        DB $01,$01,$E0,$03,$1E,$FC,$FF,$03 ; $06A5 packed raster bytes
-        DB $FE,$FF,$03,$F3,$0F,$00,$F3,$03 ; $06AD packed raster bytes
-        DB $00,$F3,$03,$00,$F1,$03,$00,$FE ; $06B5 packed raster bytes
-        DB $03,$00,$FC,$07,$00,$03,$13,$40 ; $06BD packed raster bytes
-        DB $01,$00,$60,$03,$00,$E0,$03,$00 ; $06C5 packed raster bytes
-        DB $F4,$17,$00,$FC,$1F,$00,$E0,$02 ; $06CD packed raster bytes
-        DB $00,$E0,$0F,$00,$E0,$03,$00,$E0 ; $06D5 packed raster bytes
-        DB $03,$0C,$C0,$81,$03,$E0,$C3,$00 ; $06DD packed raster bytes
-        DB $FC,$FF,$00,$FE,$3F,$00,$F3,$0F ; $06E5 packed raster bytes
-        DB $00,$F3,$03,$00,$F3,$03,$00,$F1 ; $06ED packed raster bytes
-        DB $03,$00,$FE,$03,$00,$FC,$07,$00 ; $06F5 packed raster bytes
-        DB $03,$13,$40,$01,$00,$60,$03,$00 ; $06FD packed raster bytes
-        DB $E0,$03,$00,$F4,$17,$00,$FC,$1F ; $0705 packed raster bytes
-        DB $00,$E0,$02,$00,$E0,$0F,$00,$E0 ; $070D packed raster bytes
-        DB $03,$00,$E0,$03,$06,$C0,$C1,$03 ; $0715 packed raster bytes
-        DB $E0,$F3,$00,$FC,$3F,$00,$FE,$1F ; $071D packed raster bytes
-        DB $00,$F3,$0F,$00,$F3,$03,$00,$F3 ; $0725 packed raster bytes
-        DB $03,$00,$F1,$03,$00,$FE,$03,$00 ; $072D packed raster bytes
-        DB $FC,$07,$00,$03,$13,$40,$01,$00 ; $0735 packed raster bytes
-        DB $60,$03,$00,$E0,$03,$00,$F4,$17 ; $073D packed raster bytes
-        DB $00,$FC,$1F,$00,$E0,$02,$04,$E0 ; $0745 packed raster bytes
-        DB $8F,$06,$E0,$03,$03,$E0,$83,$03 ; $074D packed raster bytes
-        DB $C0,$C1,$01,$E0,$E3,$00,$FC,$7F ; $0755 packed raster bytes
-        DB $00,$FE,$3F,$00,$F3,$1F,$00,$F3 ; $075D packed raster bytes
-        DB $03,$00,$F3,$03,$00,$F1,$03,$00 ; $0765 packed raster bytes
-        DB $FE,$03,$00,$FC,$07,$00,$02,$0A ; $076D packed raster bytes
-        DB $F8,$07,$70,$0F,$70,$0E,$70,$1C ; $0775 packed raster bytes
-        DB $30,$1C,$38,$0C,$1C,$0E,$0C,$06 ; $077D packed raster bytes
-        DB $0E,$07,$3C,$1E,$02,$0A,$FC,$03 ; $0785 packed raster bytes
-        DB $F8,$03,$F0,$03,$F0,$03,$C0,$03 ; $078D packed raster bytes
-        DB $C0,$03,$80,$03,$80,$01,$C0,$01 ; $0795 packed raster bytes
-        DB $80,$07,$02,$0A,$FC,$03,$F8,$01 ; $079D packed raster bytes
-        DB $F0,$00,$E0,$01,$C8,$03,$9C,$07 ; $07A5 packed raster bytes
-        DB $0E,$07,$06,$03,$87,$03,$1E,$0F ; $07AD packed raster bytes
-        DB $02,$11,$50,$00,$D8,$00,$F8,$00 ; $07B5 packed raster bytes
-        DB $FE,$03,$B8,$00,$F8,$01,$F8,$00 ; $07BD packed raster bytes
-        DB $60,$00,$F0,$00,$FC,$03,$FE,$07 ; $07C5 packed raster bytes
-        DB $FF,$06,$F9,$0C,$F9,$18,$F9,$20 ; $07CD packed raster bytes
-        DB $FE,$01,$FE,$01,$02,$11,$50,$00 ; $07D5 packed raster bytes
-        DB $D8,$00,$F8,$00,$FE,$03,$B8,$00 ; $07DD packed raster bytes
-        DB $F8,$01,$F8,$00,$60,$00,$F0,$00 ; $07E5 packed raster bytes
-        DB $FC,$03,$FE,$0F,$FF,$3C,$F9,$60 ; $07ED packed raster bytes
-        DB $F9,$00,$F9,$00,$FE,$01,$FE,$01 ; $07F5 packed raster bytes
-        DB $02,$11,$50 ; $07FD packed raster bytes
+; The text renderer uses 10 scanlines per symbol. The two glyphs after Z
+; are control/decoration glyphs for encoded values $5B and $5C.
+
+FONT_OPEN_BRACKET:
+        DB $C0 ; 00 ##......
+        DB $C0 ; 01 ##......
+        DB $C0 ; 02 ##......
+        DB $C0 ; 03 ##......
+        DB $C0 ; 04 ##......
+        DB $C0 ; 05 ##......
+        DB $00 ; 06 ........
+        DB $00 ; 07 ........
+        DB $C0 ; 08 ##......
+        DB $C0 ; 09 ##......
+
+FONT_BACKSLASH:
+        DB $10 ; 00 ...#....
+        DB $38 ; 01 ..###...
+        DB $38 ; 02 ..###...
+        DB $38 ; 03 ..###...
+        DB $38 ; 04 ..###...
+        DB $38 ; 05 ..###...
+        DB $38 ; 06 ..###...
+        DB $38 ; 07 ..###...
+        DB $38 ; 08 ..###...
+        DB $7C ; 09 .#####..
+
+; First-tier index: graphic ID -> frame-group pointer. The native
+; RESOLVE_INDEXED_GRAPHIC_POINTER routine follows this table, then
+; indexes a second-tier five-frame pointer group.
+GRAPHIC_FRAME_GROUP_INDEX:
+        DW GRAPHIC_FRAME_GROUP_04 ; group pointer at $0301
+        DW GRAPHIC_FRAME_GROUP_05 ; group pointer at $0303
+        DW GRAPHIC_FRAME_GROUP_09 ; group pointer at $0305
+        DW GRAPHIC_FRAME_GROUP_08 ; group pointer at $0307
+        DW GRAPHIC_FRAME_GROUP_11 ; group pointer at $0309
+        DW GRAPHIC_FRAME_GROUP_06 ; group pointer at $030B
+        DW GRAPHIC_FRAME_GROUP_10 ; group pointer at $030D
+        DW GRAPHIC_FRAME_GROUP_07 ; group pointer at $030F
+        DW GRAPHIC_FRAME_GROUP_12 ; group pointer at $0311
+        DW GRAPHIC_FRAME_GROUP_13 ; group pointer at $0313
+        DW GRAPHIC_FRAME_GROUP_14 ; group pointer at $0315
+        DW GRAPHIC_FRAME_GROUP_01 ; group pointer at $0317
+        DW GRAPHIC_FRAME_GROUP_02 ; group pointer at $0319
+        DW GRAPHIC_FRAME_GROUP_03 ; group pointer at $031B
+        DW GRAPHIC_FRAME_GROUP_00 ; group pointer at $031D
+
+; Second-tier 16-bit frame pointers. These are addresses, not bitmap rows.
+
+GRAPHIC_FRAME_GROUP_00:
+        DW BITMAP_1X15_FRAME_02 ; $031F -> $0E89
+        DW BITMAP_1X15_FRAME_02 ; $0321 -> $0E89
+        DW BITMAP_1X15_FRAME_02 ; $0323 -> $0E89
+        DW BITMAP_1X15_FRAME_02 ; $0325 -> $0E89
+        DW BITMAP_1X15_FRAME_02 ; $0327 -> $0E89
+
+GRAPHIC_FRAME_GROUP_01:
+        DW BITMAP_2X22_FRAME_01 ; $0329 -> $0D81
+        DW BITMAP_2X22_FRAME_01 ; $032B -> $0D81
+        DW BITMAP_2X22_FRAME_01 ; $032D -> $0D81
+        DW BITMAP_2X22_FRAME_01 ; $032F -> $0D81
+        DW BITMAP_2X22_FRAME_01 ; $0331 -> $0D81
+
+GRAPHIC_FRAME_GROUP_02:
+        DW BITMAP_3X32_FRAME_01 ; $0333 -> $0C2B
+        DW BITMAP_3X32_FRAME_01 ; $0335 -> $0C2B
+        DW BITMAP_2X25_FRAME_01 ; $0337 -> $0C8D
+        DW BITMAP_2X25_FRAME_01 ; $0339 -> $0C8D
+        DW BITMAP_2X19_FRAME_02 ; $033B -> $0CC1
+
+GRAPHIC_FRAME_GROUP_03:
+        DW BITMAP_4X11_FRAME_01 ; $033D -> $0CE9
+        DW BITMAP_4X9_FRAME_01 ; $033F -> $0D17
+        DW BITMAP_3X8_FRAME_01 ; $0341 -> $0D3D
+        DW BITMAP_3X8_FRAME_02 ; $0343 -> $0D57
+        DW BITMAP_2X7_FRAME_04 ; $0345 -> $0D71
+
+GRAPHIC_FRAME_GROUP_04:
+        DW BITMAP_3X28_FRAME_01 ; $0347 -> $0B28
+        DW BITMAP_3X25_FRAME_01 ; $0349 -> $0B7E
+        DW BITMAP_2X19_FRAME_01 ; $034B -> $0BCB
+        DW BITMAP_2X15_FRAME_08 ; $034D -> $0BF3
+        DW BITMAP_2X11_FRAME_01 ; $034F -> $0C13
+
+GRAPHIC_FRAME_GROUP_05:
+        DW BITMAP_3X21_FRAME_01 ; $0351 -> $03C1
+        DW BITMAP_3X19_FRAME_01 ; $0353 -> $05D6
+        DW BITMAP_2X17_FRAME_01 ; $0355 -> $07B5
+        DW BITMAP_2X15_FRAME_01 ; $0357 -> $08ED
+        DW BITMAP_2X14_FRAME_01 ; $0359 -> $09FD
+
+GRAPHIC_FRAME_GROUP_06:
+        DW BITMAP_3X21_FRAME_02 ; $035B -> $0402
+        DW BITMAP_3X19_FRAME_02 ; $035D -> $0611
+        DW BITMAP_2X17_FRAME_02 ; $035F -> $07D9
+        DW BITMAP_2X15_FRAME_02 ; $0361 -> $090D
+        DW BITMAP_2X14_FRAME_02 ; $0363 -> $0A1B
+
+GRAPHIC_FRAME_GROUP_07:
+        DW BITMAP_3X21_FRAME_03 ; $0365 -> $0443
+        DW BITMAP_3X19_FRAME_03 ; $0367 -> $064C
+        DW BITMAP_2X17_FRAME_03 ; $0369 -> $07FD
+        DW BITMAP_2X15_FRAME_03 ; $036B -> $092D
+        DW BITMAP_2X14_FRAME_03 ; $036D -> $0A39
+
+GRAPHIC_FRAME_GROUP_08:
+        DW BITMAP_3X21_FRAME_04 ; $036F -> $0484
+        DW BITMAP_3X19_FRAME_04 ; $0371 -> $0687
+        DW BITMAP_2X17_FRAME_04 ; $0373 -> $0821
+        DW BITMAP_2X15_FRAME_04 ; $0375 -> $094D
+        DW BITMAP_2X14_FRAME_04 ; $0377 -> $0A57
+
+GRAPHIC_FRAME_GROUP_09:
+        DW BITMAP_3X21_FRAME_05 ; $0379 -> $04C5
+        DW BITMAP_3X19_FRAME_05 ; $037B -> $06C2
+        DW BITMAP_2X17_FRAME_05 ; $037D -> $0845
+        DW BITMAP_2X15_FRAME_05 ; $037F -> $096D
+        DW BITMAP_2X14_FRAME_05 ; $0381 -> $0A75
+
+GRAPHIC_FRAME_GROUP_10:
+        DW BITMAP_3X21_FRAME_06 ; $0383 -> $0506
+        DW BITMAP_3X19_FRAME_06 ; $0385 -> $06FD
+        DW BITMAP_2X17_FRAME_06 ; $0387 -> $0869
+        DW BITMAP_2X15_FRAME_06 ; $0389 -> $098D
+        DW BITMAP_2X14_FRAME_06 ; $038B -> $0A93
+
+GRAPHIC_FRAME_GROUP_11:
+        DW BITMAP_3X21_FRAME_07 ; $038D -> $0547
+        DW BITMAP_3X19_FRAME_07 ; $038F -> $0738
+        DW BITMAP_2X17_FRAME_07 ; $0391 -> $088D
+        DW BITMAP_2X15_FRAME_07 ; $0393 -> $09AD
+        DW BITMAP_2X14_FRAME_07 ; $0395 -> $0AB1
+
+GRAPHIC_FRAME_GROUP_12:
+        DW BITMAP_2X12_FRAME_01 ; $0397 -> $0588
+        DW BITMAP_2X10_FRAME_01 ; $0399 -> $0773
+        DW BITMAP_2X9_FRAME_01 ; $039B -> $08B1
+        DW BITMAP_2X7_FRAME_01 ; $039D -> $09CD
+        DW BITMAP_1X5_FRAME_01 ; $039F -> $0ACF
+
+GRAPHIC_FRAME_GROUP_13:
+        DW BITMAP_2X12_FRAME_02 ; $03A1 -> $05A2
+        DW BITMAP_2X10_FRAME_02 ; $03A3 -> $0789
+        DW BITMAP_2X9_FRAME_02 ; $03A5 -> $08C5
+        DW BITMAP_2X7_FRAME_02 ; $03A7 -> $09DD
+        DW BITMAP_1X5_FRAME_02 ; $03A9 -> $0AD6
+
+GRAPHIC_FRAME_GROUP_14:
+        DW BITMAP_2X12_FRAME_03 ; $03AB -> $05BC
+        DW BITMAP_2X10_FRAME_03 ; $03AD -> $079F
+        DW BITMAP_2X9_FRAME_03 ; $03AF -> $08D9
+        DW BITMAP_2X7_FRAME_03 ; $03B1 -> $09ED
+        DW BITMAP_1X5_FRAME_03 ; $03B3 -> $0ADD
+
+GRAPHIC_FRAME_GROUP_15:
+        DW BITMAP_2X7_FRAME_01 ; $03B5 -> $09CD
+        DW BITMAP_2X7_FRAME_02 ; $03B7 -> $09DD
+        DW BITMAP_2X7_FRAME_03 ; $03B9 -> $09ED
+        DW BITMAP_1X5_FRAME_01 ; $03BB -> $0ACF
+        DW BITMAP_1X5_FRAME_02 ; $03BD -> $0AD6
+        DW BITMAP_1X5_FRAME_03 ; $03BF -> $0ADD
+
+; Each bitmap starts with [bytes per scanline, number of scanlines].
+; The caller loads C = width and B = height, then sends C bytes per row
+; through graphics output port $02 with row samples from input port $03.
+; Every body below has exactly width * height raster bytes.
+
+; $03C1: 3 bytes per row x 21 rows (65 bytes total).
+BITMAP_3X21_FRAME_01:
+        DB $03,$15 ; bitmap width, height
+        DB $00,$05,$00 ; scanline 00
+        DB $80,$0D,$00 ; scanline 01
+        DB $80,$0D,$00 ; scanline 02
+        DB $80,$0F,$00 ; scanline 03
+        DB $C8,$9F,$00 ; scanline 04
+        DB $F8,$FF,$00 ; scanline 05
+        DB $C0,$17,$00 ; scanline 06
+        DB $C0,$3F,$00 ; scanline 07
+        DB $C0,$7F,$00 ; scanline 08
+        DB $C0,$1F,$00 ; scanline 09
+        DB $80,$1F,$00 ; scanline 10
+        DB $00,$07,$00 ; scanline 11
+        DB $80,$0F,$00 ; scanline 12
+        DB $F8,$3F,$00 ; scanline 13
+        DB $FC,$7F,$00 ; scanline 14
+        DB $CE,$FF,$01 ; scanline 15
+        DB $C6,$FF,$03 ; scanline 16
+        DB $C6,$1F,$17 ; scanline 17
+        DB $C6,$1F,$0E ; scanline 18
+        DB $C6,$1F,$14 ; scanline 19
+        DB $FA,$3F,$20 ; scanline 20
+
+; $0402: 3 bytes per row x 21 rows (65 bytes total).
+BITMAP_3X21_FRAME_02:
+        DB $03,$15 ; bitmap width, height
+        DB $00,$05,$00 ; scanline 00
+        DB $80,$0D,$00 ; scanline 01
+        DB $80,$0D,$00 ; scanline 02
+        DB $80,$0F,$00 ; scanline 03
+        DB $C8,$9F,$00 ; scanline 04
+        DB $F8,$FF,$00 ; scanline 05
+        DB $C0,$17,$00 ; scanline 06
+        DB $C0,$3F,$00 ; scanline 07
+        DB $C0,$7F,$00 ; scanline 08
+        DB $C0,$1F,$00 ; scanline 09
+        DB $80,$1F,$00 ; scanline 10
+        DB $00,$07,$00 ; scanline 11
+        DB $80,$0F,$00 ; scanline 12
+        DB $F8,$3F,$00 ; scanline 13
+        DB $FC,$7F,$00 ; scanline 14
+        DB $CE,$FF,$01 ; scanline 15
+        DB $C6,$FF,$07 ; scanline 16
+        DB $C6,$1F,$1E ; scanline 17
+        DB $C6,$1F,$70 ; scanline 18
+        DB $C6,$1F,$00 ; scanline 19
+        DB $FA,$3F,$00 ; scanline 20
+
+; $0443: 3 bytes per row x 21 rows (65 bytes total).
+BITMAP_3X21_FRAME_03:
+        DB $03,$15 ; bitmap width, height
+        DB $00,$05,$00 ; scanline 00
+        DB $80,$0D,$00 ; scanline 01
+        DB $80,$0D,$00 ; scanline 02
+        DB $80,$0F,$00 ; scanline 03
+        DB $C8,$9F,$00 ; scanline 04
+        DB $F8,$FF,$00 ; scanline 05
+        DB $C0,$17,$00 ; scanline 06
+        DB $C0,$3F,$00 ; scanline 07
+        DB $C0,$7F,$00 ; scanline 08
+        DB $C0,$1F,$00 ; scanline 09
+        DB $80,$1F,$00 ; scanline 10
+        DB $00,$07,$00 ; scanline 11
+        DB $80,$0F,$00 ; scanline 12
+        DB $F8,$3F,$00 ; scanline 13
+        DB $FC,$FF,$01 ; scanline 14
+        DB $CE,$FF,$0F ; scanline 15
+        DB $C6,$1F,$7F ; scanline 16
+        DB $C6,$1F,$00 ; scanline 17
+        DB $C6,$1F,$00 ; scanline 18
+        DB $C6,$1F,$00 ; scanline 19
+        DB $FA,$3F,$00 ; scanline 20
+
+; $0484: 3 bytes per row x 21 rows (65 bytes total).
+BITMAP_3X21_FRAME_04:
+        DB $03,$15 ; bitmap width, height
+        DB $00,$05,$00 ; scanline 00
+        DB $80,$0D,$00 ; scanline 01
+        DB $80,$0D,$00 ; scanline 02
+        DB $80,$0F,$00 ; scanline 03
+        DB $C8,$9F,$00 ; scanline 04
+        DB $F8,$FF,$00 ; scanline 05
+        DB $C0,$17,$00 ; scanline 06
+        DB $C0,$3F,$00 ; scanline 07
+        DB $C0,$7F,$00 ; scanline 08
+        DB $C0,$1F,$00 ; scanline 09
+        DB $80,$1F,$00 ; scanline 10
+        DB $00,$07,$08 ; scanline 11
+        DB $80,$0F,$F0 ; scanline 12
+        DB $F8,$FF,$1F ; scanline 13
+        DB $FC,$FF,$0F ; scanline 14
+        DB $CE,$FF,$00 ; scanline 15
+        DB $C6,$1F,$00 ; scanline 16
+        DB $C6,$1F,$00 ; scanline 17
+        DB $C6,$1F,$00 ; scanline 18
+        DB $C6,$1F,$00 ; scanline 19
+        DB $FA,$3F,$00 ; scanline 20
+
+; $04C5: 3 bytes per row x 21 rows (65 bytes total).
+BITMAP_3X21_FRAME_05:
+        DB $03,$15 ; bitmap width, height
+        DB $00,$05,$00 ; scanline 00
+        DB $80,$0D,$00 ; scanline 01
+        DB $80,$0D,$00 ; scanline 02
+        DB $80,$0F,$00 ; scanline 03
+        DB $C8,$9F,$00 ; scanline 04
+        DB $F8,$FF,$00 ; scanline 05
+        DB $C0,$17,$00 ; scanline 06
+        DB $C0,$3F,$00 ; scanline 07
+        DB $C0,$7F,$00 ; scanline 08
+        DB $C0,$1F,$00 ; scanline 09
+        DB $80,$1F,$C0 ; scanline 10
+        DB $00,$07,$38 ; scanline 11
+        DB $80,$0F,$0C ; scanline 12
+        DB $F8,$FF,$0F ; scanline 13
+        DB $FC,$FF,$03 ; scanline 14
+        DB $CE,$FF,$00 ; scanline 15
+        DB $C6,$1F,$00 ; scanline 16
+        DB $C6,$1F,$00 ; scanline 17
+        DB $C6,$1F,$00 ; scanline 18
+        DB $C6,$1F,$00 ; scanline 19
+        DB $FA,$3F,$00 ; scanline 20
+
+; $0506: 3 bytes per row x 21 rows (65 bytes total).
+BITMAP_3X21_FRAME_06:
+        DB $03,$15 ; bitmap width, height
+        DB $00,$05,$00 ; scanline 00
+        DB $80,$0D,$00 ; scanline 01
+        DB $80,$0D,$00 ; scanline 02
+        DB $80,$0F,$00 ; scanline 03
+        DB $C8,$9F,$00 ; scanline 04
+        DB $F8,$FF,$00 ; scanline 05
+        DB $C0,$17,$00 ; scanline 06
+        DB $C0,$3F,$00 ; scanline 07
+        DB $C0,$7F,$00 ; scanline 08
+        DB $C0,$1F,$C0 ; scanline 09
+        DB $80,$1F,$70 ; scanline 10
+        DB $00,$07,$3C ; scanline 11
+        DB $80,$0F,$0F ; scanline 12
+        DB $F8,$FF,$03 ; scanline 13
+        DB $FC,$FF,$01 ; scanline 14
+        DB $CE,$FF,$00 ; scanline 15
+        DB $C6,$1F,$00 ; scanline 16
+        DB $C6,$1F,$00 ; scanline 17
+        DB $C6,$1F,$00 ; scanline 18
+        DB $C6,$1F,$00 ; scanline 19
+        DB $FA,$3F,$00 ; scanline 20
+
+; $0547: 3 bytes per row x 21 rows (65 bytes total).
+BITMAP_3X21_FRAME_07:
+        DB $03,$15 ; bitmap width, height
+        DB $00,$05,$00 ; scanline 00
+        DB $80,$0D,$00 ; scanline 01
+        DB $80,$0D,$00 ; scanline 02
+        DB $80,$0F,$00 ; scanline 03
+        DB $C8,$9F,$00 ; scanline 04
+        DB $F8,$FF,$00 ; scanline 05
+        DB $C0,$17,$80 ; scanline 06
+        DB $C0,$3F,$50 ; scanline 07
+        DB $C0,$7F,$60 ; scanline 08
+        DB $C0,$1F,$30 ; scanline 09
+        DB $80,$1F,$38 ; scanline 10
+        DB $00,$07,$1C ; scanline 11
+        DB $80,$0F,$0E ; scanline 12
+        DB $F8,$FF,$07 ; scanline 13
+        DB $FC,$FF,$03 ; scanline 14
+        DB $CE,$FF,$01 ; scanline 15
+        DB $C6,$1F,$00 ; scanline 16
+        DB $C6,$1F,$00 ; scanline 17
+        DB $C6,$1F,$00 ; scanline 18
+        DB $C6,$1F,$00 ; scanline 19
+        DB $FA,$3F,$00 ; scanline 20
+
+; $0588: 2 bytes per row x 12 rows (26 bytes total).
+BITMAP_2X12_FRAME_01:
+        DB $02,$0C ; bitmap width, height
+        DB $F0,$3F ; scanline 00
+        DB $F0,$3F ; scanline 01
+        DB $E0,$3D ; scanline 02
+        DB $C0,$79 ; scanline 03
+        DB $C0,$71 ; scanline 04
+        DB $C0,$E1 ; scanline 05
+        DB $C0,$E1 ; scanline 06
+        DB $E0,$60 ; scanline 07
+        DB $70,$70 ; scanline 08
+        DB $34,$34 ; scanline 09
+        DB $38,$38 ; scanline 10
+        DB $F0,$F0 ; scanline 11
+
+; $05A2: 2 bytes per row x 12 rows (26 bytes total).
+BITMAP_2X12_FRAME_02:
+        DB $02,$0C ; bitmap width, height
+        DB $F0,$3F ; scanline 00
+        DB $E0,$3F ; scanline 01
+        DB $C0,$1F ; scanline 02
+        DB $C0,$1F ; scanline 03
+        DB $C0,$1F ; scanline 04
+        DB $00,$1F ; scanline 05
+        DB $00,$1E ; scanline 06
+        DB $00,$1C ; scanline 07
+        DB $00,$0C ; scanline 08
+        DB $00,$0D ; scanline 09
+        DB $00,$0E ; scanline 10
+        DB $00,$3C ; scanline 11
+
+; $05BC: 2 bytes per row x 12 rows (26 bytes total).
+BITMAP_2X12_FRAME_03:
+        DB $02,$0C ; bitmap width, height
+        DB $F0,$3F ; scanline 00
+        DB $F0,$3F ; scanline 01
+        DB $E0,$1F ; scanline 02
+        DB $C0,$0F ; scanline 03
+        DB $80,$1F ; scanline 04
+        DB $00,$3E ; scanline 05
+        DB $C0,$7D ; scanline 06
+        DB $E0,$78 ; scanline 07
+        DB $70,$30 ; scanline 08
+        DB $34,$34 ; scanline 09
+        DB $38,$38 ; scanline 10
+        DB $F0,$F0 ; scanline 11
+
+; $05D6: 3 bytes per row x 19 rows (59 bytes total).
+BITMAP_3X19_FRAME_01:
+        DB $03,$13 ; bitmap width, height
+        DB $40,$01,$00 ; scanline 00
+        DB $60,$03,$00 ; scanline 01
+        DB $E0,$03,$00 ; scanline 02
+        DB $F4,$17,$00 ; scanline 03
+        DB $FC,$1F,$00 ; scanline 04
+        DB $E0,$02,$00 ; scanline 05
+        DB $E0,$0F,$00 ; scanline 06
+        DB $E0,$03,$00 ; scanline 07
+        DB $E0,$03,$00 ; scanline 08
+        DB $C0,$01,$00 ; scanline 09
+        DB $E0,$03,$00 ; scanline 10
+        DB $FC,$0F,$00 ; scanline 11
+        DB $FE,$3F,$00 ; scanline 12
+        DB $F3,$7F,$00 ; scanline 13
+        DB $F3,$E3,$02 ; scanline 14
+        DB $F3,$C3,$01 ; scanline 15
+        DB $F1,$83,$02 ; scanline 16
+        DB $FE,$03,$04 ; scanline 17
+        DB $FC,$07,$00 ; scanline 18
+
+; $0611: 3 bytes per row x 19 rows (59 bytes total).
+BITMAP_3X19_FRAME_02:
+        DB $03,$13 ; bitmap width, height
+        DB $40,$01,$00 ; scanline 00
+        DB $60,$03,$00 ; scanline 01
+        DB $E0,$03,$00 ; scanline 02
+        DB $F4,$17,$00 ; scanline 03
+        DB $FC,$1F,$00 ; scanline 04
+        DB $E0,$02,$00 ; scanline 05
+        DB $E0,$0F,$00 ; scanline 06
+        DB $E0,$03,$00 ; scanline 07
+        DB $E0,$03,$00 ; scanline 08
+        DB $C0,$01,$00 ; scanline 09
+        DB $E0,$03,$00 ; scanline 10
+        DB $FC,$0F,$00 ; scanline 11
+        DB $FE,$1F,$00 ; scanline 12
+        DB $F3,$7F,$00 ; scanline 13
+        DB $F3,$E3,$01 ; scanline 14
+        DB $F3,$03,$07 ; scanline 15
+        DB $F1,$03,$00 ; scanline 16
+        DB $FE,$03,$00 ; scanline 17
+        DB $FC,$07,$00 ; scanline 18
+
+; $064C: 3 bytes per row x 19 rows (59 bytes total).
+BITMAP_3X19_FRAME_03:
+        DB $03,$13 ; bitmap width, height
+        DB $40,$01,$00 ; scanline 00
+        DB $60,$03,$00 ; scanline 01
+        DB $E0,$03,$00 ; scanline 02
+        DB $F4,$17,$00 ; scanline 03
+        DB $FC,$1F,$00 ; scanline 04
+        DB $E0,$02,$00 ; scanline 05
+        DB $E0,$0F,$00 ; scanline 06
+        DB $E0,$03,$00 ; scanline 07
+        DB $E0,$03,$00 ; scanline 08
+        DB $C0,$01,$00 ; scanline 09
+        DB $E0,$03,$00 ; scanline 10
+        DB $FC,$1F,$00 ; scanline 11
+        DB $FE,$FF,$00 ; scanline 12
+        DB $F3,$FF,$07 ; scanline 13
+        DB $F3,$03,$00 ; scanline 14
+        DB $F3,$03,$00 ; scanline 15
+        DB $F1,$03,$00 ; scanline 16
+        DB $FE,$03,$00 ; scanline 17
+        DB $FC,$07,$00 ; scanline 18
+
+; $0687: 3 bytes per row x 19 rows (59 bytes total).
+BITMAP_3X19_FRAME_04:
+        DB $03,$13 ; bitmap width, height
+        DB $40,$01,$00 ; scanline 00
+        DB $60,$03,$00 ; scanline 01
+        DB $E0,$03,$00 ; scanline 02
+        DB $F4,$17,$00 ; scanline 03
+        DB $FC,$1F,$00 ; scanline 04
+        DB $E0,$02,$00 ; scanline 05
+        DB $E0,$0F,$00 ; scanline 06
+        DB $E0,$03,$00 ; scanline 07
+        DB $E0,$03,$00 ; scanline 08
+        DB $C0,$01,$01 ; scanline 09
+        DB $E0,$03,$1E ; scanline 10
+        DB $FC,$FF,$03 ; scanline 11
+        DB $FE,$FF,$03 ; scanline 12
+        DB $F3,$0F,$00 ; scanline 13
+        DB $F3,$03,$00 ; scanline 14
+        DB $F3,$03,$00 ; scanline 15
+        DB $F1,$03,$00 ; scanline 16
+        DB $FE,$03,$00 ; scanline 17
+        DB $FC,$07,$00 ; scanline 18
+
+; $06C2: 3 bytes per row x 19 rows (59 bytes total).
+BITMAP_3X19_FRAME_05:
+        DB $03,$13 ; bitmap width, height
+        DB $40,$01,$00 ; scanline 00
+        DB $60,$03,$00 ; scanline 01
+        DB $E0,$03,$00 ; scanline 02
+        DB $F4,$17,$00 ; scanline 03
+        DB $FC,$1F,$00 ; scanline 04
+        DB $E0,$02,$00 ; scanline 05
+        DB $E0,$0F,$00 ; scanline 06
+        DB $E0,$03,$00 ; scanline 07
+        DB $E0,$03,$0C ; scanline 08
+        DB $C0,$81,$03 ; scanline 09
+        DB $E0,$C3,$00 ; scanline 10
+        DB $FC,$FF,$00 ; scanline 11
+        DB $FE,$3F,$00 ; scanline 12
+        DB $F3,$0F,$00 ; scanline 13
+        DB $F3,$03,$00 ; scanline 14
+        DB $F3,$03,$00 ; scanline 15
+        DB $F1,$03,$00 ; scanline 16
+        DB $FE,$03,$00 ; scanline 17
+        DB $FC,$07,$00 ; scanline 18
+
+; $06FD: 3 bytes per row x 19 rows (59 bytes total).
+BITMAP_3X19_FRAME_06:
+        DB $03,$13 ; bitmap width, height
+        DB $40,$01,$00 ; scanline 00
+        DB $60,$03,$00 ; scanline 01
+        DB $E0,$03,$00 ; scanline 02
+        DB $F4,$17,$00 ; scanline 03
+        DB $FC,$1F,$00 ; scanline 04
+        DB $E0,$02,$00 ; scanline 05
+        DB $E0,$0F,$00 ; scanline 06
+        DB $E0,$03,$00 ; scanline 07
+        DB $E0,$03,$06 ; scanline 08
+        DB $C0,$C1,$03 ; scanline 09
+        DB $E0,$F3,$00 ; scanline 10
+        DB $FC,$3F,$00 ; scanline 11
+        DB $FE,$1F,$00 ; scanline 12
+        DB $F3,$0F,$00 ; scanline 13
+        DB $F3,$03,$00 ; scanline 14
+        DB $F3,$03,$00 ; scanline 15
+        DB $F1,$03,$00 ; scanline 16
+        DB $FE,$03,$00 ; scanline 17
+        DB $FC,$07,$00 ; scanline 18
+
+; $0738: 3 bytes per row x 19 rows (59 bytes total).
+BITMAP_3X19_FRAME_07:
+        DB $03,$13 ; bitmap width, height
+        DB $40,$01,$00 ; scanline 00
+        DB $60,$03,$00 ; scanline 01
+        DB $E0,$03,$00 ; scanline 02
+        DB $F4,$17,$00 ; scanline 03
+        DB $FC,$1F,$00 ; scanline 04
+        DB $E0,$02,$04 ; scanline 05
+        DB $E0,$8F,$06 ; scanline 06
+        DB $E0,$03,$03 ; scanline 07
+        DB $E0,$83,$03 ; scanline 08
+        DB $C0,$C1,$01 ; scanline 09
+        DB $E0,$E3,$00 ; scanline 10
+        DB $FC,$7F,$00 ; scanline 11
+        DB $FE,$3F,$00 ; scanline 12
+        DB $F3,$1F,$00 ; scanline 13
+        DB $F3,$03,$00 ; scanline 14
+        DB $F3,$03,$00 ; scanline 15
+        DB $F1,$03,$00 ; scanline 16
+        DB $FE,$03,$00 ; scanline 17
+        DB $FC,$07,$00 ; scanline 18
+
+; $0773: 2 bytes per row x 10 rows (22 bytes total).
+BITMAP_2X10_FRAME_01:
+        DB $02,$0A ; bitmap width, height
+        DB $F8,$07 ; scanline 00
+        DB $70,$0F ; scanline 01
+        DB $70,$0E ; scanline 02
+        DB $70,$1C ; scanline 03
+        DB $30,$1C ; scanline 04
+        DB $38,$0C ; scanline 05
+        DB $1C,$0E ; scanline 06
+        DB $0C,$06 ; scanline 07
+        DB $0E,$07 ; scanline 08
+        DB $3C,$1E ; scanline 09
+
+; $0789: 2 bytes per row x 10 rows (22 bytes total).
+BITMAP_2X10_FRAME_02:
+        DB $02,$0A ; bitmap width, height
+        DB $FC,$03 ; scanline 00
+        DB $F8,$03 ; scanline 01
+        DB $F0,$03 ; scanline 02
+        DB $F0,$03 ; scanline 03
+        DB $C0,$03 ; scanline 04
+        DB $C0,$03 ; scanline 05
+        DB $80,$03 ; scanline 06
+        DB $80,$01 ; scanline 07
+        DB $C0,$01 ; scanline 08
+        DB $80,$07 ; scanline 09
+
+; $079F: 2 bytes per row x 10 rows (22 bytes total).
+BITMAP_2X10_FRAME_03:
+        DB $02,$0A ; bitmap width, height
+        DB $FC,$03 ; scanline 00
+        DB $F8,$01 ; scanline 01
+        DB $F0,$00 ; scanline 02
+        DB $E0,$01 ; scanline 03
+        DB $C8,$03 ; scanline 04
+        DB $9C,$07 ; scanline 05
+        DB $0E,$07 ; scanline 06
+        DB $06,$03 ; scanline 07
+        DB $87,$03 ; scanline 08
+        DB $1E,$0F ; scanline 09
+
+; $07B5: 2 bytes per row x 17 rows (36 bytes total).
+BITMAP_2X17_FRAME_01:
+        DB $02,$11 ; bitmap width, height
+        DB $50,$00 ; scanline 00
+        DB $D8,$00 ; scanline 01
+        DB $F8,$00 ; scanline 02
+        DB $FE,$03 ; scanline 03
+        DB $B8,$00 ; scanline 04
+        DB $F8,$01 ; scanline 05
+        DB $F8,$00 ; scanline 06
+        DB $60,$00 ; scanline 07
+        DB $F0,$00 ; scanline 08
+        DB $FC,$03 ; scanline 09
+        DB $FE,$07 ; scanline 10
+        DB $FF,$06 ; scanline 11
+        DB $F9,$0C ; scanline 12
+        DB $F9,$18 ; scanline 13
+        DB $F9,$20 ; scanline 14
+        DB $FE,$01 ; scanline 15
+        DB $FE,$01 ; scanline 16
+
+; $07D9: 2 bytes per row x 17 rows (36 bytes total).
+BITMAP_2X17_FRAME_02:
+        DB $02,$11 ; bitmap width, height
+        DB $50,$00 ; scanline 00
+        DB $D8,$00 ; scanline 01
+        DB $F8,$00 ; scanline 02
+        DB $FE,$03 ; scanline 03
+        DB $B8,$00 ; scanline 04
+        DB $F8,$01 ; scanline 05
+        DB $F8,$00 ; scanline 06
+        DB $60,$00 ; scanline 07
+        DB $F0,$00 ; scanline 08
+        DB $FC,$03 ; scanline 09
+        DB $FE,$0F ; scanline 10
+        DB $FF,$3C ; scanline 11
+        DB $F9,$60 ; scanline 12
+        DB $F9,$00 ; scanline 13
+        DB $F9,$00 ; scanline 14
+        DB $FE,$01 ; scanline 15
+        DB $FE,$01 ; scanline 16
+
+; $07FD: 2 bytes per row x 17 rows (36 bytes total).
+BITMAP_2X17_FRAME_03:
+        DB $02,$11 ; bitmap width, height
+        DB $50 ; scanline 00
 
         ORG $0800
-; ROM device romg.cpu | $0800–$0FFF
+; ROM device romg.cpu -- an image record continues across this boundary.
 
-; === GFX_ANIMATION_FRAMES | $0800 ===
-GFX_ANIMATION_FRAMES:
-        DB $00,$D8,$00,$F8,$00,$FE,$03,$B8 ; $0800 packed pixels | ........ | ##.##... | ........ | #####... | ........ | #######. | ......## | #.###...
-        DB $00,$F8,$01,$F8,$00,$60,$00,$F0 ; $0808 packed pixels | ........ | #####... | .......# | #####... | ........ | .##..... | ........ | ####....
-        DB $00,$FC,$07,$FE,$7F,$FF,$00,$F9 ; $0810 packed pixels | ........ | ######.. | .....### | #######. | .####### | ######## | ........ | #####..#
-        DB $00,$F9,$00,$F9,$00,$FE,$01,$FE ; $0818 packed pixels | ........ | #####..# | ........ | #####..# | ........ | #######. | .......# | #######.
-        DB $01,$02,$11,$50,$00,$D8,$00,$F8 ; $0820 packed pixels | .......# | ......#. | ...#...# | .#.#.... | ........ | ##.##... | ........ | #####...
-        DB $00,$FE,$03,$B8,$00,$F8,$01,$F8 ; $0828 packed pixels | ........ | #######. | ......## | #.###... | ........ | #####... | .......# | #####...
-        DB $00,$60,$00,$F0,$E0,$FC,$3F,$FE ; $0830 packed pixels | ........ | .##..... | ........ | ####.... | ###..... | ######.. | ..###### | #######.
-        DB $03,$FF,$00,$F9,$00,$F9,$00,$F9 ; $0838 packed pixels | ......## | ######## | ........ | #####..# | ........ | #####..# | ........ | #####..#
-        DB $00,$FE,$01,$FE,$01,$02,$11,$50 ; $0840 packed pixels | ........ | #######. | .......# | #######. | .......# | ......#. | ...#...# | .#.#....
-        DB $00,$D8,$00,$F8,$00,$FE,$03,$B8 ; $0848 packed pixels | ........ | ##.##... | ........ | #####... | ........ | #######. | ......## | #.###...
-        DB $00,$F8,$01,$F8,$00,$60,$00,$F0 ; $0850 packed pixels | ........ | #####... | .......# | #####... | ........ | .##..... | ........ | ####....
-        DB $70,$FC,$1F,$FE,$07,$FF,$00,$F9 ; $0858 packed pixels | .###.... | ######.. | ...##### | #######. | .....### | ######## | ........ | #####..#
-        DB $00,$F9,$00,$F9,$00,$FE,$01,$FE ; $0860 packed pixels | ........ | #####..# | ........ | #####..# | ........ | #######. | .......# | #######.
-        DB $01,$02,$11,$50,$00,$D8,$00,$F8 ; $0868 packed pixels | .......# | ......#. | ...#...# | .#.#.... | ........ | ##.##... | ........ | #####...
-        DB $00,$FE,$03,$B8,$00,$F8,$01,$F8 ; $0870 packed pixels | ........ | #######. | ......## | #.###... | ........ | #####... | .......# | #####...
-        DB $00,$60,$E0,$F0,$1C,$FC,$07,$FE ; $0878 packed pixels | ........ | .##..... | ###..... | ####.... | ...###.. | ######.. | .....### | #######.
-        DB $03,$FF,$00,$F9,$00,$F9,$00,$F9 ; $0880 packed pixels | ......## | ######## | ........ | #####..# | ........ | #####..# | ........ | #####..#
-        DB $00,$FE,$01,$FE,$01,$02,$11,$50 ; $0888 packed pixels | ........ | #######. | .......# | #######. | .......# | ......#. | ...#...# | .#.#....
-        DB $00,$D8,$00,$F8,$00,$FE,$03,$B8 ; $0890 packed pixels | ........ | ##.##... | ........ | #####... | ........ | #######. | ......## | #.###...
-        DB $40,$F8,$61,$F8,$30,$60,$18,$F0 ; $0898 packed pixels | .#...... | #####... | .##....# | #####... | ..##.... | .##..... | ...##... | ####....
-        DB $0C,$FC,$07,$FE,$03,$FF,$00,$F9 ; $08A0 packed pixels | ....##.. | ######.. | .....### | #######. | ......## | ######## | ........ | #####..#
-        DB $00,$F9,$00,$F9,$00,$FE,$01,$FE ; $08A8 packed pixels | ........ | #####..# | ........ | #####..# | ........ | #######. | .......# | #######.
-        DB $01,$02,$09,$FC,$01,$F8,$03,$98 ; $08B0 packed pixels | .......# | ......#. | ....#..# | ######.. | .......# | #####... | ......## | #..##...
-        DB $03,$18,$07,$1C,$07,$8E,$03,$86 ; $08B8 packed pixels | ......## | ...##... | .....### | ...###.. | .....### | #...###. | ......## | #....##.
-        DB $01,$C7,$01,$9E,$07,$02,$09,$FC ; $08C0 packed pixels | .......# | ##...### | .......# | #..####. | .....### | ......#. | ....#..# | ######..
-        DB $01,$F8,$01,$F8,$01,$F0,$01,$E0 ; $08C8 packed pixels | .......# | #####... | .......# | #####... | .......# | ####.... | .......# | ###.....
-        DB $01,$E0,$00,$C0,$00,$E0,$00,$C0 ; $08D0 packed pixels | .......# | ###..... | ........ | ##...... | ........ | ###..... | ........ | ##......
-        DB $03,$02,$09,$FC,$00,$F8,$01,$F0 ; $08D8 packed pixels | ......## | ......#. | ....#..# | ######.. | ........ | #####... | .......# | ####....
-        DB $03,$C8,$07,$9C,$07,$0E,$03,$06 ; $08E0 packed pixels | ......## | ##..#... | .....### | #..###.. | .....### | ....###. | ......## | .....##.
-        DB $03,$87,$03,$3E,$0F,$02,$0F,$28 ; $08E8 packed pixels | ......## | #....### | ......## | ..#####. | ....#### | ......#. | ....#### | ..#.#...
-        DB $00,$68,$00,$78,$00,$FE,$01,$58 ; $08F0 packed pixels | ........ | .##.#... | ........ | .####... | ........ | #######. | .......# | .#.##...
-        DB $00,$F8,$00,$78,$00,$30,$00,$FC ; $08F8 packed pixels | ........ | #####... | ........ | .####... | ........ | ..##.... | ........ | ######..
-        DB $00,$FE,$01,$7F,$03,$79,$04,$79 ; $0900 packed pixels | ........ | #######. | .......# | .####### | ......## | .####..# | .....#.. | .####..#
-        DB $08,$79,$10,$7E,$00,$02,$0F,$28 ; $0908 packed pixels | ....#... | .####..# | ...#.... | .######. | ........ | ......#. | ....#### | ..#.#...
-        DB $00,$68,$00,$78,$00,$FE,$01,$58 ; $0910 packed pixels | ........ | .##.#... | ........ | .####... | ........ | #######. | .......# | .#.##...
-        DB $00,$F8,$00,$78,$00,$30,$00,$FC ; $0918 packed pixels | ........ | #####... | ........ | .####... | ........ | ..##.... | ........ | ######..
-        DB $00,$FE,$03,$7F,$0F,$79,$38,$79 ; $0920 packed pixels | ........ | #######. | ......## | .####### | ....#### | .####..# | ..###... | .####..#
-        DB $00,$79,$00,$7E,$00,$02,$0F,$28 ; $0928 packed pixels | ........ | .####..# | ........ | .######. | ........ | ......#. | ....#### | ..#.#...
-        DB $00,$68,$00,$78,$00,$FE,$01,$58 ; $0930 packed pixels | ........ | .##.#... | ........ | .####... | ........ | #######. | .......# | .#.##...
-        DB $00,$F8,$00,$78,$00,$30,$00,$FC ; $0938 packed pixels | ........ | #####... | ........ | .####... | ........ | ..##.... | ........ | ######..
-        DB $07,$FE,$3F,$7F,$00,$79,$00,$79 ; $0940 packed pixels | .....### | #######. | ..###### | .####### | ........ | .####..# | ........ | .####..#
-        DB $00,$79,$00,$7E,$00,$02,$0F,$28 ; $0948 packed pixels | ........ | .####..# | ........ | .######. | ........ | ......#. | ....#### | ..#.#...
-        DB $00,$68,$00,$78,$00,$FE,$01,$58 ; $0950 packed pixels | ........ | .##.#... | ........ | .####... | ........ | #######. | .......# | .#.##...
-        DB $00,$F8,$00,$78,$00,$30,$78,$FC ; $0958 packed pixels | ........ | #####... | ........ | .####... | ........ | ..##.... | .####... | ######..
-        DB $0F,$FE,$00,$7F,$00,$79,$00,$79 ; $0960 packed pixels | ....#### | #######. | ........ | .####### | ........ | .####..# | ........ | .####..#
-        DB $00,$79,$00,$7E,$00,$02,$0F,$28 ; $0968 packed pixels | ........ | .####..# | ........ | .######. | ........ | ......#. | ....#### | ..#.#...
-        DB $00,$68,$00,$78,$00,$FE,$01,$58 ; $0970 packed pixels | ........ | .##.#... | ........ | .####... | ........ | #######. | .......# | .#.##...
-        DB $00,$F8,$00,$78,$18,$30,$0E,$FC ; $0978 packed pixels | ........ | #####... | ........ | .####... | ...##... | ..##.... | ....###. | ######..
-        DB $07,$FE,$01,$7F,$00,$79,$00,$79 ; $0980 packed pixels | .....### | #######. | .......# | .####### | ........ | .####..# | ........ | .####..#
-        DB $00,$79,$00,$7E,$00,$02,$0F,$28 ; $0988 packed pixels | ........ | .####..# | ........ | .######. | ........ | ......#. | ....#### | ..#.#...
-        DB $00,$68,$00,$78,$00,$FE,$01,$58 ; $0990 packed pixels | ........ | .##.#... | ........ | .####... | ........ | #######. | .......# | .#.##...
-        DB $00,$F8,$00,$78,$18,$30,$0E,$FC ; $0998 packed pixels | ........ | #####... | ........ | .####... | ...##... | ..##.... | ....###. | ######..
-        DB $07,$FE,$01,$7F,$00,$79,$00,$79 ; $09A0 packed pixels | .....### | #######. | .......# | .####### | ........ | .####..# | ........ | .####..#
-        DB $00,$79,$00,$7E,$00,$02,$0F,$28 ; $09A8 packed pixels | ........ | .####..# | ........ | .######. | ........ | ......#. | ....#### | ..#.#...
-        DB $00,$68,$00,$78,$00,$FE,$11,$58 ; $09B0 packed pixels | ........ | .##.#... | ........ | .####... | ........ | #######. | ...#...# | .#.##...
-        DB $08,$F8,$04,$78,$02,$30,$03,$FC ; $09B8 packed pixels | ....#... | #####... | .....#.. | .####... | ......#. | ..##.... | ......## | ######..
-        DB $01,$FE,$01,$7F,$00,$79,$00,$79 ; $09C0 packed pixels | .......# | #######. | .......# | .####### | ........ | .####..# | ........ | .####..#
-        DB $00,$79,$00,$7E,$00,$02,$07,$7E ; $09C8 packed pixels | ........ | .####..# | ........ | .######. | ........ | ......#. | .....### | .######.
-        DB $00,$EC,$00,$CC,$01,$8C,$01,$C6 ; $09D0 packed pixels | ........ | ###.##.. | ........ | ##..##.. | .......# | #...##.. | .......# | ##...##.
-        DB $00,$63,$00,$CE,$01,$02,$07,$7C ; $09D8 packed pixels | ........ | .##...## | ........ | ##..###. | .......# | ......#. | .....### | .#####..
-        DB $00,$78,$00,$78,$00,$70,$00,$30 ; $09E0 packed pixels | ........ | .####... | ........ | .####... | ........ | .###.... | ........ | ..##....
-        DB $00,$20,$00,$E0,$00,$02,$07,$7E ; $09E8 packed pixels | ........ | ..#..... | ........ | ###..... | ........ | ......#. | .....### | .######.
-        DB $00,$F8,$00,$E0,$01,$CC,$01,$86 ; $09F0 packed pixels | ........ | #####... | ........ | ###..... | .......# | ##..##.. | .......# | #....##.
-        DB $00,$C3,$00,$8E,$03,$02,$0E,$14 ; $09F8 packed pixels | ........ | ##....## | ........ | #...###. | ......## | ......#. | ....###. | ...#.#..
-        DB $00,$34,$00,$3C,$00,$FF,$00,$2C ; $0A00 packed pixels | ........ | ..##.#.. | ........ | ..####.. | ........ | ######## | ........ | ..#.##..
-        DB $00,$7C,$00,$3C,$00,$18,$00,$7C ; $0A08 packed pixels | ........ | .#####.. | ........ | ..####.. | ........ | ...##... | ........ | .#####..
-        DB $00,$FE,$00,$3F,$01,$3D,$02,$3D ; $0A10 packed pixels | ........ | #######. | ........ | ..###### | .......# | ..####.# | ......#. | ..####.#
-        DB $04,$3D,$00,$02,$0E,$14,$00,$34 ; $0A18 packed pixels | .....#.. | ..####.# | ........ | ......#. | ....###. | ...#.#.. | ........ | ..##.#..
-        DB $00,$3C,$00,$FF,$00,$2C,$00,$7C ; $0A20 packed pixels | ........ | ..####.. | ........ | ######## | ........ | ..#.##.. | ........ | .#####..
-        DB $00,$3C,$00,$18,$00,$FC,$00,$FE ; $0A28 packed pixels | ........ | ..####.. | ........ | ...##... | ........ | ######.. | ........ | #######.
-        DB $03,$3F,$0E,$3D,$00,$3D,$00,$3D ; $0A30 packed pixels | ......## | ..###### | ....###. | ..####.# | ........ | ..####.# | ........ | ..####.#
-        DB $00,$02,$0E,$14,$00,$34,$00,$3C ; $0A38 packed pixels | ........ | ......#. | ....###. | ...#.#.. | ........ | ..##.#.. | ........ | ..####..
-        DB $00,$FF,$00,$2C,$00,$7C,$00,$3C ; $0A40 packed pixels | ........ | ######## | ........ | ..#.##.. | ........ | .#####.. | ........ | ..####..
-        DB $00,$18,$00,$FC,$01,$FE,$0F,$3F ; $0A48 packed pixels | ........ | ...##... | ........ | ######.. | .......# | #######. | ....#### | ..######
-        DB $00,$3D,$00,$3D,$00,$3D,$00,$02 ; $0A50 packed pixels | ........ | ..####.# | ........ | ..####.# | ........ | ..####.# | ........ | ......#.
-        DB $0E,$14,$00,$34,$00,$3C,$00,$FF ; $0A58 packed pixels | ....###. | ...#.#.. | ........ | ..##.#.. | ........ | ..####.. | ........ | ########
-        DB $00,$2C,$00,$7C,$00,$3C,$00,$18 ; $0A60 packed pixels | ........ | ..#.##.. | ........ | .#####.. | ........ | ..####.. | ........ | ...##...
-        DB $0E,$FC,$03,$7E,$00,$3F,$00,$3D ; $0A68 packed pixels | ....###. | ######.. | ......## | .######. | ........ | ..###### | ........ | ..####.#
-        DB $00,$3D,$00,$3D,$00,$02,$0E,$14 ; $0A70 packed pixels | ........ | ..####.# | ........ | ..####.# | ........ | ......#. | ....###. | ...#.#..
-        DB $00,$34,$00,$3C,$00,$FF,$00,$2C ; $0A78 packed pixels | ........ | ..##.#.. | ........ | ..####.. | ........ | ######## | ........ | ..#.##..
-        DB $00,$7C,$00,$3C,$00,$18,$0E,$FC ; $0A80 packed pixels | ........ | .#####.. | ........ | ..####.. | ........ | ...##... | ....###. | ######..
-        DB $03,$FE,$00,$3F,$00,$3D,$00,$3D ; $0A88 packed pixels | ......## | #######. | ........ | ..###### | ........ | ..####.# | ........ | ..####.#
-        DB $00,$3D,$00,$02,$0E,$14,$00,$34 ; $0A90 packed pixels | ........ | ..####.# | ........ | ......#. | ....###. | ...#.#.. | ........ | ..##.#..
-        DB $00,$3C,$00,$FF,$00,$2C,$00,$7C ; $0A98 packed pixels | ........ | ..####.. | ........ | ######## | ........ | ..#.##.. | ........ | .#####..
-        DB $00,$3C,$08,$18,$06,$FC,$03,$FE ; $0AA0 packed pixels | ........ | ..####.. | ....#... | ...##... | .....##. | ######.. | ......## | #######.
-        DB $00,$3F,$00,$3D,$00,$3D,$00,$3D ; $0AA8 packed pixels | ........ | ..###### | ........ | ..####.# | ........ | ..####.# | ........ | ..####.#
-        DB $00,$02,$0E,$14,$00,$34,$00,$3C ; $0AB0 packed pixels | ........ | ......#. | ....###. | ...#.#.. | ........ | ..##.#.. | ........ | ..####..
-        DB $00,$FF,$04,$2C,$02,$7C,$02,$3C ; $0AB8 packed pixels | ........ | ######## | .....#.. | ..#.##.. | ......#. | .#####.. | ......#. | ..####..
-        DB $01,$98,$01,$FC,$00,$7E,$00,$3F ; $0AC0 packed pixels | .......# | #..##... | .......# | ######.. | ........ | .######. | ........ | ..######
-        DB $00,$3D,$00,$3D,$00,$3D,$00,$01 ; $0AC8 packed pixels | ........ | ..####.# | ........ | ..####.# | ........ | ..####.# | ........ | .......#
-        DB $05,$7E,$64,$32,$11,$77,$01,$05 ; $0AD0 packed pixels | .....#.# | .######. | .##..#.. | ..##..#. | ...#...# | .###.### | .......# | .....#.#
-        DB $3E,$38,$18,$10,$70,$01,$05,$7E ; $0AD8 packed pixels | ..#####. | ..###... | ...##... | ...#.... | .###.... | .......# | .....#.# | .######.
-        DB $70,$26,$21,$E7,$01,$1A,$18,$38 ; $0AE0 packed pixels | .###.... | ..#..##. | ..#....# | ###..### | .......# | ...##.#. | ...##... | ..###...
-        DB $38,$38,$38,$38,$3A,$3A,$BE,$B8 ; $0AE8 packed pixels | ..###... | ..###... | ..###... | ..###... | ..###.#. | ..###.#. | #.#####. | #.###...
-        DB $B8,$F8,$FB,$3B,$3B,$3B,$3F,$3C ; $0AF0 packed pixels | #.###... | #####... | #####.## | ..###.## | ..###.## | ..###.## | ..###### | ..####..
-        DB $38,$38,$38,$38,$38,$38,$38,$38 ; $0AF8 packed pixels | ..###... | ..###... | ..###... | ..###... | ..###... | ..###... | ..###... | ..###...
-        DB $01,$15,$08,$18,$18,$18,$18,$1A ; $0B00 packed pixels | .......# | ...#.#.# | ....#... | ...##... | ...##... | ...##... | ...##... | ...##.#.
-        DB $1E,$D8,$58,$78,$78,$19,$19,$1F ; $0B08 packed pixels | ...####. | ##.##... | .#.##... | .####... | .####... | ...##..# | ...##..# | ...#####
-        DB $1E,$18,$18,$18,$18,$18,$18,$01 ; $0B10 packed pixels | ...####. | ...##... | ...##... | ...##... | ...##... | ...##... | ...##... | .......#
-        DB $0F,$10,$10,$10,$18,$50,$70,$14 ; $0B18 packed pixels | ....#### | ...#.... | ...#.... | ...#.... | ...##... | .#.#.... | .###.... | ...#.#..
-        DB $14,$14,$1C,$10,$10,$10,$10,$10 ; $0B20 packed pixels | ...#.#.. | ...#.#.. | ...###.. | ...#.... | ...#.... | ...#.... | ...#.... | ...#....
-        DB $03,$1C,$00,$7E,$00,$80,$FF,$01 ; $0B28 packed pixels | ......## | ...###.. | ........ | .######. | ........ | #....... | ######## | .......#
-        DB $E0,$FF,$07,$F0,$FF,$0F,$F0,$FF ; $0B30 packed pixels | ###..... | ######## | .....### | ####.... | ######## | ....#### | ####.... | ########
-        DB $0F,$F8,$FF,$1F,$F8,$FF,$1F,$F8 ; $0B38 packed pixels | ....#### | #####... | ######## | ...##### | #####... | ######## | ...##### | #####...
-        DB $FF,$1F,$F8,$E7,$1F,$F0,$C3,$0F ; $0B40 packed pixels | ######## | ...##### | #####... | ###..### | ...##### | ####.... | ##....## | ....####
-        DB $F0,$81,$0F,$E0,$81,$07,$C0,$81 ; $0B48 packed pixels | ####.... | #......# | ....#### | ###..... | #......# | .....### | ##...... | #......#
-        DB $03,$80,$C3,$01,$F0,$FF,$0F,$E0 ; $0B50 packed pixels | ......## | #....... | ##....## | .......# | ####.... | ######## | ....#### | ###.....
-        DB $FF,$07,$E0,$FF,$07,$F4,$FF,$2F ; $0B58 packed pixels | ######## | .....### | ###..... | ######## | .....### | ####.#.. | ######## | ..#.####
-        DB $84,$C3,$21,$04,$81,$20,$04,$81 ; $0B60 packed pixels | #....#.. | ##....## | ..#....# | .....#.. | #......# | ..#..... | .....#.. | #......#
-        DB $20,$06,$81,$60,$F7,$FF,$EF,$06 ; $0B68 packed pixels | ..#..... | .....##. | #......# | .##..... | ####.### | ######## | ###.#### | .....##.
-        DB $81,$60,$04,$00,$20,$04,$00,$20 ; $0B70 packed pixels | #......# | .##..... | .....#.. | ........ | ..#..... | .....#.. | ........ | ..#.....
-        DB $04,$00,$20,$04,$00,$20,$03,$19 ; $0B78 packed pixels | .....#.. | ........ | ..#..... | .....#.. | ........ | ..#..... | ......## | ...##..#
-        DB $00,$1E,$00,$80,$7F,$00,$C0,$FF ; $0B80 packed pixels | ........ | ...####. | ........ | #....... | .####### | ........ | ##...... | ########
-        DB $00,$E0,$FF,$01,$F0,$FF,$03,$F0 ; $0B88 packed pixels | ........ | ###..... | ######## | .......# | ####.... | ######## | ......## | ####....
-        DB $FF,$03,$F8,$F3,$07,$F8,$E1,$07 ; $0B90 packed pixels | ######## | ......## | #####... | ####..## | .....### | #####... | ###....# | .....###
-        DB $F8,$C0,$07,$F0,$C0,$03,$E0,$C0 ; $0B98 packed pixels | #####... | ##...... | .....### | ####.... | ##...... | ......## | ###..... | ##......
-        DB $01,$C0,$E1,$00,$80,$7F,$00,$F0 ; $0BA0 packed pixels | .......# | ##...... | ###....# | ........ | #....... | .####### | ........ | ####....
-        DB $FF,$03,$E0,$FF,$01,$E0,$FF,$01 ; $0BA8 packed pixels | ######## | ......## | ###..... | ######## | .......# | ###..... | ######## | .......#
-        DB $F4,$FF,$0B,$C4,$E1,$08,$84,$40 ; $0BB0 packed pixels | ####.#.. | ######## | ....#.## | ##...#.. | ###....# | ....#... | #....#.. | .#......
-        DB $08,$86,$40,$18,$F7,$FF,$3B,$86 ; $0BB8 packed pixels | ....#... | #....##. | .#...... | ...##... | ####.### | ######## | ..###.## | #....##.
-        DB $40,$18,$04,$00,$08,$04,$00,$08 ; $0BC0 packed pixels | .#...... | ...##... | .....#.. | ........ | ....#... | .....#.. | ........ | ....#...
-        DB $04,$00,$08,$02,$13,$E0,$03,$F8 ; $0BC8 packed pixels | .....#.. | ........ | ....#... | ......#. | ...#..## | ###..... | ......## | #####...
-        DB $0F,$FC,$1F,$7C,$1F,$3E,$3E,$1E ; $0BD0 packed pixels | ....#### | ######.. | ...##### | .#####.. | ...##### | ..#####. | ..#####. | ...####.
-        DB $3C,$1E,$3C,$3C,$1E,$F8,$0F,$F0 ; $0BD8 packed pixels | ..####.. | ...####. | ..####.. | ..####.. | ...####. | #####... | ....#### | ####....
-        DB $07,$FC,$1F,$F8,$0F,$FD,$5F,$39 ; $0BE0 packed pixels | .....### | ######.. | ...##### | #####... | ....#### | ######.# | .#.##### | ..###..#
-        DB $4E,$11,$44,$FD,$5F,$11,$44,$01 ; $0BE8 packed pixels | .#..###. | ...#...# | .#...#.. | ######.# | .#.##### | ...#...# | .#...#.. | .......#
-        DB $40,$01,$40,$02,$0F,$C0,$01,$F0 ; $0BF0 packed pixels | .#...... | .......# | .#...... | ......#. | ....#### | ##...... | .......# | ####....
-        DB $07,$F8,$0F,$78,$0F,$3C,$1E,$38 ; $0BF8 packed pixels | .....### | #####... | ....#### | .####... | ....#### | ..####.. | ...####. | ..###...
-        DB $0E,$70,$07,$E0,$03,$F8,$0F,$F0 ; $0C00 packed pixels | ....###. | .###.... | .....### | ###..... | ......## | #####... | ....#### | ####....
-        DB $07,$3A,$2E,$12,$24,$FB,$6F,$02 ; $0C08 packed pixels | .....### | ..###.#. | ..#.###. | ...#..#. | ..#..#.. | #####.## | .##.#### | ......#.
-        DB $20,$02,$20,$02,$0B,$20,$00,$F8 ; $0C10 packed pixels | ..#..... | ......#. | ..#..... | ......#. | ....#.## | ..#..... | ........ | #####...
-        DB $00,$FC,$01,$DE,$03,$8E,$03,$DC ; $0C18 packed pixels | ........ | ######.. | .......# | ##.####. | ......## | #...###. | ......## | ##.###..
-        DB $01,$F8,$00,$DC,$01,$89,$04,$FD ; $0C20 packed pixels | .......# | #####... | ........ | ##.###.. | .......# | #...#..# | .....#.. | ######.#
-        DB $05,$01,$04,$03,$20,$04,$00,$00 ; $0C28 packed pixels | .....#.# | .......# | .....#.. | ......## | ..#..... | .....#.. | ........ | ........
-        DB $19,$02,$00,$7A,$01,$00,$FC,$00 ; $0C30 packed pixels | ...##..# | ......#. | ........ | .####.#. | .......# | ........ | ######.. | ........
-        DB $00,$7E,$05,$00,$FE,$03,$80,$FC ; $0C38 packed pixels | ........ | .######. | .....#.# | ........ | #######. | ......## | #....... | ######..
-        DB $03,$40,$FE,$07,$68,$F9,$03,$3E ; $0C40 packed pixels | ......## | .#...... | #######. | .....### | .##.#... | #####..# | ......## | ..#####.
-        DB $F0,$FF,$0F,$A0,$FF,$03,$80,$FF ; $0C48 packed pixels | ####.... | ######## | ....#### | #.#..... | ######## | ......## | #....... | ########
-        DB $00,$80,$FF,$00,$C0,$FF,$00,$E0 ; $0C50 packed pixels | ........ | #....... | ######## | ........ | ##...... | ######## | ........ | ###.....
-        DB $FF,$00,$E0,$FF,$01,$70,$FF,$03 ; $0C58 packed pixels | ######## | ........ | ###..... | ######## | .......# | .###.... | ######## | ......##
-        DB $30,$FE,$07,$30,$FC,$0F,$30,$FE ; $0C60 packed pixels | ..##.... | #######. | .....### | ..##.... | ######.. | ....#### | ..##.... | #######.
-        DB $0F,$30,$FE,$0F,$30,$F8,$0F,$20 ; $0C68 packed pixels | ....#### | ..##.... | #######. | ....#### | ..##.... | #####... | ....#### | ..#.....
-        DB $F0,$07,$00,$F0,$07,$00,$F0,$07 ; $0C70 packed pixels | ####.... | .....### | ........ | ####.... | .....### | ........ | ####.... | .....###
-        DB $00,$C0,$07,$00,$80,$07,$00,$00 ; $0C78 packed pixels | ........ | ##...... | .....### | ........ | #....... | .....### | ........ | ........
-        DB $07,$00,$00,$03,$00,$40,$03,$00 ; $0C80 packed pixels | .....### | ........ | ........ | ......## | ........ | .#...... | ......## | ........
-        DB $80,$03,$00,$00,$0F,$02,$19,$14 ; $0C88 packed pixels | #....... | ......## | ........ | ........ | ....#### | ......#. | ...##..# | ...#.#..
-        DB $00,$34,$00,$3C,$00,$FF,$00,$3C ; $0C90 packed pixels | ........ | ..##.#.. | ........ | ..####.. | ........ | ######## | ........ | ..####..
-        DB $00,$2E,$00,$7E,$00,$3C,$40,$18 ; $0C98 packed pixels | ........ | ..#.###. | ........ | .######. | ........ | ..####.. | .#...... | ...##...
-        DB $30,$F8,$1F,$FC,$07,$FE,$01,$FE ; $0CA0 packed pixels | ..##.... | #####... | ...##### | ######.. | .....### | #######. | .......# | #######.
-        DB $01,$F7,$01,$E3,$03,$C3,$07,$E3 ; $0CA8 packed pixels | .......# | ####.### | .......# | ###...## | ......## | ##....## | .....### | ###...##
-        DB $0F,$E2,$1F,$82,$1F,$00,$1F,$00 ; $0CB0 packed pixels | ....#### | ###...#. | ...##### | #.....#. | ...##### | ........ | ...##### | ........
-        DB $1F,$00,$0E,$00,$0C,$00,$0E,$00 ; $0CB8 packed pixels | ...##### | ........ | ....###. | ........ | ....##.. | ........ | ....###. | ........
-        DB $3C,$02,$13,$14,$00,$34,$00,$3C ; $0CC0 packed pixels | ..####.. | ......#. | ...#..## | ...#.#.. | ........ | ..##.#.. | ........ | ..####..
-        DB $00,$FF,$00,$2E,$00,$7E,$00,$38 ; $0CC8 packed pixels | ........ | ######## | ........ | ..#.###. | ........ | .######. | ........ | ..###...
-        DB $10,$18,$0C,$FC,$07,$7E,$00,$7A ; $0CD0 packed pixels | ...#.... | ...##... | ....##.. | ######.. | .....### | .######. | ........ | .####.#.
-        DB $00,$F2,$01,$F2,$01,$E0,$03,$E0 ; $0CD8 packed pixels | ........ | ####..#. | .......# | ####..#. | .......# | ###..... | ......## | ###.....
-        DB $03,$C0,$01,$80,$01,$C0,$01,$80 ; $0CE0 packed pixels | ......## | ##...... | .......# | #....... | .......# | ##...... | .......# | #.......
-        DB $07,$04,$0B,$A0,$00,$00,$00,$B0 ; $0CE8 packed pixels | .....### | .....#.. | ....#.## | #.#..... | ........ | ........ | ........ | #.##....
-        DB $01,$00,$00,$B0,$01,$3C,$00,$F0 ; $0CF0 packed pixels | .......# | ........ | ........ | #.##.... | .......# | ..####.. | ........ | ####....
-        DB $01,$7E,$00,$F9,$13,$FF,$00,$FF ; $0CF8 packed pixels | .......# | .######. | ........ | #####..# | ...#..## | ######## | ........ | ########
-        DB $9F,$FF,$81,$F8,$C7,$FF,$9F,$FC ; $0D00 packed pixels | #..##### | ######## | #......# | #####... | ##...### | ######## | #..##### | ######..
-        DB $FF,$FF,$FF,$FE,$FF,$FF,$FF,$00 ; $0D08 packed pixels | ######## | ######## | ######## | #######. | ######## | ######## | ######## | ........
-        DB $00,$FC,$41,$00,$00,$00,$20,$04 ; $0D10 packed pixels | ........ | ######.. | .#.....# | ........ | ........ | ........ | ..#..... | .....#..
-        DB $09,$80,$02,$00,$00,$C0,$06,$00 ; $0D18 packed pixels | ....#..# | #....... | ......#. | ........ | ........ | ##...... | .....##. | ........
-        DB $00,$C0,$07,$1C,$00,$C8,$27,$3E ; $0D20 packed pixels | ........ | ##...... | .....### | ...###.. | ........ | ##..#... | ..#..### | ..#####.
-        DB $00,$F8,$3F,$7F,$10,$E0,$0F,$FF ; $0D28 packed pixels | ........ | #####... | ..###### | .####### | ...#.... | ###..... | ....#### | ########
-        DB $13,$F0,$FF,$FF,$1F,$F0,$FF,$FF ; $0D30 packed pixels | ...#..## | ####.... | ######## | ######## | ...##### | ####.... | ######## | ########
-        DB $1F,$00,$00,$7E,$08,$03,$08,$14 ; $0D38 packed pixels | ...##### | ........ | ........ | .######. | ....#... | ......## | ....#... | ...#.#..
-        DB $00,$00,$34,$00,$00,$3C,$F0,$00 ; $0D40 packed pixels | ........ | ........ | ..##.#.. | ........ | ........ | ..####.. | ####.... | ........
-        DB $FF,$F8,$41,$3C,$FC,$4F,$FE,$FF ; $0D48 packed pixels | ######## | #####... | .#.....# | ..####.. | ######.. | .#..#### | #######. | ########
-        DB $7F,$FE,$FF,$7F,$00,$E0,$23,$03 ; $0D50 packed pixels | .####### | #######. | ######## | .####### | ........ | ###..... | ..#...## | ......##
-        DB $08,$A0,$00,$00,$A0,$01,$00,$E0 ; $0D58 packed pixels | ....#... | #.#..... | ........ | ........ | #.#..... | .......# | ........ | ###.....
-        DB $C1,$01,$F8,$E7,$43,$E0,$F1,$4F ; $0D60 packed pixels | ##.....# | .......# | #####... | ###..### | .#....## | ###..... | ####...# | .#..####
-        DB $F0,$FF,$7F,$F0,$FF,$7F,$00,$C0 ; $0D68 packed pixels | ####.... | ######## | .####### | ####.... | ######## | .####### | ........ | ##......
-        DB $23,$02,$07,$0A,$00,$1A,$00,$1E ; $0D70 packed pixels | ..#...## | ......#. | .....### | ....#.#. | ........ | ...##.#. | ........ | ...####.
-        DB $00,$7F,$8E,$1E,$9F,$FF,$FF,$00 ; $0D78 packed pixels | ........ | .####### | #...###. | ...####. | #..##### | ######## | ######## | ........
-        DB $40,$02,$16,$01,$04,$08,$1E,$3C ; $0D80 packed pixels | .#...... | ......#. | ...#.##. | .......# | .....#.. | ....#... | ...####. | ..####..
-        DB $0F,$F8,$4F,$FC,$07,$FE,$07,$7F ; $0D88 packed pixels | ....#### | #####... | .#..#### | ######.. | .....### | #######. | .....### | .#######
-        DB $0F,$FE,$3F,$FC,$7F,$F0,$3F,$F9 ; $0D90 packed pixels | ....#### | #######. | ..###### | ######.. | .####### | ####.... | ..###### | #####..#
-        DB $39,$F8,$7F,$D0,$3F,$FC,$0F,$FC ; $0D98 packed pixels | ..###..# | #####... | .####### | ##.#.... | ..###### | ######.. | ....#### | ######..
-        DB $47,$FE,$07,$FF,$0D,$E4,$1F,$C2 ; $0DA0 packed pixels | .#...### | #######. | .....### | ######## | ....##.# | ###..#.. | ...##### | ##....#.
-        DB $3F,$C9,$77,$80,$03,$80,$21,$06 ; $0DA8 packed pixels | ..###### | ##..#..# | .###.### | #....... | ......## | #....... | ..#....# | .....##.
-        DB $24,$30,$00,$00,$00,$00,$0C,$F0 ; $0DB0 packed pixels | ..#..#.. | ..##.... | ........ | ........ | ........ | ........ | ....##.. | ####....
-        DB $01,$00,$00,$80,$0F,$F0,$1F,$00 ; $0DB8 packed pixels | .......# | ........ | ........ | #....... | ....#### | ####.... | ...##### | ........
-        DB $00,$F8,$0F,$E0,$FF,$FF,$FF,$FF ; $0DC0 packed pixels | ........ | #####... | ....#### | ###..... | ######## | ######## | ######## | ########
-        DB $07,$E0,$FF,$FF,$FF,$FF,$07,$E0 ; $0DC8 packed pixels | .....### | ###..... | ######## | ######## | ######## | ######## | .....### | ###.....
-        DB $FF,$FF,$FF,$FF,$07,$C0,$FF,$FF ; $0DD0 packed pixels | ######## | ######## | ######## | ######## | .....### | ##...... | ######## | ########
-        DB $FF,$FF,$03,$C0,$FF,$FF,$FF,$FF ; $0DD8 packed pixels | ######## | ######## | ......## | ##...... | ######## | ######## | ######## | ########
-        DB $03,$C0,$FF,$FF,$FF,$FF,$03,$80 ; $0DE0 packed pixels | ......## | ##...... | ######## | ######## | ######## | ######## | ......## | #.......
-        DB $FF,$FF,$FF,$FF,$01,$80,$FF,$FF ; $0DE8 packed pixels | ######## | ######## | ######## | ######## | .......# | #....... | ######## | ########
-        DB $FF,$FF,$01,$80,$FF,$FF,$FF,$FF ; $0DF0 packed pixels | ######## | ######## | .......# | #....... | ######## | ######## | ######## | ########
-        DB $01,$00,$FF,$FF,$FF,$FF,$00,$00 ; $0DF8 packed pixels | .......# | ........ | ######## | ######## | ######## | ######## | ........ | ........
-        DB $FF,$FF,$FF,$FF,$00,$00,$FF,$FF ; $0E00 packed pixels | ######## | ######## | ######## | ######## | ........ | ........ | ######## | ########
-        DB $FF,$FF,$00,$00,$FF,$FF,$FF,$FF ; $0E08 packed pixels | ######## | ######## | ........ | ........ | ######## | ######## | ######## | ########
-        DB $00,$00,$00,$00,$00,$00,$00,$C0 ; $0E10 packed pixels | ........ | ........ | ........ | ........ | ........ | ........ | ........ | ##......
-        DB $FF,$FF,$FF,$FF,$03,$C0,$FF,$FF ; $0E18 packed pixels | ######## | ######## | ######## | ######## | ......## | ##...... | ######## | ########
-        DB $FF,$FF,$03,$C0,$FF,$FF,$FF,$FF ; $0E20 packed pixels | ######## | ######## | ......## | ##...... | ######## | ######## | ######## | ########
-        DB $03,$C0,$FF,$FF,$FF,$FF,$03,$00 ; $0E28 packed pixels | ......## | ##...... | ######## | ######## | ######## | ######## | ......## | ........
-        DB $7C,$00,$00,$3E,$00,$00,$93,$01 ; $0E30 packed pixels | .#####.. | ........ | ........ | ..#####. | ........ | ........ | #..#..## | .......#
-        DB $80,$C9,$00,$80,$10,$02,$40,$08 ; $0E38 packed pixels | #....... | ##..#..# | ........ | #....... | ...#.... | ......#. | .#...... | ....#...
-        DB $01,$40,$11,$05,$A0,$88,$02,$40 ; $0E40 packed pixels | .......# | .#...... | ...#...# | .....#.# | #.#..... | #...#... | ......#. | .#......
-        DB $92,$04,$20,$49,$02,$20,$54,$08 ; $0E48 packed pixels | #..#..#. | .....#.. | ..#..... | .#..#..# | ......#. | ..#..... | .#.#.#.. | ....#...
-        DB $10,$2A,$04,$20,$38,$08,$10,$1C ; $0E50 packed pixels | ...#.... | ..#.#.#. | .....#.. | ..#..... | ..###... | ....#... | ...#.... | ...###..
-        DB $04,$F0,$EF,$1F,$F8,$F7,$0F,$20 ; $0E58 packed pixels | .....#.. | ####.... | ###.#### | ...##### | #####... | ####.### | ....#### | ..#.....
-        DB $38,$08,$10,$1C,$04,$20,$54,$08 ; $0E60 packed pixels | ..###... | ....#... | ...#.... | ...###.. | .....#.. | ..#..... | .#.#.#.. | ....#...
-        DB $10,$2A,$04,$40,$92,$04,$20,$49 ; $0E68 packed pixels | ...#.... | ..#.#.#. | .....#.. | .#...... | #..#..#. | .....#.. | ..#..... | .#..#..#
-        DB $02,$40,$11,$05,$A0,$88,$02,$80 ; $0E70 packed pixels | ......#. | .#...... | ...#...# | .....#.# | #.#..... | #...#... | ......#. | #.......
-        DB $10,$02,$40,$08,$01,$00,$93,$01 ; $0E78 packed pixels | ...#.... | ......#. | .#...... | ....#... | .......# | ........ | #..#..## | .......#
-        DB $80,$C9,$00,$00,$7C,$00,$00,$3E ; $0E80 packed pixels | #....... | ##..#..# | ........ | ........ | .#####.. | ........ | ........ | ..#####.
-        DB $00,$01,$0F,$18,$3C,$7E,$FF,$E7 ; $0E88 packed pixels | ........ | .......# | ....#### | ...##... | ..####.. | .######. | ######## | ###..###
-        DB $E7,$81,$81,$E7,$E7,$E7,$E7,$E7 ; $0E90 packed pixels | ###..### | #......# | #......# | ###..### | ###..### | ###..### | ###..### | ###..###
-        DB $FF,$FF ; $0E98 packed pixels | ######## | ########
+        ORG $0800
+; ROM device romg.cpu -- an image record continues across this boundary.
+        DB $00 ; scanline 00 (continued)
+        DB $D8,$00 ; scanline 01
+        DB $F8,$00 ; scanline 02
+        DB $FE,$03 ; scanline 03
+        DB $B8,$00 ; scanline 04
+        DB $F8,$01 ; scanline 05
+        DB $F8,$00 ; scanline 06
+        DB $60,$00 ; scanline 07
+        DB $F0,$00 ; scanline 08
+        DB $FC,$07 ; scanline 09
+        DB $FE,$7F ; scanline 10
+        DB $FF,$00 ; scanline 11
+        DB $F9,$00 ; scanline 12
+        DB $F9,$00 ; scanline 13
+        DB $F9,$00 ; scanline 14
+        DB $FE,$01 ; scanline 15
+        DB $FE,$01 ; scanline 16
+
+; $0821: 2 bytes per row x 17 rows (36 bytes total).
+BITMAP_2X17_FRAME_04:
+        DB $02,$11 ; bitmap width, height
+        DB $50,$00 ; scanline 00
+        DB $D8,$00 ; scanline 01
+        DB $F8,$00 ; scanline 02
+        DB $FE,$03 ; scanline 03
+        DB $B8,$00 ; scanline 04
+        DB $F8,$01 ; scanline 05
+        DB $F8,$00 ; scanline 06
+        DB $60,$00 ; scanline 07
+        DB $F0,$E0 ; scanline 08
+        DB $FC,$3F ; scanline 09
+        DB $FE,$03 ; scanline 10
+        DB $FF,$00 ; scanline 11
+        DB $F9,$00 ; scanline 12
+        DB $F9,$00 ; scanline 13
+        DB $F9,$00 ; scanline 14
+        DB $FE,$01 ; scanline 15
+        DB $FE,$01 ; scanline 16
+
+; $0845: 2 bytes per row x 17 rows (36 bytes total).
+BITMAP_2X17_FRAME_05:
+        DB $02,$11 ; bitmap width, height
+        DB $50,$00 ; scanline 00
+        DB $D8,$00 ; scanline 01
+        DB $F8,$00 ; scanline 02
+        DB $FE,$03 ; scanline 03
+        DB $B8,$00 ; scanline 04
+        DB $F8,$01 ; scanline 05
+        DB $F8,$00 ; scanline 06
+        DB $60,$00 ; scanline 07
+        DB $F0,$70 ; scanline 08
+        DB $FC,$1F ; scanline 09
+        DB $FE,$07 ; scanline 10
+        DB $FF,$00 ; scanline 11
+        DB $F9,$00 ; scanline 12
+        DB $F9,$00 ; scanline 13
+        DB $F9,$00 ; scanline 14
+        DB $FE,$01 ; scanline 15
+        DB $FE,$01 ; scanline 16
+
+; $0869: 2 bytes per row x 17 rows (36 bytes total).
+BITMAP_2X17_FRAME_06:
+        DB $02,$11 ; bitmap width, height
+        DB $50,$00 ; scanline 00
+        DB $D8,$00 ; scanline 01
+        DB $F8,$00 ; scanline 02
+        DB $FE,$03 ; scanline 03
+        DB $B8,$00 ; scanline 04
+        DB $F8,$01 ; scanline 05
+        DB $F8,$00 ; scanline 06
+        DB $60,$E0 ; scanline 07
+        DB $F0,$1C ; scanline 08
+        DB $FC,$07 ; scanline 09
+        DB $FE,$03 ; scanline 10
+        DB $FF,$00 ; scanline 11
+        DB $F9,$00 ; scanline 12
+        DB $F9,$00 ; scanline 13
+        DB $F9,$00 ; scanline 14
+        DB $FE,$01 ; scanline 15
+        DB $FE,$01 ; scanline 16
+
+; $088D: 2 bytes per row x 17 rows (36 bytes total).
+BITMAP_2X17_FRAME_07:
+        DB $02,$11 ; bitmap width, height
+        DB $50,$00 ; scanline 00
+        DB $D8,$00 ; scanline 01
+        DB $F8,$00 ; scanline 02
+        DB $FE,$03 ; scanline 03
+        DB $B8,$40 ; scanline 04
+        DB $F8,$61 ; scanline 05
+        DB $F8,$30 ; scanline 06
+        DB $60,$18 ; scanline 07
+        DB $F0,$0C ; scanline 08
+        DB $FC,$07 ; scanline 09
+        DB $FE,$03 ; scanline 10
+        DB $FF,$00 ; scanline 11
+        DB $F9,$00 ; scanline 12
+        DB $F9,$00 ; scanline 13
+        DB $F9,$00 ; scanline 14
+        DB $FE,$01 ; scanline 15
+        DB $FE,$01 ; scanline 16
+
+; $08B1: 2 bytes per row x 9 rows (20 bytes total).
+BITMAP_2X9_FRAME_01:
+        DB $02,$09 ; bitmap width, height
+        DB $FC,$01 ; scanline 00
+        DB $F8,$03 ; scanline 01
+        DB $98,$03 ; scanline 02
+        DB $18,$07 ; scanline 03
+        DB $1C,$07 ; scanline 04
+        DB $8E,$03 ; scanline 05
+        DB $86,$01 ; scanline 06
+        DB $C7,$01 ; scanline 07
+        DB $9E,$07 ; scanline 08
+
+; $08C5: 2 bytes per row x 9 rows (20 bytes total).
+BITMAP_2X9_FRAME_02:
+        DB $02,$09 ; bitmap width, height
+        DB $FC,$01 ; scanline 00
+        DB $F8,$01 ; scanline 01
+        DB $F8,$01 ; scanline 02
+        DB $F0,$01 ; scanline 03
+        DB $E0,$01 ; scanline 04
+        DB $E0,$00 ; scanline 05
+        DB $C0,$00 ; scanline 06
+        DB $E0,$00 ; scanline 07
+        DB $C0,$03 ; scanline 08
+
+; $08D9: 2 bytes per row x 9 rows (20 bytes total).
+BITMAP_2X9_FRAME_03:
+        DB $02,$09 ; bitmap width, height
+        DB $FC,$00 ; scanline 00
+        DB $F8,$01 ; scanline 01
+        DB $F0,$03 ; scanline 02
+        DB $C8,$07 ; scanline 03
+        DB $9C,$07 ; scanline 04
+        DB $0E,$03 ; scanline 05
+        DB $06,$03 ; scanline 06
+        DB $87,$03 ; scanline 07
+        DB $3E,$0F ; scanline 08
+
+; $08ED: 2 bytes per row x 15 rows (32 bytes total).
+BITMAP_2X15_FRAME_01:
+        DB $02,$0F ; bitmap width, height
+        DB $28,$00 ; scanline 00
+        DB $68,$00 ; scanline 01
+        DB $78,$00 ; scanline 02
+        DB $FE,$01 ; scanline 03
+        DB $58,$00 ; scanline 04
+        DB $F8,$00 ; scanline 05
+        DB $78,$00 ; scanline 06
+        DB $30,$00 ; scanline 07
+        DB $FC,$00 ; scanline 08
+        DB $FE,$01 ; scanline 09
+        DB $7F,$03 ; scanline 10
+        DB $79,$04 ; scanline 11
+        DB $79,$08 ; scanline 12
+        DB $79,$10 ; scanline 13
+        DB $7E,$00 ; scanline 14
+
+; $090D: 2 bytes per row x 15 rows (32 bytes total).
+BITMAP_2X15_FRAME_02:
+        DB $02,$0F ; bitmap width, height
+        DB $28,$00 ; scanline 00
+        DB $68,$00 ; scanline 01
+        DB $78,$00 ; scanline 02
+        DB $FE,$01 ; scanline 03
+        DB $58,$00 ; scanline 04
+        DB $F8,$00 ; scanline 05
+        DB $78,$00 ; scanline 06
+        DB $30,$00 ; scanline 07
+        DB $FC,$00 ; scanline 08
+        DB $FE,$03 ; scanline 09
+        DB $7F,$0F ; scanline 10
+        DB $79,$38 ; scanline 11
+        DB $79,$00 ; scanline 12
+        DB $79,$00 ; scanline 13
+        DB $7E,$00 ; scanline 14
+
+; $092D: 2 bytes per row x 15 rows (32 bytes total).
+BITMAP_2X15_FRAME_03:
+        DB $02,$0F ; bitmap width, height
+        DB $28,$00 ; scanline 00
+        DB $68,$00 ; scanline 01
+        DB $78,$00 ; scanline 02
+        DB $FE,$01 ; scanline 03
+        DB $58,$00 ; scanline 04
+        DB $F8,$00 ; scanline 05
+        DB $78,$00 ; scanline 06
+        DB $30,$00 ; scanline 07
+        DB $FC,$07 ; scanline 08
+        DB $FE,$3F ; scanline 09
+        DB $7F,$00 ; scanline 10
+        DB $79,$00 ; scanline 11
+        DB $79,$00 ; scanline 12
+        DB $79,$00 ; scanline 13
+        DB $7E,$00 ; scanline 14
+
+; $094D: 2 bytes per row x 15 rows (32 bytes total).
+BITMAP_2X15_FRAME_04:
+        DB $02,$0F ; bitmap width, height
+        DB $28,$00 ; scanline 00
+        DB $68,$00 ; scanline 01
+        DB $78,$00 ; scanline 02
+        DB $FE,$01 ; scanline 03
+        DB $58,$00 ; scanline 04
+        DB $F8,$00 ; scanline 05
+        DB $78,$00 ; scanline 06
+        DB $30,$78 ; scanline 07
+        DB $FC,$0F ; scanline 08
+        DB $FE,$00 ; scanline 09
+        DB $7F,$00 ; scanline 10
+        DB $79,$00 ; scanline 11
+        DB $79,$00 ; scanline 12
+        DB $79,$00 ; scanline 13
+        DB $7E,$00 ; scanline 14
+
+; $096D: 2 bytes per row x 15 rows (32 bytes total).
+BITMAP_2X15_FRAME_05:
+        DB $02,$0F ; bitmap width, height
+        DB $28,$00 ; scanline 00
+        DB $68,$00 ; scanline 01
+        DB $78,$00 ; scanline 02
+        DB $FE,$01 ; scanline 03
+        DB $58,$00 ; scanline 04
+        DB $F8,$00 ; scanline 05
+        DB $78,$18 ; scanline 06
+        DB $30,$0E ; scanline 07
+        DB $FC,$07 ; scanline 08
+        DB $FE,$01 ; scanline 09
+        DB $7F,$00 ; scanline 10
+        DB $79,$00 ; scanline 11
+        DB $79,$00 ; scanline 12
+        DB $79,$00 ; scanline 13
+        DB $7E,$00 ; scanline 14
+
+; $098D: 2 bytes per row x 15 rows (32 bytes total).
+BITMAP_2X15_FRAME_06:
+        DB $02,$0F ; bitmap width, height
+        DB $28,$00 ; scanline 00
+        DB $68,$00 ; scanline 01
+        DB $78,$00 ; scanline 02
+        DB $FE,$01 ; scanline 03
+        DB $58,$00 ; scanline 04
+        DB $F8,$00 ; scanline 05
+        DB $78,$18 ; scanline 06
+        DB $30,$0E ; scanline 07
+        DB $FC,$07 ; scanline 08
+        DB $FE,$01 ; scanline 09
+        DB $7F,$00 ; scanline 10
+        DB $79,$00 ; scanline 11
+        DB $79,$00 ; scanline 12
+        DB $79,$00 ; scanline 13
+        DB $7E,$00 ; scanline 14
+
+; $09AD: 2 bytes per row x 15 rows (32 bytes total).
+BITMAP_2X15_FRAME_07:
+        DB $02,$0F ; bitmap width, height
+        DB $28,$00 ; scanline 00
+        DB $68,$00 ; scanline 01
+        DB $78,$00 ; scanline 02
+        DB $FE,$11 ; scanline 03
+        DB $58,$08 ; scanline 04
+        DB $F8,$04 ; scanline 05
+        DB $78,$02 ; scanline 06
+        DB $30,$03 ; scanline 07
+        DB $FC,$01 ; scanline 08
+        DB $FE,$01 ; scanline 09
+        DB $7F,$00 ; scanline 10
+        DB $79,$00 ; scanline 11
+        DB $79,$00 ; scanline 12
+        DB $79,$00 ; scanline 13
+        DB $7E,$00 ; scanline 14
+
+; $09CD: 2 bytes per row x 7 rows (16 bytes total).
+BITMAP_2X7_FRAME_01:
+        DB $02,$07 ; bitmap width, height
+        DB $7E,$00 ; scanline 00
+        DB $EC,$00 ; scanline 01
+        DB $CC,$01 ; scanline 02
+        DB $8C,$01 ; scanline 03
+        DB $C6,$00 ; scanline 04
+        DB $63,$00 ; scanline 05
+        DB $CE,$01 ; scanline 06
+
+; $09DD: 2 bytes per row x 7 rows (16 bytes total).
+BITMAP_2X7_FRAME_02:
+        DB $02,$07 ; bitmap width, height
+        DB $7C,$00 ; scanline 00
+        DB $78,$00 ; scanline 01
+        DB $78,$00 ; scanline 02
+        DB $70,$00 ; scanline 03
+        DB $30,$00 ; scanline 04
+        DB $20,$00 ; scanline 05
+        DB $E0,$00 ; scanline 06
+
+; $09ED: 2 bytes per row x 7 rows (16 bytes total).
+BITMAP_2X7_FRAME_03:
+        DB $02,$07 ; bitmap width, height
+        DB $7E,$00 ; scanline 00
+        DB $F8,$00 ; scanline 01
+        DB $E0,$01 ; scanline 02
+        DB $CC,$01 ; scanline 03
+        DB $86,$00 ; scanline 04
+        DB $C3,$00 ; scanline 05
+        DB $8E,$03 ; scanline 06
+
+; $09FD: 2 bytes per row x 14 rows (30 bytes total).
+BITMAP_2X14_FRAME_01:
+        DB $02,$0E ; bitmap width, height
+        DB $14,$00 ; scanline 00
+        DB $34,$00 ; scanline 01
+        DB $3C,$00 ; scanline 02
+        DB $FF,$00 ; scanline 03
+        DB $2C,$00 ; scanline 04
+        DB $7C,$00 ; scanline 05
+        DB $3C,$00 ; scanline 06
+        DB $18,$00 ; scanline 07
+        DB $7C,$00 ; scanline 08
+        DB $FE,$00 ; scanline 09
+        DB $3F,$01 ; scanline 10
+        DB $3D,$02 ; scanline 11
+        DB $3D,$04 ; scanline 12
+        DB $3D,$00 ; scanline 13
+
+; $0A1B: 2 bytes per row x 14 rows (30 bytes total).
+BITMAP_2X14_FRAME_02:
+        DB $02,$0E ; bitmap width, height
+        DB $14,$00 ; scanline 00
+        DB $34,$00 ; scanline 01
+        DB $3C,$00 ; scanline 02
+        DB $FF,$00 ; scanline 03
+        DB $2C,$00 ; scanline 04
+        DB $7C,$00 ; scanline 05
+        DB $3C,$00 ; scanline 06
+        DB $18,$00 ; scanline 07
+        DB $FC,$00 ; scanline 08
+        DB $FE,$03 ; scanline 09
+        DB $3F,$0E ; scanline 10
+        DB $3D,$00 ; scanline 11
+        DB $3D,$00 ; scanline 12
+        DB $3D,$00 ; scanline 13
+
+; $0A39: 2 bytes per row x 14 rows (30 bytes total).
+BITMAP_2X14_FRAME_03:
+        DB $02,$0E ; bitmap width, height
+        DB $14,$00 ; scanline 00
+        DB $34,$00 ; scanline 01
+        DB $3C,$00 ; scanline 02
+        DB $FF,$00 ; scanline 03
+        DB $2C,$00 ; scanline 04
+        DB $7C,$00 ; scanline 05
+        DB $3C,$00 ; scanline 06
+        DB $18,$00 ; scanline 07
+        DB $FC,$01 ; scanline 08
+        DB $FE,$0F ; scanline 09
+        DB $3F,$00 ; scanline 10
+        DB $3D,$00 ; scanline 11
+        DB $3D,$00 ; scanline 12
+        DB $3D,$00 ; scanline 13
+
+; $0A57: 2 bytes per row x 14 rows (30 bytes total).
+BITMAP_2X14_FRAME_04:
+        DB $02,$0E ; bitmap width, height
+        DB $14,$00 ; scanline 00
+        DB $34,$00 ; scanline 01
+        DB $3C,$00 ; scanline 02
+        DB $FF,$00 ; scanline 03
+        DB $2C,$00 ; scanline 04
+        DB $7C,$00 ; scanline 05
+        DB $3C,$00 ; scanline 06
+        DB $18,$0E ; scanline 07
+        DB $FC,$03 ; scanline 08
+        DB $7E,$00 ; scanline 09
+        DB $3F,$00 ; scanline 10
+        DB $3D,$00 ; scanline 11
+        DB $3D,$00 ; scanline 12
+        DB $3D,$00 ; scanline 13
+
+; $0A75: 2 bytes per row x 14 rows (30 bytes total).
+BITMAP_2X14_FRAME_05:
+        DB $02,$0E ; bitmap width, height
+        DB $14,$00 ; scanline 00
+        DB $34,$00 ; scanline 01
+        DB $3C,$00 ; scanline 02
+        DB $FF,$00 ; scanline 03
+        DB $2C,$00 ; scanline 04
+        DB $7C,$00 ; scanline 05
+        DB $3C,$00 ; scanline 06
+        DB $18,$0E ; scanline 07
+        DB $FC,$03 ; scanline 08
+        DB $FE,$00 ; scanline 09
+        DB $3F,$00 ; scanline 10
+        DB $3D,$00 ; scanline 11
+        DB $3D,$00 ; scanline 12
+        DB $3D,$00 ; scanline 13
+
+; $0A93: 2 bytes per row x 14 rows (30 bytes total).
+BITMAP_2X14_FRAME_06:
+        DB $02,$0E ; bitmap width, height
+        DB $14,$00 ; scanline 00
+        DB $34,$00 ; scanline 01
+        DB $3C,$00 ; scanline 02
+        DB $FF,$00 ; scanline 03
+        DB $2C,$00 ; scanline 04
+        DB $7C,$00 ; scanline 05
+        DB $3C,$08 ; scanline 06
+        DB $18,$06 ; scanline 07
+        DB $FC,$03 ; scanline 08
+        DB $FE,$00 ; scanline 09
+        DB $3F,$00 ; scanline 10
+        DB $3D,$00 ; scanline 11
+        DB $3D,$00 ; scanline 12
+        DB $3D,$00 ; scanline 13
+
+; $0AB1: 2 bytes per row x 14 rows (30 bytes total).
+BITMAP_2X14_FRAME_07:
+        DB $02,$0E ; bitmap width, height
+        DB $14,$00 ; scanline 00
+        DB $34,$00 ; scanline 01
+        DB $3C,$00 ; scanline 02
+        DB $FF,$04 ; scanline 03
+        DB $2C,$02 ; scanline 04
+        DB $7C,$02 ; scanline 05
+        DB $3C,$01 ; scanline 06
+        DB $98,$01 ; scanline 07
+        DB $FC,$00 ; scanline 08
+        DB $7E,$00 ; scanline 09
+        DB $3F,$00 ; scanline 10
+        DB $3D,$00 ; scanline 11
+        DB $3D,$00 ; scanline 12
+        DB $3D,$00 ; scanline 13
+
+; $0ACF: 1 bytes per row x 5 rows (7 bytes total).
+BITMAP_1X5_FRAME_01:
+        DB $01,$05 ; bitmap width, height
+        DB $7E ; scanline 00
+        DB $64 ; scanline 01
+        DB $32 ; scanline 02
+        DB $11 ; scanline 03
+        DB $77 ; scanline 04
+
+; $0AD6: 1 bytes per row x 5 rows (7 bytes total).
+BITMAP_1X5_FRAME_02:
+        DB $01,$05 ; bitmap width, height
+        DB $3E ; scanline 00
+        DB $38 ; scanline 01
+        DB $18 ; scanline 02
+        DB $10 ; scanline 03
+        DB $70 ; scanline 04
+
+; $0ADD: 1 bytes per row x 5 rows (7 bytes total).
+BITMAP_1X5_FRAME_03:
+        DB $01,$05 ; bitmap width, height
+        DB $7E ; scanline 00
+        DB $70 ; scanline 01
+        DB $26 ; scanline 02
+        DB $21 ; scanline 03
+        DB $E7 ; scanline 04
+
+; $0AE4: 1 bytes per row x 26 rows (28 bytes total).
+BITMAP_1X26_FRAME_01:
+        DB $01,$1A ; bitmap width, height
+        DB $18 ; scanline 00
+        DB $38 ; scanline 01
+        DB $38 ; scanline 02
+        DB $38 ; scanline 03
+        DB $38 ; scanline 04
+        DB $38 ; scanline 05
+        DB $3A ; scanline 06
+        DB $3A ; scanline 07
+        DB $BE ; scanline 08
+        DB $B8 ; scanline 09
+        DB $B8 ; scanline 10
+        DB $F8 ; scanline 11
+        DB $FB ; scanline 12
+        DB $3B ; scanline 13
+        DB $3B ; scanline 14
+        DB $3B ; scanline 15
+        DB $3F ; scanline 16
+        DB $3C ; scanline 17
+        DB $38 ; scanline 18
+        DB $38 ; scanline 19
+        DB $38 ; scanline 20
+        DB $38 ; scanline 21
+        DB $38 ; scanline 22
+        DB $38 ; scanline 23
+        DB $38 ; scanline 24
+        DB $38 ; scanline 25
+
+; $0B00: 1 bytes per row x 21 rows (23 bytes total).
+BITMAP_1X21_FRAME_01:
+        DB $01,$15 ; bitmap width, height
+        DB $08 ; scanline 00
+        DB $18 ; scanline 01
+        DB $18 ; scanline 02
+        DB $18 ; scanline 03
+        DB $18 ; scanline 04
+        DB $1A ; scanline 05
+        DB $1E ; scanline 06
+        DB $D8 ; scanline 07
+        DB $58 ; scanline 08
+        DB $78 ; scanline 09
+        DB $78 ; scanline 10
+        DB $19 ; scanline 11
+        DB $19 ; scanline 12
+        DB $1F ; scanline 13
+        DB $1E ; scanline 14
+        DB $18 ; scanline 15
+        DB $18 ; scanline 16
+        DB $18 ; scanline 17
+        DB $18 ; scanline 18
+        DB $18 ; scanline 19
+        DB $18 ; scanline 20
+
+; $0B17: 1 bytes per row x 15 rows (17 bytes total).
+BITMAP_1X15_FRAME_01:
+        DB $01,$0F ; bitmap width, height
+        DB $10 ; scanline 00
+        DB $10 ; scanline 01
+        DB $10 ; scanline 02
+        DB $18 ; scanline 03
+        DB $50 ; scanline 04
+        DB $70 ; scanline 05
+        DB $14 ; scanline 06
+        DB $14 ; scanline 07
+        DB $14 ; scanline 08
+        DB $1C ; scanline 09
+        DB $10 ; scanline 10
+        DB $10 ; scanline 11
+        DB $10 ; scanline 12
+        DB $10 ; scanline 13
+        DB $10 ; scanline 14
+
+; $0B28: 3 bytes per row x 28 rows (86 bytes total).
+BITMAP_3X28_FRAME_01:
+        DB $03,$1C ; bitmap width, height
+        DB $00,$7E,$00 ; scanline 00
+        DB $80,$FF,$01 ; scanline 01
+        DB $E0,$FF,$07 ; scanline 02
+        DB $F0,$FF,$0F ; scanline 03
+        DB $F0,$FF,$0F ; scanline 04
+        DB $F8,$FF,$1F ; scanline 05
+        DB $F8,$FF,$1F ; scanline 06
+        DB $F8,$FF,$1F ; scanline 07
+        DB $F8,$E7,$1F ; scanline 08
+        DB $F0,$C3,$0F ; scanline 09
+        DB $F0,$81,$0F ; scanline 10
+        DB $E0,$81,$07 ; scanline 11
+        DB $C0,$81,$03 ; scanline 12
+        DB $80,$C3,$01 ; scanline 13
+        DB $F0,$FF,$0F ; scanline 14
+        DB $E0,$FF,$07 ; scanline 15
+        DB $E0,$FF,$07 ; scanline 16
+        DB $F4,$FF,$2F ; scanline 17
+        DB $84,$C3,$21 ; scanline 18
+        DB $04,$81,$20 ; scanline 19
+        DB $04,$81,$20 ; scanline 20
+        DB $06,$81,$60 ; scanline 21
+        DB $F7,$FF,$EF ; scanline 22
+        DB $06,$81,$60 ; scanline 23
+        DB $04,$00,$20 ; scanline 24
+        DB $04,$00,$20 ; scanline 25
+        DB $04,$00,$20 ; scanline 26
+        DB $04,$00,$20 ; scanline 27
+
+; $0B7E: 3 bytes per row x 25 rows (77 bytes total).
+BITMAP_3X25_FRAME_01:
+        DB $03,$19 ; bitmap width, height
+        DB $00,$1E,$00 ; scanline 00
+        DB $80,$7F,$00 ; scanline 01
+        DB $C0,$FF,$00 ; scanline 02
+        DB $E0,$FF,$01 ; scanline 03
+        DB $F0,$FF,$03 ; scanline 04
+        DB $F0,$FF,$03 ; scanline 05
+        DB $F8,$F3,$07 ; scanline 06
+        DB $F8,$E1,$07 ; scanline 07
+        DB $F8,$C0,$07 ; scanline 08
+        DB $F0,$C0,$03 ; scanline 09
+        DB $E0,$C0,$01 ; scanline 10
+        DB $C0,$E1,$00 ; scanline 11
+        DB $80,$7F,$00 ; scanline 12
+        DB $F0,$FF,$03 ; scanline 13
+        DB $E0,$FF,$01 ; scanline 14
+        DB $E0,$FF,$01 ; scanline 15
+        DB $F4,$FF,$0B ; scanline 16
+        DB $C4,$E1,$08 ; scanline 17
+        DB $84,$40,$08 ; scanline 18
+        DB $86,$40,$18 ; scanline 19
+        DB $F7,$FF,$3B ; scanline 20
+        DB $86,$40,$18 ; scanline 21
+        DB $04,$00,$08 ; scanline 22
+        DB $04,$00,$08 ; scanline 23
+        DB $04,$00,$08 ; scanline 24
+
+; $0BCB: 2 bytes per row x 19 rows (40 bytes total).
+BITMAP_2X19_FRAME_01:
+        DB $02,$13 ; bitmap width, height
+        DB $E0,$03 ; scanline 00
+        DB $F8,$0F ; scanline 01
+        DB $FC,$1F ; scanline 02
+        DB $7C,$1F ; scanline 03
+        DB $3E,$3E ; scanline 04
+        DB $1E,$3C ; scanline 05
+        DB $1E,$3C ; scanline 06
+        DB $3C,$1E ; scanline 07
+        DB $F8,$0F ; scanline 08
+        DB $F0,$07 ; scanline 09
+        DB $FC,$1F ; scanline 10
+        DB $F8,$0F ; scanline 11
+        DB $FD,$5F ; scanline 12
+        DB $39,$4E ; scanline 13
+        DB $11,$44 ; scanline 14
+        DB $FD,$5F ; scanline 15
+        DB $11,$44 ; scanline 16
+        DB $01,$40 ; scanline 17
+        DB $01,$40 ; scanline 18
+
+; $0BF3: 2 bytes per row x 15 rows (32 bytes total).
+BITMAP_2X15_FRAME_08:
+        DB $02,$0F ; bitmap width, height
+        DB $C0,$01 ; scanline 00
+        DB $F0,$07 ; scanline 01
+        DB $F8,$0F ; scanline 02
+        DB $78,$0F ; scanline 03
+        DB $3C,$1E ; scanline 04
+        DB $38,$0E ; scanline 05
+        DB $70,$07 ; scanline 06
+        DB $E0,$03 ; scanline 07
+        DB $F8,$0F ; scanline 08
+        DB $F0,$07 ; scanline 09
+        DB $3A,$2E ; scanline 10
+        DB $12,$24 ; scanline 11
+        DB $FB,$6F ; scanline 12
+        DB $02,$20 ; scanline 13
+        DB $02,$20 ; scanline 14
+
+; $0C13: 2 bytes per row x 11 rows (24 bytes total).
+BITMAP_2X11_FRAME_01:
+        DB $02,$0B ; bitmap width, height
+        DB $20,$00 ; scanline 00
+        DB $F8,$00 ; scanline 01
+        DB $FC,$01 ; scanline 02
+        DB $DE,$03 ; scanline 03
+        DB $8E,$03 ; scanline 04
+        DB $DC,$01 ; scanline 05
+        DB $F8,$00 ; scanline 06
+        DB $DC,$01 ; scanline 07
+        DB $89,$04 ; scanline 08
+        DB $FD,$05 ; scanline 09
+        DB $01,$04 ; scanline 10
+
+; $0C2B: 3 bytes per row x 32 rows (98 bytes total).
+BITMAP_3X32_FRAME_01:
+        DB $03,$20 ; bitmap width, height
+        DB $04,$00,$00 ; scanline 00
+        DB $19,$02,$00 ; scanline 01
+        DB $7A,$01,$00 ; scanline 02
+        DB $FC,$00,$00 ; scanline 03
+        DB $7E,$05,$00 ; scanline 04
+        DB $FE,$03,$80 ; scanline 05
+        DB $FC,$03,$40 ; scanline 06
+        DB $FE,$07,$68 ; scanline 07
+        DB $F9,$03,$3E ; scanline 08
+        DB $F0,$FF,$0F ; scanline 09
+        DB $A0,$FF,$03 ; scanline 10
+        DB $80,$FF,$00 ; scanline 11
+        DB $80,$FF,$00 ; scanline 12
+        DB $C0,$FF,$00 ; scanline 13
+        DB $E0,$FF,$00 ; scanline 14
+        DB $E0,$FF,$01 ; scanline 15
+        DB $70,$FF,$03 ; scanline 16
+        DB $30,$FE,$07 ; scanline 17
+        DB $30,$FC,$0F ; scanline 18
+        DB $30,$FE,$0F ; scanline 19
+        DB $30,$FE,$0F ; scanline 20
+        DB $30,$F8,$0F ; scanline 21
+        DB $20,$F0,$07 ; scanline 22
+        DB $00,$F0,$07 ; scanline 23
+        DB $00,$F0,$07 ; scanline 24
+        DB $00,$C0,$07 ; scanline 25
+        DB $00,$80,$07 ; scanline 26
+        DB $00,$00,$07 ; scanline 27
+        DB $00,$00,$03 ; scanline 28
+        DB $00,$40,$03 ; scanline 29
+        DB $00,$80,$03 ; scanline 30
+        DB $00,$00,$0F ; scanline 31
+
+; $0C8D: 2 bytes per row x 25 rows (52 bytes total).
+BITMAP_2X25_FRAME_01:
+        DB $02,$19 ; bitmap width, height
+        DB $14,$00 ; scanline 00
+        DB $34,$00 ; scanline 01
+        DB $3C,$00 ; scanline 02
+        DB $FF,$00 ; scanline 03
+        DB $3C,$00 ; scanline 04
+        DB $2E,$00 ; scanline 05
+        DB $7E,$00 ; scanline 06
+        DB $3C,$40 ; scanline 07
+        DB $18,$30 ; scanline 08
+        DB $F8,$1F ; scanline 09
+        DB $FC,$07 ; scanline 10
+        DB $FE,$01 ; scanline 11
+        DB $FE,$01 ; scanline 12
+        DB $F7,$01 ; scanline 13
+        DB $E3,$03 ; scanline 14
+        DB $C3,$07 ; scanline 15
+        DB $E3,$0F ; scanline 16
+        DB $E2,$1F ; scanline 17
+        DB $82,$1F ; scanline 18
+        DB $00,$1F ; scanline 19
+        DB $00,$1F ; scanline 20
+        DB $00,$0E ; scanline 21
+        DB $00,$0C ; scanline 22
+        DB $00,$0E ; scanline 23
+        DB $00,$3C ; scanline 24
+
+; $0CC1: 2 bytes per row x 19 rows (40 bytes total).
+BITMAP_2X19_FRAME_02:
+        DB $02,$13 ; bitmap width, height
+        DB $14,$00 ; scanline 00
+        DB $34,$00 ; scanline 01
+        DB $3C,$00 ; scanline 02
+        DB $FF,$00 ; scanline 03
+        DB $2E,$00 ; scanline 04
+        DB $7E,$00 ; scanline 05
+        DB $38,$10 ; scanline 06
+        DB $18,$0C ; scanline 07
+        DB $FC,$07 ; scanline 08
+        DB $7E,$00 ; scanline 09
+        DB $7A,$00 ; scanline 10
+        DB $F2,$01 ; scanline 11
+        DB $F2,$01 ; scanline 12
+        DB $E0,$03 ; scanline 13
+        DB $E0,$03 ; scanline 14
+        DB $C0,$01 ; scanline 15
+        DB $80,$01 ; scanline 16
+        DB $C0,$01 ; scanline 17
+        DB $80,$07 ; scanline 18
+
+; $0CE9: 4 bytes per row x 11 rows (46 bytes total).
+BITMAP_4X11_FRAME_01:
+        DB $04,$0B ; bitmap width, height
+        DB $A0,$00,$00,$00 ; scanline 00
+        DB $B0,$01,$00,$00 ; scanline 01
+        DB $B0,$01,$3C,$00 ; scanline 02
+        DB $F0,$01,$7E,$00 ; scanline 03
+        DB $F9,$13,$FF,$00 ; scanline 04
+        DB $FF,$9F,$FF,$81 ; scanline 05
+        DB $F8,$C7,$FF,$9F ; scanline 06
+        DB $FC,$FF,$FF,$FF ; scanline 07
+        DB $FE,$FF,$FF,$FF ; scanline 08
+        DB $00,$00,$FC,$41 ; scanline 09
+        DB $00,$00,$00,$20 ; scanline 10
+
+; $0D17: 4 bytes per row x 9 rows (38 bytes total).
+BITMAP_4X9_FRAME_01:
+        DB $04,$09 ; bitmap width, height
+        DB $80,$02,$00,$00 ; scanline 00
+        DB $C0,$06,$00,$00 ; scanline 01
+        DB $C0,$07,$1C,$00 ; scanline 02
+        DB $C8,$27,$3E,$00 ; scanline 03
+        DB $F8,$3F,$7F,$10 ; scanline 04
+        DB $E0,$0F,$FF,$13 ; scanline 05
+        DB $F0,$FF,$FF,$1F ; scanline 06
+        DB $F0,$FF,$FF,$1F ; scanline 07
+        DB $00,$00,$7E,$08 ; scanline 08
+
+; $0D3D: 3 bytes per row x 8 rows (26 bytes total).
+BITMAP_3X8_FRAME_01:
+        DB $03,$08 ; bitmap width, height
+        DB $14,$00,$00 ; scanline 00
+        DB $34,$00,$00 ; scanline 01
+        DB $3C,$F0,$00 ; scanline 02
+        DB $FF,$F8,$41 ; scanline 03
+        DB $3C,$FC,$4F ; scanline 04
+        DB $FE,$FF,$7F ; scanline 05
+        DB $FE,$FF,$7F ; scanline 06
+        DB $00,$E0,$23 ; scanline 07
+
+; $0D57: 3 bytes per row x 8 rows (26 bytes total).
+BITMAP_3X8_FRAME_02:
+        DB $03,$08 ; bitmap width, height
+        DB $A0,$00,$00 ; scanline 00
+        DB $A0,$01,$00 ; scanline 01
+        DB $E0,$C1,$01 ; scanline 02
+        DB $F8,$E7,$43 ; scanline 03
+        DB $E0,$F1,$4F ; scanline 04
+        DB $F0,$FF,$7F ; scanline 05
+        DB $F0,$FF,$7F ; scanline 06
+        DB $00,$C0,$23 ; scanline 07
+
+; $0D71: 2 bytes per row x 7 rows (16 bytes total).
+BITMAP_2X7_FRAME_04:
+        DB $02,$07 ; bitmap width, height
+        DB $0A,$00 ; scanline 00
+        DB $1A,$00 ; scanline 01
+        DB $1E,$00 ; scanline 02
+        DB $7F,$8E ; scanline 03
+        DB $1E,$9F ; scanline 04
+        DB $FF,$FF ; scanline 05
+        DB $00,$40 ; scanline 06
+
+; $0D81: 2 bytes per row x 22 rows (46 bytes total).
+BITMAP_2X22_FRAME_01:
+        DB $02,$16 ; bitmap width, height
+        DB $01,$04 ; scanline 00
+        DB $08,$1E ; scanline 01
+        DB $3C,$0F ; scanline 02
+        DB $F8,$4F ; scanline 03
+        DB $FC,$07 ; scanline 04
+        DB $FE,$07 ; scanline 05
+        DB $7F,$0F ; scanline 06
+        DB $FE,$3F ; scanline 07
+        DB $FC,$7F ; scanline 08
+        DB $F0,$3F ; scanline 09
+        DB $F9,$39 ; scanline 10
+        DB $F8,$7F ; scanline 11
+        DB $D0,$3F ; scanline 12
+        DB $FC,$0F ; scanline 13
+        DB $FC,$47 ; scanline 14
+        DB $FE,$07 ; scanline 15
+        DB $FF,$0D ; scanline 16
+        DB $E4,$1F ; scanline 17
+        DB $C2,$3F ; scanline 18
+        DB $C9,$77 ; scanline 19
+        DB $80,$03 ; scanline 20
+        DB $80,$21 ; scanline 21
+
+; $0DAF: 6 bytes per row x 36 rows (218 bytes total).
+BITMAP_6X36_FRAME_01:
+        DB $06,$24 ; bitmap width, height
+        DB $30,$00,$00,$00,$00,$0C ; scanline 00
+        DB $F0,$01,$00,$00,$80,$0F ; scanline 01
+        DB $F0,$1F,$00,$00,$F8,$0F ; scanline 02
+        DB $E0,$FF,$FF,$FF,$FF,$07 ; scanline 03
+        DB $E0,$FF,$FF,$FF,$FF,$07 ; scanline 04
+        DB $E0,$FF,$FF,$FF,$FF,$07 ; scanline 05
+        DB $C0,$FF,$FF,$FF,$FF,$03 ; scanline 06
+        DB $C0,$FF,$FF,$FF,$FF,$03 ; scanline 07
+        DB $C0,$FF,$FF,$FF,$FF,$03 ; scanline 08
+        DB $80,$FF,$FF,$FF,$FF,$01 ; scanline 09
+        DB $80,$FF,$FF,$FF,$FF,$01 ; scanline 10
+        DB $80,$FF,$FF,$FF,$FF,$01 ; scanline 11
+        DB $00,$FF,$FF,$FF,$FF,$00 ; scanline 12
+        DB $00,$FF,$FF,$FF,$FF,$00 ; scanline 13
+        DB $00,$FF,$FF,$FF,$FF,$00 ; scanline 14
+        DB $00,$FF,$FF,$FF,$FF,$00 ; scanline 15
+        DB $00,$00,$00,$00,$00,$00 ; scanline 16
+        DB $C0,$FF,$FF,$FF,$FF,$03 ; scanline 17
+        DB $C0,$FF,$FF,$FF,$FF,$03 ; scanline 18
+        DB $C0,$FF,$FF,$FF,$FF,$03 ; scanline 19
+        DB $C0,$FF,$FF,$FF,$FF,$03 ; scanline 20
+        DB $00,$7C,$00,$00,$3E,$00 ; scanline 21
+        DB $00,$93,$01,$80,$C9,$00 ; scanline 22
+        DB $80,$10,$02,$40,$08,$01 ; scanline 23
+        DB $40,$11,$05,$A0,$88,$02 ; scanline 24
+        DB $40,$92,$04,$20,$49,$02 ; scanline 25
+        DB $20,$54,$08,$10,$2A,$04 ; scanline 26
+        DB $20,$38,$08,$10,$1C,$04 ; scanline 27
+        DB $F0,$EF,$1F,$F8,$F7,$0F ; scanline 28
+        DB $20,$38,$08,$10,$1C,$04 ; scanline 29
+        DB $20,$54,$08,$10,$2A,$04 ; scanline 30
+        DB $40,$92,$04,$20,$49,$02 ; scanline 31
+        DB $40,$11,$05,$A0,$88,$02 ; scanline 32
+        DB $80,$10,$02,$40,$08,$01 ; scanline 33
+        DB $00,$93,$01,$80,$C9,$00 ; scanline 34
+        DB $00,$7C,$00,$00,$3E,$00 ; scanline 35
+
+; $0E89: 1 bytes per row x 15 rows (17 bytes total).
+BITMAP_1X15_FRAME_02:
+        DB $01,$0F ; bitmap width, height
+        DB $18 ; scanline 00
+        DB $3C ; scanline 01
+        DB $7E ; scanline 02
+        DB $FF ; scanline 03
+        DB $E7 ; scanline 04
+        DB $E7 ; scanline 05
+        DB $81 ; scanline 06
+        DB $81 ; scanline 07
+        DB $E7 ; scanline 08
+        DB $E7 ; scanline 09
+        DB $E7 ; scanline 10
+        DB $E7 ; scanline 11
+        DB $E7 ; scanline 12
+        DB $FF ; scanline 13
+        DB $FF ; scanline 14
 
 ; irq frame phase a ($0E9A).
 ; Frame interrupt phase toggling $200B, timed updates and exit
