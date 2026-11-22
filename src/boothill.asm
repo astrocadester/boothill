@@ -3308,7 +3308,7 @@ UPDATE_PLAYER_ENTITY_STATE:
         LD DE,$1A46
         LD A,($205C)
         CALL DECODE_UPPER_STATUS_NIBBLE
-        LD HL,$1998
+        LD HL,FIRST_ENTITY_INDEXED_PARAMETER_WORDS
         CALL LOOKUP_WORD_POINTER_BY_INDEX
         LD ($2065),HL
 
@@ -3322,7 +3322,7 @@ CHECK_FIRST_ENTITY_STATUS:
         LD DE,$1A53
         LD A,($206E)
         CALL DECODE_UPPER_STATUS_NIBBLE
-        LD HL,$19A4
+        LD HL,SECOND_ENTITY_INDEXED_PARAMETER_WORDS
         CALL LOOKUP_WORD_POINTER_BY_INDEX
         LD ($2077),HL
 
@@ -3347,7 +3347,7 @@ ACCESS_GAME_PARAMETER_RECORD:
         LD A,(HL)
         INC HL
         EX DE,HL
-        LD HL,$1973
+        LD HL,ENTITY_COORDINATE_THRESHOLDS
         LD BC,$00FF
 
 ; SCAN_ENTITY_COORDINATE_LIMITS ($1348)
@@ -3472,7 +3472,7 @@ UPDATE_FIRST_ACTIVE_ENTITY:
         CP $0A
         RET M
         SUB $09
-        LD HL,$1990
+        LD HL,ENTITY_REACTION_PAIR_VALUES_B
         CP $04
         JP M, SKIP_TWO_BYTE_GAME_TABLE_ENTRIES
         LD HL,$206E
@@ -3506,7 +3506,7 @@ UPDATE_SECOND_ACTIVE_ENTITY:
         RET P
         SUB $03
         CP $01
-        LD HL,$198A
+        LD HL,ENTITY_REACTION_PAIR_VALUES_A
         JP P, SKIP_TWO_BYTE_GAME_TABLE_ENTRIES
         LD HL,$205C
         LD A,$30
@@ -3576,7 +3576,7 @@ DECODE_ENTITY_ACTION_INDEX:
         INC HL
         LD A,(HL)
         PUSH HL
-        LD HL,$1981
+        LD HL,ENTITY_ACTION_CLASS_LIMITS
         LD B,$01
 
 ; SCAN_ENTITY_BOUNDARY_ENTRY ($1476)
@@ -3591,8 +3591,8 @@ SCAN_ENTITY_BOUNDARY_ENTRY:
         INC HL
         INC HL
         LD A,(HL)
-        LD HL,$1985
-        LD DE,$1988
+        LD HL,ENTITY_ACTION_SECONDARY_LIMITS
+        LD DE,ENTITY_ACTION_CLASS_ADJUSTMENTS
 
 ; SCAN_ENTITY_BOUNDARY_RECORDS ($1488)
 SCAN_ENTITY_BOUNDARY_RECORDS:
@@ -4438,7 +4438,7 @@ INCREMENT_GAME_STATE_COUNTER:
         INC (HL)
         LD C,(HL)
         LD B,$00
-        LD HL,$197C
+        LD HL,ENTITY_RENDER_PARAMETER_BYTES+4
         ADD HL,BC
         LD A,(HL)
         EX DE,HL
@@ -4575,14 +4575,62 @@ BYTECODE_NATIVE_VECTORS:
         DW WORD_CHECK_STATUS ; opcode $0E -> $1D48
         DW WORD_NATIVE_TRANSFER ; opcode $0F -> $1C7B
         DW WORD_SET_SOUND_SEQUENCE_POINTER ; opcode $10 -> $1C7F
-; Game state, movement and presentation parameters referenced from native code.
-GAME_PARAMETER_TABLES:
-        DB $A0,$80,$60,$30,$0E,$74,$74,$78,$78,$7A,$B0,$C0 ; $1973 game state / animation parameter tables
-        DB $D0,$D1,$58,$71,$8F,$A8,$FF,$80,$50,$0E,$9E,$5E ; $197F game state / animation parameter tables
-        DB $2E,$0D,$2A,$0C,$30,$0B,$38,$12,$2A,$13,$30,$14 ; $198B game state / animation parameter tables
-        DB $38,$15,$00,$12,$00,$11,$00,$0F,$00,$0E,$00,$00 ; $1997 game state / animation parameter tables
-        DB $00,$15,$01,$12,$01,$11,$00,$0F,$00,$0E,$01,$00 ; $19A3 game state / animation parameter tables
-        DB $00 ; $19AF gameplay lookup terminator
+; Coordinate thresholds are consumed sequentially by
+; ACCESS_GAME_PARAMETER_RECORD at $1339; comparisons select a table slot.
+ENTITY_COORDINATE_THRESHOLDS:
+        DB $A0 ; threshold 0
+        DB $80 ; threshold 1
+        DB $60 ; threshold 2
+        DB $30 ; threshold 3
+        DB $0E ; threshold 4
+
+; Nine parameter bytes preceding the action threshold tables.
+ENTITY_RENDER_PARAMETER_BYTES:
+        DB $74,$74,$78,$78,$7A,$B0,$C0,$D0 ; $1978
+        DB $D1 ; $1980
+
+; Ascending class bounds read by DECODE_ENTITY_ACTION_INDEX.
+ENTITY_ACTION_CLASS_LIMITS:
+        DB $58,$71,$8F,$A8 ; $1981
+
+; Secondary comparison table, advanced in the action scan.
+ENTITY_ACTION_SECONDARY_LIMITS:
+        DB $FF,$80,$50 ; $1985
+
+; Adjustment bytes read alongside the secondary comparison.
+ENTITY_ACTION_CLASS_ADJUSTMENTS:
+        DB $0E,$9E ; $1988
+
+; Three ordered two-byte entity response records.
+ENTITY_REACTION_PAIR_VALUES_A:
+        DB $5E,$2E ; $198A
+        DB $0D,$2A ; $198C
+        DB $0C,$30 ; $198E
+
+; Four ordered two-byte entity response records.
+ENTITY_REACTION_PAIR_VALUES_B:
+        DB $0B,$38 ; $1990
+        DB $12,$2A ; $1992
+        DB $13,$30 ; $1994
+        DB $14,$38 ; $1996
+
+; Six 16-bit parameter values, looked up using ADD HL,BC twice.
+FIRST_ENTITY_INDEXED_PARAMETER_WORDS:
+        DW $0015 ; indexed state 0
+        DW $0012 ; indexed state 1
+        DW $0011 ; indexed state 2
+        DW $000F ; indexed state 3
+        DW $000E ; indexed state 4
+        DW $0000 ; indexed state 5
+
+; Six 16-bit parameter values, looked up using ADD HL,BC twice.
+SECOND_ENTITY_INDEXED_PARAMETER_WORDS:
+        DW $0115 ; indexed state 0
+        DW $0112 ; indexed state 1
+        DW $0011 ; indexed state 2
+        DW $000F ; indexed state 3
+        DW $010E ; indexed state 4
+        DW $0000 ; indexed state 5
 
 ; Eight native destinations for controller/player 1, indexed by set input bit.
 PLAYER_1_CALLBACK_TABLE:
