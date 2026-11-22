@@ -1,12 +1,31 @@
-# Technical debt — architecture audit
+# Boot Hill technical debt and verification
 
-This baseline does not assert these defects are present. Keep existing issue registers elsewhere intact.
-
-| ID | Status | Exit evidence |
+| ID | Issue | Required exit evidence |
 | --- | --- | --- |
-| ENG-001 | Audit | Find host-language source parsers, dictionary/word mappings and token patches; replace with native tooling. |
-| ENG-002 | Audit | Verify original-style native source load and genuine compiler/runtime image generation. |
-| ENG-003 | Audit | Trace required hardware adaptations to original behavior; obtain prior approvals for deviations. |
-| ENG-004 | Audit | Document actual compiler, ROM, emulator and physical hardware test results separately. |
+| BH-DEBT-001 | Source still contains 59 `PATH_*` and 29 `LOOP_*` structural labels after current naming pass | Trace caller/branch effects and rename only with evidence |
+| BH-DEBT-002 | Encoded message control-byte and packed-graphics record boundaries need further semantic work | Native renderer usage and byte-backed table segmentation |
+| BH-DEBT-003 | Game-state parameter and position lookup tables include raw byte arrays | Recover actual entry sizes, meaning and consumers before replacing with typed data |
+| BH-DEBT-004 | Native SHA-1 build, Windows build and MAME execution not executed in this session | Run, record exact results and preserve original ROM identity |
+| BH-DEBT-005 | Physical board decoder/mirrored RAM/I/O decoding not established | Board schematic or hardware trace |
 
-Close with source/commit/testing evidence. See ENGINEERING-RULES.md.
+## Changes in feature branch
+
+- Removed the generator-led Python build. Neither platform uses `tools/recover_8080.py`, Python verification or `src/zout` for production builds.
+- Moved generated artifacts to ignored root `build/` and ignored `roms/` output. `roms/original/boothill.zip` remains the controlled original reference set.
+- Replaced 215 script data bytes with 70 explicitly labeled commands and typed operand directives in original order.
+- Converted printable message bytes into literal strings while retaining original encoded `@` bytes and non-character control values.
+- Updated README and memory-map SVG; added names to several native input/interpreter branches.
+- Retained original Python RE research helpers as archival analysis tools only; the build does not call them.
+
+## Verification gates
+
+| Gate | Status |
+| --- | --- |
+| Existing source and research reviewed | Completed |
+| Script-width linear decode of 86 + 129 bytes | Completed |
+| Linux zmac assembly + original ROM SHA-1 | Not executed in current session |
+| Windows zmac assembly + original ROM SHA-1 | Not executed in current session |
+| MAME gameplay launch | Not executed in current session |
+| Cabinet hardware | Not executed |
+
+No claim of binary equivalence is made for the edited branch until the direct native build passes.
