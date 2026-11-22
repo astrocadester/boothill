@@ -12,6 +12,26 @@ BH_SCRIPT_PC_RAM             EQU $2006 ; Saved script pointer
 BH_SCRIPT_ROOT_A             EQU $1A91 ; First interpreted program
 BH_SCRIPT_ROOT_B             EQU $1AE7 ; Second interpreted program
 
+
+; Original indexed-bytecode opcode constants; $00 is a scheduler yield.
+BH_CMD_FRAME_YIELD            EQU $00
+BH_CMD_RETURN_NATIVE          EQU $01
+BH_CMD_DRAW_INDEXED_GLYPH     EQU $02
+BH_CMD_SET_STATE_BYTE         EQU $03
+BH_CMD_SET_EVENT_CALLBACK     EQU $04
+BH_CMD_JUMP_SCRIPT            EQU $05
+BH_CMD_STORE_RAM_BYTE         EQU $06
+BH_CMD_CHECK_EVENT            EQU $07
+BH_CMD_RESET_NATIVE_STATE     EQU $08
+BH_CMD_COPY_FIVE_BYTES        EQU $09
+BH_CMD_RENDER_SERVICE         EQU $0A
+BH_CMD_IF_RAM_ZERO            EQU $0B
+BH_CMD_RENDER_SERVICE_2       EQU $0C
+BH_CMD_SCORE_SOUND_SERVICE    EQU $0D
+BH_CMD_CHECK_GAME_STATUS      EQU $0E
+BH_CMD_NATIVE_TRANSFER        EQU $0F
+BH_CMD_ARM_NATIVE_CALLBACK    EQU $10
+
         ORG $0000
 ; ROM device romh.cpu | $0000–$07FF
 
@@ -3057,28 +3077,238 @@ GAME_STATE_JUMP_TABLE:
 
 ; === SCRIPT_1A91 | $1A91 ===
 SCRIPT_1A91:
-        DB $06,$01,$11,$20,$06,$00,$44,$20,$04,$0A,$AE,$1A ; $1A91 interpreter program bytes
-        DB $02,$0E,$00,$24,$03,$1E,$00,$02,$07,$00,$24,$03 ; $1A9D interpreter program bytes
-        DB $1E,$00,$05,$9D,$1A,$0E,$08,$0A,$02,$09,$00,$28 ; $1AA9 interpreter program bytes
-        DB $03,$3C,$00,$02,$11,$00,$30,$03,$3C,$00,$02,$0A ; $1AB5 interpreter program bytes
-        DB $00,$3C,$03,$3C,$00,$08,$0A,$09,$5F,$20,$00,$10 ; $1AC1 interpreter program bytes
-        DB $08,$32,$80,$09,$71,$20,$00,$10,$DE,$36,$88,$04 ; $1ACD interpreter program bytes
-        DB $00,$AE,$1A,$06,$01,$28,$20,$03,$5A,$00,$0D,$05 ; $1AD9 interpreter program bytes
-        DB $E0,$1A ; $1AE5 interpreter program bytes
+
+        DB BH_CMD_STORE_RAM_BYTE         ; $1A91 write RAM byte
+        DB $01                   ; stored value
+        DW $2011            ; destination RAM
+
+        DB BH_CMD_STORE_RAM_BYTE         ; $1A95 write RAM byte
+        DB $00                   ; stored value
+        DW $2044            ; destination RAM
+
+        DB BH_CMD_SET_EVENT_CALLBACK     ; $1A99 install event callback
+        DB $0A                   ; event -> RAM $2022
+        DW $1AAE            ; callback -> RAM $200F
+
+SCRIPT_DRAW_OPENING:
+        DB BH_CMD_DRAW_INDEXED_GLYPH     ; $1A9D message draw
+        DB $0E                   ; message index
+        DW $2400            ; destination in video RAM
+
+        DB BH_CMD_SET_STATE_BYTE         ; $1AA1 update script state
+        DB $1E                   ; state -> RAM $2023
+
+        DB BH_CMD_FRAME_YIELD            ; $1AA3 frame scheduler handoff
+
+        DB BH_CMD_DRAW_INDEXED_GLYPH     ; $1AA4 message draw
+        DB $07                   ; message index
+        DW $2400            ; destination in video RAM
+
+        DB BH_CMD_SET_STATE_BYTE         ; $1AA8 update script state
+        DB $1E                   ; state -> RAM $2023
+
+        DB BH_CMD_FRAME_YIELD            ; $1AAA frame scheduler handoff
+
+        DB BH_CMD_JUMP_SCRIPT            ; $1AAB unconditional script branch
+        DW SCRIPT_DRAW_OPENING        ; script PC destination $1A9D
+
+        DB BH_CMD_CHECK_GAME_STATUS      ; $1AAE game status test
+
+        DB BH_CMD_RESET_NATIVE_STATE     ; $1AAF reset native state
+
+        DB BH_CMD_RENDER_SERVICE         ; $1AB0 render service
+
+        DB BH_CMD_DRAW_INDEXED_GLYPH     ; $1AB1 message draw
+        DB $09                   ; message index
+        DW $2800            ; destination in video RAM
+
+        DB BH_CMD_SET_STATE_BYTE         ; $1AB5 update script state
+        DB $3C                   ; state -> RAM $2023
+
+        DB BH_CMD_FRAME_YIELD            ; $1AB7 frame scheduler handoff
+
+        DB BH_CMD_DRAW_INDEXED_GLYPH     ; $1AB8 message draw
+        DB $11                   ; message index
+        DW $3000            ; destination in video RAM
+
+        DB BH_CMD_SET_STATE_BYTE         ; $1ABC update script state
+        DB $3C                   ; state -> RAM $2023
+
+        DB BH_CMD_FRAME_YIELD            ; $1ABE frame scheduler handoff
+
+        DB BH_CMD_DRAW_INDEXED_GLYPH     ; $1ABF message draw
+        DB $0A                   ; message index
+        DW $3C00            ; destination in video RAM
+
+        DB BH_CMD_SET_STATE_BYTE         ; $1AC3 update script state
+        DB $3C                   ; state -> RAM $2023
+
+        DB BH_CMD_FRAME_YIELD            ; $1AC5 frame scheduler handoff
+
+        DB BH_CMD_RESET_NATIVE_STATE     ; $1AC6 reset native state
+
+        DB BH_CMD_RENDER_SERVICE         ; $1AC7 render service
+
+        DB BH_CMD_COPY_FIVE_BYTES        ; $1AC8 copy five literal bytes
+        DW $205F            ; destination
+        DB $00,$10,$08,$32,$80 ; five literal bytes
+
+        DB BH_CMD_COPY_FIVE_BYTES        ; $1AD0 copy five literal bytes
+        DW $2071            ; destination
+        DB $00,$10,$DE,$36,$88 ; five literal bytes
+
+        DB BH_CMD_SET_EVENT_CALLBACK     ; $1AD8 install event callback
+        DB $00                   ; event -> RAM $2022
+        DW $1AAE            ; callback -> RAM $200F
+
+        DB BH_CMD_STORE_RAM_BYTE         ; $1ADC write RAM byte
+        DB $01                   ; stored value
+        DW $2028            ; destination RAM
+
+SCRIPT_SHOW_READY:
+        DB BH_CMD_SET_STATE_BYTE         ; $1AE0 update script state
+        DB $5A                   ; state -> RAM $2023
+
+        DB BH_CMD_FRAME_YIELD            ; $1AE2 frame scheduler handoff
+
+        DB BH_CMD_SCORE_SOUND_SERVICE    ; $1AE3 score and sound state update
+
+        DB BH_CMD_JUMP_SCRIPT            ; $1AE4 unconditional script branch
+        DW SCRIPT_SHOW_READY          ; script PC destination $1AE0
 
 ; === SCRIPT_1AE7 | $1AE7 ===
 SCRIPT_1AE7:
-        DB $08,$0F,$95,$1C,$08,$10,$9C,$1D,$0B,$11,$20,$FB ; $1AE7 interpreter program bytes
-        DB $1A,$02,$12,$00,$2C,$05,$FF,$1A,$02,$13,$00,$30 ; $1AF3 interpreter program bytes
-        DB $03,$69,$00,$08,$06,$01,$44,$20,$0A,$07,$09,$5F ; $1AFF interpreter program bytes
-        DB $20,$01,$B0,$01,$38,$80,$0B,$11,$20,$26,$1B,$06 ; $1B0B interpreter program bytes
-        DB $84,$5B,$20,$06,$35,$5C,$20,$06,$1E,$28,$20,$06 ; $1B17 interpreter program bytes
-        DB $50,$27,$20,$09,$71,$20,$01,$B0,$DE,$34,$88,$02 ; $1B23 interpreter program bytes
-        DB $0B,$A0,$34,$03,$1E,$00,$02,$0C,$A0,$34,$03,$0F ; $1B2F interpreter program bytes
-        DB $00,$02,$08,$A0,$34,$02,$0D,$A2,$3E,$0B,$47,$20 ; $1B3B interpreter program bytes
-        DB $52,$1B,$0C,$09,$83,$20,$00,$B0,$74,$01,$80,$06 ; $1B47 interpreter program bytes
-        DB $01,$58,$20,$06,$01,$57,$20,$0B,$11,$20,$63,$1B ; $1B53 interpreter program bytes
-        DB $06,$00,$57,$20,$04,$00,$02,$1B,$00 ; $1B5F interpreter program bytes
+
+        DB BH_CMD_RESET_NATIVE_STATE     ; $1AE7 reset native state
+
+        DB BH_CMD_NATIVE_TRANSFER        ; $1AE8 transfer to native routine
+        DW $1C95            ; native destination
+
+        DB BH_CMD_RESET_NATIVE_STATE     ; $1AEB reset native state
+
+        DB BH_CMD_ARM_NATIVE_CALLBACK    ; $1AEC conditionally install native callback
+        DW $1D9C            ; native destination
+
+        DB BH_CMD_IF_RAM_ZERO            ; $1AEF conditional branch
+        DW $2011            ; RAM condition address
+        DW SCRIPT_SELECT_SINGLE       ; zero-branch target $1AFB
+
+        DB BH_CMD_DRAW_INDEXED_GLYPH     ; $1AF4 message draw
+        DB $12                   ; message index
+        DW $2C00            ; destination in video RAM
+
+        DB BH_CMD_JUMP_SCRIPT            ; $1AF8 unconditional script branch
+        DW SCRIPT_DRAW_ALTERNATE      ; script PC destination $1AFF
+
+SCRIPT_SELECT_SINGLE:
+        DB BH_CMD_DRAW_INDEXED_GLYPH     ; $1AFB message draw
+        DB $13                   ; message index
+        DW $3000            ; destination in video RAM
+
+SCRIPT_DRAW_ALTERNATE:
+        DB BH_CMD_SET_STATE_BYTE         ; $1AFF update script state
+        DB $69                   ; state -> RAM $2023
+
+        DB BH_CMD_FRAME_YIELD            ; $1B01 frame scheduler handoff
+
+        DB BH_CMD_RESET_NATIVE_STATE     ; $1B02 reset native state
+
+        DB BH_CMD_STORE_RAM_BYTE         ; $1B03 write RAM byte
+        DB $01                   ; stored value
+        DW $2044            ; destination RAM
+
+        DB BH_CMD_RENDER_SERVICE         ; $1B07 render service
+
+        DB BH_CMD_CHECK_EVENT            ; $1B08 recompute event state
+
+        DB BH_CMD_COPY_FIVE_BYTES        ; $1B09 copy five literal bytes
+        DW $205F            ; destination
+        DB $01,$B0,$01,$38,$80 ; five literal bytes
+
+        DB BH_CMD_IF_RAM_ZERO            ; $1B11 conditional branch
+        DW $2011            ; RAM condition address
+        DW SCRIPT_SETUP_SECOND_PLAYER ; zero-branch target $1B26
+
+        DB BH_CMD_STORE_RAM_BYTE         ; $1B16 write RAM byte
+        DB $84                   ; stored value
+        DW $205B            ; destination RAM
+
+        DB BH_CMD_STORE_RAM_BYTE         ; $1B1A write RAM byte
+        DB $35                   ; stored value
+        DW $205C            ; destination RAM
+
+        DB BH_CMD_STORE_RAM_BYTE         ; $1B1E write RAM byte
+        DB $1E                   ; stored value
+        DW $2028            ; destination RAM
+
+        DB BH_CMD_STORE_RAM_BYTE         ; $1B22 write RAM byte
+        DB $50                   ; stored value
+        DW $2027            ; destination RAM
+
+SCRIPT_SETUP_SECOND_PLAYER:
+        DB BH_CMD_COPY_FIVE_BYTES        ; $1B26 copy five literal bytes
+        DW $2071            ; destination
+        DB $01,$B0,$DE,$34,$88 ; five literal bytes
+
+        DB BH_CMD_DRAW_INDEXED_GLYPH     ; $1B2E message draw
+        DB $0B                   ; message index
+        DW $34A0            ; destination in video RAM
+
+        DB BH_CMD_SET_STATE_BYTE         ; $1B32 update script state
+        DB $1E                   ; state -> RAM $2023
+
+        DB BH_CMD_FRAME_YIELD            ; $1B34 frame scheduler handoff
+
+        DB BH_CMD_DRAW_INDEXED_GLYPH     ; $1B35 message draw
+        DB $0C                   ; message index
+        DW $34A0            ; destination in video RAM
+
+        DB BH_CMD_SET_STATE_BYTE         ; $1B39 update script state
+        DB $0F                   ; state -> RAM $2023
+
+        DB BH_CMD_FRAME_YIELD            ; $1B3B frame scheduler handoff
+
+        DB BH_CMD_DRAW_INDEXED_GLYPH     ; $1B3C message draw
+        DB $08                   ; message index
+        DW $34A0            ; destination in video RAM
+
+        DB BH_CMD_DRAW_INDEXED_GLYPH     ; $1B40 message draw
+        DB $0D                   ; message index
+        DW $3EA2            ; destination in video RAM
+
+        DB BH_CMD_IF_RAM_ZERO            ; $1B44 conditional branch
+        DW $2047            ; RAM condition address
+        DW SCRIPT_SET_ACTIVE_PLAYER   ; zero-branch target $1B52
+
+        DB BH_CMD_RENDER_SERVICE_2       ; $1B49 render service
+
+        DB BH_CMD_COPY_FIVE_BYTES        ; $1B4A copy five literal bytes
+        DW $2083            ; destination
+        DB $00,$B0,$74,$01,$80 ; five literal bytes
+
+SCRIPT_SET_ACTIVE_PLAYER:
+        DB BH_CMD_STORE_RAM_BYTE         ; $1B52 write RAM byte
+        DB $01                   ; stored value
+        DW $2058            ; destination RAM
+
+        DB BH_CMD_STORE_RAM_BYTE         ; $1B56 write RAM byte
+        DB $01                   ; stored value
+        DW $2057            ; destination RAM
+
+        DB BH_CMD_IF_RAM_ZERO            ; $1B5A conditional branch
+        DW $2011            ; RAM condition address
+        DW SCRIPT_ARM_NEXT_CALLBACK   ; zero-branch target $1B63
+
+        DB BH_CMD_STORE_RAM_BYTE         ; $1B5F write RAM byte
+        DB $00                   ; stored value
+        DW $2057            ; destination RAM
+
+SCRIPT_ARM_NEXT_CALLBACK:
+        DB BH_CMD_SET_EVENT_CALLBACK     ; $1B63 install event callback
+        DB $00                   ; event -> RAM $2022
+        DW $1B02            ; callback -> RAM $200F
+
+        DB BH_CMD_FRAME_YIELD            ; $1B67 frame scheduler handoff
 
 ; FUNCTION WORD_DRAW_INDEXED_GLYPH @ $1B68 | original ROM
 WORD_DRAW_INDEXED_GLYPH:
