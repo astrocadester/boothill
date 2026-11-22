@@ -1002,1369 +1002,1372 @@ AUXILIARY_GRAPHIC_FRAME_POINTERS:
 ; The caller loads C = width and B = height, then sends C bytes per row
 ; through graphics output port $02 with row samples from input port $03.
 ; Every body below has exactly width * height raster bytes.
+; Each row comment shows the original MSB-to-LSB ROM byte bits:
+; # = bit 1, . = bit 0, and | separates consecutive bytes.
+; Width is counted in raster bytes, not single pixels.
 
 ; $03C1: 3 bytes per row x 21 rows (65 bytes total).
 BITMAP_3X21_FRAME_01:
         DB $03,$15 ; bitmap width, height
-        DB $00,$05,$00 ; scanline 00
-        DB $80,$0D,$00 ; scanline 01
-        DB $80,$0D,$00 ; scanline 02
-        DB $80,$0F,$00 ; scanline 03
-        DB $C8,$9F,$00 ; scanline 04
-        DB $F8,$FF,$00 ; scanline 05
-        DB $C0,$17,$00 ; scanline 06
-        DB $C0,$3F,$00 ; scanline 07
-        DB $C0,$7F,$00 ; scanline 08
-        DB $C0,$1F,$00 ; scanline 09
-        DB $80,$1F,$00 ; scanline 10
-        DB $00,$07,$00 ; scanline 11
-        DB $80,$0F,$00 ; scanline 12
-        DB $F8,$3F,$00 ; scanline 13
-        DB $FC,$7F,$00 ; scanline 14
-        DB $CE,$FF,$01 ; scanline 15
-        DB $C6,$FF,$03 ; scanline 16
-        DB $C6,$1F,$17 ; scanline 17
-        DB $C6,$1F,$0E ; scanline 18
-        DB $C6,$1F,$14 ; scanline 19
-        DB $FA,$3F,$20 ; scanline 20
+        DB $00,$05,$00 ; scanline 00  ........ | .....#.# | ........
+        DB $80,$0D,$00 ; scanline 01  #....... | ....##.# | ........
+        DB $80,$0D,$00 ; scanline 02  #....... | ....##.# | ........
+        DB $80,$0F,$00 ; scanline 03  #....... | ....#### | ........
+        DB $C8,$9F,$00 ; scanline 04  ##..#... | #..##### | ........
+        DB $F8,$FF,$00 ; scanline 05  #####... | ######## | ........
+        DB $C0,$17,$00 ; scanline 06  ##...... | ...#.### | ........
+        DB $C0,$3F,$00 ; scanline 07  ##...... | ..###### | ........
+        DB $C0,$7F,$00 ; scanline 08  ##...... | .####### | ........
+        DB $C0,$1F,$00 ; scanline 09  ##...... | ...##### | ........
+        DB $80,$1F,$00 ; scanline 10  #....... | ...##### | ........
+        DB $00,$07,$00 ; scanline 11  ........ | .....### | ........
+        DB $80,$0F,$00 ; scanline 12  #....... | ....#### | ........
+        DB $F8,$3F,$00 ; scanline 13  #####... | ..###### | ........
+        DB $FC,$7F,$00 ; scanline 14  ######.. | .####### | ........
+        DB $CE,$FF,$01 ; scanline 15  ##..###. | ######## | .......#
+        DB $C6,$FF,$03 ; scanline 16  ##...##. | ######## | ......##
+        DB $C6,$1F,$17 ; scanline 17  ##...##. | ...##### | ...#.###
+        DB $C6,$1F,$0E ; scanline 18  ##...##. | ...##### | ....###.
+        DB $C6,$1F,$14 ; scanline 19  ##...##. | ...##### | ...#.#..
+        DB $FA,$3F,$20 ; scanline 20  #####.#. | ..###### | ..#.....
 
 ; $0402: 3 bytes per row x 21 rows (65 bytes total).
 BITMAP_3X21_FRAME_02:
         DB $03,$15 ; bitmap width, height
-        DB $00,$05,$00 ; scanline 00
-        DB $80,$0D,$00 ; scanline 01
-        DB $80,$0D,$00 ; scanline 02
-        DB $80,$0F,$00 ; scanline 03
-        DB $C8,$9F,$00 ; scanline 04
-        DB $F8,$FF,$00 ; scanline 05
-        DB $C0,$17,$00 ; scanline 06
-        DB $C0,$3F,$00 ; scanline 07
-        DB $C0,$7F,$00 ; scanline 08
-        DB $C0,$1F,$00 ; scanline 09
-        DB $80,$1F,$00 ; scanline 10
-        DB $00,$07,$00 ; scanline 11
-        DB $80,$0F,$00 ; scanline 12
-        DB $F8,$3F,$00 ; scanline 13
-        DB $FC,$7F,$00 ; scanline 14
-        DB $CE,$FF,$01 ; scanline 15
-        DB $C6,$FF,$07 ; scanline 16
-        DB $C6,$1F,$1E ; scanline 17
-        DB $C6,$1F,$70 ; scanline 18
-        DB $C6,$1F,$00 ; scanline 19
-        DB $FA,$3F,$00 ; scanline 20
+        DB $00,$05,$00 ; scanline 00  ........ | .....#.# | ........
+        DB $80,$0D,$00 ; scanline 01  #....... | ....##.# | ........
+        DB $80,$0D,$00 ; scanline 02  #....... | ....##.# | ........
+        DB $80,$0F,$00 ; scanline 03  #....... | ....#### | ........
+        DB $C8,$9F,$00 ; scanline 04  ##..#... | #..##### | ........
+        DB $F8,$FF,$00 ; scanline 05  #####... | ######## | ........
+        DB $C0,$17,$00 ; scanline 06  ##...... | ...#.### | ........
+        DB $C0,$3F,$00 ; scanline 07  ##...... | ..###### | ........
+        DB $C0,$7F,$00 ; scanline 08  ##...... | .####### | ........
+        DB $C0,$1F,$00 ; scanline 09  ##...... | ...##### | ........
+        DB $80,$1F,$00 ; scanline 10  #....... | ...##### | ........
+        DB $00,$07,$00 ; scanline 11  ........ | .....### | ........
+        DB $80,$0F,$00 ; scanline 12  #....... | ....#### | ........
+        DB $F8,$3F,$00 ; scanline 13  #####... | ..###### | ........
+        DB $FC,$7F,$00 ; scanline 14  ######.. | .####### | ........
+        DB $CE,$FF,$01 ; scanline 15  ##..###. | ######## | .......#
+        DB $C6,$FF,$07 ; scanline 16  ##...##. | ######## | .....###
+        DB $C6,$1F,$1E ; scanline 17  ##...##. | ...##### | ...####.
+        DB $C6,$1F,$70 ; scanline 18  ##...##. | ...##### | .###....
+        DB $C6,$1F,$00 ; scanline 19  ##...##. | ...##### | ........
+        DB $FA,$3F,$00 ; scanline 20  #####.#. | ..###### | ........
 
 ; $0443: 3 bytes per row x 21 rows (65 bytes total).
 BITMAP_3X21_FRAME_03:
         DB $03,$15 ; bitmap width, height
-        DB $00,$05,$00 ; scanline 00
-        DB $80,$0D,$00 ; scanline 01
-        DB $80,$0D,$00 ; scanline 02
-        DB $80,$0F,$00 ; scanline 03
-        DB $C8,$9F,$00 ; scanline 04
-        DB $F8,$FF,$00 ; scanline 05
-        DB $C0,$17,$00 ; scanline 06
-        DB $C0,$3F,$00 ; scanline 07
-        DB $C0,$7F,$00 ; scanline 08
-        DB $C0,$1F,$00 ; scanline 09
-        DB $80,$1F,$00 ; scanline 10
-        DB $00,$07,$00 ; scanline 11
-        DB $80,$0F,$00 ; scanline 12
-        DB $F8,$3F,$00 ; scanline 13
-        DB $FC,$FF,$01 ; scanline 14
-        DB $CE,$FF,$0F ; scanline 15
-        DB $C6,$1F,$7F ; scanline 16
-        DB $C6,$1F,$00 ; scanline 17
-        DB $C6,$1F,$00 ; scanline 18
-        DB $C6,$1F,$00 ; scanline 19
-        DB $FA,$3F,$00 ; scanline 20
+        DB $00,$05,$00 ; scanline 00  ........ | .....#.# | ........
+        DB $80,$0D,$00 ; scanline 01  #....... | ....##.# | ........
+        DB $80,$0D,$00 ; scanline 02  #....... | ....##.# | ........
+        DB $80,$0F,$00 ; scanline 03  #....... | ....#### | ........
+        DB $C8,$9F,$00 ; scanline 04  ##..#... | #..##### | ........
+        DB $F8,$FF,$00 ; scanline 05  #####... | ######## | ........
+        DB $C0,$17,$00 ; scanline 06  ##...... | ...#.### | ........
+        DB $C0,$3F,$00 ; scanline 07  ##...... | ..###### | ........
+        DB $C0,$7F,$00 ; scanline 08  ##...... | .####### | ........
+        DB $C0,$1F,$00 ; scanline 09  ##...... | ...##### | ........
+        DB $80,$1F,$00 ; scanline 10  #....... | ...##### | ........
+        DB $00,$07,$00 ; scanline 11  ........ | .....### | ........
+        DB $80,$0F,$00 ; scanline 12  #....... | ....#### | ........
+        DB $F8,$3F,$00 ; scanline 13  #####... | ..###### | ........
+        DB $FC,$FF,$01 ; scanline 14  ######.. | ######## | .......#
+        DB $CE,$FF,$0F ; scanline 15  ##..###. | ######## | ....####
+        DB $C6,$1F,$7F ; scanline 16  ##...##. | ...##### | .#######
+        DB $C6,$1F,$00 ; scanline 17  ##...##. | ...##### | ........
+        DB $C6,$1F,$00 ; scanline 18  ##...##. | ...##### | ........
+        DB $C6,$1F,$00 ; scanline 19  ##...##. | ...##### | ........
+        DB $FA,$3F,$00 ; scanline 20  #####.#. | ..###### | ........
 
 ; $0484: 3 bytes per row x 21 rows (65 bytes total).
 BITMAP_3X21_FRAME_04:
         DB $03,$15 ; bitmap width, height
-        DB $00,$05,$00 ; scanline 00
-        DB $80,$0D,$00 ; scanline 01
-        DB $80,$0D,$00 ; scanline 02
-        DB $80,$0F,$00 ; scanline 03
-        DB $C8,$9F,$00 ; scanline 04
-        DB $F8,$FF,$00 ; scanline 05
-        DB $C0,$17,$00 ; scanline 06
-        DB $C0,$3F,$00 ; scanline 07
-        DB $C0,$7F,$00 ; scanline 08
-        DB $C0,$1F,$00 ; scanline 09
-        DB $80,$1F,$00 ; scanline 10
-        DB $00,$07,$08 ; scanline 11
-        DB $80,$0F,$F0 ; scanline 12
-        DB $F8,$FF,$1F ; scanline 13
-        DB $FC,$FF,$0F ; scanline 14
-        DB $CE,$FF,$00 ; scanline 15
-        DB $C6,$1F,$00 ; scanline 16
-        DB $C6,$1F,$00 ; scanline 17
-        DB $C6,$1F,$00 ; scanline 18
-        DB $C6,$1F,$00 ; scanline 19
-        DB $FA,$3F,$00 ; scanline 20
+        DB $00,$05,$00 ; scanline 00  ........ | .....#.# | ........
+        DB $80,$0D,$00 ; scanline 01  #....... | ....##.# | ........
+        DB $80,$0D,$00 ; scanline 02  #....... | ....##.# | ........
+        DB $80,$0F,$00 ; scanline 03  #....... | ....#### | ........
+        DB $C8,$9F,$00 ; scanline 04  ##..#... | #..##### | ........
+        DB $F8,$FF,$00 ; scanline 05  #####... | ######## | ........
+        DB $C0,$17,$00 ; scanline 06  ##...... | ...#.### | ........
+        DB $C0,$3F,$00 ; scanline 07  ##...... | ..###### | ........
+        DB $C0,$7F,$00 ; scanline 08  ##...... | .####### | ........
+        DB $C0,$1F,$00 ; scanline 09  ##...... | ...##### | ........
+        DB $80,$1F,$00 ; scanline 10  #....... | ...##### | ........
+        DB $00,$07,$08 ; scanline 11  ........ | .....### | ....#...
+        DB $80,$0F,$F0 ; scanline 12  #....... | ....#### | ####....
+        DB $F8,$FF,$1F ; scanline 13  #####... | ######## | ...#####
+        DB $FC,$FF,$0F ; scanline 14  ######.. | ######## | ....####
+        DB $CE,$FF,$00 ; scanline 15  ##..###. | ######## | ........
+        DB $C6,$1F,$00 ; scanline 16  ##...##. | ...##### | ........
+        DB $C6,$1F,$00 ; scanline 17  ##...##. | ...##### | ........
+        DB $C6,$1F,$00 ; scanline 18  ##...##. | ...##### | ........
+        DB $C6,$1F,$00 ; scanline 19  ##...##. | ...##### | ........
+        DB $FA,$3F,$00 ; scanline 20  #####.#. | ..###### | ........
 
 ; $04C5: 3 bytes per row x 21 rows (65 bytes total).
 BITMAP_3X21_FRAME_05:
         DB $03,$15 ; bitmap width, height
-        DB $00,$05,$00 ; scanline 00
-        DB $80,$0D,$00 ; scanline 01
-        DB $80,$0D,$00 ; scanline 02
-        DB $80,$0F,$00 ; scanline 03
-        DB $C8,$9F,$00 ; scanline 04
-        DB $F8,$FF,$00 ; scanline 05
-        DB $C0,$17,$00 ; scanline 06
-        DB $C0,$3F,$00 ; scanline 07
-        DB $C0,$7F,$00 ; scanline 08
-        DB $C0,$1F,$00 ; scanline 09
-        DB $80,$1F,$C0 ; scanline 10
-        DB $00,$07,$38 ; scanline 11
-        DB $80,$0F,$0C ; scanline 12
-        DB $F8,$FF,$0F ; scanline 13
-        DB $FC,$FF,$03 ; scanline 14
-        DB $CE,$FF,$00 ; scanline 15
-        DB $C6,$1F,$00 ; scanline 16
-        DB $C6,$1F,$00 ; scanline 17
-        DB $C6,$1F,$00 ; scanline 18
-        DB $C6,$1F,$00 ; scanline 19
-        DB $FA,$3F,$00 ; scanline 20
+        DB $00,$05,$00 ; scanline 00  ........ | .....#.# | ........
+        DB $80,$0D,$00 ; scanline 01  #....... | ....##.# | ........
+        DB $80,$0D,$00 ; scanline 02  #....... | ....##.# | ........
+        DB $80,$0F,$00 ; scanline 03  #....... | ....#### | ........
+        DB $C8,$9F,$00 ; scanline 04  ##..#... | #..##### | ........
+        DB $F8,$FF,$00 ; scanline 05  #####... | ######## | ........
+        DB $C0,$17,$00 ; scanline 06  ##...... | ...#.### | ........
+        DB $C0,$3F,$00 ; scanline 07  ##...... | ..###### | ........
+        DB $C0,$7F,$00 ; scanline 08  ##...... | .####### | ........
+        DB $C0,$1F,$00 ; scanline 09  ##...... | ...##### | ........
+        DB $80,$1F,$C0 ; scanline 10  #....... | ...##### | ##......
+        DB $00,$07,$38 ; scanline 11  ........ | .....### | ..###...
+        DB $80,$0F,$0C ; scanline 12  #....... | ....#### | ....##..
+        DB $F8,$FF,$0F ; scanline 13  #####... | ######## | ....####
+        DB $FC,$FF,$03 ; scanline 14  ######.. | ######## | ......##
+        DB $CE,$FF,$00 ; scanline 15  ##..###. | ######## | ........
+        DB $C6,$1F,$00 ; scanline 16  ##...##. | ...##### | ........
+        DB $C6,$1F,$00 ; scanline 17  ##...##. | ...##### | ........
+        DB $C6,$1F,$00 ; scanline 18  ##...##. | ...##### | ........
+        DB $C6,$1F,$00 ; scanline 19  ##...##. | ...##### | ........
+        DB $FA,$3F,$00 ; scanline 20  #####.#. | ..###### | ........
 
 ; $0506: 3 bytes per row x 21 rows (65 bytes total).
 BITMAP_3X21_FRAME_06:
         DB $03,$15 ; bitmap width, height
-        DB $00,$05,$00 ; scanline 00
-        DB $80,$0D,$00 ; scanline 01
-        DB $80,$0D,$00 ; scanline 02
-        DB $80,$0F,$00 ; scanline 03
-        DB $C8,$9F,$00 ; scanline 04
-        DB $F8,$FF,$00 ; scanline 05
-        DB $C0,$17,$00 ; scanline 06
-        DB $C0,$3F,$00 ; scanline 07
-        DB $C0,$7F,$00 ; scanline 08
-        DB $C0,$1F,$C0 ; scanline 09
-        DB $80,$1F,$70 ; scanline 10
-        DB $00,$07,$3C ; scanline 11
-        DB $80,$0F,$0F ; scanline 12
-        DB $F8,$FF,$03 ; scanline 13
-        DB $FC,$FF,$01 ; scanline 14
-        DB $CE,$FF,$00 ; scanline 15
-        DB $C6,$1F,$00 ; scanline 16
-        DB $C6,$1F,$00 ; scanline 17
-        DB $C6,$1F,$00 ; scanline 18
-        DB $C6,$1F,$00 ; scanline 19
-        DB $FA,$3F,$00 ; scanline 20
+        DB $00,$05,$00 ; scanline 00  ........ | .....#.# | ........
+        DB $80,$0D,$00 ; scanline 01  #....... | ....##.# | ........
+        DB $80,$0D,$00 ; scanline 02  #....... | ....##.# | ........
+        DB $80,$0F,$00 ; scanline 03  #....... | ....#### | ........
+        DB $C8,$9F,$00 ; scanline 04  ##..#... | #..##### | ........
+        DB $F8,$FF,$00 ; scanline 05  #####... | ######## | ........
+        DB $C0,$17,$00 ; scanline 06  ##...... | ...#.### | ........
+        DB $C0,$3F,$00 ; scanline 07  ##...... | ..###### | ........
+        DB $C0,$7F,$00 ; scanline 08  ##...... | .####### | ........
+        DB $C0,$1F,$C0 ; scanline 09  ##...... | ...##### | ##......
+        DB $80,$1F,$70 ; scanline 10  #....... | ...##### | .###....
+        DB $00,$07,$3C ; scanline 11  ........ | .....### | ..####..
+        DB $80,$0F,$0F ; scanline 12  #....... | ....#### | ....####
+        DB $F8,$FF,$03 ; scanline 13  #####... | ######## | ......##
+        DB $FC,$FF,$01 ; scanline 14  ######.. | ######## | .......#
+        DB $CE,$FF,$00 ; scanline 15  ##..###. | ######## | ........
+        DB $C6,$1F,$00 ; scanline 16  ##...##. | ...##### | ........
+        DB $C6,$1F,$00 ; scanline 17  ##...##. | ...##### | ........
+        DB $C6,$1F,$00 ; scanline 18  ##...##. | ...##### | ........
+        DB $C6,$1F,$00 ; scanline 19  ##...##. | ...##### | ........
+        DB $FA,$3F,$00 ; scanline 20  #####.#. | ..###### | ........
 
 ; $0547: 3 bytes per row x 21 rows (65 bytes total).
 BITMAP_3X21_FRAME_07:
         DB $03,$15 ; bitmap width, height
-        DB $00,$05,$00 ; scanline 00
-        DB $80,$0D,$00 ; scanline 01
-        DB $80,$0D,$00 ; scanline 02
-        DB $80,$0F,$00 ; scanline 03
-        DB $C8,$9F,$00 ; scanline 04
-        DB $F8,$FF,$00 ; scanline 05
-        DB $C0,$17,$80 ; scanline 06
-        DB $C0,$3F,$50 ; scanline 07
-        DB $C0,$7F,$60 ; scanline 08
-        DB $C0,$1F,$30 ; scanline 09
-        DB $80,$1F,$38 ; scanline 10
-        DB $00,$07,$1C ; scanline 11
-        DB $80,$0F,$0E ; scanline 12
-        DB $F8,$FF,$07 ; scanline 13
-        DB $FC,$FF,$03 ; scanline 14
-        DB $CE,$FF,$01 ; scanline 15
-        DB $C6,$1F,$00 ; scanline 16
-        DB $C6,$1F,$00 ; scanline 17
-        DB $C6,$1F,$00 ; scanline 18
-        DB $C6,$1F,$00 ; scanline 19
-        DB $FA,$3F,$00 ; scanline 20
+        DB $00,$05,$00 ; scanline 00  ........ | .....#.# | ........
+        DB $80,$0D,$00 ; scanline 01  #....... | ....##.# | ........
+        DB $80,$0D,$00 ; scanline 02  #....... | ....##.# | ........
+        DB $80,$0F,$00 ; scanline 03  #....... | ....#### | ........
+        DB $C8,$9F,$00 ; scanline 04  ##..#... | #..##### | ........
+        DB $F8,$FF,$00 ; scanline 05  #####... | ######## | ........
+        DB $C0,$17,$80 ; scanline 06  ##...... | ...#.### | #.......
+        DB $C0,$3F,$50 ; scanline 07  ##...... | ..###### | .#.#....
+        DB $C0,$7F,$60 ; scanline 08  ##...... | .####### | .##.....
+        DB $C0,$1F,$30 ; scanline 09  ##...... | ...##### | ..##....
+        DB $80,$1F,$38 ; scanline 10  #....... | ...##### | ..###...
+        DB $00,$07,$1C ; scanline 11  ........ | .....### | ...###..
+        DB $80,$0F,$0E ; scanline 12  #....... | ....#### | ....###.
+        DB $F8,$FF,$07 ; scanline 13  #####... | ######## | .....###
+        DB $FC,$FF,$03 ; scanline 14  ######.. | ######## | ......##
+        DB $CE,$FF,$01 ; scanline 15  ##..###. | ######## | .......#
+        DB $C6,$1F,$00 ; scanline 16  ##...##. | ...##### | ........
+        DB $C6,$1F,$00 ; scanline 17  ##...##. | ...##### | ........
+        DB $C6,$1F,$00 ; scanline 18  ##...##. | ...##### | ........
+        DB $C6,$1F,$00 ; scanline 19  ##...##. | ...##### | ........
+        DB $FA,$3F,$00 ; scanline 20  #####.#. | ..###### | ........
 
 ; $0588: 2 bytes per row x 12 rows (26 bytes total).
 BITMAP_2X12_FRAME_01:
         DB $02,$0C ; bitmap width, height
-        DB $F0,$3F ; scanline 00
-        DB $F0,$3F ; scanline 01
-        DB $E0,$3D ; scanline 02
-        DB $C0,$79 ; scanline 03
-        DB $C0,$71 ; scanline 04
-        DB $C0,$E1 ; scanline 05
-        DB $C0,$E1 ; scanline 06
-        DB $E0,$60 ; scanline 07
-        DB $70,$70 ; scanline 08
-        DB $34,$34 ; scanline 09
-        DB $38,$38 ; scanline 10
-        DB $F0,$F0 ; scanline 11
+        DB $F0,$3F ; scanline 00  ####.... | ..######
+        DB $F0,$3F ; scanline 01  ####.... | ..######
+        DB $E0,$3D ; scanline 02  ###..... | ..####.#
+        DB $C0,$79 ; scanline 03  ##...... | .####..#
+        DB $C0,$71 ; scanline 04  ##...... | .###...#
+        DB $C0,$E1 ; scanline 05  ##...... | ###....#
+        DB $C0,$E1 ; scanline 06  ##...... | ###....#
+        DB $E0,$60 ; scanline 07  ###..... | .##.....
+        DB $70,$70 ; scanline 08  .###.... | .###....
+        DB $34,$34 ; scanline 09  ..##.#.. | ..##.#..
+        DB $38,$38 ; scanline 10  ..###... | ..###...
+        DB $F0,$F0 ; scanline 11  ####.... | ####....
 
 ; $05A2: 2 bytes per row x 12 rows (26 bytes total).
 BITMAP_2X12_FRAME_02:
         DB $02,$0C ; bitmap width, height
-        DB $F0,$3F ; scanline 00
-        DB $E0,$3F ; scanline 01
-        DB $C0,$1F ; scanline 02
-        DB $C0,$1F ; scanline 03
-        DB $C0,$1F ; scanline 04
-        DB $00,$1F ; scanline 05
-        DB $00,$1E ; scanline 06
-        DB $00,$1C ; scanline 07
-        DB $00,$0C ; scanline 08
-        DB $00,$0D ; scanline 09
-        DB $00,$0E ; scanline 10
-        DB $00,$3C ; scanline 11
+        DB $F0,$3F ; scanline 00  ####.... | ..######
+        DB $E0,$3F ; scanline 01  ###..... | ..######
+        DB $C0,$1F ; scanline 02  ##...... | ...#####
+        DB $C0,$1F ; scanline 03  ##...... | ...#####
+        DB $C0,$1F ; scanline 04  ##...... | ...#####
+        DB $00,$1F ; scanline 05  ........ | ...#####
+        DB $00,$1E ; scanline 06  ........ | ...####.
+        DB $00,$1C ; scanline 07  ........ | ...###..
+        DB $00,$0C ; scanline 08  ........ | ....##..
+        DB $00,$0D ; scanline 09  ........ | ....##.#
+        DB $00,$0E ; scanline 10  ........ | ....###.
+        DB $00,$3C ; scanline 11  ........ | ..####..
 
 ; $05BC: 2 bytes per row x 12 rows (26 bytes total).
 BITMAP_2X12_FRAME_03:
         DB $02,$0C ; bitmap width, height
-        DB $F0,$3F ; scanline 00
-        DB $F0,$3F ; scanline 01
-        DB $E0,$1F ; scanline 02
-        DB $C0,$0F ; scanline 03
-        DB $80,$1F ; scanline 04
-        DB $00,$3E ; scanline 05
-        DB $C0,$7D ; scanline 06
-        DB $E0,$78 ; scanline 07
-        DB $70,$30 ; scanline 08
-        DB $34,$34 ; scanline 09
-        DB $38,$38 ; scanline 10
-        DB $F0,$F0 ; scanline 11
+        DB $F0,$3F ; scanline 00  ####.... | ..######
+        DB $F0,$3F ; scanline 01  ####.... | ..######
+        DB $E0,$1F ; scanline 02  ###..... | ...#####
+        DB $C0,$0F ; scanline 03  ##...... | ....####
+        DB $80,$1F ; scanline 04  #....... | ...#####
+        DB $00,$3E ; scanline 05  ........ | ..#####.
+        DB $C0,$7D ; scanline 06  ##...... | .#####.#
+        DB $E0,$78 ; scanline 07  ###..... | .####...
+        DB $70,$30 ; scanline 08  .###.... | ..##....
+        DB $34,$34 ; scanline 09  ..##.#.. | ..##.#..
+        DB $38,$38 ; scanline 10  ..###... | ..###...
+        DB $F0,$F0 ; scanline 11  ####.... | ####....
 
 ; $05D6: 3 bytes per row x 19 rows (59 bytes total).
 BITMAP_3X19_FRAME_01:
         DB $03,$13 ; bitmap width, height
-        DB $40,$01,$00 ; scanline 00
-        DB $60,$03,$00 ; scanline 01
-        DB $E0,$03,$00 ; scanline 02
-        DB $F4,$17,$00 ; scanline 03
-        DB $FC,$1F,$00 ; scanline 04
-        DB $E0,$02,$00 ; scanline 05
-        DB $E0,$0F,$00 ; scanline 06
-        DB $E0,$03,$00 ; scanline 07
-        DB $E0,$03,$00 ; scanline 08
-        DB $C0,$01,$00 ; scanline 09
-        DB $E0,$03,$00 ; scanline 10
-        DB $FC,$0F,$00 ; scanline 11
-        DB $FE,$3F,$00 ; scanline 12
-        DB $F3,$7F,$00 ; scanline 13
-        DB $F3,$E3,$02 ; scanline 14
-        DB $F3,$C3,$01 ; scanline 15
-        DB $F1,$83,$02 ; scanline 16
-        DB $FE,$03,$04 ; scanline 17
-        DB $FC,$07,$00 ; scanline 18
+        DB $40,$01,$00 ; scanline 00  .#...... | .......# | ........
+        DB $60,$03,$00 ; scanline 01  .##..... | ......## | ........
+        DB $E0,$03,$00 ; scanline 02  ###..... | ......## | ........
+        DB $F4,$17,$00 ; scanline 03  ####.#.. | ...#.### | ........
+        DB $FC,$1F,$00 ; scanline 04  ######.. | ...##### | ........
+        DB $E0,$02,$00 ; scanline 05  ###..... | ......#. | ........
+        DB $E0,$0F,$00 ; scanline 06  ###..... | ....#### | ........
+        DB $E0,$03,$00 ; scanline 07  ###..... | ......## | ........
+        DB $E0,$03,$00 ; scanline 08  ###..... | ......## | ........
+        DB $C0,$01,$00 ; scanline 09  ##...... | .......# | ........
+        DB $E0,$03,$00 ; scanline 10  ###..... | ......## | ........
+        DB $FC,$0F,$00 ; scanline 11  ######.. | ....#### | ........
+        DB $FE,$3F,$00 ; scanline 12  #######. | ..###### | ........
+        DB $F3,$7F,$00 ; scanline 13  ####..## | .####### | ........
+        DB $F3,$E3,$02 ; scanline 14  ####..## | ###...## | ......#.
+        DB $F3,$C3,$01 ; scanline 15  ####..## | ##....## | .......#
+        DB $F1,$83,$02 ; scanline 16  ####...# | #.....## | ......#.
+        DB $FE,$03,$04 ; scanline 17  #######. | ......## | .....#..
+        DB $FC,$07,$00 ; scanline 18  ######.. | .....### | ........
 
 ; $0611: 3 bytes per row x 19 rows (59 bytes total).
 BITMAP_3X19_FRAME_02:
         DB $03,$13 ; bitmap width, height
-        DB $40,$01,$00 ; scanline 00
-        DB $60,$03,$00 ; scanline 01
-        DB $E0,$03,$00 ; scanline 02
-        DB $F4,$17,$00 ; scanline 03
-        DB $FC,$1F,$00 ; scanline 04
-        DB $E0,$02,$00 ; scanline 05
-        DB $E0,$0F,$00 ; scanline 06
-        DB $E0,$03,$00 ; scanline 07
-        DB $E0,$03,$00 ; scanline 08
-        DB $C0,$01,$00 ; scanline 09
-        DB $E0,$03,$00 ; scanline 10
-        DB $FC,$0F,$00 ; scanline 11
-        DB $FE,$1F,$00 ; scanline 12
-        DB $F3,$7F,$00 ; scanline 13
-        DB $F3,$E3,$01 ; scanline 14
-        DB $F3,$03,$07 ; scanline 15
-        DB $F1,$03,$00 ; scanline 16
-        DB $FE,$03,$00 ; scanline 17
-        DB $FC,$07,$00 ; scanline 18
+        DB $40,$01,$00 ; scanline 00  .#...... | .......# | ........
+        DB $60,$03,$00 ; scanline 01  .##..... | ......## | ........
+        DB $E0,$03,$00 ; scanline 02  ###..... | ......## | ........
+        DB $F4,$17,$00 ; scanline 03  ####.#.. | ...#.### | ........
+        DB $FC,$1F,$00 ; scanline 04  ######.. | ...##### | ........
+        DB $E0,$02,$00 ; scanline 05  ###..... | ......#. | ........
+        DB $E0,$0F,$00 ; scanline 06  ###..... | ....#### | ........
+        DB $E0,$03,$00 ; scanline 07  ###..... | ......## | ........
+        DB $E0,$03,$00 ; scanline 08  ###..... | ......## | ........
+        DB $C0,$01,$00 ; scanline 09  ##...... | .......# | ........
+        DB $E0,$03,$00 ; scanline 10  ###..... | ......## | ........
+        DB $FC,$0F,$00 ; scanline 11  ######.. | ....#### | ........
+        DB $FE,$1F,$00 ; scanline 12  #######. | ...##### | ........
+        DB $F3,$7F,$00 ; scanline 13  ####..## | .####### | ........
+        DB $F3,$E3,$01 ; scanline 14  ####..## | ###...## | .......#
+        DB $F3,$03,$07 ; scanline 15  ####..## | ......## | .....###
+        DB $F1,$03,$00 ; scanline 16  ####...# | ......## | ........
+        DB $FE,$03,$00 ; scanline 17  #######. | ......## | ........
+        DB $FC,$07,$00 ; scanline 18  ######.. | .....### | ........
 
 ; $064C: 3 bytes per row x 19 rows (59 bytes total).
 BITMAP_3X19_FRAME_03:
         DB $03,$13 ; bitmap width, height
-        DB $40,$01,$00 ; scanline 00
-        DB $60,$03,$00 ; scanline 01
-        DB $E0,$03,$00 ; scanline 02
-        DB $F4,$17,$00 ; scanline 03
-        DB $FC,$1F,$00 ; scanline 04
-        DB $E0,$02,$00 ; scanline 05
-        DB $E0,$0F,$00 ; scanline 06
-        DB $E0,$03,$00 ; scanline 07
-        DB $E0,$03,$00 ; scanline 08
-        DB $C0,$01,$00 ; scanline 09
-        DB $E0,$03,$00 ; scanline 10
-        DB $FC,$1F,$00 ; scanline 11
-        DB $FE,$FF,$00 ; scanline 12
-        DB $F3,$FF,$07 ; scanline 13
-        DB $F3,$03,$00 ; scanline 14
-        DB $F3,$03,$00 ; scanline 15
-        DB $F1,$03,$00 ; scanline 16
-        DB $FE,$03,$00 ; scanline 17
-        DB $FC,$07,$00 ; scanline 18
+        DB $40,$01,$00 ; scanline 00  .#...... | .......# | ........
+        DB $60,$03,$00 ; scanline 01  .##..... | ......## | ........
+        DB $E0,$03,$00 ; scanline 02  ###..... | ......## | ........
+        DB $F4,$17,$00 ; scanline 03  ####.#.. | ...#.### | ........
+        DB $FC,$1F,$00 ; scanline 04  ######.. | ...##### | ........
+        DB $E0,$02,$00 ; scanline 05  ###..... | ......#. | ........
+        DB $E0,$0F,$00 ; scanline 06  ###..... | ....#### | ........
+        DB $E0,$03,$00 ; scanline 07  ###..... | ......## | ........
+        DB $E0,$03,$00 ; scanline 08  ###..... | ......## | ........
+        DB $C0,$01,$00 ; scanline 09  ##...... | .......# | ........
+        DB $E0,$03,$00 ; scanline 10  ###..... | ......## | ........
+        DB $FC,$1F,$00 ; scanline 11  ######.. | ...##### | ........
+        DB $FE,$FF,$00 ; scanline 12  #######. | ######## | ........
+        DB $F3,$FF,$07 ; scanline 13  ####..## | ######## | .....###
+        DB $F3,$03,$00 ; scanline 14  ####..## | ......## | ........
+        DB $F3,$03,$00 ; scanline 15  ####..## | ......## | ........
+        DB $F1,$03,$00 ; scanline 16  ####...# | ......## | ........
+        DB $FE,$03,$00 ; scanline 17  #######. | ......## | ........
+        DB $FC,$07,$00 ; scanline 18  ######.. | .....### | ........
 
 ; $0687: 3 bytes per row x 19 rows (59 bytes total).
 BITMAP_3X19_FRAME_04:
         DB $03,$13 ; bitmap width, height
-        DB $40,$01,$00 ; scanline 00
-        DB $60,$03,$00 ; scanline 01
-        DB $E0,$03,$00 ; scanline 02
-        DB $F4,$17,$00 ; scanline 03
-        DB $FC,$1F,$00 ; scanline 04
-        DB $E0,$02,$00 ; scanline 05
-        DB $E0,$0F,$00 ; scanline 06
-        DB $E0,$03,$00 ; scanline 07
-        DB $E0,$03,$00 ; scanline 08
-        DB $C0,$01,$01 ; scanline 09
-        DB $E0,$03,$1E ; scanline 10
-        DB $FC,$FF,$03 ; scanline 11
-        DB $FE,$FF,$03 ; scanline 12
-        DB $F3,$0F,$00 ; scanline 13
-        DB $F3,$03,$00 ; scanline 14
-        DB $F3,$03,$00 ; scanline 15
-        DB $F1,$03,$00 ; scanline 16
-        DB $FE,$03,$00 ; scanline 17
-        DB $FC,$07,$00 ; scanline 18
+        DB $40,$01,$00 ; scanline 00  .#...... | .......# | ........
+        DB $60,$03,$00 ; scanline 01  .##..... | ......## | ........
+        DB $E0,$03,$00 ; scanline 02  ###..... | ......## | ........
+        DB $F4,$17,$00 ; scanline 03  ####.#.. | ...#.### | ........
+        DB $FC,$1F,$00 ; scanline 04  ######.. | ...##### | ........
+        DB $E0,$02,$00 ; scanline 05  ###..... | ......#. | ........
+        DB $E0,$0F,$00 ; scanline 06  ###..... | ....#### | ........
+        DB $E0,$03,$00 ; scanline 07  ###..... | ......## | ........
+        DB $E0,$03,$00 ; scanline 08  ###..... | ......## | ........
+        DB $C0,$01,$01 ; scanline 09  ##...... | .......# | .......#
+        DB $E0,$03,$1E ; scanline 10  ###..... | ......## | ...####.
+        DB $FC,$FF,$03 ; scanline 11  ######.. | ######## | ......##
+        DB $FE,$FF,$03 ; scanline 12  #######. | ######## | ......##
+        DB $F3,$0F,$00 ; scanline 13  ####..## | ....#### | ........
+        DB $F3,$03,$00 ; scanline 14  ####..## | ......## | ........
+        DB $F3,$03,$00 ; scanline 15  ####..## | ......## | ........
+        DB $F1,$03,$00 ; scanline 16  ####...# | ......## | ........
+        DB $FE,$03,$00 ; scanline 17  #######. | ......## | ........
+        DB $FC,$07,$00 ; scanline 18  ######.. | .....### | ........
 
 ; $06C2: 3 bytes per row x 19 rows (59 bytes total).
 BITMAP_3X19_FRAME_05:
         DB $03,$13 ; bitmap width, height
-        DB $40,$01,$00 ; scanline 00
-        DB $60,$03,$00 ; scanline 01
-        DB $E0,$03,$00 ; scanline 02
-        DB $F4,$17,$00 ; scanline 03
-        DB $FC,$1F,$00 ; scanline 04
-        DB $E0,$02,$00 ; scanline 05
-        DB $E0,$0F,$00 ; scanline 06
-        DB $E0,$03,$00 ; scanline 07
-        DB $E0,$03,$0C ; scanline 08
-        DB $C0,$81,$03 ; scanline 09
-        DB $E0,$C3,$00 ; scanline 10
-        DB $FC,$FF,$00 ; scanline 11
-        DB $FE,$3F,$00 ; scanline 12
-        DB $F3,$0F,$00 ; scanline 13
-        DB $F3,$03,$00 ; scanline 14
-        DB $F3,$03,$00 ; scanline 15
-        DB $F1,$03,$00 ; scanline 16
-        DB $FE,$03,$00 ; scanline 17
-        DB $FC,$07,$00 ; scanline 18
+        DB $40,$01,$00 ; scanline 00  .#...... | .......# | ........
+        DB $60,$03,$00 ; scanline 01  .##..... | ......## | ........
+        DB $E0,$03,$00 ; scanline 02  ###..... | ......## | ........
+        DB $F4,$17,$00 ; scanline 03  ####.#.. | ...#.### | ........
+        DB $FC,$1F,$00 ; scanline 04  ######.. | ...##### | ........
+        DB $E0,$02,$00 ; scanline 05  ###..... | ......#. | ........
+        DB $E0,$0F,$00 ; scanline 06  ###..... | ....#### | ........
+        DB $E0,$03,$00 ; scanline 07  ###..... | ......## | ........
+        DB $E0,$03,$0C ; scanline 08  ###..... | ......## | ....##..
+        DB $C0,$81,$03 ; scanline 09  ##...... | #......# | ......##
+        DB $E0,$C3,$00 ; scanline 10  ###..... | ##....## | ........
+        DB $FC,$FF,$00 ; scanline 11  ######.. | ######## | ........
+        DB $FE,$3F,$00 ; scanline 12  #######. | ..###### | ........
+        DB $F3,$0F,$00 ; scanline 13  ####..## | ....#### | ........
+        DB $F3,$03,$00 ; scanline 14  ####..## | ......## | ........
+        DB $F3,$03,$00 ; scanline 15  ####..## | ......## | ........
+        DB $F1,$03,$00 ; scanline 16  ####...# | ......## | ........
+        DB $FE,$03,$00 ; scanline 17  #######. | ......## | ........
+        DB $FC,$07,$00 ; scanline 18  ######.. | .....### | ........
 
 ; $06FD: 3 bytes per row x 19 rows (59 bytes total).
 BITMAP_3X19_FRAME_06:
         DB $03,$13 ; bitmap width, height
-        DB $40,$01,$00 ; scanline 00
-        DB $60,$03,$00 ; scanline 01
-        DB $E0,$03,$00 ; scanline 02
-        DB $F4,$17,$00 ; scanline 03
-        DB $FC,$1F,$00 ; scanline 04
-        DB $E0,$02,$00 ; scanline 05
-        DB $E0,$0F,$00 ; scanline 06
-        DB $E0,$03,$00 ; scanline 07
-        DB $E0,$03,$06 ; scanline 08
-        DB $C0,$C1,$03 ; scanline 09
-        DB $E0,$F3,$00 ; scanline 10
-        DB $FC,$3F,$00 ; scanline 11
-        DB $FE,$1F,$00 ; scanline 12
-        DB $F3,$0F,$00 ; scanline 13
-        DB $F3,$03,$00 ; scanline 14
-        DB $F3,$03,$00 ; scanline 15
-        DB $F1,$03,$00 ; scanline 16
-        DB $FE,$03,$00 ; scanline 17
-        DB $FC,$07,$00 ; scanline 18
+        DB $40,$01,$00 ; scanline 00  .#...... | .......# | ........
+        DB $60,$03,$00 ; scanline 01  .##..... | ......## | ........
+        DB $E0,$03,$00 ; scanline 02  ###..... | ......## | ........
+        DB $F4,$17,$00 ; scanline 03  ####.#.. | ...#.### | ........
+        DB $FC,$1F,$00 ; scanline 04  ######.. | ...##### | ........
+        DB $E0,$02,$00 ; scanline 05  ###..... | ......#. | ........
+        DB $E0,$0F,$00 ; scanline 06  ###..... | ....#### | ........
+        DB $E0,$03,$00 ; scanline 07  ###..... | ......## | ........
+        DB $E0,$03,$06 ; scanline 08  ###..... | ......## | .....##.
+        DB $C0,$C1,$03 ; scanline 09  ##...... | ##.....# | ......##
+        DB $E0,$F3,$00 ; scanline 10  ###..... | ####..## | ........
+        DB $FC,$3F,$00 ; scanline 11  ######.. | ..###### | ........
+        DB $FE,$1F,$00 ; scanline 12  #######. | ...##### | ........
+        DB $F3,$0F,$00 ; scanline 13  ####..## | ....#### | ........
+        DB $F3,$03,$00 ; scanline 14  ####..## | ......## | ........
+        DB $F3,$03,$00 ; scanline 15  ####..## | ......## | ........
+        DB $F1,$03,$00 ; scanline 16  ####...# | ......## | ........
+        DB $FE,$03,$00 ; scanline 17  #######. | ......## | ........
+        DB $FC,$07,$00 ; scanline 18  ######.. | .....### | ........
 
 ; $0738: 3 bytes per row x 19 rows (59 bytes total).
 BITMAP_3X19_FRAME_07:
         DB $03,$13 ; bitmap width, height
-        DB $40,$01,$00 ; scanline 00
-        DB $60,$03,$00 ; scanline 01
-        DB $E0,$03,$00 ; scanline 02
-        DB $F4,$17,$00 ; scanline 03
-        DB $FC,$1F,$00 ; scanline 04
-        DB $E0,$02,$04 ; scanline 05
-        DB $E0,$8F,$06 ; scanline 06
-        DB $E0,$03,$03 ; scanline 07
-        DB $E0,$83,$03 ; scanline 08
-        DB $C0,$C1,$01 ; scanline 09
-        DB $E0,$E3,$00 ; scanline 10
-        DB $FC,$7F,$00 ; scanline 11
-        DB $FE,$3F,$00 ; scanline 12
-        DB $F3,$1F,$00 ; scanline 13
-        DB $F3,$03,$00 ; scanline 14
-        DB $F3,$03,$00 ; scanline 15
-        DB $F1,$03,$00 ; scanline 16
-        DB $FE,$03,$00 ; scanline 17
-        DB $FC,$07,$00 ; scanline 18
+        DB $40,$01,$00 ; scanline 00  .#...... | .......# | ........
+        DB $60,$03,$00 ; scanline 01  .##..... | ......## | ........
+        DB $E0,$03,$00 ; scanline 02  ###..... | ......## | ........
+        DB $F4,$17,$00 ; scanline 03  ####.#.. | ...#.### | ........
+        DB $FC,$1F,$00 ; scanline 04  ######.. | ...##### | ........
+        DB $E0,$02,$04 ; scanline 05  ###..... | ......#. | .....#..
+        DB $E0,$8F,$06 ; scanline 06  ###..... | #...#### | .....##.
+        DB $E0,$03,$03 ; scanline 07  ###..... | ......## | ......##
+        DB $E0,$83,$03 ; scanline 08  ###..... | #.....## | ......##
+        DB $C0,$C1,$01 ; scanline 09  ##...... | ##.....# | .......#
+        DB $E0,$E3,$00 ; scanline 10  ###..... | ###...## | ........
+        DB $FC,$7F,$00 ; scanline 11  ######.. | .####### | ........
+        DB $FE,$3F,$00 ; scanline 12  #######. | ..###### | ........
+        DB $F3,$1F,$00 ; scanline 13  ####..## | ...##### | ........
+        DB $F3,$03,$00 ; scanline 14  ####..## | ......## | ........
+        DB $F3,$03,$00 ; scanline 15  ####..## | ......## | ........
+        DB $F1,$03,$00 ; scanline 16  ####...# | ......## | ........
+        DB $FE,$03,$00 ; scanline 17  #######. | ......## | ........
+        DB $FC,$07,$00 ; scanline 18  ######.. | .....### | ........
 
 ; $0773: 2 bytes per row x 10 rows (22 bytes total).
 BITMAP_2X10_FRAME_01:
         DB $02,$0A ; bitmap width, height
-        DB $F8,$07 ; scanline 00
-        DB $70,$0F ; scanline 01
-        DB $70,$0E ; scanline 02
-        DB $70,$1C ; scanline 03
-        DB $30,$1C ; scanline 04
-        DB $38,$0C ; scanline 05
-        DB $1C,$0E ; scanline 06
-        DB $0C,$06 ; scanline 07
-        DB $0E,$07 ; scanline 08
-        DB $3C,$1E ; scanline 09
+        DB $F8,$07 ; scanline 00  #####... | .....###
+        DB $70,$0F ; scanline 01  .###.... | ....####
+        DB $70,$0E ; scanline 02  .###.... | ....###.
+        DB $70,$1C ; scanline 03  .###.... | ...###..
+        DB $30,$1C ; scanline 04  ..##.... | ...###..
+        DB $38,$0C ; scanline 05  ..###... | ....##..
+        DB $1C,$0E ; scanline 06  ...###.. | ....###.
+        DB $0C,$06 ; scanline 07  ....##.. | .....##.
+        DB $0E,$07 ; scanline 08  ....###. | .....###
+        DB $3C,$1E ; scanline 09  ..####.. | ...####.
 
 ; $0789: 2 bytes per row x 10 rows (22 bytes total).
 BITMAP_2X10_FRAME_02:
         DB $02,$0A ; bitmap width, height
-        DB $FC,$03 ; scanline 00
-        DB $F8,$03 ; scanline 01
-        DB $F0,$03 ; scanline 02
-        DB $F0,$03 ; scanline 03
-        DB $C0,$03 ; scanline 04
-        DB $C0,$03 ; scanline 05
-        DB $80,$03 ; scanline 06
-        DB $80,$01 ; scanline 07
-        DB $C0,$01 ; scanline 08
-        DB $80,$07 ; scanline 09
+        DB $FC,$03 ; scanline 00  ######.. | ......##
+        DB $F8,$03 ; scanline 01  #####... | ......##
+        DB $F0,$03 ; scanline 02  ####.... | ......##
+        DB $F0,$03 ; scanline 03  ####.... | ......##
+        DB $C0,$03 ; scanline 04  ##...... | ......##
+        DB $C0,$03 ; scanline 05  ##...... | ......##
+        DB $80,$03 ; scanline 06  #....... | ......##
+        DB $80,$01 ; scanline 07  #....... | .......#
+        DB $C0,$01 ; scanline 08  ##...... | .......#
+        DB $80,$07 ; scanline 09  #....... | .....###
 
 ; $079F: 2 bytes per row x 10 rows (22 bytes total).
 BITMAP_2X10_FRAME_03:
         DB $02,$0A ; bitmap width, height
-        DB $FC,$03 ; scanline 00
-        DB $F8,$01 ; scanline 01
-        DB $F0,$00 ; scanline 02
-        DB $E0,$01 ; scanline 03
-        DB $C8,$03 ; scanline 04
-        DB $9C,$07 ; scanline 05
-        DB $0E,$07 ; scanline 06
-        DB $06,$03 ; scanline 07
-        DB $87,$03 ; scanline 08
-        DB $1E,$0F ; scanline 09
+        DB $FC,$03 ; scanline 00  ######.. | ......##
+        DB $F8,$01 ; scanline 01  #####... | .......#
+        DB $F0,$00 ; scanline 02  ####.... | ........
+        DB $E0,$01 ; scanline 03  ###..... | .......#
+        DB $C8,$03 ; scanline 04  ##..#... | ......##
+        DB $9C,$07 ; scanline 05  #..###.. | .....###
+        DB $0E,$07 ; scanline 06  ....###. | .....###
+        DB $06,$03 ; scanline 07  .....##. | ......##
+        DB $87,$03 ; scanline 08  #....### | ......##
+        DB $1E,$0F ; scanline 09  ...####. | ....####
 
 ; $07B5: 2 bytes per row x 17 rows (36 bytes total).
 BITMAP_2X17_FRAME_01:
         DB $02,$11 ; bitmap width, height
-        DB $50,$00 ; scanline 00
-        DB $D8,$00 ; scanline 01
-        DB $F8,$00 ; scanline 02
-        DB $FE,$03 ; scanline 03
-        DB $B8,$00 ; scanline 04
-        DB $F8,$01 ; scanline 05
-        DB $F8,$00 ; scanline 06
-        DB $60,$00 ; scanline 07
-        DB $F0,$00 ; scanline 08
-        DB $FC,$03 ; scanline 09
-        DB $FE,$07 ; scanline 10
-        DB $FF,$06 ; scanline 11
-        DB $F9,$0C ; scanline 12
-        DB $F9,$18 ; scanline 13
-        DB $F9,$20 ; scanline 14
-        DB $FE,$01 ; scanline 15
-        DB $FE,$01 ; scanline 16
+        DB $50,$00 ; scanline 00  .#.#.... | ........
+        DB $D8,$00 ; scanline 01  ##.##... | ........
+        DB $F8,$00 ; scanline 02  #####... | ........
+        DB $FE,$03 ; scanline 03  #######. | ......##
+        DB $B8,$00 ; scanline 04  #.###... | ........
+        DB $F8,$01 ; scanline 05  #####... | .......#
+        DB $F8,$00 ; scanline 06  #####... | ........
+        DB $60,$00 ; scanline 07  .##..... | ........
+        DB $F0,$00 ; scanline 08  ####.... | ........
+        DB $FC,$03 ; scanline 09  ######.. | ......##
+        DB $FE,$07 ; scanline 10  #######. | .....###
+        DB $FF,$06 ; scanline 11  ######## | .....##.
+        DB $F9,$0C ; scanline 12  #####..# | ....##..
+        DB $F9,$18 ; scanline 13  #####..# | ...##...
+        DB $F9,$20 ; scanline 14  #####..# | ..#.....
+        DB $FE,$01 ; scanline 15  #######. | .......#
+        DB $FE,$01 ; scanline 16  #######. | .......#
 
 ; $07D9: 2 bytes per row x 17 rows (36 bytes total).
 BITMAP_2X17_FRAME_02:
         DB $02,$11 ; bitmap width, height
-        DB $50,$00 ; scanline 00
-        DB $D8,$00 ; scanline 01
-        DB $F8,$00 ; scanline 02
-        DB $FE,$03 ; scanline 03
-        DB $B8,$00 ; scanline 04
-        DB $F8,$01 ; scanline 05
-        DB $F8,$00 ; scanline 06
-        DB $60,$00 ; scanline 07
-        DB $F0,$00 ; scanline 08
-        DB $FC,$03 ; scanline 09
-        DB $FE,$0F ; scanline 10
-        DB $FF,$3C ; scanline 11
-        DB $F9,$60 ; scanline 12
-        DB $F9,$00 ; scanline 13
-        DB $F9,$00 ; scanline 14
-        DB $FE,$01 ; scanline 15
-        DB $FE,$01 ; scanline 16
+        DB $50,$00 ; scanline 00  .#.#.... | ........
+        DB $D8,$00 ; scanline 01  ##.##... | ........
+        DB $F8,$00 ; scanline 02  #####... | ........
+        DB $FE,$03 ; scanline 03  #######. | ......##
+        DB $B8,$00 ; scanline 04  #.###... | ........
+        DB $F8,$01 ; scanline 05  #####... | .......#
+        DB $F8,$00 ; scanline 06  #####... | ........
+        DB $60,$00 ; scanline 07  .##..... | ........
+        DB $F0,$00 ; scanline 08  ####.... | ........
+        DB $FC,$03 ; scanline 09  ######.. | ......##
+        DB $FE,$0F ; scanline 10  #######. | ....####
+        DB $FF,$3C ; scanline 11  ######## | ..####..
+        DB $F9,$60 ; scanline 12  #####..# | .##.....
+        DB $F9,$00 ; scanline 13  #####..# | ........
+        DB $F9,$00 ; scanline 14  #####..# | ........
+        DB $FE,$01 ; scanline 15  #######. | .......#
+        DB $FE,$01 ; scanline 16  #######. | .......#
 
 ; $07FD: 2 bytes per row x 17 rows (36 bytes total).
 BITMAP_2X17_FRAME_03:
         DB $02,$11 ; bitmap width, height
-        DB $50 ; scanline 00
+        DB $50 ; scanline 00  .#.#....
 
         ORG $0800
 ; ROM device romg.cpu -- bitmap scanline continues across this boundary.
-        DB $00 ; scanline 00 (continued)
-        DB $D8,$00 ; scanline 01
-        DB $F8,$00 ; scanline 02
-        DB $FE,$03 ; scanline 03
-        DB $B8,$00 ; scanline 04
-        DB $F8,$01 ; scanline 05
-        DB $F8,$00 ; scanline 06
-        DB $60,$00 ; scanline 07
-        DB $F0,$00 ; scanline 08
-        DB $FC,$07 ; scanline 09
-        DB $FE,$7F ; scanline 10
-        DB $FF,$00 ; scanline 11
-        DB $F9,$00 ; scanline 12
-        DB $F9,$00 ; scanline 13
-        DB $F9,$00 ; scanline 14
-        DB $FE,$01 ; scanline 15
-        DB $FE,$01 ; scanline 16
+        DB $00 ; scanline 00 (continued)  ........
+        DB $D8,$00 ; scanline 01  ##.##... | ........
+        DB $F8,$00 ; scanline 02  #####... | ........
+        DB $FE,$03 ; scanline 03  #######. | ......##
+        DB $B8,$00 ; scanline 04  #.###... | ........
+        DB $F8,$01 ; scanline 05  #####... | .......#
+        DB $F8,$00 ; scanline 06  #####... | ........
+        DB $60,$00 ; scanline 07  .##..... | ........
+        DB $F0,$00 ; scanline 08  ####.... | ........
+        DB $FC,$07 ; scanline 09  ######.. | .....###
+        DB $FE,$7F ; scanline 10  #######. | .#######
+        DB $FF,$00 ; scanline 11  ######## | ........
+        DB $F9,$00 ; scanline 12  #####..# | ........
+        DB $F9,$00 ; scanline 13  #####..# | ........
+        DB $F9,$00 ; scanline 14  #####..# | ........
+        DB $FE,$01 ; scanline 15  #######. | .......#
+        DB $FE,$01 ; scanline 16  #######. | .......#
 
 ; $0821: 2 bytes per row x 17 rows (36 bytes total).
 BITMAP_2X17_FRAME_04:
         DB $02,$11 ; bitmap width, height
-        DB $50,$00 ; scanline 00
-        DB $D8,$00 ; scanline 01
-        DB $F8,$00 ; scanline 02
-        DB $FE,$03 ; scanline 03
-        DB $B8,$00 ; scanline 04
-        DB $F8,$01 ; scanline 05
-        DB $F8,$00 ; scanline 06
-        DB $60,$00 ; scanline 07
-        DB $F0,$E0 ; scanline 08
-        DB $FC,$3F ; scanline 09
-        DB $FE,$03 ; scanline 10
-        DB $FF,$00 ; scanline 11
-        DB $F9,$00 ; scanline 12
-        DB $F9,$00 ; scanline 13
-        DB $F9,$00 ; scanline 14
-        DB $FE,$01 ; scanline 15
-        DB $FE,$01 ; scanline 16
+        DB $50,$00 ; scanline 00  .#.#.... | ........
+        DB $D8,$00 ; scanline 01  ##.##... | ........
+        DB $F8,$00 ; scanline 02  #####... | ........
+        DB $FE,$03 ; scanline 03  #######. | ......##
+        DB $B8,$00 ; scanline 04  #.###... | ........
+        DB $F8,$01 ; scanline 05  #####... | .......#
+        DB $F8,$00 ; scanline 06  #####... | ........
+        DB $60,$00 ; scanline 07  .##..... | ........
+        DB $F0,$E0 ; scanline 08  ####.... | ###.....
+        DB $FC,$3F ; scanline 09  ######.. | ..######
+        DB $FE,$03 ; scanline 10  #######. | ......##
+        DB $FF,$00 ; scanline 11  ######## | ........
+        DB $F9,$00 ; scanline 12  #####..# | ........
+        DB $F9,$00 ; scanline 13  #####..# | ........
+        DB $F9,$00 ; scanline 14  #####..# | ........
+        DB $FE,$01 ; scanline 15  #######. | .......#
+        DB $FE,$01 ; scanline 16  #######. | .......#
 
 ; $0845: 2 bytes per row x 17 rows (36 bytes total).
 BITMAP_2X17_FRAME_05:
         DB $02,$11 ; bitmap width, height
-        DB $50,$00 ; scanline 00
-        DB $D8,$00 ; scanline 01
-        DB $F8,$00 ; scanline 02
-        DB $FE,$03 ; scanline 03
-        DB $B8,$00 ; scanline 04
-        DB $F8,$01 ; scanline 05
-        DB $F8,$00 ; scanline 06
-        DB $60,$00 ; scanline 07
-        DB $F0,$70 ; scanline 08
-        DB $FC,$1F ; scanline 09
-        DB $FE,$07 ; scanline 10
-        DB $FF,$00 ; scanline 11
-        DB $F9,$00 ; scanline 12
-        DB $F9,$00 ; scanline 13
-        DB $F9,$00 ; scanline 14
-        DB $FE,$01 ; scanline 15
-        DB $FE,$01 ; scanline 16
+        DB $50,$00 ; scanline 00  .#.#.... | ........
+        DB $D8,$00 ; scanline 01  ##.##... | ........
+        DB $F8,$00 ; scanline 02  #####... | ........
+        DB $FE,$03 ; scanline 03  #######. | ......##
+        DB $B8,$00 ; scanline 04  #.###... | ........
+        DB $F8,$01 ; scanline 05  #####... | .......#
+        DB $F8,$00 ; scanline 06  #####... | ........
+        DB $60,$00 ; scanline 07  .##..... | ........
+        DB $F0,$70 ; scanline 08  ####.... | .###....
+        DB $FC,$1F ; scanline 09  ######.. | ...#####
+        DB $FE,$07 ; scanline 10  #######. | .....###
+        DB $FF,$00 ; scanline 11  ######## | ........
+        DB $F9,$00 ; scanline 12  #####..# | ........
+        DB $F9,$00 ; scanline 13  #####..# | ........
+        DB $F9,$00 ; scanline 14  #####..# | ........
+        DB $FE,$01 ; scanline 15  #######. | .......#
+        DB $FE,$01 ; scanline 16  #######. | .......#
 
 ; $0869: 2 bytes per row x 17 rows (36 bytes total).
 BITMAP_2X17_FRAME_06:
         DB $02,$11 ; bitmap width, height
-        DB $50,$00 ; scanline 00
-        DB $D8,$00 ; scanline 01
-        DB $F8,$00 ; scanline 02
-        DB $FE,$03 ; scanline 03
-        DB $B8,$00 ; scanline 04
-        DB $F8,$01 ; scanline 05
-        DB $F8,$00 ; scanline 06
-        DB $60,$E0 ; scanline 07
-        DB $F0,$1C ; scanline 08
-        DB $FC,$07 ; scanline 09
-        DB $FE,$03 ; scanline 10
-        DB $FF,$00 ; scanline 11
-        DB $F9,$00 ; scanline 12
-        DB $F9,$00 ; scanline 13
-        DB $F9,$00 ; scanline 14
-        DB $FE,$01 ; scanline 15
-        DB $FE,$01 ; scanline 16
+        DB $50,$00 ; scanline 00  .#.#.... | ........
+        DB $D8,$00 ; scanline 01  ##.##... | ........
+        DB $F8,$00 ; scanline 02  #####... | ........
+        DB $FE,$03 ; scanline 03  #######. | ......##
+        DB $B8,$00 ; scanline 04  #.###... | ........
+        DB $F8,$01 ; scanline 05  #####... | .......#
+        DB $F8,$00 ; scanline 06  #####... | ........
+        DB $60,$E0 ; scanline 07  .##..... | ###.....
+        DB $F0,$1C ; scanline 08  ####.... | ...###..
+        DB $FC,$07 ; scanline 09  ######.. | .....###
+        DB $FE,$03 ; scanline 10  #######. | ......##
+        DB $FF,$00 ; scanline 11  ######## | ........
+        DB $F9,$00 ; scanline 12  #####..# | ........
+        DB $F9,$00 ; scanline 13  #####..# | ........
+        DB $F9,$00 ; scanline 14  #####..# | ........
+        DB $FE,$01 ; scanline 15  #######. | .......#
+        DB $FE,$01 ; scanline 16  #######. | .......#
 
 ; $088D: 2 bytes per row x 17 rows (36 bytes total).
 BITMAP_2X17_FRAME_07:
         DB $02,$11 ; bitmap width, height
-        DB $50,$00 ; scanline 00
-        DB $D8,$00 ; scanline 01
-        DB $F8,$00 ; scanline 02
-        DB $FE,$03 ; scanline 03
-        DB $B8,$40 ; scanline 04
-        DB $F8,$61 ; scanline 05
-        DB $F8,$30 ; scanline 06
-        DB $60,$18 ; scanline 07
-        DB $F0,$0C ; scanline 08
-        DB $FC,$07 ; scanline 09
-        DB $FE,$03 ; scanline 10
-        DB $FF,$00 ; scanline 11
-        DB $F9,$00 ; scanline 12
-        DB $F9,$00 ; scanline 13
-        DB $F9,$00 ; scanline 14
-        DB $FE,$01 ; scanline 15
-        DB $FE,$01 ; scanline 16
+        DB $50,$00 ; scanline 00  .#.#.... | ........
+        DB $D8,$00 ; scanline 01  ##.##... | ........
+        DB $F8,$00 ; scanline 02  #####... | ........
+        DB $FE,$03 ; scanline 03  #######. | ......##
+        DB $B8,$40 ; scanline 04  #.###... | .#......
+        DB $F8,$61 ; scanline 05  #####... | .##....#
+        DB $F8,$30 ; scanline 06  #####... | ..##....
+        DB $60,$18 ; scanline 07  .##..... | ...##...
+        DB $F0,$0C ; scanline 08  ####.... | ....##..
+        DB $FC,$07 ; scanline 09  ######.. | .....###
+        DB $FE,$03 ; scanline 10  #######. | ......##
+        DB $FF,$00 ; scanline 11  ######## | ........
+        DB $F9,$00 ; scanline 12  #####..# | ........
+        DB $F9,$00 ; scanline 13  #####..# | ........
+        DB $F9,$00 ; scanline 14  #####..# | ........
+        DB $FE,$01 ; scanline 15  #######. | .......#
+        DB $FE,$01 ; scanline 16  #######. | .......#
 
 ; $08B1: 2 bytes per row x 9 rows (20 bytes total).
 BITMAP_2X9_FRAME_01:
         DB $02,$09 ; bitmap width, height
-        DB $FC,$01 ; scanline 00
-        DB $F8,$03 ; scanline 01
-        DB $98,$03 ; scanline 02
-        DB $18,$07 ; scanline 03
-        DB $1C,$07 ; scanline 04
-        DB $8E,$03 ; scanline 05
-        DB $86,$01 ; scanline 06
-        DB $C7,$01 ; scanline 07
-        DB $9E,$07 ; scanline 08
+        DB $FC,$01 ; scanline 00  ######.. | .......#
+        DB $F8,$03 ; scanline 01  #####... | ......##
+        DB $98,$03 ; scanline 02  #..##... | ......##
+        DB $18,$07 ; scanline 03  ...##... | .....###
+        DB $1C,$07 ; scanline 04  ...###.. | .....###
+        DB $8E,$03 ; scanline 05  #...###. | ......##
+        DB $86,$01 ; scanline 06  #....##. | .......#
+        DB $C7,$01 ; scanline 07  ##...### | .......#
+        DB $9E,$07 ; scanline 08  #..####. | .....###
 
 ; $08C5: 2 bytes per row x 9 rows (20 bytes total).
 BITMAP_2X9_FRAME_02:
         DB $02,$09 ; bitmap width, height
-        DB $FC,$01 ; scanline 00
-        DB $F8,$01 ; scanline 01
-        DB $F8,$01 ; scanline 02
-        DB $F0,$01 ; scanline 03
-        DB $E0,$01 ; scanline 04
-        DB $E0,$00 ; scanline 05
-        DB $C0,$00 ; scanline 06
-        DB $E0,$00 ; scanline 07
-        DB $C0,$03 ; scanline 08
+        DB $FC,$01 ; scanline 00  ######.. | .......#
+        DB $F8,$01 ; scanline 01  #####... | .......#
+        DB $F8,$01 ; scanline 02  #####... | .......#
+        DB $F0,$01 ; scanline 03  ####.... | .......#
+        DB $E0,$01 ; scanline 04  ###..... | .......#
+        DB $E0,$00 ; scanline 05  ###..... | ........
+        DB $C0,$00 ; scanline 06  ##...... | ........
+        DB $E0,$00 ; scanline 07  ###..... | ........
+        DB $C0,$03 ; scanline 08  ##...... | ......##
 
 ; $08D9: 2 bytes per row x 9 rows (20 bytes total).
 BITMAP_2X9_FRAME_03:
         DB $02,$09 ; bitmap width, height
-        DB $FC,$00 ; scanline 00
-        DB $F8,$01 ; scanline 01
-        DB $F0,$03 ; scanline 02
-        DB $C8,$07 ; scanline 03
-        DB $9C,$07 ; scanline 04
-        DB $0E,$03 ; scanline 05
-        DB $06,$03 ; scanline 06
-        DB $87,$03 ; scanline 07
-        DB $3E,$0F ; scanline 08
+        DB $FC,$00 ; scanline 00  ######.. | ........
+        DB $F8,$01 ; scanline 01  #####... | .......#
+        DB $F0,$03 ; scanline 02  ####.... | ......##
+        DB $C8,$07 ; scanline 03  ##..#... | .....###
+        DB $9C,$07 ; scanline 04  #..###.. | .....###
+        DB $0E,$03 ; scanline 05  ....###. | ......##
+        DB $06,$03 ; scanline 06  .....##. | ......##
+        DB $87,$03 ; scanline 07  #....### | ......##
+        DB $3E,$0F ; scanline 08  ..#####. | ....####
 
 ; $08ED: 2 bytes per row x 15 rows (32 bytes total).
 BITMAP_2X15_FRAME_01:
         DB $02,$0F ; bitmap width, height
-        DB $28,$00 ; scanline 00
-        DB $68,$00 ; scanline 01
-        DB $78,$00 ; scanline 02
-        DB $FE,$01 ; scanline 03
-        DB $58,$00 ; scanline 04
-        DB $F8,$00 ; scanline 05
-        DB $78,$00 ; scanline 06
-        DB $30,$00 ; scanline 07
-        DB $FC,$00 ; scanline 08
-        DB $FE,$01 ; scanline 09
-        DB $7F,$03 ; scanline 10
-        DB $79,$04 ; scanline 11
-        DB $79,$08 ; scanline 12
-        DB $79,$10 ; scanline 13
-        DB $7E,$00 ; scanline 14
+        DB $28,$00 ; scanline 00  ..#.#... | ........
+        DB $68,$00 ; scanline 01  .##.#... | ........
+        DB $78,$00 ; scanline 02  .####... | ........
+        DB $FE,$01 ; scanline 03  #######. | .......#
+        DB $58,$00 ; scanline 04  .#.##... | ........
+        DB $F8,$00 ; scanline 05  #####... | ........
+        DB $78,$00 ; scanline 06  .####... | ........
+        DB $30,$00 ; scanline 07  ..##.... | ........
+        DB $FC,$00 ; scanline 08  ######.. | ........
+        DB $FE,$01 ; scanline 09  #######. | .......#
+        DB $7F,$03 ; scanline 10  .####### | ......##
+        DB $79,$04 ; scanline 11  .####..# | .....#..
+        DB $79,$08 ; scanline 12  .####..# | ....#...
+        DB $79,$10 ; scanline 13  .####..# | ...#....
+        DB $7E,$00 ; scanline 14  .######. | ........
 
 ; $090D: 2 bytes per row x 15 rows (32 bytes total).
 BITMAP_2X15_FRAME_02:
         DB $02,$0F ; bitmap width, height
-        DB $28,$00 ; scanline 00
-        DB $68,$00 ; scanline 01
-        DB $78,$00 ; scanline 02
-        DB $FE,$01 ; scanline 03
-        DB $58,$00 ; scanline 04
-        DB $F8,$00 ; scanline 05
-        DB $78,$00 ; scanline 06
-        DB $30,$00 ; scanline 07
-        DB $FC,$00 ; scanline 08
-        DB $FE,$03 ; scanline 09
-        DB $7F,$0F ; scanline 10
-        DB $79,$38 ; scanline 11
-        DB $79,$00 ; scanline 12
-        DB $79,$00 ; scanline 13
-        DB $7E,$00 ; scanline 14
+        DB $28,$00 ; scanline 00  ..#.#... | ........
+        DB $68,$00 ; scanline 01  .##.#... | ........
+        DB $78,$00 ; scanline 02  .####... | ........
+        DB $FE,$01 ; scanline 03  #######. | .......#
+        DB $58,$00 ; scanline 04  .#.##... | ........
+        DB $F8,$00 ; scanline 05  #####... | ........
+        DB $78,$00 ; scanline 06  .####... | ........
+        DB $30,$00 ; scanline 07  ..##.... | ........
+        DB $FC,$00 ; scanline 08  ######.. | ........
+        DB $FE,$03 ; scanline 09  #######. | ......##
+        DB $7F,$0F ; scanline 10  .####### | ....####
+        DB $79,$38 ; scanline 11  .####..# | ..###...
+        DB $79,$00 ; scanline 12  .####..# | ........
+        DB $79,$00 ; scanline 13  .####..# | ........
+        DB $7E,$00 ; scanline 14  .######. | ........
 
 ; $092D: 2 bytes per row x 15 rows (32 bytes total).
 BITMAP_2X15_FRAME_03:
         DB $02,$0F ; bitmap width, height
-        DB $28,$00 ; scanline 00
-        DB $68,$00 ; scanline 01
-        DB $78,$00 ; scanline 02
-        DB $FE,$01 ; scanline 03
-        DB $58,$00 ; scanline 04
-        DB $F8,$00 ; scanline 05
-        DB $78,$00 ; scanline 06
-        DB $30,$00 ; scanline 07
-        DB $FC,$07 ; scanline 08
-        DB $FE,$3F ; scanline 09
-        DB $7F,$00 ; scanline 10
-        DB $79,$00 ; scanline 11
-        DB $79,$00 ; scanline 12
-        DB $79,$00 ; scanline 13
-        DB $7E,$00 ; scanline 14
+        DB $28,$00 ; scanline 00  ..#.#... | ........
+        DB $68,$00 ; scanline 01  .##.#... | ........
+        DB $78,$00 ; scanline 02  .####... | ........
+        DB $FE,$01 ; scanline 03  #######. | .......#
+        DB $58,$00 ; scanline 04  .#.##... | ........
+        DB $F8,$00 ; scanline 05  #####... | ........
+        DB $78,$00 ; scanline 06  .####... | ........
+        DB $30,$00 ; scanline 07  ..##.... | ........
+        DB $FC,$07 ; scanline 08  ######.. | .....###
+        DB $FE,$3F ; scanline 09  #######. | ..######
+        DB $7F,$00 ; scanline 10  .####### | ........
+        DB $79,$00 ; scanline 11  .####..# | ........
+        DB $79,$00 ; scanline 12  .####..# | ........
+        DB $79,$00 ; scanline 13  .####..# | ........
+        DB $7E,$00 ; scanline 14  .######. | ........
 
 ; $094D: 2 bytes per row x 15 rows (32 bytes total).
 BITMAP_2X15_FRAME_04:
         DB $02,$0F ; bitmap width, height
-        DB $28,$00 ; scanline 00
-        DB $68,$00 ; scanline 01
-        DB $78,$00 ; scanline 02
-        DB $FE,$01 ; scanline 03
-        DB $58,$00 ; scanline 04
-        DB $F8,$00 ; scanline 05
-        DB $78,$00 ; scanline 06
-        DB $30,$78 ; scanline 07
-        DB $FC,$0F ; scanline 08
-        DB $FE,$00 ; scanline 09
-        DB $7F,$00 ; scanline 10
-        DB $79,$00 ; scanline 11
-        DB $79,$00 ; scanline 12
-        DB $79,$00 ; scanline 13
-        DB $7E,$00 ; scanline 14
+        DB $28,$00 ; scanline 00  ..#.#... | ........
+        DB $68,$00 ; scanline 01  .##.#... | ........
+        DB $78,$00 ; scanline 02  .####... | ........
+        DB $FE,$01 ; scanline 03  #######. | .......#
+        DB $58,$00 ; scanline 04  .#.##... | ........
+        DB $F8,$00 ; scanline 05  #####... | ........
+        DB $78,$00 ; scanline 06  .####... | ........
+        DB $30,$78 ; scanline 07  ..##.... | .####...
+        DB $FC,$0F ; scanline 08  ######.. | ....####
+        DB $FE,$00 ; scanline 09  #######. | ........
+        DB $7F,$00 ; scanline 10  .####### | ........
+        DB $79,$00 ; scanline 11  .####..# | ........
+        DB $79,$00 ; scanline 12  .####..# | ........
+        DB $79,$00 ; scanline 13  .####..# | ........
+        DB $7E,$00 ; scanline 14  .######. | ........
 
 ; $096D: 2 bytes per row x 15 rows (32 bytes total).
 BITMAP_2X15_FRAME_05:
         DB $02,$0F ; bitmap width, height
-        DB $28,$00 ; scanline 00
-        DB $68,$00 ; scanline 01
-        DB $78,$00 ; scanline 02
-        DB $FE,$01 ; scanline 03
-        DB $58,$00 ; scanline 04
-        DB $F8,$00 ; scanline 05
-        DB $78,$18 ; scanline 06
-        DB $30,$0E ; scanline 07
-        DB $FC,$07 ; scanline 08
-        DB $FE,$01 ; scanline 09
-        DB $7F,$00 ; scanline 10
-        DB $79,$00 ; scanline 11
-        DB $79,$00 ; scanline 12
-        DB $79,$00 ; scanline 13
-        DB $7E,$00 ; scanline 14
+        DB $28,$00 ; scanline 00  ..#.#... | ........
+        DB $68,$00 ; scanline 01  .##.#... | ........
+        DB $78,$00 ; scanline 02  .####... | ........
+        DB $FE,$01 ; scanline 03  #######. | .......#
+        DB $58,$00 ; scanline 04  .#.##... | ........
+        DB $F8,$00 ; scanline 05  #####... | ........
+        DB $78,$18 ; scanline 06  .####... | ...##...
+        DB $30,$0E ; scanline 07  ..##.... | ....###.
+        DB $FC,$07 ; scanline 08  ######.. | .....###
+        DB $FE,$01 ; scanline 09  #######. | .......#
+        DB $7F,$00 ; scanline 10  .####### | ........
+        DB $79,$00 ; scanline 11  .####..# | ........
+        DB $79,$00 ; scanline 12  .####..# | ........
+        DB $79,$00 ; scanline 13  .####..# | ........
+        DB $7E,$00 ; scanline 14  .######. | ........
 
 ; $098D: 2 bytes per row x 15 rows (32 bytes total).
 BITMAP_2X15_FRAME_06:
         DB $02,$0F ; bitmap width, height
-        DB $28,$00 ; scanline 00
-        DB $68,$00 ; scanline 01
-        DB $78,$00 ; scanline 02
-        DB $FE,$01 ; scanline 03
-        DB $58,$00 ; scanline 04
-        DB $F8,$00 ; scanline 05
-        DB $78,$18 ; scanline 06
-        DB $30,$0E ; scanline 07
-        DB $FC,$07 ; scanline 08
-        DB $FE,$01 ; scanline 09
-        DB $7F,$00 ; scanline 10
-        DB $79,$00 ; scanline 11
-        DB $79,$00 ; scanline 12
-        DB $79,$00 ; scanline 13
-        DB $7E,$00 ; scanline 14
+        DB $28,$00 ; scanline 00  ..#.#... | ........
+        DB $68,$00 ; scanline 01  .##.#... | ........
+        DB $78,$00 ; scanline 02  .####... | ........
+        DB $FE,$01 ; scanline 03  #######. | .......#
+        DB $58,$00 ; scanline 04  .#.##... | ........
+        DB $F8,$00 ; scanline 05  #####... | ........
+        DB $78,$18 ; scanline 06  .####... | ...##...
+        DB $30,$0E ; scanline 07  ..##.... | ....###.
+        DB $FC,$07 ; scanline 08  ######.. | .....###
+        DB $FE,$01 ; scanline 09  #######. | .......#
+        DB $7F,$00 ; scanline 10  .####### | ........
+        DB $79,$00 ; scanline 11  .####..# | ........
+        DB $79,$00 ; scanline 12  .####..# | ........
+        DB $79,$00 ; scanline 13  .####..# | ........
+        DB $7E,$00 ; scanline 14  .######. | ........
 
 ; $09AD: 2 bytes per row x 15 rows (32 bytes total).
 BITMAP_2X15_FRAME_07:
         DB $02,$0F ; bitmap width, height
-        DB $28,$00 ; scanline 00
-        DB $68,$00 ; scanline 01
-        DB $78,$00 ; scanline 02
-        DB $FE,$11 ; scanline 03
-        DB $58,$08 ; scanline 04
-        DB $F8,$04 ; scanline 05
-        DB $78,$02 ; scanline 06
-        DB $30,$03 ; scanline 07
-        DB $FC,$01 ; scanline 08
-        DB $FE,$01 ; scanline 09
-        DB $7F,$00 ; scanline 10
-        DB $79,$00 ; scanline 11
-        DB $79,$00 ; scanline 12
-        DB $79,$00 ; scanline 13
-        DB $7E,$00 ; scanline 14
+        DB $28,$00 ; scanline 00  ..#.#... | ........
+        DB $68,$00 ; scanline 01  .##.#... | ........
+        DB $78,$00 ; scanline 02  .####... | ........
+        DB $FE,$11 ; scanline 03  #######. | ...#...#
+        DB $58,$08 ; scanline 04  .#.##... | ....#...
+        DB $F8,$04 ; scanline 05  #####... | .....#..
+        DB $78,$02 ; scanline 06  .####... | ......#.
+        DB $30,$03 ; scanline 07  ..##.... | ......##
+        DB $FC,$01 ; scanline 08  ######.. | .......#
+        DB $FE,$01 ; scanline 09  #######. | .......#
+        DB $7F,$00 ; scanline 10  .####### | ........
+        DB $79,$00 ; scanline 11  .####..# | ........
+        DB $79,$00 ; scanline 12  .####..# | ........
+        DB $79,$00 ; scanline 13  .####..# | ........
+        DB $7E,$00 ; scanline 14  .######. | ........
 
 ; $09CD: 2 bytes per row x 7 rows (16 bytes total).
 BITMAP_2X7_FRAME_01:
         DB $02,$07 ; bitmap width, height
-        DB $7E,$00 ; scanline 00
-        DB $EC,$00 ; scanline 01
-        DB $CC,$01 ; scanline 02
-        DB $8C,$01 ; scanline 03
-        DB $C6,$00 ; scanline 04
-        DB $63,$00 ; scanline 05
-        DB $CE,$01 ; scanline 06
+        DB $7E,$00 ; scanline 00  .######. | ........
+        DB $EC,$00 ; scanline 01  ###.##.. | ........
+        DB $CC,$01 ; scanline 02  ##..##.. | .......#
+        DB $8C,$01 ; scanline 03  #...##.. | .......#
+        DB $C6,$00 ; scanline 04  ##...##. | ........
+        DB $63,$00 ; scanline 05  .##...## | ........
+        DB $CE,$01 ; scanline 06  ##..###. | .......#
 
 ; $09DD: 2 bytes per row x 7 rows (16 bytes total).
 BITMAP_2X7_FRAME_02:
         DB $02,$07 ; bitmap width, height
-        DB $7C,$00 ; scanline 00
-        DB $78,$00 ; scanline 01
-        DB $78,$00 ; scanline 02
-        DB $70,$00 ; scanline 03
-        DB $30,$00 ; scanline 04
-        DB $20,$00 ; scanline 05
-        DB $E0,$00 ; scanline 06
+        DB $7C,$00 ; scanline 00  .#####.. | ........
+        DB $78,$00 ; scanline 01  .####... | ........
+        DB $78,$00 ; scanline 02  .####... | ........
+        DB $70,$00 ; scanline 03  .###.... | ........
+        DB $30,$00 ; scanline 04  ..##.... | ........
+        DB $20,$00 ; scanline 05  ..#..... | ........
+        DB $E0,$00 ; scanline 06  ###..... | ........
 
 ; $09ED: 2 bytes per row x 7 rows (16 bytes total).
 BITMAP_2X7_FRAME_03:
         DB $02,$07 ; bitmap width, height
-        DB $7E,$00 ; scanline 00
-        DB $F8,$00 ; scanline 01
-        DB $E0,$01 ; scanline 02
-        DB $CC,$01 ; scanline 03
-        DB $86,$00 ; scanline 04
-        DB $C3,$00 ; scanline 05
-        DB $8E,$03 ; scanline 06
+        DB $7E,$00 ; scanline 00  .######. | ........
+        DB $F8,$00 ; scanline 01  #####... | ........
+        DB $E0,$01 ; scanline 02  ###..... | .......#
+        DB $CC,$01 ; scanline 03  ##..##.. | .......#
+        DB $86,$00 ; scanline 04  #....##. | ........
+        DB $C3,$00 ; scanline 05  ##....## | ........
+        DB $8E,$03 ; scanline 06  #...###. | ......##
 
 ; $09FD: 2 bytes per row x 14 rows (30 bytes total).
 BITMAP_2X14_FRAME_01:
         DB $02,$0E ; bitmap width, height
-        DB $14,$00 ; scanline 00
-        DB $34,$00 ; scanline 01
-        DB $3C,$00 ; scanline 02
-        DB $FF,$00 ; scanline 03
-        DB $2C,$00 ; scanline 04
-        DB $7C,$00 ; scanline 05
-        DB $3C,$00 ; scanline 06
-        DB $18,$00 ; scanline 07
-        DB $7C,$00 ; scanline 08
-        DB $FE,$00 ; scanline 09
-        DB $3F,$01 ; scanline 10
-        DB $3D,$02 ; scanline 11
-        DB $3D,$04 ; scanline 12
-        DB $3D,$00 ; scanline 13
+        DB $14,$00 ; scanline 00  ...#.#.. | ........
+        DB $34,$00 ; scanline 01  ..##.#.. | ........
+        DB $3C,$00 ; scanline 02  ..####.. | ........
+        DB $FF,$00 ; scanline 03  ######## | ........
+        DB $2C,$00 ; scanline 04  ..#.##.. | ........
+        DB $7C,$00 ; scanline 05  .#####.. | ........
+        DB $3C,$00 ; scanline 06  ..####.. | ........
+        DB $18,$00 ; scanline 07  ...##... | ........
+        DB $7C,$00 ; scanline 08  .#####.. | ........
+        DB $FE,$00 ; scanline 09  #######. | ........
+        DB $3F,$01 ; scanline 10  ..###### | .......#
+        DB $3D,$02 ; scanline 11  ..####.# | ......#.
+        DB $3D,$04 ; scanline 12  ..####.# | .....#..
+        DB $3D,$00 ; scanline 13  ..####.# | ........
 
 ; $0A1B: 2 bytes per row x 14 rows (30 bytes total).
 BITMAP_2X14_FRAME_02:
         DB $02,$0E ; bitmap width, height
-        DB $14,$00 ; scanline 00
-        DB $34,$00 ; scanline 01
-        DB $3C,$00 ; scanline 02
-        DB $FF,$00 ; scanline 03
-        DB $2C,$00 ; scanline 04
-        DB $7C,$00 ; scanline 05
-        DB $3C,$00 ; scanline 06
-        DB $18,$00 ; scanline 07
-        DB $FC,$00 ; scanline 08
-        DB $FE,$03 ; scanline 09
-        DB $3F,$0E ; scanline 10
-        DB $3D,$00 ; scanline 11
-        DB $3D,$00 ; scanline 12
-        DB $3D,$00 ; scanline 13
+        DB $14,$00 ; scanline 00  ...#.#.. | ........
+        DB $34,$00 ; scanline 01  ..##.#.. | ........
+        DB $3C,$00 ; scanline 02  ..####.. | ........
+        DB $FF,$00 ; scanline 03  ######## | ........
+        DB $2C,$00 ; scanline 04  ..#.##.. | ........
+        DB $7C,$00 ; scanline 05  .#####.. | ........
+        DB $3C,$00 ; scanline 06  ..####.. | ........
+        DB $18,$00 ; scanline 07  ...##... | ........
+        DB $FC,$00 ; scanline 08  ######.. | ........
+        DB $FE,$03 ; scanline 09  #######. | ......##
+        DB $3F,$0E ; scanline 10  ..###### | ....###.
+        DB $3D,$00 ; scanline 11  ..####.# | ........
+        DB $3D,$00 ; scanline 12  ..####.# | ........
+        DB $3D,$00 ; scanline 13  ..####.# | ........
 
 ; $0A39: 2 bytes per row x 14 rows (30 bytes total).
 BITMAP_2X14_FRAME_03:
         DB $02,$0E ; bitmap width, height
-        DB $14,$00 ; scanline 00
-        DB $34,$00 ; scanline 01
-        DB $3C,$00 ; scanline 02
-        DB $FF,$00 ; scanline 03
-        DB $2C,$00 ; scanline 04
-        DB $7C,$00 ; scanline 05
-        DB $3C,$00 ; scanline 06
-        DB $18,$00 ; scanline 07
-        DB $FC,$01 ; scanline 08
-        DB $FE,$0F ; scanline 09
-        DB $3F,$00 ; scanline 10
-        DB $3D,$00 ; scanline 11
-        DB $3D,$00 ; scanline 12
-        DB $3D,$00 ; scanline 13
+        DB $14,$00 ; scanline 00  ...#.#.. | ........
+        DB $34,$00 ; scanline 01  ..##.#.. | ........
+        DB $3C,$00 ; scanline 02  ..####.. | ........
+        DB $FF,$00 ; scanline 03  ######## | ........
+        DB $2C,$00 ; scanline 04  ..#.##.. | ........
+        DB $7C,$00 ; scanline 05  .#####.. | ........
+        DB $3C,$00 ; scanline 06  ..####.. | ........
+        DB $18,$00 ; scanline 07  ...##... | ........
+        DB $FC,$01 ; scanline 08  ######.. | .......#
+        DB $FE,$0F ; scanline 09  #######. | ....####
+        DB $3F,$00 ; scanline 10  ..###### | ........
+        DB $3D,$00 ; scanline 11  ..####.# | ........
+        DB $3D,$00 ; scanline 12  ..####.# | ........
+        DB $3D,$00 ; scanline 13  ..####.# | ........
 
 ; $0A57: 2 bytes per row x 14 rows (30 bytes total).
 BITMAP_2X14_FRAME_04:
         DB $02,$0E ; bitmap width, height
-        DB $14,$00 ; scanline 00
-        DB $34,$00 ; scanline 01
-        DB $3C,$00 ; scanline 02
-        DB $FF,$00 ; scanline 03
-        DB $2C,$00 ; scanline 04
-        DB $7C,$00 ; scanline 05
-        DB $3C,$00 ; scanline 06
-        DB $18,$0E ; scanline 07
-        DB $FC,$03 ; scanline 08
-        DB $7E,$00 ; scanline 09
-        DB $3F,$00 ; scanline 10
-        DB $3D,$00 ; scanline 11
-        DB $3D,$00 ; scanline 12
-        DB $3D,$00 ; scanline 13
+        DB $14,$00 ; scanline 00  ...#.#.. | ........
+        DB $34,$00 ; scanline 01  ..##.#.. | ........
+        DB $3C,$00 ; scanline 02  ..####.. | ........
+        DB $FF,$00 ; scanline 03  ######## | ........
+        DB $2C,$00 ; scanline 04  ..#.##.. | ........
+        DB $7C,$00 ; scanline 05  .#####.. | ........
+        DB $3C,$00 ; scanline 06  ..####.. | ........
+        DB $18,$0E ; scanline 07  ...##... | ....###.
+        DB $FC,$03 ; scanline 08  ######.. | ......##
+        DB $7E,$00 ; scanline 09  .######. | ........
+        DB $3F,$00 ; scanline 10  ..###### | ........
+        DB $3D,$00 ; scanline 11  ..####.# | ........
+        DB $3D,$00 ; scanline 12  ..####.# | ........
+        DB $3D,$00 ; scanline 13  ..####.# | ........
 
 ; $0A75: 2 bytes per row x 14 rows (30 bytes total).
 BITMAP_2X14_FRAME_05:
         DB $02,$0E ; bitmap width, height
-        DB $14,$00 ; scanline 00
-        DB $34,$00 ; scanline 01
-        DB $3C,$00 ; scanline 02
-        DB $FF,$00 ; scanline 03
-        DB $2C,$00 ; scanline 04
-        DB $7C,$00 ; scanline 05
-        DB $3C,$00 ; scanline 06
-        DB $18,$0E ; scanline 07
-        DB $FC,$03 ; scanline 08
-        DB $FE,$00 ; scanline 09
-        DB $3F,$00 ; scanline 10
-        DB $3D,$00 ; scanline 11
-        DB $3D,$00 ; scanline 12
-        DB $3D,$00 ; scanline 13
+        DB $14,$00 ; scanline 00  ...#.#.. | ........
+        DB $34,$00 ; scanline 01  ..##.#.. | ........
+        DB $3C,$00 ; scanline 02  ..####.. | ........
+        DB $FF,$00 ; scanline 03  ######## | ........
+        DB $2C,$00 ; scanline 04  ..#.##.. | ........
+        DB $7C,$00 ; scanline 05  .#####.. | ........
+        DB $3C,$00 ; scanline 06  ..####.. | ........
+        DB $18,$0E ; scanline 07  ...##... | ....###.
+        DB $FC,$03 ; scanline 08  ######.. | ......##
+        DB $FE,$00 ; scanline 09  #######. | ........
+        DB $3F,$00 ; scanline 10  ..###### | ........
+        DB $3D,$00 ; scanline 11  ..####.# | ........
+        DB $3D,$00 ; scanline 12  ..####.# | ........
+        DB $3D,$00 ; scanline 13  ..####.# | ........
 
 ; $0A93: 2 bytes per row x 14 rows (30 bytes total).
 BITMAP_2X14_FRAME_06:
         DB $02,$0E ; bitmap width, height
-        DB $14,$00 ; scanline 00
-        DB $34,$00 ; scanline 01
-        DB $3C,$00 ; scanline 02
-        DB $FF,$00 ; scanline 03
-        DB $2C,$00 ; scanline 04
-        DB $7C,$00 ; scanline 05
-        DB $3C,$08 ; scanline 06
-        DB $18,$06 ; scanline 07
-        DB $FC,$03 ; scanline 08
-        DB $FE,$00 ; scanline 09
-        DB $3F,$00 ; scanline 10
-        DB $3D,$00 ; scanline 11
-        DB $3D,$00 ; scanline 12
-        DB $3D,$00 ; scanline 13
+        DB $14,$00 ; scanline 00  ...#.#.. | ........
+        DB $34,$00 ; scanline 01  ..##.#.. | ........
+        DB $3C,$00 ; scanline 02  ..####.. | ........
+        DB $FF,$00 ; scanline 03  ######## | ........
+        DB $2C,$00 ; scanline 04  ..#.##.. | ........
+        DB $7C,$00 ; scanline 05  .#####.. | ........
+        DB $3C,$08 ; scanline 06  ..####.. | ....#...
+        DB $18,$06 ; scanline 07  ...##... | .....##.
+        DB $FC,$03 ; scanline 08  ######.. | ......##
+        DB $FE,$00 ; scanline 09  #######. | ........
+        DB $3F,$00 ; scanline 10  ..###### | ........
+        DB $3D,$00 ; scanline 11  ..####.# | ........
+        DB $3D,$00 ; scanline 12  ..####.# | ........
+        DB $3D,$00 ; scanline 13  ..####.# | ........
 
 ; $0AB1: 2 bytes per row x 14 rows (30 bytes total).
 BITMAP_2X14_FRAME_07:
         DB $02,$0E ; bitmap width, height
-        DB $14,$00 ; scanline 00
-        DB $34,$00 ; scanline 01
-        DB $3C,$00 ; scanline 02
-        DB $FF,$04 ; scanline 03
-        DB $2C,$02 ; scanline 04
-        DB $7C,$02 ; scanline 05
-        DB $3C,$01 ; scanline 06
-        DB $98,$01 ; scanline 07
-        DB $FC,$00 ; scanline 08
-        DB $7E,$00 ; scanline 09
-        DB $3F,$00 ; scanline 10
-        DB $3D,$00 ; scanline 11
-        DB $3D,$00 ; scanline 12
-        DB $3D,$00 ; scanline 13
+        DB $14,$00 ; scanline 00  ...#.#.. | ........
+        DB $34,$00 ; scanline 01  ..##.#.. | ........
+        DB $3C,$00 ; scanline 02  ..####.. | ........
+        DB $FF,$04 ; scanline 03  ######## | .....#..
+        DB $2C,$02 ; scanline 04  ..#.##.. | ......#.
+        DB $7C,$02 ; scanline 05  .#####.. | ......#.
+        DB $3C,$01 ; scanline 06  ..####.. | .......#
+        DB $98,$01 ; scanline 07  #..##... | .......#
+        DB $FC,$00 ; scanline 08  ######.. | ........
+        DB $7E,$00 ; scanline 09  .######. | ........
+        DB $3F,$00 ; scanline 10  ..###### | ........
+        DB $3D,$00 ; scanline 11  ..####.# | ........
+        DB $3D,$00 ; scanline 12  ..####.# | ........
+        DB $3D,$00 ; scanline 13  ..####.# | ........
 
 ; $0ACF: 1 bytes per row x 5 rows (7 bytes total).
 BITMAP_1X5_FRAME_01:
         DB $01,$05 ; bitmap width, height
-        DB $7E ; scanline 00
-        DB $64 ; scanline 01
-        DB $32 ; scanline 02
-        DB $11 ; scanline 03
-        DB $77 ; scanline 04
+        DB $7E ; scanline 00  .######.
+        DB $64 ; scanline 01  .##..#..
+        DB $32 ; scanline 02  ..##..#.
+        DB $11 ; scanline 03  ...#...#
+        DB $77 ; scanline 04  .###.###
 
 ; $0AD6: 1 bytes per row x 5 rows (7 bytes total).
 BITMAP_1X5_FRAME_02:
         DB $01,$05 ; bitmap width, height
-        DB $3E ; scanline 00
-        DB $38 ; scanline 01
-        DB $18 ; scanline 02
-        DB $10 ; scanline 03
-        DB $70 ; scanline 04
+        DB $3E ; scanline 00  ..#####.
+        DB $38 ; scanline 01  ..###...
+        DB $18 ; scanline 02  ...##...
+        DB $10 ; scanline 03  ...#....
+        DB $70 ; scanline 04  .###....
 
 ; $0ADD: 1 bytes per row x 5 rows (7 bytes total).
 BITMAP_1X5_FRAME_03:
         DB $01,$05 ; bitmap width, height
-        DB $7E ; scanline 00
-        DB $70 ; scanline 01
-        DB $26 ; scanline 02
-        DB $21 ; scanline 03
-        DB $E7 ; scanline 04
+        DB $7E ; scanline 00  .######.
+        DB $70 ; scanline 01  .###....
+        DB $26 ; scanline 02  ..#..##.
+        DB $21 ; scanline 03  ..#....#
+        DB $E7 ; scanline 04  ###..###
 
 ; $0AE4: 1 bytes per row x 26 rows (28 bytes total).
 BITMAP_1X26_FRAME_01:
         DB $01,$1A ; bitmap width, height
-        DB $18 ; scanline 00
-        DB $38 ; scanline 01
-        DB $38 ; scanline 02
-        DB $38 ; scanline 03
-        DB $38 ; scanline 04
-        DB $38 ; scanline 05
-        DB $3A ; scanline 06
-        DB $3A ; scanline 07
-        DB $BE ; scanline 08
-        DB $B8 ; scanline 09
-        DB $B8 ; scanline 10
-        DB $F8 ; scanline 11
-        DB $FB ; scanline 12
-        DB $3B ; scanline 13
-        DB $3B ; scanline 14
-        DB $3B ; scanline 15
-        DB $3F ; scanline 16
-        DB $3C ; scanline 17
-        DB $38 ; scanline 18
-        DB $38 ; scanline 19
-        DB $38 ; scanline 20
-        DB $38 ; scanline 21
-        DB $38 ; scanline 22
-        DB $38 ; scanline 23
-        DB $38 ; scanline 24
-        DB $38 ; scanline 25
+        DB $18 ; scanline 00  ...##...
+        DB $38 ; scanline 01  ..###...
+        DB $38 ; scanline 02  ..###...
+        DB $38 ; scanline 03  ..###...
+        DB $38 ; scanline 04  ..###...
+        DB $38 ; scanline 05  ..###...
+        DB $3A ; scanline 06  ..###.#.
+        DB $3A ; scanline 07  ..###.#.
+        DB $BE ; scanline 08  #.#####.
+        DB $B8 ; scanline 09  #.###...
+        DB $B8 ; scanline 10  #.###...
+        DB $F8 ; scanline 11  #####...
+        DB $FB ; scanline 12  #####.##
+        DB $3B ; scanline 13  ..###.##
+        DB $3B ; scanline 14  ..###.##
+        DB $3B ; scanline 15  ..###.##
+        DB $3F ; scanline 16  ..######
+        DB $3C ; scanline 17  ..####..
+        DB $38 ; scanline 18  ..###...
+        DB $38 ; scanline 19  ..###...
+        DB $38 ; scanline 20  ..###...
+        DB $38 ; scanline 21  ..###...
+        DB $38 ; scanline 22  ..###...
+        DB $38 ; scanline 23  ..###...
+        DB $38 ; scanline 24  ..###...
+        DB $38 ; scanline 25  ..###...
 
 ; $0B00: 1 bytes per row x 21 rows (23 bytes total).
 BITMAP_1X21_FRAME_01:
         DB $01,$15 ; bitmap width, height
-        DB $08 ; scanline 00
-        DB $18 ; scanline 01
-        DB $18 ; scanline 02
-        DB $18 ; scanline 03
-        DB $18 ; scanline 04
-        DB $1A ; scanline 05
-        DB $1E ; scanline 06
-        DB $D8 ; scanline 07
-        DB $58 ; scanline 08
-        DB $78 ; scanline 09
-        DB $78 ; scanline 10
-        DB $19 ; scanline 11
-        DB $19 ; scanline 12
-        DB $1F ; scanline 13
-        DB $1E ; scanline 14
-        DB $18 ; scanline 15
-        DB $18 ; scanline 16
-        DB $18 ; scanline 17
-        DB $18 ; scanline 18
-        DB $18 ; scanline 19
-        DB $18 ; scanline 20
+        DB $08 ; scanline 00  ....#...
+        DB $18 ; scanline 01  ...##...
+        DB $18 ; scanline 02  ...##...
+        DB $18 ; scanline 03  ...##...
+        DB $18 ; scanline 04  ...##...
+        DB $1A ; scanline 05  ...##.#.
+        DB $1E ; scanline 06  ...####.
+        DB $D8 ; scanline 07  ##.##...
+        DB $58 ; scanline 08  .#.##...
+        DB $78 ; scanline 09  .####...
+        DB $78 ; scanline 10  .####...
+        DB $19 ; scanline 11  ...##..#
+        DB $19 ; scanline 12  ...##..#
+        DB $1F ; scanline 13  ...#####
+        DB $1E ; scanline 14  ...####.
+        DB $18 ; scanline 15  ...##...
+        DB $18 ; scanline 16  ...##...
+        DB $18 ; scanline 17  ...##...
+        DB $18 ; scanline 18  ...##...
+        DB $18 ; scanline 19  ...##...
+        DB $18 ; scanline 20  ...##...
 
 ; $0B17: 1 bytes per row x 15 rows (17 bytes total).
 BITMAP_1X15_FRAME_01:
         DB $01,$0F ; bitmap width, height
-        DB $10 ; scanline 00
-        DB $10 ; scanline 01
-        DB $10 ; scanline 02
-        DB $18 ; scanline 03
-        DB $50 ; scanline 04
-        DB $70 ; scanline 05
-        DB $14 ; scanline 06
-        DB $14 ; scanline 07
-        DB $14 ; scanline 08
-        DB $1C ; scanline 09
-        DB $10 ; scanline 10
-        DB $10 ; scanline 11
-        DB $10 ; scanline 12
-        DB $10 ; scanline 13
-        DB $10 ; scanline 14
+        DB $10 ; scanline 00  ...#....
+        DB $10 ; scanline 01  ...#....
+        DB $10 ; scanline 02  ...#....
+        DB $18 ; scanline 03  ...##...
+        DB $50 ; scanline 04  .#.#....
+        DB $70 ; scanline 05  .###....
+        DB $14 ; scanline 06  ...#.#..
+        DB $14 ; scanline 07  ...#.#..
+        DB $14 ; scanline 08  ...#.#..
+        DB $1C ; scanline 09  ...###..
+        DB $10 ; scanline 10  ...#....
+        DB $10 ; scanline 11  ...#....
+        DB $10 ; scanline 12  ...#....
+        DB $10 ; scanline 13  ...#....
+        DB $10 ; scanline 14  ...#....
 
 ; $0B28: 3 bytes per row x 28 rows (86 bytes total).
 BITMAP_3X28_FRAME_01:
         DB $03,$1C ; bitmap width, height
-        DB $00,$7E,$00 ; scanline 00
-        DB $80,$FF,$01 ; scanline 01
-        DB $E0,$FF,$07 ; scanline 02
-        DB $F0,$FF,$0F ; scanline 03
-        DB $F0,$FF,$0F ; scanline 04
-        DB $F8,$FF,$1F ; scanline 05
-        DB $F8,$FF,$1F ; scanline 06
-        DB $F8,$FF,$1F ; scanline 07
-        DB $F8,$E7,$1F ; scanline 08
-        DB $F0,$C3,$0F ; scanline 09
-        DB $F0,$81,$0F ; scanline 10
-        DB $E0,$81,$07 ; scanline 11
-        DB $C0,$81,$03 ; scanline 12
-        DB $80,$C3,$01 ; scanline 13
-        DB $F0,$FF,$0F ; scanline 14
-        DB $E0,$FF,$07 ; scanline 15
-        DB $E0,$FF,$07 ; scanline 16
-        DB $F4,$FF,$2F ; scanline 17
-        DB $84,$C3,$21 ; scanline 18
-        DB $04,$81,$20 ; scanline 19
-        DB $04,$81,$20 ; scanline 20
-        DB $06,$81,$60 ; scanline 21
-        DB $F7,$FF,$EF ; scanline 22
-        DB $06,$81,$60 ; scanline 23
-        DB $04,$00,$20 ; scanline 24
-        DB $04,$00,$20 ; scanline 25
-        DB $04,$00,$20 ; scanline 26
-        DB $04,$00,$20 ; scanline 27
+        DB $00,$7E,$00 ; scanline 00  ........ | .######. | ........
+        DB $80,$FF,$01 ; scanline 01  #....... | ######## | .......#
+        DB $E0,$FF,$07 ; scanline 02  ###..... | ######## | .....###
+        DB $F0,$FF,$0F ; scanline 03  ####.... | ######## | ....####
+        DB $F0,$FF,$0F ; scanline 04  ####.... | ######## | ....####
+        DB $F8,$FF,$1F ; scanline 05  #####... | ######## | ...#####
+        DB $F8,$FF,$1F ; scanline 06  #####... | ######## | ...#####
+        DB $F8,$FF,$1F ; scanline 07  #####... | ######## | ...#####
+        DB $F8,$E7,$1F ; scanline 08  #####... | ###..### | ...#####
+        DB $F0,$C3,$0F ; scanline 09  ####.... | ##....## | ....####
+        DB $F0,$81,$0F ; scanline 10  ####.... | #......# | ....####
+        DB $E0,$81,$07 ; scanline 11  ###..... | #......# | .....###
+        DB $C0,$81,$03 ; scanline 12  ##...... | #......# | ......##
+        DB $80,$C3,$01 ; scanline 13  #....... | ##....## | .......#
+        DB $F0,$FF,$0F ; scanline 14  ####.... | ######## | ....####
+        DB $E0,$FF,$07 ; scanline 15  ###..... | ######## | .....###
+        DB $E0,$FF,$07 ; scanline 16  ###..... | ######## | .....###
+        DB $F4,$FF,$2F ; scanline 17  ####.#.. | ######## | ..#.####
+        DB $84,$C3,$21 ; scanline 18  #....#.. | ##....## | ..#....#
+        DB $04,$81,$20 ; scanline 19  .....#.. | #......# | ..#.....
+        DB $04,$81,$20 ; scanline 20  .....#.. | #......# | ..#.....
+        DB $06,$81,$60 ; scanline 21  .....##. | #......# | .##.....
+        DB $F7,$FF,$EF ; scanline 22  ####.### | ######## | ###.####
+        DB $06,$81,$60 ; scanline 23  .....##. | #......# | .##.....
+        DB $04,$00,$20 ; scanline 24  .....#.. | ........ | ..#.....
+        DB $04,$00,$20 ; scanline 25  .....#.. | ........ | ..#.....
+        DB $04,$00,$20 ; scanline 26  .....#.. | ........ | ..#.....
+        DB $04,$00,$20 ; scanline 27  .....#.. | ........ | ..#.....
 
 ; $0B7E: 3 bytes per row x 25 rows (77 bytes total).
 BITMAP_3X25_FRAME_01:
         DB $03,$19 ; bitmap width, height
-        DB $00,$1E,$00 ; scanline 00
-        DB $80,$7F,$00 ; scanline 01
-        DB $C0,$FF,$00 ; scanline 02
-        DB $E0,$FF,$01 ; scanline 03
-        DB $F0,$FF,$03 ; scanline 04
-        DB $F0,$FF,$03 ; scanline 05
-        DB $F8,$F3,$07 ; scanline 06
-        DB $F8,$E1,$07 ; scanline 07
-        DB $F8,$C0,$07 ; scanline 08
-        DB $F0,$C0,$03 ; scanline 09
-        DB $E0,$C0,$01 ; scanline 10
-        DB $C0,$E1,$00 ; scanline 11
-        DB $80,$7F,$00 ; scanline 12
-        DB $F0,$FF,$03 ; scanline 13
-        DB $E0,$FF,$01 ; scanline 14
-        DB $E0,$FF,$01 ; scanline 15
-        DB $F4,$FF,$0B ; scanline 16
-        DB $C4,$E1,$08 ; scanline 17
-        DB $84,$40,$08 ; scanline 18
-        DB $86,$40,$18 ; scanline 19
-        DB $F7,$FF,$3B ; scanline 20
-        DB $86,$40,$18 ; scanline 21
-        DB $04,$00,$08 ; scanline 22
-        DB $04,$00,$08 ; scanline 23
-        DB $04,$00,$08 ; scanline 24
+        DB $00,$1E,$00 ; scanline 00  ........ | ...####. | ........
+        DB $80,$7F,$00 ; scanline 01  #....... | .####### | ........
+        DB $C0,$FF,$00 ; scanline 02  ##...... | ######## | ........
+        DB $E0,$FF,$01 ; scanline 03  ###..... | ######## | .......#
+        DB $F0,$FF,$03 ; scanline 04  ####.... | ######## | ......##
+        DB $F0,$FF,$03 ; scanline 05  ####.... | ######## | ......##
+        DB $F8,$F3,$07 ; scanline 06  #####... | ####..## | .....###
+        DB $F8,$E1,$07 ; scanline 07  #####... | ###....# | .....###
+        DB $F8,$C0,$07 ; scanline 08  #####... | ##...... | .....###
+        DB $F0,$C0,$03 ; scanline 09  ####.... | ##...... | ......##
+        DB $E0,$C0,$01 ; scanline 10  ###..... | ##...... | .......#
+        DB $C0,$E1,$00 ; scanline 11  ##...... | ###....# | ........
+        DB $80,$7F,$00 ; scanline 12  #....... | .####### | ........
+        DB $F0,$FF,$03 ; scanline 13  ####.... | ######## | ......##
+        DB $E0,$FF,$01 ; scanline 14  ###..... | ######## | .......#
+        DB $E0,$FF,$01 ; scanline 15  ###..... | ######## | .......#
+        DB $F4,$FF,$0B ; scanline 16  ####.#.. | ######## | ....#.##
+        DB $C4,$E1,$08 ; scanline 17  ##...#.. | ###....# | ....#...
+        DB $84,$40,$08 ; scanline 18  #....#.. | .#...... | ....#...
+        DB $86,$40,$18 ; scanline 19  #....##. | .#...... | ...##...
+        DB $F7,$FF,$3B ; scanline 20  ####.### | ######## | ..###.##
+        DB $86,$40,$18 ; scanline 21  #....##. | .#...... | ...##...
+        DB $04,$00,$08 ; scanline 22  .....#.. | ........ | ....#...
+        DB $04,$00,$08 ; scanline 23  .....#.. | ........ | ....#...
+        DB $04,$00,$08 ; scanline 24  .....#.. | ........ | ....#...
 
 ; $0BCB: 2 bytes per row x 19 rows (40 bytes total).
 BITMAP_2X19_FRAME_01:
         DB $02,$13 ; bitmap width, height
-        DB $E0,$03 ; scanline 00
-        DB $F8,$0F ; scanline 01
-        DB $FC,$1F ; scanline 02
-        DB $7C,$1F ; scanline 03
-        DB $3E,$3E ; scanline 04
-        DB $1E,$3C ; scanline 05
-        DB $1E,$3C ; scanline 06
-        DB $3C,$1E ; scanline 07
-        DB $F8,$0F ; scanline 08
-        DB $F0,$07 ; scanline 09
-        DB $FC,$1F ; scanline 10
-        DB $F8,$0F ; scanline 11
-        DB $FD,$5F ; scanline 12
-        DB $39,$4E ; scanline 13
-        DB $11,$44 ; scanline 14
-        DB $FD,$5F ; scanline 15
-        DB $11,$44 ; scanline 16
-        DB $01,$40 ; scanline 17
-        DB $01,$40 ; scanline 18
+        DB $E0,$03 ; scanline 00  ###..... | ......##
+        DB $F8,$0F ; scanline 01  #####... | ....####
+        DB $FC,$1F ; scanline 02  ######.. | ...#####
+        DB $7C,$1F ; scanline 03  .#####.. | ...#####
+        DB $3E,$3E ; scanline 04  ..#####. | ..#####.
+        DB $1E,$3C ; scanline 05  ...####. | ..####..
+        DB $1E,$3C ; scanline 06  ...####. | ..####..
+        DB $3C,$1E ; scanline 07  ..####.. | ...####.
+        DB $F8,$0F ; scanline 08  #####... | ....####
+        DB $F0,$07 ; scanline 09  ####.... | .....###
+        DB $FC,$1F ; scanline 10  ######.. | ...#####
+        DB $F8,$0F ; scanline 11  #####... | ....####
+        DB $FD,$5F ; scanline 12  ######.# | .#.#####
+        DB $39,$4E ; scanline 13  ..###..# | .#..###.
+        DB $11,$44 ; scanline 14  ...#...# | .#...#..
+        DB $FD,$5F ; scanline 15  ######.# | .#.#####
+        DB $11,$44 ; scanline 16  ...#...# | .#...#..
+        DB $01,$40 ; scanline 17  .......# | .#......
+        DB $01,$40 ; scanline 18  .......# | .#......
 
 ; $0BF3: 2 bytes per row x 15 rows (32 bytes total).
 BITMAP_2X15_FRAME_08:
         DB $02,$0F ; bitmap width, height
-        DB $C0,$01 ; scanline 00
-        DB $F0,$07 ; scanline 01
-        DB $F8,$0F ; scanline 02
-        DB $78,$0F ; scanline 03
-        DB $3C,$1E ; scanline 04
-        DB $38,$0E ; scanline 05
-        DB $70,$07 ; scanline 06
-        DB $E0,$03 ; scanline 07
-        DB $F8,$0F ; scanline 08
-        DB $F0,$07 ; scanline 09
-        DB $3A,$2E ; scanline 10
-        DB $12,$24 ; scanline 11
-        DB $FB,$6F ; scanline 12
-        DB $02,$20 ; scanline 13
-        DB $02,$20 ; scanline 14
+        DB $C0,$01 ; scanline 00  ##...... | .......#
+        DB $F0,$07 ; scanline 01  ####.... | .....###
+        DB $F8,$0F ; scanline 02  #####... | ....####
+        DB $78,$0F ; scanline 03  .####... | ....####
+        DB $3C,$1E ; scanline 04  ..####.. | ...####.
+        DB $38,$0E ; scanline 05  ..###... | ....###.
+        DB $70,$07 ; scanline 06  .###.... | .....###
+        DB $E0,$03 ; scanline 07  ###..... | ......##
+        DB $F8,$0F ; scanline 08  #####... | ....####
+        DB $F0,$07 ; scanline 09  ####.... | .....###
+        DB $3A,$2E ; scanline 10  ..###.#. | ..#.###.
+        DB $12,$24 ; scanline 11  ...#..#. | ..#..#..
+        DB $FB,$6F ; scanline 12  #####.## | .##.####
+        DB $02,$20 ; scanline 13  ......#. | ..#.....
+        DB $02,$20 ; scanline 14  ......#. | ..#.....
 
 ; $0C13: 2 bytes per row x 11 rows (24 bytes total).
 BITMAP_2X11_FRAME_01:
         DB $02,$0B ; bitmap width, height
-        DB $20,$00 ; scanline 00
-        DB $F8,$00 ; scanline 01
-        DB $FC,$01 ; scanline 02
-        DB $DE,$03 ; scanline 03
-        DB $8E,$03 ; scanline 04
-        DB $DC,$01 ; scanline 05
-        DB $F8,$00 ; scanline 06
-        DB $DC,$01 ; scanline 07
-        DB $89,$04 ; scanline 08
-        DB $FD,$05 ; scanline 09
-        DB $01,$04 ; scanline 10
+        DB $20,$00 ; scanline 00  ..#..... | ........
+        DB $F8,$00 ; scanline 01  #####... | ........
+        DB $FC,$01 ; scanline 02  ######.. | .......#
+        DB $DE,$03 ; scanline 03  ##.####. | ......##
+        DB $8E,$03 ; scanline 04  #...###. | ......##
+        DB $DC,$01 ; scanline 05  ##.###.. | .......#
+        DB $F8,$00 ; scanline 06  #####... | ........
+        DB $DC,$01 ; scanline 07  ##.###.. | .......#
+        DB $89,$04 ; scanline 08  #...#..# | .....#..
+        DB $FD,$05 ; scanline 09  ######.# | .....#.#
+        DB $01,$04 ; scanline 10  .......# | .....#..
 
 ; $0C2B: 3 bytes per row x 32 rows (98 bytes total).
 BITMAP_3X32_FRAME_01:
         DB $03,$20 ; bitmap width, height
-        DB $04,$00,$00 ; scanline 00
-        DB $19,$02,$00 ; scanline 01
-        DB $7A,$01,$00 ; scanline 02
-        DB $FC,$00,$00 ; scanline 03
-        DB $7E,$05,$00 ; scanline 04
-        DB $FE,$03,$80 ; scanline 05
-        DB $FC,$03,$40 ; scanline 06
-        DB $FE,$07,$68 ; scanline 07
-        DB $F9,$03,$3E ; scanline 08
-        DB $F0,$FF,$0F ; scanline 09
-        DB $A0,$FF,$03 ; scanline 10
-        DB $80,$FF,$00 ; scanline 11
-        DB $80,$FF,$00 ; scanline 12
-        DB $C0,$FF,$00 ; scanline 13
-        DB $E0,$FF,$00 ; scanline 14
-        DB $E0,$FF,$01 ; scanline 15
-        DB $70,$FF,$03 ; scanline 16
-        DB $30,$FE,$07 ; scanline 17
-        DB $30,$FC,$0F ; scanline 18
-        DB $30,$FE,$0F ; scanline 19
-        DB $30,$FE,$0F ; scanline 20
-        DB $30,$F8,$0F ; scanline 21
-        DB $20,$F0,$07 ; scanline 22
-        DB $00,$F0,$07 ; scanline 23
-        DB $00,$F0,$07 ; scanline 24
-        DB $00,$C0,$07 ; scanline 25
-        DB $00,$80,$07 ; scanline 26
-        DB $00,$00,$07 ; scanline 27
-        DB $00,$00,$03 ; scanline 28
-        DB $00,$40,$03 ; scanline 29
-        DB $00,$80,$03 ; scanline 30
-        DB $00,$00,$0F ; scanline 31
+        DB $04,$00,$00 ; scanline 00  .....#.. | ........ | ........
+        DB $19,$02,$00 ; scanline 01  ...##..# | ......#. | ........
+        DB $7A,$01,$00 ; scanline 02  .####.#. | .......# | ........
+        DB $FC,$00,$00 ; scanline 03  ######.. | ........ | ........
+        DB $7E,$05,$00 ; scanline 04  .######. | .....#.# | ........
+        DB $FE,$03,$80 ; scanline 05  #######. | ......## | #.......
+        DB $FC,$03,$40 ; scanline 06  ######.. | ......## | .#......
+        DB $FE,$07,$68 ; scanline 07  #######. | .....### | .##.#...
+        DB $F9,$03,$3E ; scanline 08  #####..# | ......## | ..#####.
+        DB $F0,$FF,$0F ; scanline 09  ####.... | ######## | ....####
+        DB $A0,$FF,$03 ; scanline 10  #.#..... | ######## | ......##
+        DB $80,$FF,$00 ; scanline 11  #....... | ######## | ........
+        DB $80,$FF,$00 ; scanline 12  #....... | ######## | ........
+        DB $C0,$FF,$00 ; scanline 13  ##...... | ######## | ........
+        DB $E0,$FF,$00 ; scanline 14  ###..... | ######## | ........
+        DB $E0,$FF,$01 ; scanline 15  ###..... | ######## | .......#
+        DB $70,$FF,$03 ; scanline 16  .###.... | ######## | ......##
+        DB $30,$FE,$07 ; scanline 17  ..##.... | #######. | .....###
+        DB $30,$FC,$0F ; scanline 18  ..##.... | ######.. | ....####
+        DB $30,$FE,$0F ; scanline 19  ..##.... | #######. | ....####
+        DB $30,$FE,$0F ; scanline 20  ..##.... | #######. | ....####
+        DB $30,$F8,$0F ; scanline 21  ..##.... | #####... | ....####
+        DB $20,$F0,$07 ; scanline 22  ..#..... | ####.... | .....###
+        DB $00,$F0,$07 ; scanline 23  ........ | ####.... | .....###
+        DB $00,$F0,$07 ; scanline 24  ........ | ####.... | .....###
+        DB $00,$C0,$07 ; scanline 25  ........ | ##...... | .....###
+        DB $00,$80,$07 ; scanline 26  ........ | #....... | .....###
+        DB $00,$00,$07 ; scanline 27  ........ | ........ | .....###
+        DB $00,$00,$03 ; scanline 28  ........ | ........ | ......##
+        DB $00,$40,$03 ; scanline 29  ........ | .#...... | ......##
+        DB $00,$80,$03 ; scanline 30  ........ | #....... | ......##
+        DB $00,$00,$0F ; scanline 31  ........ | ........ | ....####
 
 ; $0C8D: 2 bytes per row x 25 rows (52 bytes total).
 BITMAP_2X25_FRAME_01:
         DB $02,$19 ; bitmap width, height
-        DB $14,$00 ; scanline 00
-        DB $34,$00 ; scanline 01
-        DB $3C,$00 ; scanline 02
-        DB $FF,$00 ; scanline 03
-        DB $3C,$00 ; scanline 04
-        DB $2E,$00 ; scanline 05
-        DB $7E,$00 ; scanline 06
-        DB $3C,$40 ; scanline 07
-        DB $18,$30 ; scanline 08
-        DB $F8,$1F ; scanline 09
-        DB $FC,$07 ; scanline 10
-        DB $FE,$01 ; scanline 11
-        DB $FE,$01 ; scanline 12
-        DB $F7,$01 ; scanline 13
-        DB $E3,$03 ; scanline 14
-        DB $C3,$07 ; scanline 15
-        DB $E3,$0F ; scanline 16
-        DB $E2,$1F ; scanline 17
-        DB $82,$1F ; scanline 18
-        DB $00,$1F ; scanline 19
-        DB $00,$1F ; scanline 20
-        DB $00,$0E ; scanline 21
-        DB $00,$0C ; scanline 22
-        DB $00,$0E ; scanline 23
-        DB $00,$3C ; scanline 24
+        DB $14,$00 ; scanline 00  ...#.#.. | ........
+        DB $34,$00 ; scanline 01  ..##.#.. | ........
+        DB $3C,$00 ; scanline 02  ..####.. | ........
+        DB $FF,$00 ; scanline 03  ######## | ........
+        DB $3C,$00 ; scanline 04  ..####.. | ........
+        DB $2E,$00 ; scanline 05  ..#.###. | ........
+        DB $7E,$00 ; scanline 06  .######. | ........
+        DB $3C,$40 ; scanline 07  ..####.. | .#......
+        DB $18,$30 ; scanline 08  ...##... | ..##....
+        DB $F8,$1F ; scanline 09  #####... | ...#####
+        DB $FC,$07 ; scanline 10  ######.. | .....###
+        DB $FE,$01 ; scanline 11  #######. | .......#
+        DB $FE,$01 ; scanline 12  #######. | .......#
+        DB $F7,$01 ; scanline 13  ####.### | .......#
+        DB $E3,$03 ; scanline 14  ###...## | ......##
+        DB $C3,$07 ; scanline 15  ##....## | .....###
+        DB $E3,$0F ; scanline 16  ###...## | ....####
+        DB $E2,$1F ; scanline 17  ###...#. | ...#####
+        DB $82,$1F ; scanline 18  #.....#. | ...#####
+        DB $00,$1F ; scanline 19  ........ | ...#####
+        DB $00,$1F ; scanline 20  ........ | ...#####
+        DB $00,$0E ; scanline 21  ........ | ....###.
+        DB $00,$0C ; scanline 22  ........ | ....##..
+        DB $00,$0E ; scanline 23  ........ | ....###.
+        DB $00,$3C ; scanline 24  ........ | ..####..
 
 ; $0CC1: 2 bytes per row x 19 rows (40 bytes total).
 BITMAP_2X19_FRAME_02:
         DB $02,$13 ; bitmap width, height
-        DB $14,$00 ; scanline 00
-        DB $34,$00 ; scanline 01
-        DB $3C,$00 ; scanline 02
-        DB $FF,$00 ; scanline 03
-        DB $2E,$00 ; scanline 04
-        DB $7E,$00 ; scanline 05
-        DB $38,$10 ; scanline 06
-        DB $18,$0C ; scanline 07
-        DB $FC,$07 ; scanline 08
-        DB $7E,$00 ; scanline 09
-        DB $7A,$00 ; scanline 10
-        DB $F2,$01 ; scanline 11
-        DB $F2,$01 ; scanline 12
-        DB $E0,$03 ; scanline 13
-        DB $E0,$03 ; scanline 14
-        DB $C0,$01 ; scanline 15
-        DB $80,$01 ; scanline 16
-        DB $C0,$01 ; scanline 17
-        DB $80,$07 ; scanline 18
+        DB $14,$00 ; scanline 00  ...#.#.. | ........
+        DB $34,$00 ; scanline 01  ..##.#.. | ........
+        DB $3C,$00 ; scanline 02  ..####.. | ........
+        DB $FF,$00 ; scanline 03  ######## | ........
+        DB $2E,$00 ; scanline 04  ..#.###. | ........
+        DB $7E,$00 ; scanline 05  .######. | ........
+        DB $38,$10 ; scanline 06  ..###... | ...#....
+        DB $18,$0C ; scanline 07  ...##... | ....##..
+        DB $FC,$07 ; scanline 08  ######.. | .....###
+        DB $7E,$00 ; scanline 09  .######. | ........
+        DB $7A,$00 ; scanline 10  .####.#. | ........
+        DB $F2,$01 ; scanline 11  ####..#. | .......#
+        DB $F2,$01 ; scanline 12  ####..#. | .......#
+        DB $E0,$03 ; scanline 13  ###..... | ......##
+        DB $E0,$03 ; scanline 14  ###..... | ......##
+        DB $C0,$01 ; scanline 15  ##...... | .......#
+        DB $80,$01 ; scanline 16  #....... | .......#
+        DB $C0,$01 ; scanline 17  ##...... | .......#
+        DB $80,$07 ; scanline 18  #....... | .....###
 
 ; $0CE9: 4 bytes per row x 11 rows (46 bytes total).
 BITMAP_4X11_FRAME_01:
         DB $04,$0B ; bitmap width, height
-        DB $A0,$00,$00,$00 ; scanline 00
-        DB $B0,$01,$00,$00 ; scanline 01
-        DB $B0,$01,$3C,$00 ; scanline 02
-        DB $F0,$01,$7E,$00 ; scanline 03
-        DB $F9,$13,$FF,$00 ; scanline 04
-        DB $FF,$9F,$FF,$81 ; scanline 05
-        DB $F8,$C7,$FF,$9F ; scanline 06
-        DB $FC,$FF,$FF,$FF ; scanline 07
-        DB $FE,$FF,$FF,$FF ; scanline 08
-        DB $00,$00,$FC,$41 ; scanline 09
-        DB $00,$00,$00,$20 ; scanline 10
+        DB $A0,$00,$00,$00 ; scanline 00  #.#..... | ........ | ........ | ........
+        DB $B0,$01,$00,$00 ; scanline 01  #.##.... | .......# | ........ | ........
+        DB $B0,$01,$3C,$00 ; scanline 02  #.##.... | .......# | ..####.. | ........
+        DB $F0,$01,$7E,$00 ; scanline 03  ####.... | .......# | .######. | ........
+        DB $F9,$13,$FF,$00 ; scanline 04  #####..# | ...#..## | ######## | ........
+        DB $FF,$9F,$FF,$81 ; scanline 05  ######## | #..##### | ######## | #......#
+        DB $F8,$C7,$FF,$9F ; scanline 06  #####... | ##...### | ######## | #..#####
+        DB $FC,$FF,$FF,$FF ; scanline 07  ######.. | ######## | ######## | ########
+        DB $FE,$FF,$FF,$FF ; scanline 08  #######. | ######## | ######## | ########
+        DB $00,$00,$FC,$41 ; scanline 09  ........ | ........ | ######.. | .#.....#
+        DB $00,$00,$00,$20 ; scanline 10  ........ | ........ | ........ | ..#.....
 
 ; $0D17: 4 bytes per row x 9 rows (38 bytes total).
 BITMAP_4X9_FRAME_01:
         DB $04,$09 ; bitmap width, height
-        DB $80,$02,$00,$00 ; scanline 00
-        DB $C0,$06,$00,$00 ; scanline 01
-        DB $C0,$07,$1C,$00 ; scanline 02
-        DB $C8,$27,$3E,$00 ; scanline 03
-        DB $F8,$3F,$7F,$10 ; scanline 04
-        DB $E0,$0F,$FF,$13 ; scanline 05
-        DB $F0,$FF,$FF,$1F ; scanline 06
-        DB $F0,$FF,$FF,$1F ; scanline 07
-        DB $00,$00,$7E,$08 ; scanline 08
+        DB $80,$02,$00,$00 ; scanline 00  #....... | ......#. | ........ | ........
+        DB $C0,$06,$00,$00 ; scanline 01  ##...... | .....##. | ........ | ........
+        DB $C0,$07,$1C,$00 ; scanline 02  ##...... | .....### | ...###.. | ........
+        DB $C8,$27,$3E,$00 ; scanline 03  ##..#... | ..#..### | ..#####. | ........
+        DB $F8,$3F,$7F,$10 ; scanline 04  #####... | ..###### | .####### | ...#....
+        DB $E0,$0F,$FF,$13 ; scanline 05  ###..... | ....#### | ######## | ...#..##
+        DB $F0,$FF,$FF,$1F ; scanline 06  ####.... | ######## | ######## | ...#####
+        DB $F0,$FF,$FF,$1F ; scanline 07  ####.... | ######## | ######## | ...#####
+        DB $00,$00,$7E,$08 ; scanline 08  ........ | ........ | .######. | ....#...
 
 ; $0D3D: 3 bytes per row x 8 rows (26 bytes total).
 BITMAP_3X8_FRAME_01:
         DB $03,$08 ; bitmap width, height
-        DB $14,$00,$00 ; scanline 00
-        DB $34,$00,$00 ; scanline 01
-        DB $3C,$F0,$00 ; scanline 02
-        DB $FF,$F8,$41 ; scanline 03
-        DB $3C,$FC,$4F ; scanline 04
-        DB $FE,$FF,$7F ; scanline 05
-        DB $FE,$FF,$7F ; scanline 06
-        DB $00,$E0,$23 ; scanline 07
+        DB $14,$00,$00 ; scanline 00  ...#.#.. | ........ | ........
+        DB $34,$00,$00 ; scanline 01  ..##.#.. | ........ | ........
+        DB $3C,$F0,$00 ; scanline 02  ..####.. | ####.... | ........
+        DB $FF,$F8,$41 ; scanline 03  ######## | #####... | .#.....#
+        DB $3C,$FC,$4F ; scanline 04  ..####.. | ######.. | .#..####
+        DB $FE,$FF,$7F ; scanline 05  #######. | ######## | .#######
+        DB $FE,$FF,$7F ; scanline 06  #######. | ######## | .#######
+        DB $00,$E0,$23 ; scanline 07  ........ | ###..... | ..#...##
 
 ; $0D57: 3 bytes per row x 8 rows (26 bytes total).
 BITMAP_3X8_FRAME_02:
         DB $03,$08 ; bitmap width, height
-        DB $A0,$00,$00 ; scanline 00
-        DB $A0,$01,$00 ; scanline 01
-        DB $E0,$C1,$01 ; scanline 02
-        DB $F8,$E7,$43 ; scanline 03
-        DB $E0,$F1,$4F ; scanline 04
-        DB $F0,$FF,$7F ; scanline 05
-        DB $F0,$FF,$7F ; scanline 06
-        DB $00,$C0,$23 ; scanline 07
+        DB $A0,$00,$00 ; scanline 00  #.#..... | ........ | ........
+        DB $A0,$01,$00 ; scanline 01  #.#..... | .......# | ........
+        DB $E0,$C1,$01 ; scanline 02  ###..... | ##.....# | .......#
+        DB $F8,$E7,$43 ; scanline 03  #####... | ###..### | .#....##
+        DB $E0,$F1,$4F ; scanline 04  ###..... | ####...# | .#..####
+        DB $F0,$FF,$7F ; scanline 05  ####.... | ######## | .#######
+        DB $F0,$FF,$7F ; scanline 06  ####.... | ######## | .#######
+        DB $00,$C0,$23 ; scanline 07  ........ | ##...... | ..#...##
 
 ; $0D71: 2 bytes per row x 7 rows (16 bytes total).
 BITMAP_2X7_FRAME_04:
         DB $02,$07 ; bitmap width, height
-        DB $0A,$00 ; scanline 00
-        DB $1A,$00 ; scanline 01
-        DB $1E,$00 ; scanline 02
-        DB $7F,$8E ; scanline 03
-        DB $1E,$9F ; scanline 04
-        DB $FF,$FF ; scanline 05
-        DB $00,$40 ; scanline 06
+        DB $0A,$00 ; scanline 00  ....#.#. | ........
+        DB $1A,$00 ; scanline 01  ...##.#. | ........
+        DB $1E,$00 ; scanline 02  ...####. | ........
+        DB $7F,$8E ; scanline 03  .####### | #...###.
+        DB $1E,$9F ; scanline 04  ...####. | #..#####
+        DB $FF,$FF ; scanline 05  ######## | ########
+        DB $00,$40 ; scanline 06  ........ | .#......
 
 ; $0D81: 2 bytes per row x 22 rows (46 bytes total).
 BITMAP_2X22_FRAME_01:
         DB $02,$16 ; bitmap width, height
-        DB $01,$04 ; scanline 00
-        DB $08,$1E ; scanline 01
-        DB $3C,$0F ; scanline 02
-        DB $F8,$4F ; scanline 03
-        DB $FC,$07 ; scanline 04
-        DB $FE,$07 ; scanline 05
-        DB $7F,$0F ; scanline 06
-        DB $FE,$3F ; scanline 07
-        DB $FC,$7F ; scanline 08
-        DB $F0,$3F ; scanline 09
-        DB $F9,$39 ; scanline 10
-        DB $F8,$7F ; scanline 11
-        DB $D0,$3F ; scanline 12
-        DB $FC,$0F ; scanline 13
-        DB $FC,$47 ; scanline 14
-        DB $FE,$07 ; scanline 15
-        DB $FF,$0D ; scanline 16
-        DB $E4,$1F ; scanline 17
-        DB $C2,$3F ; scanline 18
-        DB $C9,$77 ; scanline 19
-        DB $80,$03 ; scanline 20
-        DB $80,$21 ; scanline 21
+        DB $01,$04 ; scanline 00  .......# | .....#..
+        DB $08,$1E ; scanline 01  ....#... | ...####.
+        DB $3C,$0F ; scanline 02  ..####.. | ....####
+        DB $F8,$4F ; scanline 03  #####... | .#..####
+        DB $FC,$07 ; scanline 04  ######.. | .....###
+        DB $FE,$07 ; scanline 05  #######. | .....###
+        DB $7F,$0F ; scanline 06  .####### | ....####
+        DB $FE,$3F ; scanline 07  #######. | ..######
+        DB $FC,$7F ; scanline 08  ######.. | .#######
+        DB $F0,$3F ; scanline 09  ####.... | ..######
+        DB $F9,$39 ; scanline 10  #####..# | ..###..#
+        DB $F8,$7F ; scanline 11  #####... | .#######
+        DB $D0,$3F ; scanline 12  ##.#.... | ..######
+        DB $FC,$0F ; scanline 13  ######.. | ....####
+        DB $FC,$47 ; scanline 14  ######.. | .#...###
+        DB $FE,$07 ; scanline 15  #######. | .....###
+        DB $FF,$0D ; scanline 16  ######## | ....##.#
+        DB $E4,$1F ; scanline 17  ###..#.. | ...#####
+        DB $C2,$3F ; scanline 18  ##....#. | ..######
+        DB $C9,$77 ; scanline 19  ##..#..# | .###.###
+        DB $80,$03 ; scanline 20  #....... | ......##
+        DB $80,$21 ; scanline 21  #....... | ..#....#
 
 ; $0DAF: 6 bytes per row x 36 rows (218 bytes total).
 BITMAP_6X36_FRAME_01:
         DB $06,$24 ; bitmap width, height
-        DB $30,$00,$00,$00,$00,$0C ; scanline 00
-        DB $F0,$01,$00,$00,$80,$0F ; scanline 01
-        DB $F0,$1F,$00,$00,$F8,$0F ; scanline 02
-        DB $E0,$FF,$FF,$FF,$FF,$07 ; scanline 03
-        DB $E0,$FF,$FF,$FF,$FF,$07 ; scanline 04
-        DB $E0,$FF,$FF,$FF,$FF,$07 ; scanline 05
-        DB $C0,$FF,$FF,$FF,$FF,$03 ; scanline 06
-        DB $C0,$FF,$FF,$FF,$FF,$03 ; scanline 07
-        DB $C0,$FF,$FF,$FF,$FF,$03 ; scanline 08
-        DB $80,$FF,$FF,$FF,$FF,$01 ; scanline 09
-        DB $80,$FF,$FF,$FF,$FF,$01 ; scanline 10
-        DB $80,$FF,$FF,$FF,$FF,$01 ; scanline 11
-        DB $00,$FF,$FF,$FF,$FF,$00 ; scanline 12
-        DB $00,$FF,$FF,$FF,$FF,$00 ; scanline 13
-        DB $00,$FF,$FF,$FF,$FF,$00 ; scanline 14
-        DB $00,$FF,$FF,$FF,$FF,$00 ; scanline 15
-        DB $00,$00,$00,$00,$00,$00 ; scanline 16
-        DB $C0,$FF,$FF,$FF,$FF,$03 ; scanline 17
-        DB $C0,$FF,$FF,$FF,$FF,$03 ; scanline 18
-        DB $C0,$FF,$FF,$FF,$FF,$03 ; scanline 19
-        DB $C0,$FF,$FF,$FF,$FF,$03 ; scanline 20
-        DB $00,$7C,$00,$00,$3E,$00 ; scanline 21
-        DB $00,$93,$01,$80,$C9,$00 ; scanline 22
-        DB $80,$10,$02,$40,$08,$01 ; scanline 23
-        DB $40,$11,$05,$A0,$88,$02 ; scanline 24
-        DB $40,$92,$04,$20,$49,$02 ; scanline 25
-        DB $20,$54,$08,$10,$2A,$04 ; scanline 26
-        DB $20,$38,$08,$10,$1C,$04 ; scanline 27
-        DB $F0,$EF,$1F,$F8,$F7,$0F ; scanline 28
-        DB $20,$38,$08,$10,$1C,$04 ; scanline 29
-        DB $20,$54,$08,$10,$2A,$04 ; scanline 30
-        DB $40,$92,$04,$20,$49,$02 ; scanline 31
-        DB $40,$11,$05,$A0,$88,$02 ; scanline 32
-        DB $80,$10,$02,$40,$08,$01 ; scanline 33
-        DB $00,$93,$01,$80,$C9,$00 ; scanline 34
-        DB $00,$7C,$00,$00,$3E,$00 ; scanline 35
+        DB $30,$00,$00,$00,$00,$0C ; scanline 00  ..##.... | ........ | ........ | ........ | ........ | ....##..
+        DB $F0,$01,$00,$00,$80,$0F ; scanline 01  ####.... | .......# | ........ | ........ | #....... | ....####
+        DB $F0,$1F,$00,$00,$F8,$0F ; scanline 02  ####.... | ...##### | ........ | ........ | #####... | ....####
+        DB $E0,$FF,$FF,$FF,$FF,$07 ; scanline 03  ###..... | ######## | ######## | ######## | ######## | .....###
+        DB $E0,$FF,$FF,$FF,$FF,$07 ; scanline 04  ###..... | ######## | ######## | ######## | ######## | .....###
+        DB $E0,$FF,$FF,$FF,$FF,$07 ; scanline 05  ###..... | ######## | ######## | ######## | ######## | .....###
+        DB $C0,$FF,$FF,$FF,$FF,$03 ; scanline 06  ##...... | ######## | ######## | ######## | ######## | ......##
+        DB $C0,$FF,$FF,$FF,$FF,$03 ; scanline 07  ##...... | ######## | ######## | ######## | ######## | ......##
+        DB $C0,$FF,$FF,$FF,$FF,$03 ; scanline 08  ##...... | ######## | ######## | ######## | ######## | ......##
+        DB $80,$FF,$FF,$FF,$FF,$01 ; scanline 09  #....... | ######## | ######## | ######## | ######## | .......#
+        DB $80,$FF,$FF,$FF,$FF,$01 ; scanline 10  #....... | ######## | ######## | ######## | ######## | .......#
+        DB $80,$FF,$FF,$FF,$FF,$01 ; scanline 11  #....... | ######## | ######## | ######## | ######## | .......#
+        DB $00,$FF,$FF,$FF,$FF,$00 ; scanline 12  ........ | ######## | ######## | ######## | ######## | ........
+        DB $00,$FF,$FF,$FF,$FF,$00 ; scanline 13  ........ | ######## | ######## | ######## | ######## | ........
+        DB $00,$FF,$FF,$FF,$FF,$00 ; scanline 14  ........ | ######## | ######## | ######## | ######## | ........
+        DB $00,$FF,$FF,$FF,$FF,$00 ; scanline 15  ........ | ######## | ######## | ######## | ######## | ........
+        DB $00,$00,$00,$00,$00,$00 ; scanline 16  ........ | ........ | ........ | ........ | ........ | ........
+        DB $C0,$FF,$FF,$FF,$FF,$03 ; scanline 17  ##...... | ######## | ######## | ######## | ######## | ......##
+        DB $C0,$FF,$FF,$FF,$FF,$03 ; scanline 18  ##...... | ######## | ######## | ######## | ######## | ......##
+        DB $C0,$FF,$FF,$FF,$FF,$03 ; scanline 19  ##...... | ######## | ######## | ######## | ######## | ......##
+        DB $C0,$FF,$FF,$FF,$FF,$03 ; scanline 20  ##...... | ######## | ######## | ######## | ######## | ......##
+        DB $00,$7C,$00,$00,$3E,$00 ; scanline 21  ........ | .#####.. | ........ | ........ | ..#####. | ........
+        DB $00,$93,$01,$80,$C9,$00 ; scanline 22  ........ | #..#..## | .......# | #....... | ##..#..# | ........
+        DB $80,$10,$02,$40,$08,$01 ; scanline 23  #....... | ...#.... | ......#. | .#...... | ....#... | .......#
+        DB $40,$11,$05,$A0,$88,$02 ; scanline 24  .#...... | ...#...# | .....#.# | #.#..... | #...#... | ......#.
+        DB $40,$92,$04,$20,$49,$02 ; scanline 25  .#...... | #..#..#. | .....#.. | ..#..... | .#..#..# | ......#.
+        DB $20,$54,$08,$10,$2A,$04 ; scanline 26  ..#..... | .#.#.#.. | ....#... | ...#.... | ..#.#.#. | .....#..
+        DB $20,$38,$08,$10,$1C,$04 ; scanline 27  ..#..... | ..###... | ....#... | ...#.... | ...###.. | .....#..
+        DB $F0,$EF,$1F,$F8,$F7,$0F ; scanline 28  ####.... | ###.#### | ...##### | #####... | ####.### | ....####
+        DB $20,$38,$08,$10,$1C,$04 ; scanline 29  ..#..... | ..###... | ....#... | ...#.... | ...###.. | .....#..
+        DB $20,$54,$08,$10,$2A,$04 ; scanline 30  ..#..... | .#.#.#.. | ....#... | ...#.... | ..#.#.#. | .....#..
+        DB $40,$92,$04,$20,$49,$02 ; scanline 31  .#...... | #..#..#. | .....#.. | ..#..... | .#..#..# | ......#.
+        DB $40,$11,$05,$A0,$88,$02 ; scanline 32  .#...... | ...#...# | .....#.# | #.#..... | #...#... | ......#.
+        DB $80,$10,$02,$40,$08,$01 ; scanline 33  #....... | ...#.... | ......#. | .#...... | ....#... | .......#
+        DB $00,$93,$01,$80,$C9,$00 ; scanline 34  ........ | #..#..## | .......# | #....... | ##..#..# | ........
+        DB $00,$7C,$00,$00,$3E,$00 ; scanline 35  ........ | .#####.. | ........ | ........ | ..#####. | ........
 
 ; $0E89: 1 bytes per row x 15 rows (17 bytes total).
 BITMAP_1X15_FRAME_02:
         DB $01,$0F ; bitmap width, height
-        DB $18 ; scanline 00
-        DB $3C ; scanline 01
-        DB $7E ; scanline 02
-        DB $FF ; scanline 03
-        DB $E7 ; scanline 04
-        DB $E7 ; scanline 05
-        DB $81 ; scanline 06
-        DB $81 ; scanline 07
-        DB $E7 ; scanline 08
-        DB $E7 ; scanline 09
-        DB $E7 ; scanline 10
-        DB $E7 ; scanline 11
-        DB $E7 ; scanline 12
-        DB $FF ; scanline 13
-        DB $FF ; scanline 14
+        DB $18 ; scanline 00  ...##...
+        DB $3C ; scanline 01  ..####..
+        DB $7E ; scanline 02  .######.
+        DB $FF ; scanline 03  ########
+        DB $E7 ; scanline 04  ###..###
+        DB $E7 ; scanline 05  ###..###
+        DB $81 ; scanline 06  #......#
+        DB $81 ; scanline 07  #......#
+        DB $E7 ; scanline 08  ###..###
+        DB $E7 ; scanline 09  ###..###
+        DB $E7 ; scanline 10  ###..###
+        DB $E7 ; scanline 11  ###..###
+        DB $E7 ; scanline 12  ###..###
+        DB $FF ; scanline 13  ########
+        DB $FF ; scanline 14  ########
 
 ; irq frame phase a ($0E9A).
 ; Frame interrupt phase toggling $200B, timed updates and exit
