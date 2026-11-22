@@ -95,4 +95,6 @@ The reconstruction identifies all 16 interpreter handlers, the frame-yield comma
 
 Verification stages are separate: source review, native assembly and SHA-1 matching, MAME launch and hardware validation. The current changes have **not yet been executed through the bundled zmac or MAME in this session**. Run `./build.sh` or `build.bat` to establish the byte-verification gate, and then launch MAME.
 
+The [complete original-data audit](docs/rom-data-audit.md) compares all **4,554 original DB-source bytes** against their reconstructed positions and finds no mismatches. This is source-data verification, not a completed native assembly or MAME test.
+
 See [current sprint plan](docs/SPRINT-PLAN.md), [technical debt and verification record](docs/TECHNICAL-DEBT.md), and [original interpreter lineage research](docs/framework-lineage.md).
