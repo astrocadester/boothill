@@ -885,6 +885,7 @@ GRAPHIC_FRAME_GROUP_INDEX:
 ; is not directly referenced by the first-tier 15-entry index. It is still
 ; ROM pointer data and is retained as an independently named group.
 
+; 5 frame pointers, visible sizes 8x15; static image repeated in every frame slot.
 GRAPHIC_FRAME_GROUP_00:
         DW BITMAP_1X15_FRAME_02 ; $031F -> $0E89
         DW BITMAP_1X15_FRAME_02 ; $0321 -> $0E89
@@ -892,6 +893,7 @@ GRAPHIC_FRAME_GROUP_00:
         DW BITMAP_1X15_FRAME_02 ; $0325 -> $0E89
         DW BITMAP_1X15_FRAME_02 ; $0327 -> $0E89
 
+; 5 frame pointers, visible sizes 16x22; static image repeated in every frame slot.
 GRAPHIC_FRAME_GROUP_01:
         DW BITMAP_2X22_FRAME_01 ; $0329 -> $0D81
         DW BITMAP_2X22_FRAME_01 ; $032B -> $0D81
@@ -899,6 +901,7 @@ GRAPHIC_FRAME_GROUP_01:
         DW BITMAP_2X22_FRAME_01 ; $032F -> $0D81
         DW BITMAP_2X22_FRAME_01 ; $0331 -> $0D81
 
+; 5 frame pointers, visible sizes 24x32, 16x25, 16x19; five selectable size/animation variants.
 GRAPHIC_FRAME_GROUP_02:
         DW BITMAP_3X32_FRAME_01 ; $0333 -> $0C2B
         DW BITMAP_3X32_FRAME_01 ; $0335 -> $0C2B
@@ -906,6 +909,7 @@ GRAPHIC_FRAME_GROUP_02:
         DW BITMAP_2X25_FRAME_01 ; $0339 -> $0C8D
         DW BITMAP_2X19_FRAME_02 ; $033B -> $0CC1
 
+; 5 frame pointers, visible sizes 32x11, 32x9, 24x8, 16x7; five selectable size/animation variants.
 GRAPHIC_FRAME_GROUP_03:
         DW BITMAP_4X11_FRAME_01 ; $033D -> $0CE9
         DW BITMAP_4X9_FRAME_01 ; $033F -> $0D17
@@ -913,6 +917,7 @@ GRAPHIC_FRAME_GROUP_03:
         DW BITMAP_3X8_FRAME_02 ; $0343 -> $0D57
         DW BITMAP_2X7_FRAME_04 ; $0345 -> $0D71
 
+; 5 frame pointers, visible sizes 24x28, 24x25, 16x19, 16x15, 16x11; five selectable size/animation variants.
 GRAPHIC_FRAME_GROUP_04:
         DW BITMAP_3X28_FRAME_01 ; $0347 -> $0B28
         DW BITMAP_3X25_FRAME_01 ; $0349 -> $0B7E
@@ -920,6 +925,7 @@ GRAPHIC_FRAME_GROUP_04:
         DW BITMAP_2X15_FRAME_08 ; $034D -> $0BF3
         DW BITMAP_2X11_FRAME_01 ; $034F -> $0C13
 
+; 5 frame pointers, visible sizes 24x21, 24x19, 16x17, 16x15, 16x14; five selectable size/animation variants.
 GRAPHIC_FRAME_GROUP_05:
         DW BITMAP_3X21_FRAME_01 ; $0351 -> $03C1
         DW BITMAP_3X19_FRAME_01 ; $0353 -> $05D6
@@ -927,6 +933,7 @@ GRAPHIC_FRAME_GROUP_05:
         DW BITMAP_2X15_FRAME_01 ; $0357 -> $08ED
         DW BITMAP_2X14_FRAME_01 ; $0359 -> $09FD
 
+; 5 frame pointers, visible sizes 24x21, 24x19, 16x17, 16x15, 16x14; five selectable size/animation variants.
 GRAPHIC_FRAME_GROUP_06:
         DW BITMAP_3X21_FRAME_02 ; $035B -> $0402
         DW BITMAP_3X19_FRAME_02 ; $035D -> $0611
@@ -934,6 +941,7 @@ GRAPHIC_FRAME_GROUP_06:
         DW BITMAP_2X15_FRAME_02 ; $0361 -> $090D
         DW BITMAP_2X14_FRAME_02 ; $0363 -> $0A1B
 
+; 5 frame pointers, visible sizes 24x21, 24x19, 16x17, 16x15, 16x14; five selectable size/animation variants.
 GRAPHIC_FRAME_GROUP_07:
         DW BITMAP_3X21_FRAME_03 ; $0365 -> $0443
         DW BITMAP_3X19_FRAME_03 ; $0367 -> $064C
@@ -941,6 +949,7 @@ GRAPHIC_FRAME_GROUP_07:
         DW BITMAP_2X15_FRAME_03 ; $036B -> $092D
         DW BITMAP_2X14_FRAME_03 ; $036D -> $0A39
 
+; 5 frame pointers, visible sizes 24x21, 24x19, 16x17, 16x15, 16x14; five selectable size/animation variants.
 GRAPHIC_FRAME_GROUP_08:
         DW BITMAP_3X21_FRAME_04 ; $036F -> $0484
         DW BITMAP_3X19_FRAME_04 ; $0371 -> $0687
@@ -948,6 +957,7 @@ GRAPHIC_FRAME_GROUP_08:
         DW BITMAP_2X15_FRAME_04 ; $0375 -> $094D
         DW BITMAP_2X14_FRAME_04 ; $0377 -> $0A57
 
+; 5 frame pointers, visible sizes 24x21, 24x19, 16x17, 16x15, 16x14; five selectable size/animation variants.
 GRAPHIC_FRAME_GROUP_09:
         DW BITMAP_3X21_FRAME_05 ; $0379 -> $04C5
         DW BITMAP_3X19_FRAME_05 ; $037B -> $06C2
@@ -955,6 +965,7 @@ GRAPHIC_FRAME_GROUP_09:
         DW BITMAP_2X15_FRAME_05 ; $037F -> $096D
         DW BITMAP_2X14_FRAME_05 ; $0381 -> $0A75
 
+; 5 frame pointers, visible sizes 24x21, 24x19, 16x17, 16x15, 16x14; five selectable size/animation variants.
 GRAPHIC_FRAME_GROUP_10:
         DW BITMAP_3X21_FRAME_06 ; $0383 -> $0506
         DW BITMAP_3X19_FRAME_06 ; $0385 -> $06FD
@@ -962,6 +973,7 @@ GRAPHIC_FRAME_GROUP_10:
         DW BITMAP_2X15_FRAME_06 ; $0389 -> $098D
         DW BITMAP_2X14_FRAME_06 ; $038B -> $0A93
 
+; 5 frame pointers, visible sizes 24x21, 24x19, 16x17, 16x15, 16x14; five selectable size/animation variants.
 GRAPHIC_FRAME_GROUP_11:
         DW BITMAP_3X21_FRAME_07 ; $038D -> $0547
         DW BITMAP_3X19_FRAME_07 ; $038F -> $0738
@@ -969,6 +981,7 @@ GRAPHIC_FRAME_GROUP_11:
         DW BITMAP_2X15_FRAME_07 ; $0393 -> $09AD
         DW BITMAP_2X14_FRAME_07 ; $0395 -> $0AB1
 
+; 5 frame pointers, visible sizes 16x12, 16x10, 16x9, 16x7, 8x5; five selectable size/animation variants.
 GRAPHIC_FRAME_GROUP_12:
         DW BITMAP_2X12_FRAME_01 ; $0397 -> $0588
         DW BITMAP_2X10_FRAME_01 ; $0399 -> $0773
@@ -976,6 +989,7 @@ GRAPHIC_FRAME_GROUP_12:
         DW BITMAP_2X7_FRAME_01 ; $039D -> $09CD
         DW BITMAP_1X5_FRAME_01 ; $039F -> $0ACF
 
+; 5 frame pointers, visible sizes 16x12, 16x10, 16x9, 16x7, 8x5; five selectable size/animation variants.
 GRAPHIC_FRAME_GROUP_13:
         DW BITMAP_2X12_FRAME_02 ; $03A1 -> $05A2
         DW BITMAP_2X10_FRAME_02 ; $03A3 -> $0789
@@ -983,6 +997,7 @@ GRAPHIC_FRAME_GROUP_13:
         DW BITMAP_2X7_FRAME_02 ; $03A7 -> $09DD
         DW BITMAP_1X5_FRAME_02 ; $03A9 -> $0AD6
 
+; 5 frame pointers, visible sizes 16x12, 16x10, 16x9, 16x7, 8x5; five selectable size/animation variants.
 GRAPHIC_FRAME_GROUP_14:
         DW BITMAP_2X12_FRAME_03 ; $03AB -> $05BC
         DW BITMAP_2X10_FRAME_03 ; $03AD -> $079F
@@ -990,6 +1005,7 @@ GRAPHIC_FRAME_GROUP_14:
         DW BITMAP_2X7_FRAME_03 ; $03B1 -> $09ED
         DW BITMAP_1X5_FRAME_03 ; $03B3 -> $0ADD
 
+; 6 frame pointers, visible sizes 16x7, 8x5; not in top-level index.
 AUXILIARY_GRAPHIC_FRAME_POINTERS:
         DW BITMAP_2X7_FRAME_01 ; $03B5 -> $09CD
         DW BITMAP_2X7_FRAME_02 ; $03B7 -> $09DD
