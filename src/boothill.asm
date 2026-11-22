@@ -253,14 +253,14 @@ ACCUMULATE_ROM_CHECKSUM:
         LD A,B
         JP NZ, ACCUMULATE_ROM_CHECKSUM
         PUSH HL
-        LD HL,$011F
+        LD HL,BOOT_ROM_CHECKSUM_REFERENCE
         ADD HL,DE
         CP (HL)
         LD A,$40
         JP Z, BOOT_ROM_COMPARE_CONTINUE
         LD HL,$2000
         INC (HL)
-        LD HL,$0128
+        LD HL,ROM_CHECK_FAILURE_DISPLAY_CODES
         ADD HL,DE
         LD A,(HL)
 
@@ -293,8 +293,30 @@ ERROR_OUTPUT_HALT_LOOP:
         JP ERROR_OUTPUT_HALT_LOOP
 ; Compared by ACCUMULATE_ROM_CHECKSUM via HL=$011F and DE offset.
 BOOT_ROM_CHECKSUM_REFERENCE:
-        DB $00,$CA,$40,$19,$47,$E8,$B8,$00,$BC,$48,$48,$47 ; $011F boot-time checksum/reference signature bytes
-        DB $47,$46,$46,$45,$44 ; $012B boot-time checksum/reference signature bytes
+; Eight indexed comparison bytes at $011F-$0126; DE selects the ROM bank
+; result tested by ACCUMULATE_ROM_CHECKSUM at $00E4.
+        DB $00 ; checksum comparison slot 0
+        DB $CA ; checksum comparison slot 1
+        DB $40 ; checksum comparison slot 2
+        DB $19 ; checksum comparison slot 3
+        DB $47 ; checksum comparison slot 4
+        DB $E8 ; checksum comparison slot 5
+        DB $B8 ; checksum comparison slot 6
+        DB $00 ; checksum comparison slot 7
+
+ROM_CHECK_SEPARATOR_BYTE:
+        DB $BC ; $0127 between the two indexed 8-byte groups
+
+ROM_CHECK_FAILURE_DISPLAY_CODES:
+; $0128-$012F: the failed-ROM branch indexes these text/display codes.
+        DB $48 ; failed-ROM display value 0
+        DB $48 ; failed-ROM display value 1
+        DB $47 ; failed-ROM display value 2
+        DB $47 ; failed-ROM display value 3
+        DB $46 ; failed-ROM display value 4
+        DB $46 ; failed-ROM display value 5
+        DB $45 ; failed-ROM display value 6
+        DB $44 ; failed-ROM display value 7
 
 ; Interpret encoded character stream into display bytes ($0130).
 DISPLAY_ENCODED_TEXT:
@@ -3007,7 +3029,7 @@ RESOLVE_INDEXED_GRAPHIC_POINTER:
         INC HL
         PUSH HL
         LD D,$00
-        LD HL,$0301
+        LD HL,GRAPHIC_FRAME_GROUP_INDEX
         ADD HL,DE
         ADD HL,DE
         LD E,(HL)
@@ -5321,7 +5343,7 @@ SCRIPT_NATIVE_TRANSFER_1C95:
         OR B
         LD C,A
         LD B,$00
-        LD HL,$1D17
+        LD HL,CONTROLLER_DIRECTION_TABLE_A
         ADD HL,BC
         LD C,(HL)
 
@@ -5369,7 +5391,7 @@ WAIT_FOR_PLAYER_SELECTION:
         OR C
         LD C,A
         LD B,$00
-        LD HL,$1D23
+        LD HL,CONTROLLER_DIRECTION_TABLE_B
         ADD HL,BC
         LD B,(HL)
         LD HL,$2012
@@ -5398,10 +5420,30 @@ WAIT_FOR_PLAYER_SELECTION:
         RET
 ; Controller-direction values indexed by input handler $1C95.
 CONTROLLER_DIRECTION_TABLE_A:
-        DB $2B,$05,$08,$08,$05,$05,$33,$05,$05,$05,$2B,$05 ; $1D17 controller direction lookup bytes
-; Alternate controller-direction values from $1C95.
+; Twelve indexed direction/action selectors for gameplay setup $1C95.
+        DB $2B ; selector 0
+        DB $05 ; selector 1
+        DB $08 ; selector 2
+        DB $08 ; selector 3
+        DB $05 ; selector 4
+        DB $05 ; selector 5
+        DB $33 ; selector 6
+        DB $05 ; selector 7
+        DB $05 ; selector 8
+        DB $05 ; selector 9
+        DB $2B ; selector 10
+        DB $05 ; selector 11
+
+; Alternate eight-choice direction table indexed from the same native code.
 CONTROLLER_DIRECTION_TABLE_B:
-        DB $01,$02,$01,$01,$02,$04,$02,$02 ; $1D23 controller direction lookup bytes
+        DB $01 ; selector 0
+        DB $02 ; selector 1
+        DB $01 ; selector 2
+        DB $01 ; selector 3
+        DB $02 ; selector 4
+        DB $04 ; selector 5
+        DB $02 ; selector 6
+        DB $02 ; selector 7
 
 ; WORD_SCORE_SOUND ($1D2B)
 WORD_SCORE_SOUND:
