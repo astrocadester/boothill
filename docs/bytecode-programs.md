@@ -41,7 +41,7 @@ Each row below identifies the original ROM address of the command, its decoded o
 | `$1AE7` | `RESET_NATIVE_STATE` | reset native state |
 | `$1AE8` | `NATIVE_TRANSFER` | transfer to native routine |
 | `$1AEB` | `RESET_NATIVE_STATE` | reset native state |
-| `$1AEC` | `ARM_NATIVE_CALLBACK` | conditionally install native callback |
+| `$1AEC` | `SET_SOUND_SEQUENCE_POINTER` | conditionally install sound-sequence data pointer |
 | `$1AEF` | `IF_RAM_ZERO` | conditional branch |
 | `$1AF4` | `DRAW_INDEXED_GLYPH` | message draw |
 | `$1AF8` | `JUMP_SCRIPT` | unconditional script branch |
@@ -87,4 +87,4 @@ The second root at `$1AE7` resets native state, transfers into native code at `$
 
 ## Semantics and verification
 
-The command names reflect observed native behavior; they are not asserted to be original DNA source macro spellings. All graphics bytes, game lookup parameter bytes and encoded display control bytes remain original source data, rather than being decoded as instructions. Direct zmac assembly and SHA-1 comparison remain pending for this edit.
+The command names reflect observed native behavior; they are not asserted to be original DNA source macro spellings. Packed art and lookup data are now split into original field-level records, literal glyph strings, native 16-bit pointers and typed game-parameter entries. See [graphics and sound RE](graphics-sound-re.md). Direct zmac assembly and SHA-1 comparison remain pending for this edit.
