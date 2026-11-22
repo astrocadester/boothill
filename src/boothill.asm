@@ -822,7 +822,7 @@ IRQ_FRAME_PHASE_B:
         CALL PROCESS_ENTITY_RECORD_SET
         CALL BEGIN_ENTITY_RECORD_SCAN
         CALL SCAN_PLAYFIELD_ENTITIES
-        CALL SUB_GAME_1529
+        CALL UPDATE_SCORE_DISPLAY_FROM_STATE
         CALL ADVANCE_THREE_STATE_COUNTER
         LD ($2052),HL
         CALL PROCESS_SIGNED_ENTITY_STATE
@@ -1335,8 +1335,8 @@ LOAD_FRAME_TABLE_POINTER_PAIR:
         INC HL
         EX (SP),HL
         AND $08
-        CALL Z, SUB_FRAME_1194
-        CALL NZ, SUB_FRAME_11EB
+        CALL Z, COPY_INPUT_PORT_BYTES_TO_VIDEO
+        CALL NZ, COPY_REVERSE_VIDEO_PORT_SAMPLES
         POP HL
         JP LOAD_FRAME_TABLE_POINTER_PAIR
 
@@ -1368,7 +1368,7 @@ STORE_FRAME_COUNTERS_AND_UPDATE:
         LD ($203C),A
         LD D,(HL)
         INC HL
-        CALL SUB_FRAME_11D9
+        CALL SCALE_FRAME_WORD_TO_VIDEO_PAGE
         EX DE,HL
         LD ($2033),HL
         EX DE,HL
@@ -1426,8 +1426,8 @@ WRITE_ENTITY_STATE_RECORD:
         LD (HL),A
         RET
 
-; SUBROUTINE SUB_FRAME_1194 @ $1194; branch/call target in native execution
-SUB_FRAME_1194:
+; Native subroutine COPY_INPUT_PORT_BYTES_TO_VIDEO ($1194).
+COPY_INPUT_PORT_BYTES_TO_VIDEO:
         PUSH BC
         PUSH HL
 
@@ -1450,7 +1450,7 @@ COPY_VIDEO_PORT_SAMPLE_BYTES:
         ADD HL,BC
         POP BC
         DEC B
-        JP NZ, SUB_FRAME_1194
+        JP NZ, COPY_INPUT_PORT_BYTES_TO_VIDEO
         RET
 
 ; resolve indexed graphic pointer ($11B3).
@@ -1493,8 +1493,8 @@ OUTPUT_CONTROL_PORT_01:
         AND $07
         OUT ($01),A
 
-; SUBROUTINE SUB_FRAME_11D9 @ $11D9; branch/call target in native execution
-SUB_FRAME_11D9:
+; Native subroutine SCALE_FRAME_WORD_TO_VIDEO_PAGE ($11D9).
+SCALE_FRAME_WORD_TO_VIDEO_PAGE:
         LD B,$03
 
 ; ROTATE_FRAME_DATA_WORD ($11DB)
@@ -1513,8 +1513,8 @@ ROTATE_FRAME_DATA_WORD:
         LD D,A
         RET
 
-; SUBROUTINE SUB_FRAME_11EB @ $11EB; branch/call target in native execution
-SUB_FRAME_11EB:
+; Native subroutine COPY_REVERSE_VIDEO_PORT_SAMPLES ($11EB).
+COPY_REVERSE_VIDEO_PORT_SAMPLES:
         LD A,C
         ADD A,L
         LD L,A
@@ -1663,11 +1663,11 @@ DISPATCH_ENTITY_AXIS_ADJUSTMENT:
         LD C,$00
         INC HL
         AND A
-        CALL NZ, SUB_GAME_12D0
+        CALL NZ, APPLY_ENTITY_DELTA_WITH_LOOKUP
         INC HL
         LD A,B
         AND A
-        CALL NZ, SUB_GAME_12C6
+        CALL NZ, APPLY_BOUNDED_ENTITY_DELTA
         DEC HL
         DEC HL
         LD A,C
@@ -1706,8 +1706,8 @@ CHECK_ENTITY_ACTIVE_FLAG:
         LD (HL),A
         RET
 
-; SUBROUTINE SUB_GAME_12C6 @ $12C6; branch/call target in native execution
-SUB_GAME_12C6:
+; Native subroutine APPLY_BOUNDED_ENTITY_DELTA ($12C6).
+APPLY_BOUNDED_ENTITY_DELTA:
         ADD A,(HL)
         CP $11
         RET C
@@ -1717,8 +1717,8 @@ SUB_GAME_12C6:
         INC C
         RET
 
-; SUBROUTINE SUB_GAME_12D0 @ $12D0; branch/call target in native execution
-SUB_GAME_12D0:
+; Native subroutine APPLY_ENTITY_DELTA_WITH_LOOKUP ($12D0).
+APPLY_ENTITY_DELTA_WITH_LOOKUP:
         ADD A,(HL)
         PUSH HL
         PUSH AF
@@ -2190,8 +2190,8 @@ HANDLE_ENTITY_EVENT_FLAG:
         LD (DE),A
         JP WORD_RENDER
 
-; SUBROUTINE SUB_GAME_1529 @ $1529; branch/call target in native execution
-SUB_GAME_1529:
+; Native subroutine UPDATE_SCORE_DISPLAY_FROM_STATE ($1529).
+UPDATE_SCORE_DISPLAY_FROM_STATE:
         LD A,($2009)
 
 ; REDUCE_SCORE_TO_FIVE_STEP_REMAINDER ($152C)
@@ -2577,7 +2577,7 @@ DISPATCH_PENDING_GAME_FLAGS:
         LD (HL),$00
         RRA
         PUSH AF
-        CALL C, SUB_INPUT_1754
+        CALL C, ROTATE_PLAYER_STATUS_FIELD
         POP AF
         RRA
         PUSH AF
@@ -2612,8 +2612,8 @@ PULSE_OUTPUT_PORT_03:
         OUT ($03),A
         RET
 
-; SUBROUTINE SUB_INPUT_1754 @ $1754; branch/call target in native execution
-SUB_INPUT_1754:
+; Native subroutine ROTATE_PLAYER_STATUS_FIELD ($1754).
+ROTATE_PLAYER_STATUS_FIELD:
         LD HL,$2013
         LD B,$08
 
@@ -2923,7 +2923,7 @@ DISPATCH_GAME_STATE_VIA_TABLE:
 GAME_STATE_DISPATCH_TARGET:
         LD A,$0F
         LD ($2024),A
-        CALL SUB_FRAME_11D9
+        CALL SCALE_FRAME_WORD_TO_VIDEO_PAGE
         SUB $04
         CP $25
         JP NC, STORE_SELECTED_STATE_POINTER
