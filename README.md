@@ -91,7 +91,7 @@ Controller inputs select callbacks through two eight-pointer player tables. Two 
 
 ## Research and verification
 
-The reconstruction identifies all 16 interpreter handlers, the frame-yield command, both complete scripts, the two-level graphics index and bitmap record layout, sound programs, player reaction records, coordinate threshold tables and 13-case entity adjustment tables. Source labels now describe operation-level native behavior. Visual identification of every bitmap and complete gameplay-semantic validation remain separate RE gates.
+The reconstruction identifies all 16 interpreter handlers, the frame-yield command, both complete scripts, the two-level graphics index and bitmap record layout, sound programs, player reaction records, coordinate threshold tables and 13-case entity adjustment tables. Source labels now describe operation-level native behavior. A second native-consumer pass also recovered video-RAM screen-clear pointers, event bitmap-to-screen maps, a controller input normalization lookup, and **shared ROM bytes used both as screen addresses and entity-position corrections**. See [entity action-classifier RE](docs/action-classifier-re.md). Visual identification of every bitmap and complete gameplay-semantic validation remain separate RE gates.
 
 Verification stages are separate: source review, native assembly and SHA-1 matching, MAME launch and hardware validation. The current changes have **not yet been executed through the bundled zmac or MAME in this session**. Run `./build.sh` or `build.bat` to establish the byte-verification gate, and then launch MAME.
 
