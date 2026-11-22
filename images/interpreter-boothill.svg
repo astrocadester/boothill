@@ -9,13 +9,23 @@
   <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 1 L11 6 L0 11 Z" fill="#1241f5" stroke="#0629df" stroke-width="1"/></marker>
 </defs>
 <!-- No background rectangle: transparency is intentional. -->
-<g stroke="#1340ff" stroke-width="5" stroke-linejoin="round" fill="none">
-  <path d="M417 246 H458" marker-end="url(#arrow)"/>
-  <path d="M730 292 V348" marker-end="url(#arrow)"/>
-  <path d="M730 439 V495" marker-end="url(#arrow)"/>
-  <path d="M730 592 V648" marker-end="url(#arrow)"/>
-  <path d="M995 393 H1098" marker-end="url(#arrow)"/>
-  <path d="M997 696 H1047 Q1068 696 1068 675 V266 Q1068 239 1040 239 H999" marker-end="url(#arrow)"/>
+<!-- Explicit filled arrowheads, fully inside the open gaps between panels.
+     Each has a visible shaft; the arrow tip is never hidden under a box. -->
+<g stroke="#1340ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <path d="M417 246 H435"/>
+  <path d="M730 294 V327"/>
+  <path d="M730 441 V474"/>
+  <path d="M730 594 V626"/>
+  <path d="M999 393 H1071"/>
+  <path d="M998 696 H1045 Q1068 696 1068 675 V268 Q1068 239 1040 239 H1021"/>
+</g>
+<g fill="#1340ff" stroke="#062be2" stroke-width="1.4" stroke-linejoin="round">
+  <polygon points="450,246 435,236 435,256"/>
+  <polygon points="730,341 719,326 741,326"/>
+  <polygon points="730,489 719,474 741,474"/>
+  <polygon points="730,641 719,626 741,626"/>
+  <polygon points="1090,393 1071,382 1071,404"/>
+  <polygon points="1005,239 1021,228 1021,250"/>
 </g>
 <!-- Center: original four-stage loop. -->
 <g stroke="#0e36f5" stroke-width="5" filter="url(#light)">
