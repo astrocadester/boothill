@@ -1,77 +1,96 @@
-# Boot Hill — 8080 disassembly and DNA interpreter research
+# Boot Hill
 
-**Research revision:** v20261031-0004
+Boot Hill was developed by Dave Nutting Associates (DNA) and released by Midway in 1977. Its Intel 8080 arcade program combines native game routines, a 16-command indexed interpreter, controller callback tables and encoded display messages.
 
-Reverse engineering of the original Midway **Boot Hill** arcade ROMs, focused on their native Intel 8080 code and the evolution of Dave Nutting Associates' pre-TERSE interpreted game framework.
+![Boot Hill cabinet marquee](images/boot-hill-24473-marquee.jpg)
 
-## Verified reconstruction
+The ROM-backed interpreter reads the current script pointer from RAM `$2006`, fetches a command, and dispatches commands `$01–$10` through a table of native 8080 handler addresses. Command `$00` hands execution to the frame scheduler. Two stored script programs are installed at `$1A91` and `$1AE7`; each is annotated as executable commands in the assembly source.
 
-The original `boothill.zip` contains four **2 KB** program devices mapped contiguously at CPU `$0000–$1FFF`. The project recovers **2,150 native 8080 instructions** across **3,566 program bytes**; every remaining byte is retained as original data, not silently classified as code.
+## Project layout
 
-The existing project contains [src/boothill.asm](src/boothill.asm), a zmac listing in `src/zout/`, and previously rebuilt ROMs under `roms/build/`. The **merged baseline** was originally checked against its ROM devices. The current v20261031-0004 semantic-source updates have passed independent byte-preservation checks, but still require a fresh local zmac assembly roundtrip.
+`src/boothill.asm` — Intel 8080 native assembly, bytecode, display-message data and graphics.
 
-## Interpreter hard-RE update — v20261031-0004
+`tools/zmac`, `tools/zmac.exe` — original zmac v1.3 assemblers for Linux and Windows.
 
-[Word-by-word interpreter ABI](docs/boot-hill-interpreter-words-abi.md) · [Full source audit](docs/interpreter-lineage-audit.md)
+`build/` — untracked combined ROM image, assembly listing and individual ROM devices.
 
-The native reconstruction uses named **functions**, **subroutine entry points**, **loops**, and **control-flow paths** instead of undifferentiated `NATIVE_XXXX` labels. This cycle named **42 additional callable functions** from their native instruction effects and corrected **39 previously misclassified call targets**. Each of the 16 bytecode words includes an inline opcode, operand width and native-state commentary. The ROM-check reference bytes at `$011F–$012F` and interrupt-vector padding at `$000F` are identified; genuine graphics/data/script `DB` declarations are retained.
+`roms/original/boothill.zip` — preserved original reference set.
 
-An independent byte-preservation audit recovered the full 8,192 original bytes without mismatches and checked 130 symbolic address operands against their encoded machine bytes. The updated source was **not** reassembled with zmac in this pass.
+`roms/boothill.zip` — untracked MAME set produced by the build.
 
-## DNA interpreter finding
+`build.sh`, `build.bat` — native build and byte-identity verification; no Python.
 
-The [new lineage and source-quality audit](docs/interpreter-lineage-audit.md) identifies Boot Hill's exact 10-byte dispatcher tail `07 4F 06 00 09 7E 23 66 6F E9` at `$0F95`, also present in Sea Wolf, Tornado Baseball, Double Play and Extra Inning. The comparison separates the shared 8080 dispatcher from the different Astrocade BIOS macro interpreter and the later TERSE stack/thread model.
+`docs/` — interpreter ABI, original source research, program decode and memory-map details.
 
-**Source quality:** This is a byte-preserving reconstruction, **not yet a fully semantic disassembly**. The main assembly contains 528 typed and annotated `DB` records (graphics displayed in shorter visual rows) representing original artwork, interpreted scripts, lookup tables, encoded messages, ROM reference data and padding. All sixteen bytecode handlers, game-state destinations and dual joystick callback paths now have recovered native bodies. The source includes functional entry labels, handler-vector `DW` tables, and inline bit-art for 3,359 bytes of packed graphics. The generator carries those annotations forward. The earlier 18-byte unclassified group has now been identified as IRQ padding and ROM-check reference data. See the audit for remaining structure-level labels and the pending local zmac verification.
+`images/` — game illustrations and the memory map.
 
+## Build
 
+Linux:
 
-Boot Hill has a distinct early 8080 indexed-bytecode runtime.
-
-| Component | Original ROM / RAM |
-|---|---|
-| Opcode fetch and dispatch | `$0F85–$0F9E` |
-| Native frame scheduler | `$0F9F` |
-| Interpreted program pointer | RAM `$2006` |
-| Handler vector base | ROM `$1951` |
-| Callable native dictionary | **16 entries**, opcode `$01–$10` |
-| Opcode `$00` | Frame scheduler handoff, not dictionary word |
-| Native-installed script roots | `$1A91`, `$1AE7` |
-
-The 16 original vectors are checked directly against the ROM, and a separate bytecode decoder reconstructs instruction packets using operand widths recovered from the actual handler instructions. It does **not** reuse the later baseball interpreter's opcode numbers.
-
-The main architectural comparison is against Tornado Baseball's 26-entry VM, Double Play and Extra Inning's 28-entry VMs, and Sea Wolf II's later Z80 direct-threaded TERSE system. Similar design alone is not proof of identical historical source code.
-
-## Hard-RE update (v20261031-0003)
-
-The [current code audit](docs/interpreter-lineage-audit.md#7-hard-rom-backed-recovery-cycle--v20261031-0003) covers all 8,192 bytes: **3,566 recovered native code bytes**, **72 bytes of typed pointer tables**, and **4,554 preserved graphics/script/text/data bytes**. At that revision, **18 bytes** retained an unclassified designation; v20261031-0004 classifies those as IRQ padding and ROM-check data. Byte-preservation was checked independently across the full original image; a new local zmac build was **not run** for this revision. Source and generator were both updated.
-
-## Memory map
-
-| CPU range | Original device / region |
-|---|---|
-| `$0000–$07FF` | `romh.cpu` |
-| `$0800–$0FFF` | `romg.cpu` |
-| `$1000–$17FF` | `romf.cpu` |
-| `$1800–$1FFF` | `rome.cpu` |
-| `$2000–$23FF` | Candidate work RAM; board decoding not yet verified |
-| `$2400–$3FFF` | Candidate display RAM; board decoding not yet verified |
-
-See [memory map SVG](docs/memory-map.svg), [map details](docs/memory-map.md), [native machine-code trace](docs/recovery.json), [dictionary and chronology](docs/framework-lineage.md), and [decoded bytecode programs](docs/bytecode-programs.md).
-
-## Rebuild and verify
-
-```bash
-chmod +x tools/zmac
-bash build.sh
+```sh
+./build.sh
 ```
 
-The build regenerates original-byte native assembler source, memory maps and interpreter evidence, assembles with `tools/zmac -c -o -x` (v1.3), and refuses success unless the combined image and every bank match the original ROM devices exactly.
+Windows:
 
-Outputs include `roms/build/boothill.bin`, `roms/build/boothill.zip`, four reconstructed `.cpu` files, and `src/zout/boothill.lst`.
+```bat
+build.bat
+```
 
-The automatic checks are in [.github/workflows/native-re.yml](.github/workflows/native-re.yml). The original ROM ZIP is preserved unchanged in [roms/original/boothill.zip](roms/original/boothill.zip).
+Each script directly assembles `src/boothill.asm` with zmac v1.3, checks the 8 KB image size, splits four 2 KB program devices, compares their SHA-1 values against the original ROM inventory, and packages `roms/boothill.zip`. The scripts stop if any original ROM checksum differs. They never regenerate the assembly source or write to `src/zout`.
 
-## Continued research
+MAME:
 
-The 16 native word bodies are not yet all understood at the gameplay level. Next: recover additional script entry paths and annotate each native handler's machine-state effects; compare mechanisms rather than matching word names speculatively.
+```sh
+mame boothill -rompath roms -window -skip_gameinfo
+```
+
+## ROM organization
+
+| Device | CPU range | Size |
+| --- | --- | --- |
+| `romh.cpu` | `$0000–$07FF` | 2 KB |
+| `romg.cpu` | `$0800–$0FFF` | 2 KB |
+| `romf.cpu` | `$1000–$17FF` | 2 KB |
+| `rome.cpu` | `$1800–$1FFF` | 2 KB |
+
+![Boot Hill Intel 8080 memory map](images/boothill-memory-map.svg)
+
+The RAM locations in the diagram come from software references. Precise hardware decoder/mirror behavior remains a separate board-verification topic. See [memory map](docs/memory-map.md).
+
+## Native program architecture
+
+Reset begins at `$0000` and the two interrupt entries are at `$0008` and `$0010`. The game uses native input sampling, frame processing, graphics services and player/game-state tables. Display data is held in the ROM and written to a bitmap framebuffer.
+
+| Function | Address | Native evidence |
+| --- | --- | --- |
+| Interpreter command fetch | `$0F85` | Loads script PC from RAM `$2006` |
+| Interpreter frame yield | `$0F9F` | Special path for opcode `$00` |
+| Interpreter vector table | `$1953–$1972` | Sixteen little-endian native addresses |
+| First script | `$1A91–$1AE6` | 86 bytes, 31 decoded commands |
+| Second script | `$1AE7–$1B67` | 129 bytes, 39 decoded commands |
+| Player 1 callbacks | `$19B0` | Eight native pointers selected by input |
+| Player 2 callbacks | `$19C0` | Eight native pointers selected by input |
+| Game-state jump table | `$1A24` | Four native destinations |
+| Display-message stream | `$1E4E` | Encoded text/control records |
+
+The interpreter uses the command byte as an index into native handler pointers, rather than using the selector-style native routing found in Checkmate. Its dispatcher shares an exact 10-byte 8080 instruction sequence with other DNA arcade games, but the script vocabulary, handler behavior and data layout are specific to Boot Hill.
+
+See [the sixteen commands and handler behavior](docs/boot-hill-interpreter-words-abi.md) and [full decoded scripts](docs/bytecode-programs.md).
+
+## Graphics and text
+
+Packed graphics and animation data include source-address and pixel comments; these are binary artwork, not native instructions. The display-message stream at `$1E4E` contains high-bit record boundaries, control bytes and original uppercase encoded characters. Readable character runs are now represented as literal assembler strings while preserving the encoded `@` character for the game's space glyph. The source separates interpreted programs into individual command records and typed operands, without attempting to execute their data as CPU code.
+
+## Sound and controls
+
+Controller inputs select callbacks through distinct eight-pointer player tables. The native routines also update coin, score and sound-related state. The underlying hardware and timing behavior is documented in the [interpreter and native source audit](docs/interpreter-lineage-audit.md).
+
+## Research and verification
+
+The native ROM reconstruction identifies 16 interpreter handlers, a frame-yield command, two complete scripts and native callback tables. The current source also contains named interior control-flow blocks where a full gameplay-semantic name still requires additional tracing. All remaining packed graphics, lookup parameters and encoded command data are retained as original ROM data.
+
+Verification stages are separate: source review, native assembly and SHA-1 matching, MAME launch and hardware validation. The current changes have **not yet been executed through the bundled zmac or MAME in this session**. Run `./build.sh` or `build.bat` to establish the byte-verification gate, and then launch MAME.
+
+See [current sprint plan](docs/SPRINT-PLAN.md), [technical debt and verification record](docs/TECHNICAL-DEBT.md), and [original interpreter lineage research](docs/framework-lineage.md).
