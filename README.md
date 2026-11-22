@@ -81,15 +81,17 @@ See [the sixteen commands and handler behavior](docs/boot-hill-interpreter-words
 
 ## Graphics and text
 
-Packed graphics and animation data include source-address and pixel comments; these are binary artwork, not native instructions. The display-message stream at `$1E4E` contains high-bit record boundaries, control bytes and original uppercase encoded characters. Readable character runs are now represented as literal assembler strings while preserving the encoded `@` character for the game's space glyph. The source separates interpreted programs into individual command records and typed operands, without attempting to execute their data as CPU code.
+The complete text font has **39 individually named 8×10 glyphs** at `$017B–$0300`. The two-level graphics index at `$0301` contains **96 genuine word pointers**, leading to **69 individually declared bitmap records** at `$03C1–$0E99`. Each bitmap has a two-byte width/height header and precisely width × height original raster bytes. The previously assumed `$0200` graphics boundary was inside a letter glyph and has been corrected.
+
+The encoded display stream at `$1E4E` is organized into **19 named, high-bit-indexed message records**, with inline character strings, control bytes and a separate erased-ROM padding area. See [graphics and sound hard RE](docs/graphics-sound-re.md) for consumer traces and the exact layouts.
 
 ## Sound and controls
 
-Controller inputs select callbacks through distinct eight-pointer player tables. The native routines also update coin, score and sound-related state. The underlying hardware and timing behavior is documented in the [interpreter and native source audit](docs/interpreter-lineage-audit.md).
+Controller inputs select callbacks through two eight-pointer player tables. Two further seven-entry tables hold four-byte hit-reaction parameters. The interrupt-driven sound engine uses **38 two-byte hardware sound settings** and **five zero-terminated timed sound sequences**, totaling 65 timing/index events. Interpreter command `$10` installs a sound-sequence pointer in RAM `$2000`, distinct from the event callback at `$200F`. The native consumer is traced in [graphics and sound hard RE](docs/graphics-sound-re.md).
 
 ## Research and verification
 
-The native ROM reconstruction identifies 16 interpreter handlers, a frame-yield command, two complete scripts and native callback tables. The current source also contains named interior control-flow blocks where a full gameplay-semantic name still requires additional tracing. All remaining packed graphics, lookup parameters and encoded command data are retained as original ROM data.
+The reconstruction identifies all 16 interpreter handlers, the frame-yield command, both complete scripts, the two-level graphics index and bitmap record layout, sound programs, player reaction records, coordinate threshold tables and 13-case entity adjustment tables. Source labels now describe operation-level native behavior. Visual identification of every bitmap and complete gameplay-semantic validation remain separate RE gates.
 
 Verification stages are separate: source review, native assembly and SHA-1 matching, MAME launch and hardware validation. The current changes have **not yet been executed through the bundled zmac or MAME in this session**. Run `./build.sh` or `build.bat` to establish the byte-verification gate, and then launch MAME.
 
