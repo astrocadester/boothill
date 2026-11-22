@@ -35,7 +35,7 @@ BH_CMD_ARM_NATIVE_CALLBACK    EQU $10
         ORG $0000
 ; ROM device romh.cpu | $0000–$07FF
 
-; FUNCTION RESET_ENTRY @ $0000 | original ROM
+; RESET_ENTRY ($0000)
 RESET_ENTRY:
         NOP ; ROM $0000: 00
         NOP ; ROM $0001: 00
@@ -43,7 +43,7 @@ RESET_ENTRY:
         OUT ($03),A ; ROM $0003: D3 03
         JP BOOT_TEST_VIDEO_RAM ; ROM $0005: C3 17 00
 
-; FUNCTION IRQ_ENTRY_08 @ $0008 | original ROM
+; IRQ_ENTRY_08 ($0008)
 IRQ_ENTRY_08:
         PUSH AF ; ROM $0008: F5
         PUSH BC ; ROM $0009: C5
@@ -54,7 +54,7 @@ IRQ_ENTRY_08:
 IRQ_VECTOR_PADDING_000F:
         DB $00 ; $000F byte between two interrupt vectors
 
-; FUNCTION IRQ_ENTRY_10 @ $0010 | original ROM
+; IRQ_ENTRY_10 ($0010)
 IRQ_ENTRY_10:
         PUSH AF ; ROM $0010: F5
         PUSH BC ; ROM $0011: C5
@@ -71,11 +71,11 @@ BOOT_TEST_VIDEO_RAM:
         LD B,$01 ; ROM $001E: 06 01
         LD DE,$0000 ; ROM $0020: 11 00 00
 
-; BACKEDGE LOOP BOOT_RAM_FORWARD_BEGIN @ $0023; branch/call target in native execution
+; BOOT_RAM_FORWARD_BEGIN ($0023)
 BOOT_RAM_FORWARD_BEGIN:
         LD HL,$2000 ; ROM $0023: 21 00 20
 
-; BACKEDGE LOOP BOOT_RAM_FORWARD_WRITE_TEST @ $0026; branch/call target in native execution
+; BOOT_RAM_FORWARD_WRITE_TEST ($0026)
 BOOT_RAM_FORWARD_WRITE_TEST:
         OUT ($04),A ; ROM $0026: D3 04
         LD (HL),B ; ROM $0028: 70
@@ -91,19 +91,19 @@ BOOT_RAM_FORWARD_WRITE_TEST:
         LD D,A ; ROM $0037: 57
         JP BOOT_RAM_ADVANCE_FORWARD ; ROM $0038: C3 3D 00
 
-; CONTROL-FLOW BLOCK BOOT_RAM_ACCUMULATE_LOW_BYTE @ $003B; branch/call target in native execution
+; BOOT_RAM_ACCUMULATE_LOW_BYTE ($003B)
 BOOT_RAM_ACCUMULATE_LOW_BYTE:
         OR E ; ROM $003B: B3
         LD E,A ; ROM $003C: 5F
 
-; CONTROL-FLOW BLOCK BOOT_RAM_ADVANCE_FORWARD @ $003D; branch/call target in native execution
+; BOOT_RAM_ADVANCE_FORWARD ($003D)
 BOOT_RAM_ADVANCE_FORWARD:
         INC HL ; ROM $003D: 23
         LD A,H ; ROM $003E: 7C
         CP $40 ; ROM $003F: FE 40
         JP NZ, BOOT_RAM_FORWARD_WRITE_TEST ; ROM $0041: C2 26 00
 
-; BACKEDGE LOOP BOOT_RAM_REVERSE_SWEEP @ $0044; branch/call target in native execution
+; BOOT_RAM_REVERSE_SWEEP ($0044)
 BOOT_RAM_REVERSE_SWEEP:
         OUT ($04),A ; ROM $0044: D3 04
         DEC HL ; ROM $0046: 2B
@@ -122,12 +122,12 @@ BOOT_RAM_REVERSE_SWEEP:
         LD D,A ; ROM $005B: 57
         JP BOOT_RAM_INVERT_TEST_PATTERN ; ROM $005C: C3 61 00
 
-; CONTROL-FLOW BLOCK BOOT_RAM_REVERSE_LOW_BYTE @ $005F; branch/call target in native execution
+; BOOT_RAM_REVERSE_LOW_BYTE ($005F)
 BOOT_RAM_REVERSE_LOW_BYTE:
         OR E ; ROM $005F: B3
         LD E,A ; ROM $0060: 5F
 
-; CONTROL-FLOW BLOCK BOOT_RAM_INVERT_TEST_PATTERN @ $0061; branch/call target in native execution
+; BOOT_RAM_INVERT_TEST_PATTERN ($0061)
 BOOT_RAM_INVERT_TEST_PATTERN:
         LD A,B ; ROM $0061: 78
         CPL ; ROM $0062: 2F
@@ -143,16 +143,16 @@ BOOT_RAM_INVERT_TEST_PATTERN:
         LD D,A ; ROM $0071: 57
         JP BOOT_RAM_REVERSE_CONTINUE ; ROM $0072: C3 77 00
 
-; CONTROL-FLOW BLOCK BOOT_RAM_TRACK_LOW_BYTE @ $0075; branch/call target in native execution
+; BOOT_RAM_TRACK_LOW_BYTE ($0075)
 BOOT_RAM_TRACK_LOW_BYTE:
         OR E ; ROM $0075: B3
         LD E,A ; ROM $0076: 5F
 
-; CONTROL-FLOW BLOCK BOOT_RAM_REVERSE_CONTINUE @ $0077; branch/call target in native execution
+; BOOT_RAM_REVERSE_CONTINUE ($0077)
 BOOT_RAM_REVERSE_CONTINUE:
         JP BOOT_RAM_REVERSE_SWEEP ; ROM $0077: C3 44 00
 
-; CONTROL-FLOW BLOCK BOOT_RAM_CLEAR_SWEEP @ $007A; branch/call target in native execution
+; BOOT_RAM_CLEAR_SWEEP ($007A)
 BOOT_RAM_CLEAR_SWEEP:
         OUT ($04),A ; ROM $007A: D3 04
         INC HL ; ROM $007C: 23
@@ -172,18 +172,18 @@ BOOT_RAM_CLEAR_SWEEP:
         LD D,A ; ROM $0092: 57
         JP BOOT_RAM_CLEAR_CELL ; ROM $0093: C3 98 00
 
-; CONTROL-FLOW BLOCK BOOT_RAM_CLEAR_LOW_BYTE @ $0096; branch/call target in native execution
+; BOOT_RAM_CLEAR_LOW_BYTE ($0096)
 BOOT_RAM_CLEAR_LOW_BYTE:
         OR E ; ROM $0096: B3
         LD E,A ; ROM $0097: 5F
 
-; CONTROL-FLOW BLOCK BOOT_RAM_CLEAR_CELL @ $0098; branch/call target in native execution
+; BOOT_RAM_CLEAR_CELL ($0098)
 BOOT_RAM_CLEAR_CELL:
         XOR A ; ROM $0098: AF
         LD (HL),A ; ROM $0099: 77
         JP BOOT_RAM_CLEAR_SWEEP ; ROM $009A: C3 7A 00
 
-; CONTROL-FLOW BLOCK BOOT_RAM_TEST_COMPLETE @ $009D; branch/call target in native execution
+; BOOT_RAM_TEST_COMPLETE ($009D)
 BOOT_RAM_TEST_COMPLETE:
         LD A,B ; ROM $009D: 78
         RLCA ; ROM $009E: 07
@@ -197,20 +197,20 @@ BOOT_RAM_TEST_COMPLETE:
         LD DE,$2000 ; ROM $00AA: 11 00 20
         LD B,$00 ; ROM $00AD: 06 00
 
-; BACKEDGE LOOP BOOT_CHECKSUM_WORD_BEGIN @ $00AF; branch/call target in native execution
+; BOOT_CHECKSUM_WORD_BEGIN ($00AF)
 BOOT_CHECKSUM_WORD_BEGIN:
         LD HL,$0000 ; ROM $00AF: 21 00 00
         ADD HL,SP ; ROM $00B2: 39
         LD C,$10 ; ROM $00B3: 0E 10
 
-; BACKEDGE LOOP BOOT_CHECKSUM_SHIFT @ $00B5; branch/call target in native execution
+; BOOT_CHECKSUM_SHIFT ($00B5)
 BOOT_CHECKSUM_SHIFT:
         XOR A ; ROM $00B5: AF
         ADD HL,HL ; ROM $00B6: 29
         JP C, BOOT_CHECKSUM_EMIT_BIT ; ROM $00B7: DA BB 00
         CPL ; ROM $00BA: 2F
 
-; CONTROL-FLOW BLOCK BOOT_CHECKSUM_EMIT_BIT @ $00BB; branch/call target in native execution
+; BOOT_CHECKSUM_EMIT_BIT ($00BB)
 BOOT_CHECKSUM_EMIT_BIT:
         LD (DE),A ; ROM $00BB: 12
         INC DE ; ROM $00BC: 13
@@ -223,14 +223,14 @@ BOOT_CHECKSUM_EMIT_BIT:
         JP NZ, BOOT_CHECKSUM_WORD_BEGIN ; ROM $00C6: C2 AF 00
         JP ERROR_OUTPUT_HALT_LOOP ; ROM $00C9: C3 1A 01
 
-; CONTROL-FLOW BLOCK BOOT_ROM_CHECK_BEGIN @ $00CC; branch/call target in native execution
+; BOOT_ROM_CHECK_BEGIN ($00CC)
 BOOT_ROM_CHECK_BEGIN:
         LD SP,$2400 ; ROM $00CC: 31 00 24
         LD HL,$0000 ; ROM $00CF: 21 00 00
         LD DE,$0000 ; ROM $00D2: 11 00 00
         LD C,$04 ; ROM $00D5: 0E 04
 
-; BACKEDGE LOOP LOOP_STARTUP_00D7 @ $00D7; branch/call target in native execution
+; LOOP_STARTUP_00D7 ($00D7)
 LOOP_STARTUP_00D7:
         XOR A ; ROM $00D7: AF
 
@@ -257,7 +257,7 @@ ACCUMULATE_ROM_CHECKSUM:
         ADD HL,DE ; ROM $00F5: 19
         LD A,(HL) ; ROM $00F6: 7E
 
-; CONTROL-FLOW BLOCK BOOT_ROM_COMPARE_CONTINUE @ $00F7; branch/call target in native execution
+; BOOT_ROM_COMPARE_CONTINUE ($00F7)
 BOOT_ROM_COMPARE_CONTINUE:
         LD HL,$2029 ; ROM $00F7: 21 29 20
         ADD HL,DE ; ROM $00FA: 19
@@ -293,7 +293,7 @@ BOOT_ROM_CHECKSUM_REFERENCE:
 DISPLAY_ENCODED_TEXT:
         PUSH AF ; ROM $0130: F5
 
-; BACKEDGE LOOP LOOP_TEXT_0131 @ $0131; branch/call target in native execution
+; LOOP_TEXT_0131 ($0131)
 LOOP_TEXT_0131:
         LD A,(HL) ; ROM $0131: 7E
         INC HL ; ROM $0132: 23
@@ -303,7 +303,7 @@ LOOP_TEXT_0131:
         JP P, PATH_TEXT_014D ; ROM $0139: F2 4D 01
         LD B,A ; ROM $013C: 47
 
-; BACKEDGE LOOP LOOP_TEXT_013D @ $013D; branch/call target in native execution
+; LOOP_TEXT_013D ($013D)
 LOOP_TEXT_013D:
         INC DE ; ROM $013D: 13
         LD A,E ; ROM $013E: 7B
@@ -312,13 +312,13 @@ LOOP_TEXT_013D:
         INC D ; ROM $0144: 14
         INC D ; ROM $0145: 14
 
-; CONTROL-FLOW BLOCK PATH_TEXT_0146 @ $0146; branch/call target in native execution
+; PATH_TEXT_0146 ($0146)
 PATH_TEXT_0146:
         INC B ; ROM $0146: 04
         JP NZ, LOOP_TEXT_013D ; ROM $0147: C2 3D 01
         JP LOOP_TEXT_0131 ; ROM $014A: C3 31 01
 
-; CONTROL-FLOW BLOCK PATH_TEXT_014D @ $014D; branch/call target in native execution
+; PATH_TEXT_014D ($014D)
 PATH_TEXT_014D:
         PUSH HL ; ROM $014D: E5
         PUSH DE ; ROM $014E: D5
@@ -327,12 +327,12 @@ PATH_TEXT_014D:
         JP M, PATH_TEXT_0157 ; ROM $0152: FA 57 01
         SUB $06 ; ROM $0155: D6 06
 
-; CONTROL-FLOW BLOCK PATH_TEXT_0157 @ $0157; branch/call target in native execution
+; PATH_TEXT_0157 ($0157)
 PATH_TEXT_0157:
         LD HL,$0171 ; ROM $0157: 21 71 01
         LD BC,$000A ; ROM $015A: 01 0A 00
 
-; BACKEDGE LOOP LOOP_TEXT_015D @ $015D; branch/call target in native execution
+; LOOP_TEXT_015D ($015D)
 LOOP_TEXT_015D:
         ADD HL,BC ; ROM $015D: 09
         DEC A ; ROM $015E: 3D
@@ -341,7 +341,7 @@ LOOP_TEXT_015D:
         LD BC,$0020 ; ROM $0163: 01 20 00
         LD A,$0A ; ROM $0166: 3E 0A
 
-; BACKEDGE LOOP LOOP_TEXT_0168 @ $0168; branch/call target in native execution
+; LOOP_TEXT_0168 ($0168)
 LOOP_TEXT_0168:
         PUSH AF ; ROM $0168: F5
         LD A,(DE) ; ROM $0169: 1A
@@ -825,7 +825,7 @@ IRQ_FRAME_PHASE_B:
         CALL UPDATE_ENTITY_RENDER_FLAGS ; ROM $0ED8: CD 2D 11
         JP RESTORE_INTERRUPT_CONTEXT ; ROM $0EDB: C3 EC 0E
 
-; CONTROL-FLOW BLOCK PATH_IRQ_0EDE @ $0EDE; branch/call target in native execution
+; PATH_IRQ_0EDE ($0EDE)
 PATH_IRQ_0EDE:
         LD HL,($2052) ; ROM $0EDE: 2A 52 20
         PUSH HL ; ROM $0EE1: E5
@@ -855,7 +855,7 @@ TICK_IRQ_DELAY_COUNTER:
         DEC (HL) ; ROM $0EFD: 35
         RET ; ROM $0EFE: C9
 
-; CONTROL-FLOW BLOCK PATH_IRQ_0EFF @ $0EFF; branch/call target in native execution
+; PATH_IRQ_0EFF ($0EFF)
 PATH_IRQ_0EFF:
         INC HL ; ROM $0EFF: 23
         LD A,(HL) ; ROM $0F00: 7E
@@ -867,7 +867,7 @@ PATH_IRQ_0EFF:
         LD (HL),A ; ROM $0F0A: 77
         RET ; ROM $0F0B: C9
 
-; CONTROL-FLOW BLOCK PATH_IRQ_0F0C @ $0F0C; branch/call target in native execution
+; PATH_IRQ_0F0C ($0F0C)
 PATH_IRQ_0F0C:
         INC HL ; ROM $0F0C: 23
         LD A,(HL) ; ROM $0F0D: 7E
@@ -878,11 +878,11 @@ PATH_IRQ_0F0C:
         OUT ($05),A ; ROM $0F15: D3 05
         RET ; ROM $0F17: C9
 
-; CONTROL-FLOW BLOCK PATH_IRQ_0F18 @ $0F18; branch/call target in native execution
+; PATH_IRQ_0F18 ($0F18)
 PATH_IRQ_0F18:
         LD HL,($2000) ; ROM $0F18: 2A 00 20
 
-; CONTROL-FLOW BLOCK PATH_IRQ_0F1B @ $0F1B; branch/call target in native execution
+; PATH_IRQ_0F1B ($0F1B)
 PATH_IRQ_0F1B:
         LD A,(HL) ; ROM $0F1B: 7E
         AND A ; ROM $0F1C: A7
@@ -895,7 +895,7 @@ PATH_IRQ_0F1B:
         OUT ($03),A ; ROM $0F29: D3 03
         RET ; ROM $0F2B: C9
 
-; CONTROL-FLOW BLOCK PATH_IRQ_0F2C @ $0F2C; branch/call target in native execution
+; PATH_IRQ_0F2C ($0F2C)
 PATH_IRQ_0F2C:
         JP P, PATH_IRQ_0F3B ; ROM $0F2C: F2 3B 0F
         AND $7F ; ROM $0F2F: E6 7F
@@ -904,7 +904,7 @@ PATH_IRQ_0F2C:
         LD ($2000),HL ; ROM $0F35: 22 00 20
         JP PATH_IRQ_0F1B ; ROM $0F38: C3 1B 0F
 
-; CONTROL-FLOW BLOCK PATH_IRQ_0F3B @ $0F3B; branch/call target in native execution
+; PATH_IRQ_0F3B ($0F3B)
 PATH_IRQ_0F3B:
         LD ($2003),A ; ROM $0F3B: 32 03 20
         INC HL ; ROM $0F3E: 23
@@ -960,7 +960,7 @@ ENTER_SCRIPT_DISPATCH_TICK:
         EI ; ROM $0F82: FB
         OUT ($04),A ; ROM $0F83: D3 04
 
-; FUNCTION SCRIPT_NEXT @ $0F85 | original ROM
+; SCRIPT_NEXT ($0F85)
 SCRIPT_NEXT:
 ; Script fetch: the running instruction pointer is held in RAM $2006.
         LD HL,(BH_SCRIPT_PC_RAM) ; ROM $0F85: 2A 06 20
@@ -1002,7 +1002,7 @@ FRAME_SCHEDULER:
 BEGIN_ENTITY_RECORD_SCAN:
         LD HL,$2086 ; ROM $0FB7: 21 86 20
 
-; BACKEDGE LOOP LOOP_FRAME_0FBA @ $0FBA; branch/call target in native execution
+; LOOP_FRAME_0FBA ($0FBA)
 LOOP_FRAME_0FBA:
         LD DE,$000B ; ROM $0FBA: 11 0B 00
         ADD HL,DE ; ROM $0FBD: 19
@@ -1014,7 +1014,7 @@ LOOP_FRAME_0FBA:
         JP NC, PATH_FRAME_0FCD ; ROM $0FC8: D2 CD 0F
         LD B,$10 ; ROM $0FCB: 06 10
 
-; CONTROL-FLOW BLOCK PATH_FRAME_0FCD @ $0FCD; branch/call target in native execution
+; PATH_FRAME_0FCD ($0FCD)
 PATH_FRAME_0FCD:
         LD A,(HL) ; ROM $0FCD: 7E
         AND C ; ROM $0FCE: A1
@@ -1071,12 +1071,12 @@ ADVANCE_FRAME_TIMERS:
         JP NZ, PATH_FRAME_100E ; ROM $1009: C2 0E 10
         LD B,$01 ; ROM $100C: 06 01
 
-; CONTROL-FLOW BLOCK PATH_FRAME_100E @ $100E; branch/call target in native execution
+; PATH_FRAME_100E ($100E)
 PATH_FRAME_100E:
         LD HL,$2022 ; ROM $100E: 21 22 20
         CALL DECREMENT_COUNTER_WITH_FLAG ; ROM $1011: CD 32 10
 
-; CONTROL-FLOW BLOCK PATH_FRAME_1014 @ $1014; branch/call target in native execution
+; PATH_FRAME_1014 ($1014)
 PATH_FRAME_1014:
         LD HL,$2023 ; ROM $1014: 21 23 20
         CALL DECREMENT_COUNTER_WITH_FLAG ; ROM $1017: CD 32 10
@@ -1103,7 +1103,7 @@ DECREMENT_COUNTER_WITH_FLAG:
         JP NZ, COUNTER_FLAG_ROL_RESULT ; ROM $1038: C2 3C 10
         SCF ; ROM $103B: 37
 
-; CONTROL-FLOW BLOCK COUNTER_FLAG_ROL_RESULT @ $103C; branch/call target in native execution
+; COUNTER_FLAG_ROL_RESULT ($103C)
 COUNTER_FLAG_ROL_RESULT:
         LD A,B ; ROM $103C: 78
         RLA ; ROM $103D: 17
@@ -1115,7 +1115,7 @@ COUNTER_FLAG_ROL_RESULT:
 START_ENTITY_RECORD_ITERATOR:
         LD HL,$2086 ; ROM $1040: 21 86 20
 
-; BACKEDGE LOOP LOOP_FRAME_1043 @ $1043; branch/call target in native execution
+; LOOP_FRAME_1043 ($1043)
 LOOP_FRAME_1043:
         LD DE,$000B ; ROM $1043: 11 0B 00
         ADD HL,DE ; ROM $1046: 19
@@ -1145,13 +1145,13 @@ ADVANCE_THREE_STATE_COUNTER:
         JP NZ, PATH_FRAME_106E ; ROM $106A: C2 6E 10
         XOR A ; ROM $106D: AF
 
-; CONTROL-FLOW BLOCK PATH_FRAME_106E @ $106E; branch/call target in native execution
+; PATH_FRAME_106E ($106E)
 PATH_FRAME_106E:
         LD (DE),A ; ROM $106E: 12
         LD HL,$2049 ; ROM $106F: 21 49 20
         LD DE,$0012 ; ROM $1072: 11 12 00
 
-; BACKEDGE LOOP LOOP_FRAME_1075 @ $1075; branch/call target in native execution
+; LOOP_FRAME_1075 ($1075)
 LOOP_FRAME_1075:
         ADD HL,DE ; ROM $1075: 19
         DEC A ; ROM $1076: 3D
@@ -1216,7 +1216,7 @@ CHECK_ENTITY_RENDER_PHASE:
         JP NZ, PATH_FRAME_10B9 ; ROM $10B4: C2 B9 10
         LD (HL),$00 ; ROM $10B7: 36 00
 
-; CONTROL-FLOW BLOCK PATH_FRAME_10B9 @ $10B9; branch/call target in native execution
+; PATH_FRAME_10B9 ($10B9)
 PATH_FRAME_10B9:
         LD BC,$0005 ; ROM $10B9: 01 05 00
         ADD HL,BC ; ROM $10BC: 09
@@ -1283,12 +1283,12 @@ PROCESS_PENDING_ENTITY_LINKS:
 SET_SCREEN_ROW_STRIDE:
         LD BC,$0020 ; ROM $10F6: 01 20 00
 
-; BACKEDGE LOOP LOOP_FRAME_10F9 @ $10F9; branch/call target in native execution
+; LOOP_FRAME_10F9 ($10F9)
 LOOP_FRAME_10F9:
         PUSH HL ; ROM $10F9: E5
         LD A,E ; ROM $10FA: 7B
 
-; BACKEDGE LOOP LOOP_FRAME_10FB @ $10FB; branch/call target in native execution
+; LOOP_FRAME_10FB ($10FB)
 LOOP_FRAME_10FB:
         LD (HL),$00 ; ROM $10FB: 36 00
         INC HL ; ROM $10FD: 23
@@ -1305,7 +1305,7 @@ LOOP_FRAME_10FB:
 SETUP_ENTITY_FRAME_PARAMETERS:
         LD HL,$2033 ; ROM $1109: 21 33 20
 
-; CONTROL-FLOW BLOCK PATH_FRAME_110C @ $110C; branch/call target in native execution
+; PATH_FRAME_110C ($110C)
 PATH_FRAME_110C:
         LD E,(HL) ; ROM $110C: 5E
         INC HL ; ROM $110D: 23
@@ -1355,7 +1355,7 @@ UPDATE_ENTITY_RENDER_FLAGS:
         JP M, PATH_FRAME_1146 ; ROM $1142: FA 46 11
         CPL ; ROM $1145: 2F
 
-; CONTROL-FLOW BLOCK PATH_FRAME_1146 @ $1146; branch/call target in native execution
+; PATH_FRAME_1146 ($1146)
 PATH_FRAME_1146:
         LD ($2035),A ; ROM $1146: 32 35 20
         LD ($203C),A ; ROM $1149: 32 3C 20
@@ -1385,7 +1385,7 @@ PATH_FRAME_1146:
         LD A,$05 ; ROM $116E: 3E 05
         EX DE,HL ; ROM $1170: EB
 
-; BACKEDGE LOOP LOOP_FRAME_1171 @ $1171; branch/call target in native execution
+; LOOP_FRAME_1171 ($1171)
 LOOP_FRAME_1171:
         ADD HL,HL ; ROM $1171: 29
         DEC A ; ROM $1172: 3D
@@ -1424,7 +1424,7 @@ SUB_FRAME_1194:
         PUSH BC ; ROM $1194: C5
         PUSH HL ; ROM $1195: E5
 
-; BACKEDGE LOOP LOOP_FRAME_1196 @ $1196; branch/call target in native execution
+; LOOP_FRAME_1196 ($1196)
 LOOP_FRAME_1196:
         LD A,(DE) ; ROM $1196: 1A
         INC DE ; ROM $1197: 13
@@ -1490,7 +1490,7 @@ OUTPUT_CONTROL_PORT_01:
 SUB_FRAME_11D9:
         LD B,$03 ; ROM $11D9: 06 03
 
-; BACKEDGE LOOP LOOP_FRAME_11DB @ $11DB; branch/call target in native execution
+; LOOP_FRAME_11DB ($11DB)
 LOOP_FRAME_11DB:
         XOR A ; ROM $11DB: AF
         LD A,D ; ROM $11DC: 7A
@@ -1512,12 +1512,12 @@ SUB_FRAME_11EB:
         ADD A,L ; ROM $11EC: 85
         LD L,A ; ROM $11ED: 6F
 
-; BACKEDGE LOOP LOOP_FRAME_11EE @ $11EE; branch/call target in native execution
+; LOOP_FRAME_11EE ($11EE)
 LOOP_FRAME_11EE:
         PUSH BC ; ROM $11EE: C5
         PUSH HL ; ROM $11EF: E5
 
-; BACKEDGE LOOP LOOP_FRAME_11F0 @ $11F0; branch/call target in native execution
+; LOOP_FRAME_11F0 ($11F0)
 LOOP_FRAME_11F0:
         LD A,(DE) ; ROM $11F0: 1A
         INC DE ; ROM $11F1: 13
@@ -1591,7 +1591,7 @@ SAMPLE_MUX_AND_MERGE_STATE:
         LD (HL),A ; ROM $1247: 77
         RET ; ROM $1248: C9
 
-; FUNCTION WORD_RESET_NATIVE @ $1249 | original ROM
+; WORD_RESET_NATIVE ($1249)
 WORD_RESET_NATIVE:
 ; OPCODE $08 | 0 inline payload bytes | Reset native register/stack state, not a TERSE stack operation
         DI ; ROM $1249: F3
@@ -1601,7 +1601,7 @@ WORD_RESET_NATIVE:
         LD SP,$4020 ; ROM $1251: 31 20 40
         LD A,$10 ; ROM $1254: 3E 10
 
-; BACKEDGE LOOP RESET_STACK_FILL_LOOP @ $1256; branch/call target in native execution
+; RESET_STACK_FILL_LOOP ($1256)
 RESET_STACK_FILL_LOOP:
         PUSH BC ; ROM $1256: C5
         INC DE ; ROM $1257: 13
@@ -1622,7 +1622,7 @@ PROCESS_SIGNED_ENTITY_STATE:
         JP Z, PATH_GAME_1271 ; ROM $126B: CA 71 12
         LD DE,$FA06 ; ROM $126E: 11 06 FA
 
-; CONTROL-FLOW BLOCK PATH_GAME_1271 @ $1271; branch/call target in native execution
+; PATH_GAME_1271 ($1271)
 PATH_GAME_1271:
         INC HL ; ROM $1271: 23
         LD A,(HL) ; ROM $1272: 7E
@@ -1632,25 +1632,25 @@ PATH_GAME_1271:
         JP NC, PATH_GAME_127D ; ROM $1279: D2 7D 12
         LD B,D ; ROM $127C: 42
 
-; CONTROL-FLOW BLOCK PATH_GAME_127D @ $127D; branch/call target in native execution
+; PATH_GAME_127D ($127D)
 PATH_GAME_127D:
         RRA ; ROM $127D: 1F
         JP NC, PATH_GAME_1282 ; ROM $127E: D2 82 12
         LD B,E ; ROM $1281: 43
 
-; CONTROL-FLOW BLOCK PATH_GAME_1282 @ $1282; branch/call target in native execution
+; PATH_GAME_1282 ($1282)
 PATH_GAME_1282:
         RRA ; ROM $1282: 1F
         JP NC, PATH_GAME_1287 ; ROM $1283: D2 87 12
         LD C,D ; ROM $1286: 4A
 
-; CONTROL-FLOW BLOCK PATH_GAME_1287 @ $1287; branch/call target in native execution
+; PATH_GAME_1287 ($1287)
 PATH_GAME_1287:
         RRA ; ROM $1287: 1F
         JP NC, PATH_GAME_128C ; ROM $1288: D2 8C 12
         LD C,E ; ROM $128B: 4B
 
-; CONTROL-FLOW BLOCK PATH_GAME_128C @ $128C; branch/call target in native execution
+; PATH_GAME_128C ($128C)
 PATH_GAME_128C:
         LD A,C ; ROM $128C: 79
         LD C,$00 ; ROM $128D: 0E 00
@@ -1668,7 +1668,7 @@ PATH_GAME_128C:
         JP Z, PATH_GAME_12A9 ; ROM $129E: CA A9 12
         DEC HL ; ROM $12A1: 2B
 
-; BACKEDGE LOOP LOOP_GAME_12A2 @ $12A2; branch/call target in native execution
+; LOOP_GAME_12A2 ($12A2)
 LOOP_GAME_12A2:
         LD A,(HL) ; ROM $12A2: 7E
         AND $ED ; ROM $12A3: E6 ED
@@ -1676,7 +1676,7 @@ LOOP_GAME_12A2:
         LD (HL),A ; ROM $12A7: 77
         RET ; ROM $12A8: C9
 
-; CONTROL-FLOW BLOCK PATH_GAME_12A9 @ $12A9; branch/call target in native execution
+; PATH_GAME_12A9 ($12A9)
 PATH_GAME_12A9:
         DEC HL ; ROM $12A9: 2B
         LD A,(HL) ; ROM $12AA: 7E
@@ -1726,7 +1726,7 @@ SUB_GAME_12D0:
         JP Z, PATH_GAME_12E5 ; ROM $12DF: CA E5 12
         LD HL,$1A6A ; ROM $12E2: 21 6A 1A
 
-; CONTROL-FLOW BLOCK PATH_GAME_12E5 @ $12E5; branch/call target in native execution
+; PATH_GAME_12E5 ($12E5)
 PATH_GAME_12E5:
         ADD HL,DE ; ROM $12E5: 19
         ADD HL,DE ; ROM $12E6: 19
@@ -1758,7 +1758,7 @@ UPDATE_PLAYER_ENTITY_STATE:
         CALL LOOKUP_WORD_POINTER_BY_INDEX ; ROM $130A: CD 99 13
         LD ($2065),HL ; ROM $130D: 22 65 20
 
-; CONTROL-FLOW BLOCK PATH_GAME_1310 @ $1310; branch/call target in native execution
+; PATH_GAME_1310 ($1310)
 PATH_GAME_1310:
         LD HL,$206D ; ROM $1310: 21 6D 20
         LD A,(HL) ; ROM $1313: 7E
@@ -1772,7 +1772,7 @@ PATH_GAME_1310:
         CALL LOOKUP_WORD_POINTER_BY_INDEX ; ROM $1327: CD 99 13
         LD ($2077),HL ; ROM $132A: 22 77 20
 
-; CONTROL-FLOW BLOCK PATH_GAME_132D @ $132D; branch/call target in native execution
+; PATH_GAME_132D ($132D)
 PATH_GAME_132D:
         LD HL,$207F ; ROM $132D: 21 7F 20
         LD A,(HL) ; ROM $1330: 7E
@@ -1796,7 +1796,7 @@ ACCESS_GAME_PARAMETER_RECORD:
         LD HL,$1973 ; ROM $1342: 21 73 19
         LD BC,$00FF ; ROM $1345: 01 FF 00
 
-; BACKEDGE LOOP LOOP_GAME_1348 @ $1348; branch/call target in native execution
+; LOOP_GAME_1348 ($1348)
 LOOP_GAME_1348:
         INC C ; ROM $1348: 0C
         CP (HL) ; ROM $1349: BE
@@ -1816,7 +1816,7 @@ DECODE_UPPER_STATUS_NIBBLE:
         JP NZ, PATH_GAME_135B ; ROM $1356: C2 5B 13
         LD A,$01 ; ROM $1359: 3E 01
 
-; CONTROL-FLOW BLOCK PATH_GAME_135B @ $135B; branch/call target in native execution
+; PATH_GAME_135B ($135B)
 PATH_GAME_135B:
         LD (HL),A ; ROM $135B: 77
         INC HL ; ROM $135C: 23
@@ -1835,7 +1835,7 @@ PATH_GAME_135B:
         JP M, PATH_GAME_1373 ; ROM $136E: FA 73 13
         LD C,$05 ; ROM $1371: 0E 05
 
-; CONTROL-FLOW BLOCK PATH_GAME_1373 @ $1373; branch/call target in native execution
+; PATH_GAME_1373 ($1373)
 PATH_GAME_1373:
         DEC HL ; ROM $1373: 2B
         LD A,(HL) ; ROM $1374: 7E
@@ -1849,7 +1849,7 @@ PATH_GAME_1373:
 READ_GAME_STATE_PARAMETER:
         LD HL,$1A2C ; ROM $137A: 21 2C 1A
 
-; BACKEDGE LOOP LOOP_GAME_137D @ $137D; branch/call target in native execution
+; LOOP_GAME_137D ($137D)
 LOOP_GAME_137D:
         LD A,B ; ROM $137D: 78
         CP (HL) ; ROM $137E: BE
@@ -1864,11 +1864,11 @@ LOOP_GAME_137D:
         LD (HL),A ; ROM $138D: 77
         RET ; ROM $138E: C9
 
-; CONTROL-FLOW BLOCK PATH_GAME_138F @ $138F; branch/call target in native execution
+; PATH_GAME_138F ($138F)
 PATH_GAME_138F:
         INC HL ; ROM $138F: 23
 
-; CONTROL-FLOW BLOCK PATH_GAME_1390 @ $1390; branch/call target in native execution
+; PATH_GAME_1390 ($1390)
 PATH_GAME_1390:
         INC HL ; ROM $1390: 23
         INC DE ; ROM $1391: 13
@@ -1931,7 +1931,7 @@ UPDATE_FIRST_ACTIVE_ENTITY:
         JP C, PATH_GAME_13EC ; ROM $13E7: DA EC 13
         LD (HL),$DE ; ROM $13EA: 36 DE
 
-; CONTROL-FLOW BLOCK PATH_GAME_13EC @ $13EC; branch/call target in native execution
+; PATH_GAME_13EC ($13EC)
 PATH_GAME_13EC:
         XOR A ; ROM $13EC: AF
         JP PATH_GAME_141F ; ROM $13ED: C3 1F 14
@@ -1964,7 +1964,7 @@ UPDATE_SECOND_ACTIVE_ENTITY:
         JP C, PATH_GAME_141F ; ROM $141A: DA 1F 14
         LD (HL),$30 ; ROM $141D: 36 30
 
-; CONTROL-FLOW BLOCK PATH_GAME_141F @ $141F; branch/call target in native execution
+; PATH_GAME_141F ($141F)
 PATH_GAME_141F:
         LD ($2055),A ; ROM $141F: 32 55 20
         XOR A ; ROM $1422: AF
@@ -1990,7 +1990,7 @@ PATH_GAME_141F:
         JP Z, PATH_GAME_1457 ; ROM $1452: CA 57 14
         LD A,$88 ; ROM $1455: 3E 88
 
-; CONTROL-FLOW BLOCK PATH_GAME_1457 @ $1457; branch/call target in native execution
+; PATH_GAME_1457 ($1457)
 PATH_GAME_1457:
         OUT ($03),A ; ROM $1457: D3 03
         RET ; ROM $1459: C9
@@ -2025,7 +2025,7 @@ DECODE_ENTITY_ACTION_INDEX:
         LD HL,$1981 ; ROM $1471: 21 81 19
         LD B,$01 ; ROM $1474: 06 01
 
-; BACKEDGE LOOP LOOP_GAME_1476 @ $1476; branch/call target in native execution
+; LOOP_GAME_1476 ($1476)
 LOOP_GAME_1476:
         INC B ; ROM $1476: 04
         INC B ; ROM $1477: 04
@@ -2040,7 +2040,7 @@ LOOP_GAME_1476:
         LD HL,$1985 ; ROM $1482: 21 85 19
         LD DE,$1988 ; ROM $1485: 11 88 19
 
-; BACKEDGE LOOP LOOP_GAME_1488 @ $1488; branch/call target in native execution
+; LOOP_GAME_1488 ($1488)
 LOOP_GAME_1488:
         DEC B ; ROM $1488: 05
         INC DE ; ROM $1489: 13
@@ -2067,7 +2067,7 @@ TEST_ENTITY_MOTION_FIELDS:
         POP HL ; ROM $149E: E1
         RET ; ROM $149F: C9
 
-; BACKEDGE LOOP LOOP_GAME_14A0 @ $14A0; branch/call target in native execution
+; LOOP_GAME_14A0 ($14A0)
 LOOP_GAME_14A0:
         INC HL ; ROM $14A0: 23
         INC HL ; ROM $14A1: 23
@@ -2086,7 +2086,7 @@ LOOP_GAME_14A0:
 SCAN_PLAYFIELD_ENTITIES:
         LD HL,$2086 ; ROM $14B0: 21 86 20
 
-; BACKEDGE LOOP LOOP_GAME_14B3 @ $14B3; branch/call target in native execution
+; LOOP_GAME_14B3 ($14B3)
 LOOP_GAME_14B3:
         LD DE,$000B ; ROM $14B3: 11 0B 00
         ADD HL,DE ; ROM $14B6: 19
@@ -2119,7 +2119,7 @@ TEST_ENTITY_SCREEN_LIMITS:
         CP $CC ; ROM $14DB: FE CC
         RET C ; ROM $14DD: D8
 
-; CONTROL-FLOW BLOCK PATH_GAME_14DE @ $14DE; branch/call target in native execution
+; PATH_GAME_14DE ($14DE)
 PATH_GAME_14DE:
         DEC HL ; ROM $14DE: 2B
         LD A,(HL) ; ROM $14DF: 7E
@@ -2128,7 +2128,7 @@ PATH_GAME_14DE:
         LD (HL),A ; ROM $14E2: 77
         RET ; ROM $14E3: C9
 
-; CONTROL-FLOW BLOCK PATH_GAME_14E4 @ $14E4; branch/call target in native execution
+; PATH_GAME_14E4 ($14E4)
 PATH_GAME_14E4:
         DEC HL ; ROM $14E4: 2B
         DEC HL ; ROM $14E5: 2B
@@ -2187,7 +2187,7 @@ HANDLE_ENTITY_EVENT_FLAG:
 SUB_GAME_1529:
         LD A,($2009) ; ROM $1529: 3A 09 20
 
-; BACKEDGE LOOP LOOP_GAME_152C @ $152C; branch/call target in native execution
+; LOOP_GAME_152C ($152C)
 LOOP_GAME_152C:
         SUB $05 ; ROM $152C: D6 05
         RET M ; ROM $152E: F8
@@ -2198,7 +2198,7 @@ LOOP_GAME_152C:
         JP NC, PATH_GAME_153E ; ROM $1538: D2 3E 15
         LD HL,$1A23 ; ROM $153B: 21 23 1A
 
-; CONTROL-FLOW BLOCK PATH_GAME_153E @ $153E; branch/call target in native execution
+; PATH_GAME_153E ($153E)
 PATH_GAME_153E:
         LD B,(HL) ; ROM $153E: 46
         DEC HL ; ROM $153F: 2B
@@ -2209,7 +2209,7 @@ PATH_GAME_153E:
         LD A,B ; ROM $154B: 78
         LD ($2067),A ; ROM $154C: 32 67 20
 
-; CONTROL-FLOW BLOCK PATH_GAME_154F @ $154F; branch/call target in native execution
+; PATH_GAME_154F ($154F)
 PATH_GAME_154F:
         LD A,($206E) ; ROM $154F: 3A 6E 20
         AND $0F ; ROM $1552: E6 0F
@@ -2231,7 +2231,7 @@ POLL_PLAYER_INPUTS:
         CP B ; ROM $156C: B8
         CALL Z,$1582 ; ROM $156D: CC 82 15
 
-; CONTROL-FLOW BLOCK PATH_INPUT_1570 @ $1570; branch/call target in native execution
+; PATH_INPUT_1570 ($1570)
 PATH_INPUT_1570:
         LD A,($2058) ; ROM $1570: 3A 58 20
         AND A ; ROM $1573: A7
@@ -2267,7 +2267,7 @@ DECODE_INPUT_TRANSITIONS:
         LD C,A ; ROM $1599: 4F
         LD B,$01 ; ROM $159A: 06 01
 
-; CONTROL-FLOW BLOCK PATH_INPUT_159C @ $159C; branch/call target in native execution
+; PATH_INPUT_159C ($159C)
 PATH_INPUT_159C:
         LD A,C ; ROM $159C: 79
         RRCA ; ROM $159D: 0F
@@ -2318,7 +2318,7 @@ SHARED_INPUT_UPDATE:
         LD (HL),A ; ROM $15D3: 77
         RET ; ROM $15D4: C9
 
-; CONTROL-FLOW BLOCK PATH_INPUT_15D5 @ $15D5; branch/call target in native execution
+; PATH_INPUT_15D5 ($15D5)
 PATH_INPUT_15D5:
         RET Z ; ROM $15D5: C8
         LD HL,$2091 ; ROM $15D6: 21 91 20
@@ -2330,7 +2330,7 @@ PATH_INPUT_15D5:
         AND A ; ROM $15E2: A7
         RET M ; ROM $15E3: F8
 
-; CONTROL-FLOW BLOCK PATH_INPUT_15E4 @ $15E4; branch/call target in native execution
+; PATH_INPUT_15E4 ($15E4)
 PATH_INPUT_15E4:
         LD DE,$2059 ; ROM $15E4: 11 59 20
         LD A,(DE) ; ROM $15E7: 1A
@@ -2353,7 +2353,7 @@ PATH_INPUT_15E4:
         LD HL,$19CC ; ROM $1604: 21 CC 19
         LD B,$18 ; ROM $1607: 06 18
 
-; CONTROL-FLOW BLOCK PATH_INPUT_1609 @ $1609; branch/call target in native execution
+; PATH_INPUT_1609 ($1609)
 PATH_INPUT_1609:
         LD A,($200A) ; ROM $1609: 3A 0A 20
         AND A ; ROM $160C: A7
@@ -2363,7 +2363,7 @@ PATH_INPUT_1609:
         LD A,$04 ; ROM $1613: 3E 04
         LD ($2026),A ; ROM $1615: 32 26 20
 
-; CONTROL-FLOW BLOCK PATH_INPUT_1618 @ $1618; branch/call target in native execution
+; PATH_INPUT_1618 ($1618)
 PATH_INPUT_1618:
         ADD HL,DE ; ROM $1618: 19
         ADD HL,DE ; ROM $1619: 19
@@ -2407,7 +2407,7 @@ PATH_INPUT_1618:
         DEC DE ; ROM $1644: 1B
         DEC DE ; ROM $1645: 1B
 
-; CONTROL-FLOW BLOCK PATH_INPUT_1646 @ $1646; branch/call target in native execution
+; PATH_INPUT_1646 ($1646)
 PATH_INPUT_1646:
         LD B,$0A ; ROM $1646: 06 0A
         LD A,($2011) ; ROM $1648: 3A 11 20
@@ -2415,21 +2415,21 @@ PATH_INPUT_1646:
         JP Z, PATH_INPUT_1651 ; ROM $164C: CA 51 16
         LD B,$05 ; ROM $164F: 06 05
 
-; CONTROL-FLOW BLOCK PATH_INPUT_1651 @ $1651; branch/call target in native execution
+; PATH_INPUT_1651 ($1651)
 PATH_INPUT_1651:
         LD A,(DE) ; ROM $1651: 1A
         CP $06 ; ROM $1652: FE 06
         JP M, PATH_INPUT_1659 ; ROM $1654: FA 59 16
         LD B,$02 ; ROM $1657: 06 02
 
-; CONTROL-FLOW BLOCK PATH_INPUT_1659 @ $1659; branch/call target in native execution
+; PATH_INPUT_1659 ($1659)
 PATH_INPUT_1659:
         LD A,B ; ROM $1659: 78
         LD ($2025),A ; ROM $165A: 32 25 20
         LD ($204A),A ; ROM $165D: 32 4A 20
         RET ; ROM $1660: C9
 
-; CONTROL-FLOW BLOCK PATH_INPUT_1661 @ $1661; branch/call target in native execution
+; PATH_INPUT_1661 ($1661)
 PATH_INPUT_1661:
         RET Z ; ROM $1661: C8
         LD HL,$20A7 ; ROM $1662: 21 A7 20
@@ -2441,7 +2441,7 @@ PATH_INPUT_1661:
         AND A ; ROM $166E: A7
         RET M ; ROM $166F: F8
 
-; CONTROL-FLOW BLOCK PATH_INPUT_1670 @ $1670; branch/call target in native execution
+; PATH_INPUT_1670 ($1670)
 PATH_INPUT_1670:
         LD DE,$205A ; ROM $1670: 11 5A 20
         LD A,(DE) ; ROM $1673: 1A
@@ -2488,13 +2488,13 @@ DEBOUNCE_INPUT_PORT_02:
         OUT ($03),A ; ROM $16AF: D3 03
         LD BC,$0064 ; ROM $16B1: 01 64 00
 
-; BACKEDGE LOOP LOOP_INPUT_16B4 @ $16B4; branch/call target in native execution
-LOOP_INPUT_16B4:
+; DEBOUNCE_PLAYER_BUTTON_DELAY ($16B4)
+DEBOUNCE_PLAYER_BUTTON_DELAY:
         OUT ($04),A ; ROM $16B4: D3 04
         DEC B ; ROM $16B6: 05
-        JP NZ, LOOP_INPUT_16B4 ; ROM $16B7: C2 B4 16
+        JP NZ, DEBOUNCE_PLAYER_BUTTON_DELAY ; ROM $16B7: C2 B4 16
         DEC C ; ROM $16BA: 0D
-        JP NZ, LOOP_INPUT_16B4 ; ROM $16BB: C2 B4 16
+        JP NZ, DEBOUNCE_PLAYER_BUTTON_DELAY ; ROM $16BB: C2 B4 16
         LD A,$08 ; ROM $16BE: 3E 08
         OUT ($03),A ; ROM $16C0: D3 03
         LD HL,$2012 ; ROM $16C2: 21 12 20
@@ -2505,8 +2505,8 @@ LOOP_INPUT_16B4:
         AND A ; ROM $16CF: A7
         RET NZ ; ROM $16D0: C0
 
-; BACKEDGE LOOP LOOP_INPUT_16D1 @ $16D1; branch/call target in native execution
-LOOP_INPUT_16D1:
+; RESTART_GAME_SCRIPT_ROOT ($16D1)
+RESTART_GAME_SCRIPT_ROOT:
         LD HL,BH_SCRIPT_ROOT_B ; ROM $16D1: 21 E7 1A
         LD (BH_SCRIPT_PC_RAM),HL ; ROM $16D4: 22 06 20
         LD SP,$2400 ; ROM $16D7: 31 00 24
@@ -2538,22 +2538,22 @@ LIMIT_ENTITY_POSITION:
         INC HL ; ROM $16FE: 23
         LD A,(HL) ; ROM $16FF: 7E
         CP $17 ; ROM $1700: FE 17
-        JP NC, PATH_INPUT_1708 ; ROM $1702: D2 08 17
+        JP NC, SELECT_ENTITY_POSITION_LIMIT ; ROM $1702: D2 08 17
         LD A,$B6 ; ROM $1705: 3E B6
         LD (HL),A ; ROM $1707: 77
 
-; CONTROL-FLOW BLOCK PATH_INPUT_1708 @ $1708; branch/call target in native execution
-PATH_INPUT_1708:
+; SELECT_ENTITY_POSITION_LIMIT ($1708)
+SELECT_ENTITY_POSITION_LIMIT:
         EX DE,HL ; ROM $1708: EB
         LD HL,$1972 ; ROM $1709: 21 72 19
         LD BC,$1977 ; ROM $170C: 01 77 19
 
-; BACKEDGE LOOP LOOP_INPUT_170F @ $170F; branch/call target in native execution
-LOOP_INPUT_170F:
+; SCAN_POSITION_LIMIT_TABLE ($170F)
+SCAN_POSITION_LIMIT_TABLE:
         INC HL ; ROM $170F: 23
         INC BC ; ROM $1710: 03
         CP (HL) ; ROM $1711: BE
-        JP C, LOOP_INPUT_170F ; ROM $1712: DA 0F 17
+        JP C, SCAN_POSITION_LIMIT_TABLE ; ROM $1712: DA 0F 17
         EX DE,HL ; ROM $1715: EB
         LD A,(BC) ; ROM $1716: 0A
         DEC HL ; ROM $1717: 2B
@@ -2610,7 +2610,7 @@ SUB_INPUT_1754:
         LD HL,$2013 ; ROM $1754: 21 13 20
         LD B,$08 ; ROM $1757: 06 08
 
-; BACKEDGE LOOP LOOP_INPUT_1759 @ $1759; branch/call target in native execution
+; LOOP_INPUT_1759 ($1759)
 LOOP_INPUT_1759:
         LD A,(HL) ; ROM $1759: 7E
         RLCA ; ROM $175A: 07
@@ -2644,13 +2644,13 @@ LOOP_INPUT_1759:
         JP C, PATH_INPUT_178A ; ROM $1785: DA 8A 17
         LD B,$01 ; ROM $1788: 06 01
 
-; CONTROL-FLOW BLOCK PATH_INPUT_178A @ $178A; branch/call target in native execution
+; PATH_INPUT_178A ($178A)
 PATH_INPUT_178A:
         CP $18 ; ROM $178A: FE 18
         JP NC, PATH_INPUT_1791 ; ROM $178C: D2 91 17
         LD B,$02 ; ROM $178F: 06 02
 
-; CONTROL-FLOW BLOCK PATH_INPUT_1791 @ $1791; branch/call target in native execution
+; PATH_INPUT_1791 ($1791)
 PATH_INPUT_1791:
         DEC HL ; ROM $1791: 2B
         LD A,(HL) ; ROM $1792: 7E
@@ -2658,13 +2658,13 @@ PATH_INPUT_1791:
         JP C, PATH_INPUT_179A ; ROM $1795: DA 9A 17
         LD B,$04 ; ROM $1798: 06 04
 
-; CONTROL-FLOW BLOCK PATH_INPUT_179A @ $179A; branch/call target in native execution
+; PATH_INPUT_179A ($179A)
 PATH_INPUT_179A:
         CP $10 ; ROM $179A: FE 10
         JP NC, PATH_INPUT_17A1 ; ROM $179C: D2 A1 17
         LD B,$08 ; ROM $179F: 06 08
 
-; CONTROL-FLOW BLOCK PATH_INPUT_17A1 @ $17A1; branch/call target in native execution
+; PATH_INPUT_17A1 ($17A1)
 PATH_INPUT_17A1:
         DEC HL ; ROM $17A1: 2B
         LD A,(HL) ; ROM $17A2: 7E
@@ -2705,7 +2705,7 @@ CALCULATE_PLAYER_POSITION_DELTA:
         ADD A,$14 ; ROM $17D2: C6 14
         LD HL,$1A7A ; ROM $17D4: 21 7A 1A
 
-; BACKEDGE LOOP LOOP_INPUT_17D7 @ $17D7; branch/call target in native execution
+; LOOP_INPUT_17D7 ($17D7)
 LOOP_INPUT_17D7:
         INC HL ; ROM $17D7: 23
         INC HL ; ROM $17D8: 23
@@ -2717,7 +2717,7 @@ LOOP_INPUT_17D7:
         JP Z, PATH_INPUT_17E4 ; ROM $17E0: CA E4 17
         INC HL ; ROM $17E3: 23
 
-; CONTROL-FLOW BLOCK PATH_INPUT_17E4 @ $17E4; branch/call target in native execution
+; PATH_INPUT_17E4 ($17E4)
 PATH_INPUT_17E4:
         LD A,(HL) ; ROM $17E4: 7E
         LD C,A ; ROM $17E5: 4F
@@ -2742,7 +2742,7 @@ CALCULATE_SIGNED_COORDINATE_DIFF:
         LD HL,$0000 ; ROM $17F5: 21 00 00
         LD A,$06 ; ROM $17F8: 3E 06
 
-; BACKEDGE LOOP LOOP_INPUT_17FA @ $17FA; branch/call target in native execution
+; LOOP_INPUT_17FA ($17FA)
 LOOP_INPUT_17FA:
         ADD HL,DE ; ROM $17FA: 19
         DEC A ; ROM $17FB: 3D
@@ -2767,14 +2767,14 @@ LOOP_INPUT_17FA:
         LD A,$11 ; ROM $1813: 3E 11
         LD HL,$0000 ; ROM $1815: 21 00 00
 
-; BACKEDGE LOOP LOOP_STATE_1818 @ $1818; branch/call target in native execution
+; LOOP_STATE_1818 ($1818)
 LOOP_STATE_1818:
         PUSH HL ; ROM $1818: E5
         ADD HL,DE ; ROM $1819: 19
         JP NC, PATH_STATE_181E ; ROM $181A: D2 1E 18
         EX (SP),HL ; ROM $181D: E3
 
-; CONTROL-FLOW BLOCK PATH_STATE_181E @ $181E; branch/call target in native execution
+; PATH_STATE_181E ($181E)
 PATH_STATE_181E:
         POP HL ; ROM $181E: E1
         PUSH AF ; ROM $181F: F5
@@ -2835,13 +2835,13 @@ UPDATE_COUNTDOWN_DISPLAY:
         LD A,$01 ; ROM $185B: 3E 01
         CALL DISPLAY_ENCODED_TEXT ; ROM $185D: CD 30 01
 
-; BACKEDGE LOOP LOOP_STATE_1860 @ $1860; branch/call target in native execution
+; LOOP_STATE_1860 ($1860)
 LOOP_STATE_1860:
         LD A,$1E ; ROM $1860: 3E 1E
         LD ($2025),A ; ROM $1862: 32 25 20
         RET ; ROM $1865: C9
 
-; CONTROL-FLOW BLOCK PATH_STATE_1866 @ $1866; branch/call target in native execution
+; PATH_STATE_1866 ($1866)
 PATH_STATE_1866:
         XOR A ; ROM $1866: AF
         LD ($2057),A ; ROM $1867: 32 57 20
@@ -2857,7 +2857,7 @@ SCAN_ENTITY_RECORD_STATUS:
         LD HL,$2086 ; ROM $1879: 21 86 20
         LD DE,$000B ; ROM $187C: 11 0B 00
 
-; BACKEDGE LOOP LOOP_STATE_187F @ $187F; branch/call target in native execution
+; LOOP_STATE_187F ($187F)
 LOOP_STATE_187F:
         ADD HL,DE ; ROM $187F: 19
         LD A,(HL) ; ROM $1880: 7E
@@ -2878,7 +2878,7 @@ SELECT_STATUS_MESSAGE_PARAMETERS:
         JP NZ, PATH_STATE_1898 ; ROM $1892: C2 98 18
         LD DE,$2070 ; ROM $1895: 11 70 20
 
-; CONTROL-FLOW BLOCK PATH_STATE_1898 @ $1898; branch/call target in native execution
+; PATH_STATE_1898 ($1898)
 PATH_STATE_1898:
         INC HL ; ROM $1898: 23
         INC (HL) ; ROM $1899: 34
@@ -2899,7 +2899,7 @@ PATH_STATE_1898:
         JP C, PATH_STATE_18B0 ; ROM $18AC: DA B0 18
         DEC A ; ROM $18AF: 3D
 
-; CONTROL-FLOW BLOCK PATH_STATE_18B0 @ $18B0; branch/call target in native execution
+; PATH_STATE_18B0 ($18B0)
 PATH_STATE_18B0:
         OR (HL) ; ROM $18B0: B6
         LD (HL),A ; ROM $18B1: 77
@@ -2912,7 +2912,7 @@ PATH_STATE_18B0:
         LD L,A ; ROM $18BA: 6F
         JP (HL) ; ROM $18BB: E9
 
-; FUNCTION GAME_STATE_DISPATCH_TARGET @ $18BC | original ROM
+; GAME_STATE_DISPATCH_TARGET ($18BC)
 GAME_STATE_DISPATCH_TARGET:
         LD A,$0F ; ROM $18BC: 3E 0F
         LD ($2024),A ; ROM $18BE: 32 24 20
@@ -2922,7 +2922,7 @@ GAME_STATE_DISPATCH_TARGET:
         JP NC, PATH_STATE_18CD ; ROM $18C8: D2 CD 18
         ADD A,$07 ; ROM $18CB: C6 07
 
-; CONTROL-FLOW BLOCK PATH_STATE_18CD @ $18CD; branch/call target in native execution
+; PATH_STATE_18CD ($18CD)
 PATH_STATE_18CD:
         LD D,A ; ROM $18CD: 57
         EX DE,HL ; ROM $18CE: EB
@@ -2987,10 +2987,10 @@ RESET_GAME_SCRIPT_STATE:
         LD ($2027),A ; ROM $192A: 32 27 20
         LD ($2025),A ; ROM $192D: 32 25 20
         CALL SCAN_ENTITY_RECORD_STATUS ; ROM $1930: CD 79 18
-        JP M,$194D ; ROM $1933: FA 4D 19
+        JP M,SET_GAME_PENDING_FLAG ; ROM $1933: FA 4D 19
         LD A,($2006) ; ROM $1936: 3A 06 20
         SUB $67 ; ROM $1939: D6 67
-        JP NZ,$194D ; ROM $193B: C2 4D 19
+        JP NZ,SET_GAME_PENDING_FLAG ; ROM $193B: C2 4D 19
         LD ($200A),A ; ROM $193E: 32 0A 20
         LD HL,BH_SCRIPT_ROOT_A ; ROM $1941: 21 91 1A
         LD (BH_SCRIPT_PC_RAM),HL ; ROM $1944: 22 06 20
@@ -3310,7 +3310,7 @@ SCRIPT_ARM_NEXT_CALLBACK:
 
         DB BH_CMD_FRAME_YIELD            ; $1B67 frame scheduler handoff
 
-; FUNCTION WORD_DRAW_INDEXED_GLYPH @ $1B68 | original ROM
+; WORD_DRAW_INDEXED_GLYPH ($1B68)
 WORD_DRAW_INDEXED_GLYPH:
 ; OPCODE $02 | 3 inline payload bytes | Inline glyph index and 16-bit destination; draw via encoded character renderer
         LD A,(DE) ; ROM $1B68: 1A
@@ -3323,7 +3323,7 @@ DRAW_INDEXED_CHARACTER:
         LD C,A ; ROM $1B6E: 4F
         LD HL,$1E4E ; ROM $1B6F: 21 4E 1E
 
-; BACKEDGE LOOP GLYPH_STREAM_SCAN_LOOP @ $1B72; branch/call target in native execution
+; GLYPH_STREAM_SCAN_LOOP ($1B72)
 GLYPH_STREAM_SCAN_LOOP:
         LD A,(HL) ; ROM $1B72: 7E
         INC HL ; ROM $1B73: 23
@@ -3334,7 +3334,7 @@ GLYPH_STREAM_SCAN_LOOP:
         AND $7F ; ROM $1B7C: E6 7F
         JP DISPLAY_ENCODED_TEXT ; ROM $1B7E: C3 30 01
 
-; FUNCTION WORD_SET_STATE_BYTE @ $1B81 | original ROM
+; WORD_SET_STATE_BYTE ($1B81)
 WORD_SET_STATE_BYTE:
 ; OPCODE $03 | 1 inline payload byte | Store inline byte in RAM $2023; advance RAM script PC $2006
         EX DE,HL ; ROM $1B81: EB
@@ -3343,12 +3343,12 @@ WORD_SET_STATE_BYTE:
         INC HL ; ROM $1B86: 23
         LD (BH_SCRIPT_PC_RAM),HL ; ROM $1B87: 22 06 20
 
-; FUNCTION WORD_RETURN_NATIVE @ $1B8A | original ROM
+; WORD_RETURN_NATIVE ($1B8A)
 WORD_RETURN_NATIVE:
 ; OPCODE $01 | 0 inline payload bytes | RET through native 8080 stack; no independent TERSE return stack
         RET ; ROM $1B8A: C9
 
-; FUNCTION WORD_SET_EVENT_CALLBACK @ $1B8B | original ROM
+; WORD_SET_EVENT_CALLBACK ($1B8B)
 WORD_SET_EVENT_CALLBACK:
 ; OPCODE $04 | 3 inline payload bytes | Store event byte $2022, native callback pointer $200F; advance script
         EX DE,HL ; ROM $1B8B: EB
@@ -3364,7 +3364,7 @@ WORD_SET_EVENT_CALLBACK:
         LD ($200F),HL ; ROM $1B99: 22 0F 20
         RET ; ROM $1B9C: C9
 
-; FUNCTION WORD_JUMP_SCRIPT @ $1B9D | original ROM
+; WORD_JUMP_SCRIPT ($1B9D)
 WORD_JUMP_SCRIPT:
 ; OPCODE $05 | 2 inline payload bytes | Replace RAM script PC $2006 with inline 16-bit destination
         EX DE,HL ; ROM $1B9D: EB
@@ -3375,7 +3375,7 @@ WORD_JUMP_SCRIPT:
         LD (BH_SCRIPT_PC_RAM),HL ; ROM $1BA2: 22 06 20
         RET ; ROM $1BA5: C9
 
-; FUNCTION WORD_STORE_RAM_BYTE @ $1BA6 | original ROM
+; WORD_STORE_RAM_BYTE ($1BA6)
 WORD_STORE_RAM_BYTE:
 ; OPCODE $06 | 3 inline payload bytes | Write literal byte to inline 16-bit RAM destination; advance script PC
         EX DE,HL ; ROM $1BA6: EB
@@ -3389,7 +3389,7 @@ WORD_STORE_RAM_BYTE:
         LD (DE),A ; ROM $1BB0: 12
         RET ; ROM $1BB1: C9
 
-; FUNCTION WORD_CHECK_EVENT @ $1BB2 | original ROM
+; WORD_CHECK_EVENT ($1BB2)
 WORD_CHECK_EVENT:
 ; OPCODE $07 | 0 inline payload bytes | Combine event bytes $200D/$200E and store state in RAM $2047
         LD HL,$200D ; ROM $1BB2: 21 0D 20
@@ -3397,11 +3397,11 @@ WORD_CHECK_EVENT:
         INC HL ; ROM $1BB6: 23
         OR (HL) ; ROM $1BB7: B6
         CP $04 ; ROM $1BB8: FE 04
-        JP P, PATH_SCRIPT_1BBE ; ROM $1BBA: F2 BE 1B
+        JP P, STORE_EVENT_STATUS_AND_PREPARE_DISPLAY ; ROM $1BBA: F2 BE 1B
         XOR A ; ROM $1BBD: AF
 
-; CONTROL-FLOW BLOCK PATH_SCRIPT_1BBE @ $1BBE; branch/call target in native execution
-PATH_SCRIPT_1BBE:
+; STORE_EVENT_STATUS_AND_PREPARE_DISPLAY ($1BBE)
+STORE_EVENT_STATUS_AND_PREPARE_DISPLAY:
         LD ($2047),A ; ROM $1BBE: 32 47 20
         LD HL,$0DAF ; ROM $1BC1: 21 AF 0D
         LD DE,$3A0D ; ROM $1BC4: 11 0D 3A
@@ -3418,11 +3418,11 @@ LIMIT_EVENT_CODE_TO_THREE:
         AND A ; ROM $1BD9: A7
         RET Z ; ROM $1BDA: C8
         CP $03 ; ROM $1BDB: FE 03
-        JP M, LOOP_SCRIPT_1BE2 ; ROM $1BDD: FA E2 1B
+        JP M, LOOKUP_EVENT_DISPLAY_PARAMETER ; ROM $1BDD: FA E2 1B
         LD A,$03 ; ROM $1BE0: 3E 03
 
-; BACKEDGE LOOP LOOP_SCRIPT_1BE2 @ $1BE2; branch/call target in native execution
-LOOP_SCRIPT_1BE2:
+; LOOKUP_EVENT_DISPLAY_PARAMETER ($1BE2)
+LOOKUP_EVENT_DISPLAY_PARAMETER:
         PUSH AF ; ROM $1BE2: F5
         LD E,(HL) ; ROM $1BE3: 5E
         INC HL ; ROM $1BE4: 23
@@ -3438,7 +3438,7 @@ LOOP_SCRIPT_1BE2:
         POP HL ; ROM $1BF0: E1
         POP AF ; ROM $1BF1: F1
         DEC A ; ROM $1BF2: 3D
-        JP NZ, LOOP_SCRIPT_1BE2 ; ROM $1BF3: C2 E2 1B
+        JP NZ, LOOKUP_EVENT_DISPLAY_PARAMETER ; ROM $1BF3: C2 E2 1B
         RET ; ROM $1BF6: C9
 
 ; FUNCTION LOAD_COPY_COUNT_FROM_STREAM @ $1BF7
@@ -3456,7 +3456,7 @@ COPY_COUNTED_BYTES:
         PUSH BC ; ROM $1BFC: C5
         PUSH HL ; ROM $1BFD: E5
 
-; BACKEDGE LOOP COPY_BYTES_LOOP @ $1BFE; branch/call target in native execution
+; COPY_BYTES_LOOP ($1BFE)
 COPY_BYTES_LOOP:
         LD A,(DE) ; ROM $1BFE: 1A
         INC DE ; ROM $1BFF: 13
@@ -3472,7 +3472,7 @@ COPY_BYTES_LOOP:
         JP NZ, COPY_COUNTED_BYTES ; ROM $1C0D: C2 FC 1B
         RET ; ROM $1C10: C9
 
-; FUNCTION WORD_COPY_FIVE_BYTES @ $1C11 | original ROM
+; WORD_COPY_FIVE_BYTES ($1C11)
 WORD_COPY_FIVE_BYTES:
 ; OPCODE $09 | 7 inline payload bytes | Read destination word and copy five inline bytes to RAM
         EX DE,HL ; ROM $1C11: EB
@@ -3494,7 +3494,7 @@ COPY_FIVE_BYTES_LOOP:
         LD (BH_SCRIPT_PC_RAM),HL ; ROM $1C20: 22 06 20
         RET ; ROM $1C23: C9
 
-; FUNCTION WORD_RENDER @ $1C24 | original ROM
+; WORD_RENDER ($1C24)
 WORD_RENDER:
 ; OPCODE $0A | 0 inline payload bytes | Format two native display fields using $200D/$2029 and $2400
         LD DE,$200D ; ROM $1C24: 11 0D 20
@@ -3535,7 +3535,7 @@ FORMAT_SCORE_NIBBLE_TAIL:
         INC BC ; ROM $1C5A: 03
         RET ; ROM $1C5B: C9
 
-; FUNCTION WORD_IF_RAM_ZERO @ $1C5C | original ROM
+; WORD_IF_RAM_ZERO ($1C5C)
 WORD_IF_RAM_ZERO:
 ; OPCODE $0B | 4 inline payload bytes | Conditional script branch: RAM test address and target address
         EX DE,HL ; ROM $1C5C: EB
@@ -3549,15 +3549,15 @@ WORD_IF_RAM_ZERO:
         INC HL ; ROM $1C64: 23
         LD A,(BC) ; ROM $1C65: 0A
         AND A ; ROM $1C66: A7
-        JP NZ, PATH_SCRIPT_1C6B ; ROM $1C67: C2 6B 1C
+        JP NZ, COMPLETE_SCRIPT_CONDITION_FALLTHROUGH ; ROM $1C67: C2 6B 1C
         EX DE,HL ; ROM $1C6A: EB
 
-; CONTROL-FLOW BLOCK PATH_SCRIPT_1C6B @ $1C6B; branch/call target in native execution
-PATH_SCRIPT_1C6B:
+; COMPLETE_SCRIPT_CONDITION_FALLTHROUGH ($1C6B)
+COMPLETE_SCRIPT_CONDITION_FALLTHROUGH:
         LD (BH_SCRIPT_PC_RAM),HL ; ROM $1C6B: 22 06 20
         RET ; ROM $1C6E: C9
 
-; FUNCTION WORD_RENDER_2 @ $1C6F | original ROM
+; WORD_RENDER_2 ($1C6F)
 WORD_RENDER_2:
 ; OPCODE $0C | 0 inline payload bytes | Configure native copy/render operation for screen state
         LD HL,$3A0D ; ROM $1C6F: 21 0D 3A
@@ -3565,13 +3565,13 @@ WORD_RENDER_2:
         LD BC,$2406 ; ROM $1C75: 01 06 24
         JP COPY_COUNTED_BYTES ; ROM $1C78: C3 FC 1B
 
-; FUNCTION WORD_NATIVE_TRANSFER @ $1C7B | original ROM
+; WORD_NATIVE_TRANSFER ($1C7B)
 WORD_NATIVE_TRANSFER:
 ; OPCODE $0F | 2 inline payload bytes | Fetch inline native entry address and JP (HL)
         CALL FETCH_SCRIPT_WORD ; ROM $1C7B: CD 8B 1C
         JP (HL) ; ROM $1C7E: E9
 
-; FUNCTION WORD_ARM_CALLBACK @ $1C7F | original ROM
+; WORD_ARM_CALLBACK ($1C7F)
 WORD_ARM_CALLBACK:
 ; OPCODE $10 | 2 inline payload bytes | Conditional store of inline native callback to RAM $2000
         CALL FETCH_SCRIPT_WORD ; ROM $1C7F: CD 8B 1C
@@ -3596,13 +3596,13 @@ FETCH_SCRIPT_WORD:
         EX DE,HL ; ROM $1C93: EB
         RET ; ROM $1C94: C9
 
-; FUNCTION SCRIPT_NATIVE_TRANSFER_1C95 @ $1C95 | original ROM
+; SCRIPT_NATIVE_TRANSFER_1C95 ($1C95)
 SCRIPT_NATIVE_TRANSFER_1C95:
 ; Native destination of script $1AE8 opcode $0F, address bytes 95 1C.
         LD A,($2012) ; ROM $1C95: 3A 12 20
         LD C,$05 ; ROM $1C98: 0E 05
         CP $04 ; ROM $1C9A: FE 04
-        JP NC, PATH_SCRIPT_1CB0 ; ROM $1C9C: D2 B0 1C
+        JP NC, SET_SELECTION_DISPLAY_DESTINATION ; ROM $1C9C: D2 B0 1C
         DEC A ; ROM $1C9F: 3D
         RLCA ; ROM $1CA0: 07
         RLCA ; ROM $1CA1: 07
@@ -3616,19 +3616,19 @@ SCRIPT_NATIVE_TRANSFER_1C95:
         ADD HL,BC ; ROM $1CAE: 09
         LD C,(HL) ; ROM $1CAF: 4E
 
-; CONTROL-FLOW BLOCK PATH_SCRIPT_1CB0 @ $1CB0; branch/call target in native execution
-PATH_SCRIPT_1CB0:
+; SET_SELECTION_DISPLAY_DESTINATION ($1CB0)
+SET_SELECTION_DISPLAY_DESTINATION:
         LD DE,$2800 ; ROM $1CB0: 11 00 28
         LD DE,$2800 ; ROM $1CB3: 11 00 28
 
-; BACKEDGE LOOP LOOP_SCRIPT_1CB6 @ $1CB6; branch/call target in native execution
-LOOP_SCRIPT_1CB6:
+; DRAW_SELECTED_MESSAGE_BITS ($1CB6)
+DRAW_SELECTED_MESSAGE_BITS:
         INC B ; ROM $1CB6: 04
         LD A,C ; ROM $1CB7: 79
         AND A ; ROM $1CB8: A7
         RRA ; ROM $1CB9: 1F
         LD C,A ; ROM $1CBA: 4F
-        JP NC, PATH_SCRIPT_1CCE ; ROM $1CBB: D2 CE 1C
+        JP NC, CHECK_REMAINING_MESSAGE_BITS ; ROM $1CBB: D2 CE 1C
         PUSH BC ; ROM $1CBE: C5
         PUSH DE ; ROM $1CBF: D5
         LD A,B ; ROM $1CC0: 78
@@ -3638,19 +3638,19 @@ LOOP_SCRIPT_1CB6:
         ADD HL,DE ; ROM $1CC8: 19
         EX DE,HL ; ROM $1CC9: EB
         POP BC ; ROM $1CCA: C1
-        JP LOOP_SCRIPT_1CB6 ; ROM $1CCB: C3 B6 1C
+        JP DRAW_SELECTED_MESSAGE_BITS ; ROM $1CCB: C3 B6 1C
 
-; CONTROL-FLOW BLOCK PATH_SCRIPT_1CCE @ $1CCE; branch/call target in native execution
-PATH_SCRIPT_1CCE:
-        JP NZ, LOOP_SCRIPT_1CB6 ; ROM $1CCE: C2 B6 1C
+; CHECK_REMAINING_MESSAGE_BITS ($1CCE)
+CHECK_REMAINING_MESSAGE_BITS:
+        JP NZ, DRAW_SELECTED_MESSAGE_BITS ; ROM $1CCE: C2 B6 1C
 
-; BACKEDGE LOOP LOOP_SCRIPT_1CD1 @ $1CD1; branch/call target in native execution
-LOOP_SCRIPT_1CD1:
+; WAIT_FOR_PLAYER_SELECTION ($1CD1)
+WAIT_FOR_PLAYER_SELECTION:
         OUT ($04),A ; ROM $1CD1: D3 04
         IN A,($02) ; ROM $1CD3: DB 02
         CPL ; ROM $1CD5: 2F
         AND $A0 ; ROM $1CD6: E6 A0
-        JP Z, LOOP_SCRIPT_1CD1 ; ROM $1CD8: CA D1 1C
+        JP Z, WAIT_FOR_PLAYER_SELECTION ; ROM $1CD8: CA D1 1C
         RLCA ; ROM $1CDB: 07
         AND $01 ; ROM $1CDC: E6 01
         LD C,A ; ROM $1CDE: 4F
@@ -3666,7 +3666,7 @@ LOOP_SCRIPT_1CD1:
         LD HL,$2012 ; ROM $1CED: 21 12 20
         LD A,(HL) ; ROM $1CF0: 7E
         SUB B ; ROM $1CF1: 90
-        JP M, LOOP_SCRIPT_1CD1 ; ROM $1CF2: FA D1 1C
+        JP M, WAIT_FOR_PLAYER_SELECTION ; ROM $1CF2: FA D1 1C
         DI ; ROM $1CF5: F3
         LD A,(HL) ; ROM $1CF6: 7E
         SUB B ; ROM $1CF7: 90
@@ -3694,7 +3694,7 @@ CONTROLLER_DIRECTION_TABLE_A:
 CONTROLLER_DIRECTION_TABLE_B:
         DB $01,$02,$01,$01,$02,$04,$02,$02 ; $1D23 controller direction lookup bytes
 
-; FUNCTION WORD_SCORE_SOUND @ $1D2B | original ROM
+; WORD_SCORE_SOUND ($1D2B)
 WORD_SCORE_SOUND:
 ; OPCODE $0D | 0 inline payload bytes | Update score/sound state after testing $2049
         LD A,($2049) ; ROM $1D2B: 3A 49 20
@@ -3714,12 +3714,12 @@ WORD_SCORE_SOUND:
         LD (HL),A ; ROM $1D44: 77
         JP PATH_INPUT_1661 ; ROM $1D45: C3 61 16
 
-; FUNCTION WORD_CHECK_STATUS @ $1D48 | original ROM
+; WORD_CHECK_STATUS ($1D48)
 WORD_CHECK_STATUS:
 ; OPCODE $0E | 0 inline payload bytes | Test game status RAM $2012; native branch to $16D1
         LD A,($2012) ; ROM $1D48: 3A 12 20
         AND A ; ROM $1D4B: A7
-        JP NZ, LOOP_INPUT_16D1 ; ROM $1D4C: C2 D1 16
+        JP NZ, RESTART_GAME_SCRIPT_ROOT ; ROM $1D4C: C2 D1 16
         RET ; ROM $1D4F: C9
 
 ; === GAME_LOOKUP_PAIRS | $1D50 ===
