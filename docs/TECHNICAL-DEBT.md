@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | BH-DEBT-001 | Address-only PATH, LOOP and SUB native control-flow labels have been replaced with operation-based labels | Continue verifying every label against gameplay behavior in MAME |
 | BH-DEBT-002 | Bitmap boundaries, glyph dimensions and message record delimiters are resolved. Precise on-screen identity of every sprite and meaning of special message-control bytes require traces | Map specific records to MAME objects and verify remaining text-control effects |
-| BH-DEBT-003 | Resolved 13-case keyed deltas, five-boundary tables, seven-entry player reaction records and native sound streams. Some auxiliary entity parameter fields still require gameplay interpretation | Trace each remaining auxiliary parameter at runtime and document gameplay-specific meaning |
+| BH-DEBT-003 | Resolved 13-case keyed deltas, five-boundary tables, seven-entry player reaction records and native sound streams. The shared action-correction/video-destination overlap and 5-byte state pattern lookup are now documented; some auxiliary entity parameter fields still require gameplay interpretation | Trace each remaining auxiliary parameter at runtime and document gameplay-specific meaning |
 | BH-DEBT-004 | Native SHA-1 build, Windows build and MAME execution not executed in this session | Run, record exact results and preserve original ROM identity |
 | BH-DEBT-005 | Physical board decoder/mirrored RAM/I/O decoding not established | Board schematic or hardware trace |
 
@@ -30,4 +30,4 @@
 
 No claim of binary equivalence is made for the edited branch until the direct native build passes.
 
-The structural audit is documented in [graphics/sound RE](graphics-sound-re.md). All execution tests are local; there is no GitHub Actions workflow.
+The structural audit is documented in [graphics/sound RE](graphics-sound-re.md) and the [action classifier trace](action-classifier-re.md). All execution tests are local; there is no GitHub Actions workflow.
