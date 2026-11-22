@@ -1,0 +1,66 @@
+# Boot Hill — ROM-backed graphics, sound and game-data structures
+
+## Native font and graphic rendering
+
+The original glyph renderer at CPU `$014D–$017A` computes `$0171 + (glyph_index × 10)` and copies ten bytes, separated by a 32-byte framebuffer stride. The complete font is **39 glyphs, each 8 × 10 pixels**, at `$017B–$0300`. Encoded values `$30–$39` select digits, `$40` selects the blank glyph, `$41–$5A` select letters, and `$5B–$5C` select the final two special glyphs. The old graphics-section boundary at `$0200` fell inside a ten-row glyph and was not a real data boundary.
+
+The two-stage graphic lookup at `RESOLVE_INDEXED_GRAPHIC_POINTER` (`$11B3`) accesses these original tables:
+
+| ROM range | Native layout | Evidence |
+| --- | --- | --- |
+| `$0301–$031E` | 15 little-endian graphic-frame-group pointers | First multiply by two and indirect pointer load |
+| `$031F–$03C0` | 81 little-endian frame pointers, organized around five-frame groups | Second multiply by two and indirect pointer load |
+| `$03C1–$0E99` | 69 consecutive variable-size bitmap records | Each header plus payload ends exactly at the next record |
+
+After the second lookup, the native routine loads `C` from the first byte and `B` from the second, then passes the raster pointer to the drawing routines. These draw **C bytes per scanline and B scanlines**. Consequently, each image is precisely:
+
+```asm
+BITMAP_WXH_FRAME_NN:
+        DB width,height  ; C=bytes per row, B=rows
+        DB ...           ; row 0, exactly width bytes
+        DB ...           ; row 1, exactly width bytes
+        ; through row height-1
+```
+
+The source now declares every record with a dimensional frame name, separates the two-byte headers from raster rows, and uses `DW` instead of `DB` for the 96 graphic pointers. Four records are not directly referenced by those pointer words: the three records at `$0AE4`, `$0B00` and `$0B17`, plus the `6×36` image at `$0DAF` referenced separately by native code. A `2×17` image begins at `$07FD` and crosses the ROM device boundary at `$0800`; the assembly retains the boundary inside that record.
+
+## Sound engine and programs
+
+The interrupt sequencer at `$0F18–$0F61` reads its *data-stream pointer* from RAM `$2000`. A stream byte with bit 7 set installs a hold/repeat count in `$2005`; subsequent two-byte entries provide a timing value and a sound index. A standalone `$00` terminates the sequence. The index is doubled to select two original output values from `$1D50`, which the native code writes to ports `$05` and `$06`.
+
+| ROM region | Contents |
+| --- | --- |
+| `$1D50–$1D9B` | 38 pairs of port-$05/port-$06 sound settings |
+| `$1D9C–$1DB9` | Sound sequence 1, 14 timing/index events |
+| `$1DBA–$1DC7` | Sound sequence 2, 6 events |
+| `$1DC8–$1DDF` | Sound sequence 3, 11 events |
+| `$1DE0–$1DF5` | Sound sequence 4, 10 events |
+| `$1DF6–$1E27` | Sound sequence 5, 24 events |
+| `$1E28–$1E4D` | 38-byte encoded comic impact captions (UGH, POW, ZAP, WAM, BAM and others) |
+
+**Important interpreter correction:** Command `$10` at native handler `$1C7F` installs a *sound data pointer* into `$2000` when its state condition holds. The script operand `$1D9C` is the address of the first sound sequence, **not a native machine-code callback**. The separate event callback word `$04` stores a callback address in `$200F`.
+
+## Native game-data records
+
+| Source range | Verified structure | Native consumer |
+| --- | --- | --- |
+| `$011F–$0126` | Eight ROM-test comparison bytes | Startup checksum check |
+| `$0127` | Separator/reference byte | Between the two indexed groups |
+| `$0128–$012F` | Eight ROM-error display values | Startup error output |
+| `$1973–$1977` | Five coordinate selection thresholds | `ACCESS_GAME_PARAMETER_RECORD` |
+| `$1981–$1989` | Action-class thresholds and adjustment bytes | `DECODE_ENTITY_ACTION_INDEX` |
+| `$1998–$19A3` and `$19A4–$19AF` | Two indexed six-word parameter tables | `LOOKUP_WORD_POINTER_BY_INDEX` |
+| `$19D0–$19EB`, `$19EC–$1A07` | Two seven-entry, four-byte hit-reaction tables | Indexed four-byte loads at `$1618` |
+| `$1A08–$1A23` | Four-byte event-render configuration records | `LIMIT_EVENT_CODE_TO_THREE` |
+| `$1A2C–$1A45` | 13 two-byte state keys | `READ_GAME_STATE_PARAMETER` |
+| `$1A46–$1A52`, `$1A53–$1A5F` | Two parallel 13-byte signed adjustment tables | First/second entity-state update |
+| `$1A60–$1A69`, `$1A6A–$1A73` | Two five-entry lower/upper boundary tables | `APPLY_ENTITY_DELTA_WITH_LOOKUP` |
+| `$1A7A–$1A90` | Seven three-byte threshold/response records and fallback | `CALCULATE_PLAYER_POSITION_DELTA` |
+| `$1E4E–$1FA1` | 19 high-bit-indexed display messages, including control bytes and strings | `DRAW_INDEXED_CHARACTER` |
+| `$1FA2–$1FFF` | 94 bytes of erased ROM fill `$FF` | Padding |
+
+The reconstructed source keeps numeric byte fields only when the original consumer reads individual bytes. Genuine 16-bit word fields and addresses use `DW`. Original character runs use assembler string literals. Structure labels, lengths and offsets are derived from the native instruction flow and bytes, not from an invented host parser or art assets.
+
+## Validation gates
+
+**Completed:** independent byte-count checks for all 69 bitmap headers/bodies, all 96 graphic pointers, every sound sequence and tone table, and the reconstructed font/message ranges. Every indexed bitmap header plus width × height raster bytes reaches its next validated boundary. **Not yet executed:** the complete zmac v1.3 assembly, per-device original SHA-1 comparison, MAME run, and physical hardware test. These remain separate required gates. No GitHub Actions are used.
