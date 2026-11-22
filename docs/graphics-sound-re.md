@@ -22,7 +22,19 @@ BITMAP_WXH_FRAME_NN:
         ; through row height-1
 ```
 
-The source now declares every record with a dimensional frame name, separates the two-byte headers from raster rows, and uses `DW` instead of `DB` for the 96 graphic pointers. Four records are not directly referenced by those pointer words: the three records at `$0AE4`, `$0B00` and `$0B17`, plus the `6×36` image at `$0DAF` referenced separately by native code. A `2×17` image begins at `$07FD` and crosses the ROM device boundary at `$0800`; the assembly retains the boundary inside that record.
+The source now declares every record with a dimensional frame name, separates the two-byte headers from raster rows, and uses `DW` instead of `DB` for the 96 graphic pointers. The first-tier index selects fifteen graphic groups of five pointers each. There is also a six-pointer auxiliary group not selected by that first-tier index. Two of the groups intentionally repeat one image in all five slots. The source annotates all **1,084 bitmap scanlines** with exact MSB-first binary pixel patterns. Four records are not directly referenced by those pointer words: the three records at `$0AE4`, `$0B00` and `$0B17`, plus the `6×36` image at `$0DAF` referenced separately by native code. A `2×17` image begins at `$07FD` and crosses the ROM device boundary at `$0800`; the assembly retains the boundary inside that record.
+
+## Event graphics and exact framebuffer destinations
+
+At `$1A08–$1A1F` the game has six **four-byte image-to-screen mappings**, not generic configuration words. Each record is a little-endian ROM bitmap address followed by a little-endian video-RAM address. The native event renderer at `$1BE2` loads both words, reads the bitmap's width/height header, and transfers the raster rows to the saved screen position.
+
+| Source image | Second player screen address | First player screen address |
+| --- | --- | --- |
+| `BITMAP_1X26_FRAME_01` (`$0AE4`) | `$380B` | `$3814` |
+| `BITMAP_1X21_FRAME_01` (`$0B00`) | `$300C` | `$3013` |
+| `BITMAP_1X15_FRAME_01` (`$0B17`) | `$2A0D` | `$2A12` |
+
+The additional screen-clear destination words at `$198A` and `$1990` have also been converted from two-byte hex sequences into genuine `DW` pointers.
 
 ## Sound engine and programs
 
@@ -60,6 +72,12 @@ The interrupt sequencer at `$0F18–$0F61` reads its *data-stream pointer* from 
 | `$1FA2–$1FFF` | 94 bytes of erased ROM fill `$FF` | Padding |
 
 The reconstructed source keeps numeric byte fields only when the original consumer reads individual bytes. Genuine 16-bit word fields and addresses use `DW`. Original character runs use assembler string literals. Structure labels, lengths and offsets are derived from the native instruction flow and bytes, not from an invented host parser or art assets.
+
+## Shared-operand reverse engineering
+
+The entity action classifier at `$146C` intentionally reuses the same ROM bytes as the first screen-clear destination word `$2E5E` at `$198A–$198B`. These bytes are read individually as signed/unsigned correction operands by the classifier and together as an address by the screen-clear service. See [the 8080 action-classifier trace](action-classifier-re.md) for the exact thresholds, overlapping fields and computed output for coordinate inputs `$0E–$FE`.
+
+The 8-entry lookup at `$15B4` is also now identified as the controller bit-field normalization lookup: port input bits 4–6 index the table and its value is combined with the remaining input bits using `AND $8F` and `OR (HL)`. It is not an unexplained graphics block. At `$197C`, five state flag patterns are indexed by the native state counter.
 
 ## Validation gates
 
