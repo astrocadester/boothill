@@ -81,7 +81,7 @@ Each row below identifies the original ROM address of the command, its decoded o
 
 The first root at `$1A91` initializes RAM state, installs the event callback at `$1AAE`, and draws message fields. `$1AAB` jumps back to the drawing operation at `$1A9D`. A later setup path copies fixed five-byte payloads and branches to the message/ready script.
 
-The second root at `$1AE7` resets native state, transfers into native code at `$1C95`, arms an additional callback, tests RAM `$2011`, selects a display message and continues into game-state, player selection and drawing operations. `IF_RAM_ZERO` commands preserve native 16-bit branch addresses.
+The second root at `$1AE7` resets native state, transfers into native code at `$1C95`, installs a timed sound-data sequence through RAM `$2000`, tests RAM `$2011`, selects a display message and continues into game-state, player selection and drawing operations. `IF_RAM_ZERO` commands preserve native 16-bit branch addresses.
 
 `FRAME_YIELD` (`$00`) is *not* an entry in the sixteen-word handler table. It branches to the frame scheduler at `$0F9F`; only commands `$01–$10` dispatch through the vector table starting at `$1953`.
 
