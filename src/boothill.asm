@@ -37,7 +37,7 @@ BH_CMD_RENDER_SERVICE_2       EQU $0C
 BH_CMD_SCORE_SOUND_SERVICE    EQU $0D
 BH_CMD_CHECK_GAME_STATUS      EQU $0E
 BH_CMD_NATIVE_TRANSFER        EQU $0F
-BH_CMD_ARM_NATIVE_CALLBACK    EQU $10
+BH_CMD_SET_SOUND_SEQUENCE_POINTER    EQU $10
 
         ORG $0000
 ; ROM device romh.cpu | $0000–$07FF
@@ -1457,10 +1457,7 @@ BITMAP_2X17_FRAME_03:
         DB $50 ; scanline 00
 
         ORG $0800
-; ROM device romg.cpu -- an image record continues across this boundary.
-
-        ORG $0800
-; ROM device romg.cpu -- an image record continues across this boundary.
+; ROM device romg.cpu -- bitmap scanline continues across this boundary.
         DB $00 ; scanline 00 (continued)
         DB $D8,$00 ; scanline 01
         DB $F8,$00 ; scanline 02
@@ -2429,21 +2426,21 @@ TICK_SECOND_FRAME_COUNTER:
         INC HL
         LD A,(HL)
         AND A
-        JP Z, LOAD_FRAME_STREAM_CURSOR
+        JP Z, LOAD_SOUND_STREAM_CURSOR
         DEC (HL)
         LD A,$00
         OUT ($05),A
         RET
 
-; LOAD_FRAME_STREAM_CURSOR ($0F18)
-LOAD_FRAME_STREAM_CURSOR:
+; LOAD_SOUND_STREAM_CURSOR ($0F18)
+LOAD_SOUND_STREAM_CURSOR:
         LD HL,($2000)
 
-; FETCH_NEXT_FRAME_STREAM_BYTE ($0F1B)
-FETCH_NEXT_FRAME_STREAM_BYTE:
+; FETCH_NEXT_SOUND_STREAM_BYTE ($0F1B)
+FETCH_NEXT_SOUND_STREAM_BYTE:
         LD A,(HL)
         AND A
-        JP NZ, STORE_FRAME_STREAM_CONTROL_BYTE
+        JP NZ, STORE_SOUND_STREAM_CONTROL_BYTE
         LD A,$00
         OUT ($05),A
         LD A,($200A)
@@ -2452,17 +2449,17 @@ FETCH_NEXT_FRAME_STREAM_BYTE:
         OUT ($03),A
         RET
 
-; STORE_FRAME_STREAM_CONTROL_BYTE ($0F2C)
-STORE_FRAME_STREAM_CONTROL_BYTE:
-        JP P, INSTALL_FRAME_STREAM_TIMING
+; STORE_SOUND_STREAM_CONTROL_BYTE ($0F2C)
+STORE_SOUND_STREAM_CONTROL_BYTE:
+        JP P, INSTALL_SOUND_STREAM_TIMING
         AND $7F
         LD ($2005),A
         INC HL
         LD ($2000),HL
-        JP FETCH_NEXT_FRAME_STREAM_BYTE
+        JP FETCH_NEXT_SOUND_STREAM_BYTE
 
-; INSTALL_FRAME_STREAM_TIMING ($0F3B)
-INSTALL_FRAME_STREAM_TIMING:
+; INSTALL_SOUND_STREAM_TIMING ($0F3B)
+INSTALL_SOUND_STREAM_TIMING:
         LD ($2003),A
         INC HL
         LD A,($2005)
@@ -2477,7 +2474,7 @@ INSTALL_FRAME_STREAM_TIMING:
         RLCA
         LD C,A
         LD B,$00
-        LD HL,$1D50
+        LD HL,SOUND_PORT_PAIR_TABLE
         ADD HL,BC
         LD A,(HL)
         OUT ($05),A
@@ -3899,7 +3896,7 @@ CHECK_FIRST_PLAYER_ACTION_LIMIT:
         LD DE,$0004
         ADD HL,DE
         PUSH HL
-        LD HL,$1E28
+        LD HL,IMPACT_CAPTION_GLYPHS
         LD DE,$3EA2
         CALL DISPLAY_ENCODED_TEXT
         LD HL,$205F
@@ -4010,7 +4007,7 @@ CHECK_SECOND_PLAYER_ACTION_LIMIT:
         LD DE,$0004
         ADD HL,DE
         PUSH HL
-        LD HL,$1E28
+        LD HL,IMPACT_CAPTION_GLYPHS
         LD DE,$3EB8
         CALL DISPLAY_ENCODED_TEXT
         LD HL,$2071
@@ -4056,8 +4053,8 @@ DEBOUNCE_PLAYER_BUTTON_DELAY:
         OUT ($03),A
         LD HL,$2012
         INC (HL)
-        LD HL,$1DBA
-        CALL STORE_PENDING_NATIVE_ADDRESS
+        LD HL,SOUND_SEQUENCE_02
+        CALL INSTALL_SOUND_SEQUENCE_POINTER
         LD A,($200A)
         AND A
         RET NZ
@@ -4496,11 +4493,11 @@ STORE_SELECTED_STATE_POINTER:
 
 ; State-specific event handler ($18E4).
 GAME_STATE_ALTERNATE:
-        LD HL,$1DC8
+        LD HL,SOUND_SEQUENCE_03
         LD A,($2055)
         AND A
         JP Z, UPDATE_SELECTED_GAME_STATE
-        LD HL,$1DE0
+        LD HL,SOUND_SEQUENCE_04
 
 ; Branch target: choose state-dependent display/data block.
 UPDATE_SELECTED_GAME_STATE:
@@ -4551,8 +4548,8 @@ RESET_GAME_SCRIPT_STATE:
         LD ($200A),A
         LD HL,BH_SCRIPT_ROOT_A
         LD (BH_SCRIPT_PC_RAM),HL
-        LD HL,$1DF6
-        JP STORE_PENDING_NATIVE_ADDRESS
+        LD HL,SOUND_SEQUENCE_05
+        JP INSTALL_SOUND_SEQUENCE_POINTER
 
 ; Set game state RAM $2008 ($194D).
 SET_GAME_PENDING_FLAG:
@@ -4577,7 +4574,7 @@ BYTECODE_NATIVE_VECTORS:
         DW WORD_SCORE_SOUND ; opcode $0D -> $1D2B
         DW WORD_CHECK_STATUS ; opcode $0E -> $1D48
         DW WORD_NATIVE_TRANSFER ; opcode $0F -> $1C7B
-        DW WORD_ARM_CALLBACK ; opcode $10 -> $1C7F
+        DW WORD_SET_SOUND_SEQUENCE_POINTER ; opcode $10 -> $1C7F
 ; Game state, movement and presentation parameters referenced from native code.
 GAME_PARAMETER_TABLES:
         DB $A0,$80,$60,$30,$0E,$74,$74,$78,$78,$7A,$B0,$C0 ; $1973 game state / animation parameter tables
@@ -4743,8 +4740,8 @@ SCRIPT_1AE7:
 
         DB BH_CMD_RESET_NATIVE_STATE     ; $1AEB reset native state
 
-        DB BH_CMD_ARM_NATIVE_CALLBACK    ; $1AEC conditionally install native callback
-        DW $1D9C            ; native destination
+        DB BH_CMD_SET_SOUND_SEQUENCE_POINTER    ; $1AEC conditionally install sound sequence pointer
+        DW SOUND_SEQUENCE_01            ; sound sequence start
 
         DB BH_CMD_IF_RAM_ZERO            ; $1AEF conditional branch
         DW $2011            ; RAM condition address
@@ -5128,17 +5125,17 @@ WORD_NATIVE_TRANSFER:
         CALL FETCH_SCRIPT_WORD
         JP (HL)
 
-; WORD_ARM_CALLBACK ($1C7F)
-WORD_ARM_CALLBACK:
-; OPCODE $10 | 2 inline payload bytes | Conditional store of inline native callback to RAM $2000
+; WORD_SET_SOUND_SEQUENCE_POINTER ($1C7F)
+WORD_SET_SOUND_SEQUENCE_POINTER:
+; OPCODE $10 | 2 inline payload bytes | Conditionally install an interrupt-driven sound sequence pointer in RAM $2000
         CALL FETCH_SCRIPT_WORD
         LD A,($200A)
         AND A
         RET Z
 
 ; store pending native address ($1C87).
-; Save HL into RAM $2000 as native continuation
-STORE_PENDING_NATIVE_ADDRESS:
+; Install HL as the next timed sound-sequence pointer in RAM $2000
+INSTALL_SOUND_SEQUENCE_POINTER:
         LD ($2000),HL
         RET
 
@@ -5279,30 +5276,143 @@ WORD_CHECK_STATUS:
         JP NZ, RESTART_GAME_SCRIPT_ROOT
         RET
 
-; === GAME_LOOKUP_PAIRS | $1D50 ===
-GAME_LOOKUP_PAIRS:
-        DB $00,$00,$3F,$13,$1D,$16,$33,$18,$3F,$1A,$05,$1D ; $1D50 game lookup / coordinates
-        DB $01,$1F,$39,$20,$27,$22,$11,$24,$35,$25,$13,$27 ; $1D5C game lookup / coordinates
-        DB $2B,$28,$3F,$29,$0F,$2B,$19,$2C,$1F,$2D,$21,$2E ; $1D68 game lookup / coordinates
-        DB $21,$2F,$1D,$30,$15,$31,$09,$32,$3B,$32,$29,$33 ; $1D74 game lookup / coordinates
-        DB $17,$34,$3F,$34,$27,$35,$0D,$36,$31,$36,$11,$37 ; $1D80 game lookup / coordinates
-        DB $31,$37,$0F,$38,$2B,$38,$05,$39,$1D,$39,$35,$39 ; $1D8C game lookup / coordinates
-        DB $0B,$3A,$21,$3A,$84,$06,$14,$02,$12,$03,$11,$01 ; $1D98 game lookup / coordinates
-        DB $0F,$0A,$11,$01,$08,$01,$08,$04,$0D,$01,$0D,$01 ; $1DA4 game lookup / coordinates
-        DB $0D,$03,$0D,$01,$0C,$02,$0D,$0A,$0F,$00,$84,$01 ; $1DB0 game lookup / coordinates
-        DB $15,$02,$00,$02,$0E,$01,$11,$03,$10,$03,$0C,$00 ; $1DBC game lookup / coordinates
-        DB $84,$04,$0F,$03,$0F,$01,$0F,$04,$0F,$03,$12,$01 ; $1DC8 game lookup / coordinates
-        DB $11,$03,$11,$01,$0F,$03,$0F,$01,$0E,$08,$0F,$00 ; $1DD4 game lookup / coordinates
-        DB $84,$02,$08,$01,$0D,$01,$0D,$02,$11,$0A,$14,$01 ; $1DE0 game lookup / coordinates
-        DB $14,$01,$14,$02,$11,$02,$0D,$0A,$11,$00,$86,$03 ; $1DEC game lookup / coordinates
-        DB $0A,$01,$0A,$06,$0F,$03,$0A,$01,$0F,$06,$13,$03 ; $1DF8 game lookup / coordinates
-        DB $0A,$01,$0F,$02,$13,$03,$0A,$01,$0F,$02,$13,$03 ; $1E04 game lookup / coordinates
-        DB $0A,$01,$0F,$06,$13,$03,$0F,$01,$13,$04,$16,$02 ; $1E10 game lookup / coordinates
-        DB $13,$02,$0F,$06,$0A,$03,$0A,$01,$0A,$06,$0F,$00 ; $1E1C game lookup / coordinates
-        DB $40,$40,$40,$40,$40,$40,$55,$47,$48,$5B,$50,$4F ; $1E28 game lookup / coordinates
-        DB $57,$5B,$5A,$41,$50,$5B,$57,$41,$4D,$5B,$42,$41 ; $1E34 game lookup / coordinates
-        DB $4D,$5B,$54,$48,$55,$44,$55,$4D,$46,$5B,$41,$52 ; $1E40 game lookup / coordinates
-        DB $47,$5B ; $1E4C game lookup / coordinates
+; 38 two-byte sound output settings, selected by the tone index * 2.
+; The sound sequencer writes the first byte to output port $05 and the
+; second byte to output port $06. These are hardware values, not addresses.
+SOUND_PORT_PAIR_TABLE:
+        DB $00,$00 ; sound index $00, ports $05/$06
+        DB $3F,$13 ; sound index $01, ports $05/$06
+        DB $1D,$16 ; sound index $02, ports $05/$06
+        DB $33,$18 ; sound index $03, ports $05/$06
+        DB $3F,$1A ; sound index $04, ports $05/$06
+        DB $05,$1D ; sound index $05, ports $05/$06
+        DB $01,$1F ; sound index $06, ports $05/$06
+        DB $39,$20 ; sound index $07, ports $05/$06
+        DB $27,$22 ; sound index $08, ports $05/$06
+        DB $11,$24 ; sound index $09, ports $05/$06
+        DB $35,$25 ; sound index $0A, ports $05/$06
+        DB $13,$27 ; sound index $0B, ports $05/$06
+        DB $2B,$28 ; sound index $0C, ports $05/$06
+        DB $3F,$29 ; sound index $0D, ports $05/$06
+        DB $0F,$2B ; sound index $0E, ports $05/$06
+        DB $19,$2C ; sound index $0F, ports $05/$06
+        DB $1F,$2D ; sound index $10, ports $05/$06
+        DB $21,$2E ; sound index $11, ports $05/$06
+        DB $21,$2F ; sound index $12, ports $05/$06
+        DB $1D,$30 ; sound index $13, ports $05/$06
+        DB $15,$31 ; sound index $14, ports $05/$06
+        DB $09,$32 ; sound index $15, ports $05/$06
+        DB $3B,$32 ; sound index $16, ports $05/$06
+        DB $29,$33 ; sound index $17, ports $05/$06
+        DB $17,$34 ; sound index $18, ports $05/$06
+        DB $3F,$34 ; sound index $19, ports $05/$06
+        DB $27,$35 ; sound index $1A, ports $05/$06
+        DB $0D,$36 ; sound index $1B, ports $05/$06
+        DB $31,$36 ; sound index $1C, ports $05/$06
+        DB $11,$37 ; sound index $1D, ports $05/$06
+        DB $31,$37 ; sound index $1E, ports $05/$06
+        DB $0F,$38 ; sound index $1F, ports $05/$06
+        DB $2B,$38 ; sound index $20, ports $05/$06
+        DB $05,$39 ; sound index $21, ports $05/$06
+        DB $1D,$39 ; sound index $22, ports $05/$06
+        DB $35,$39 ; sound index $23, ports $05/$06
+        DB $0B,$3A ; sound index $24, ports $05/$06
+        DB $21,$3A ; sound index $25, ports $05/$06
+
+; Five original timed sound sequences. Bit 7 in the lead byte sets the
+; repeat/hold counter at $2005, then each pair is [duration, tone index].
+; An isolated zero terminates the current sequence. This data is consumed
+; by the interrupt-driven sequencer at $0F18-$0F61, NOT executed as 8080.
+
+SOUND_SEQUENCE_01:
+        DB $84 ; $1D9C set hold/repeat count 4
+        DB $06,$14 ; $1D9D duration, sound index
+        DB $02,$12 ; $1D9F duration, sound index
+        DB $03,$11 ; $1DA1 duration, sound index
+        DB $01,$0F ; $1DA3 duration, sound index
+        DB $0A,$11 ; $1DA5 duration, sound index
+        DB $01,$08 ; $1DA7 duration, sound index
+        DB $01,$08 ; $1DA9 duration, sound index
+        DB $04,$0D ; $1DAB duration, sound index
+        DB $01,$0D ; $1DAD duration, sound index
+        DB $01,$0D ; $1DAF duration, sound index
+        DB $03,$0D ; $1DB1 duration, sound index
+        DB $01,$0C ; $1DB3 duration, sound index
+        DB $02,$0D ; $1DB5 duration, sound index
+        DB $0A,$0F ; $1DB7 duration, sound index
+        DB $00 ; $1DB9 stop sequence
+
+SOUND_SEQUENCE_02:
+        DB $84 ; $1DBA set hold/repeat count 4
+        DB $01,$15 ; $1DBB duration, sound index
+        DB $02,$00 ; $1DBD duration, sound index
+        DB $02,$0E ; $1DBF duration, sound index
+        DB $01,$11 ; $1DC1 duration, sound index
+        DB $03,$10 ; $1DC3 duration, sound index
+        DB $03,$0C ; $1DC5 duration, sound index
+        DB $00 ; $1DC7 stop sequence
+
+SOUND_SEQUENCE_03:
+        DB $84 ; $1DC8 set hold/repeat count 4
+        DB $04,$0F ; $1DC9 duration, sound index
+        DB $03,$0F ; $1DCB duration, sound index
+        DB $01,$0F ; $1DCD duration, sound index
+        DB $04,$0F ; $1DCF duration, sound index
+        DB $03,$12 ; $1DD1 duration, sound index
+        DB $01,$11 ; $1DD3 duration, sound index
+        DB $03,$11 ; $1DD5 duration, sound index
+        DB $01,$0F ; $1DD7 duration, sound index
+        DB $03,$0F ; $1DD9 duration, sound index
+        DB $01,$0E ; $1DDB duration, sound index
+        DB $08,$0F ; $1DDD duration, sound index
+        DB $00 ; $1DDF stop sequence
+
+SOUND_SEQUENCE_04:
+        DB $84 ; $1DE0 set hold/repeat count 4
+        DB $02,$08 ; $1DE1 duration, sound index
+        DB $01,$0D ; $1DE3 duration, sound index
+        DB $01,$0D ; $1DE5 duration, sound index
+        DB $02,$11 ; $1DE7 duration, sound index
+        DB $0A,$14 ; $1DE9 duration, sound index
+        DB $01,$14 ; $1DEB duration, sound index
+        DB $01,$14 ; $1DED duration, sound index
+        DB $02,$11 ; $1DEF duration, sound index
+        DB $02,$0D ; $1DF1 duration, sound index
+        DB $0A,$11 ; $1DF3 duration, sound index
+        DB $00 ; $1DF5 stop sequence
+
+SOUND_SEQUENCE_05:
+        DB $86 ; $1DF6 set hold/repeat count 6
+        DB $03,$0A ; $1DF7 duration, sound index
+        DB $01,$0A ; $1DF9 duration, sound index
+        DB $06,$0F ; $1DFB duration, sound index
+        DB $03,$0A ; $1DFD duration, sound index
+        DB $01,$0F ; $1DFF duration, sound index
+        DB $06,$13 ; $1E01 duration, sound index
+        DB $03,$0A ; $1E03 duration, sound index
+        DB $01,$0F ; $1E05 duration, sound index
+        DB $02,$13 ; $1E07 duration, sound index
+        DB $03,$0A ; $1E09 duration, sound index
+        DB $01,$0F ; $1E0B duration, sound index
+        DB $02,$13 ; $1E0D duration, sound index
+        DB $03,$0A ; $1E0F duration, sound index
+        DB $01,$0F ; $1E11 duration, sound index
+        DB $06,$13 ; $1E13 duration, sound index
+        DB $03,$0F ; $1E15 duration, sound index
+        DB $01,$13 ; $1E17 duration, sound index
+        DB $04,$16 ; $1E19 duration, sound index
+        DB $02,$13 ; $1E1B duration, sound index
+        DB $02,$0F ; $1E1D duration, sound index
+        DB $06,$0A ; $1E1F duration, sound index
+        DB $03,$0A ; $1E21 duration, sound index
+        DB $01,$0A ; $1E23 duration, sound index
+        DB $06,$0F ; $1E25 duration, sound index
+        DB $00 ; $1E27 stop sequence
+
+; Encoded 38-byte comic hit words rendered by the text-glyph routine.
+; '@' is the blank glyph; '[' is an encoded punctuation/impact glyph.
+IMPACT_CAPTION_GLYPHS:
+        DB "@@@@@@UGH[POW[ZAP[WAM[BAM[THUDUMF[ARG["
 
 ; === GAME_MESSAGE_STREAM | $1E4E ===
 GAME_MESSAGE_STREAM:
