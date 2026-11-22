@@ -5030,7 +5030,7 @@ WORD_DRAW_INDEXED_GLYPH:
 ; Select encoded glyph and call drawing path ($1B6E).
 DRAW_INDEXED_CHARACTER:
         LD C,A
-        LD HL,$1E4E
+        LD HL,GAME_MESSAGE_STREAM
 
 ; GLYPH_STREAM_SCAN_LOOP ($1B72)
 GLYPH_STREAM_SCAN_LOOP:
@@ -5569,42 +5569,96 @@ SOUND_SEQUENCE_05:
 IMPACT_CAPTION_GLYPHS:
         DB "@@@@@@UGH[POW[ZAP[WAM[BAM[THUDUMF[ARG["
 
-; === GAME_MESSAGE_STREAM | $1E4E ===
+; The message selector at $1B72 scans for bytes with bit 7 set.
+; Each high-bit delimiter starts the next indexed display instruction.
+; Values below $30 control positioning; $30-$5B address 10-row glyphs.
+; The compact strings are the original encoded character bytes: '@' is
+; the ROM space glyph, '[' is the decorative glyph, not an ASCII space.
 GAME_MESSAGE_STREAM:
-        DB $8D,$27,"TO@START@G" ; $1E4E encoded instruction text | text ..TO@START@G
-        DB $41,$4D,$45,$95,$2B,"PRESS@",$31 ; $1E5A encoded instruction text | text AME..PRESS@.
-        DB "@PLAYER@BUTT" ; $1E66 encoded instruction text | text @PLAYER@BUTT
-        DB $4F,$4E,$9A,$2D,"PRESS@",$31,$40 ; $1E72 encoded instruction text | text ON..PRESS@.@
-        DB $4F,$52,$40,$32,"@PLAYER@" ; $1E7E encoded instruction text | text OR@.@PLAYER@
-        DB "BUTTON",$92,$29,"INSE" ; $1E8A encoded instruction text | text BUTTON..INSE
-        DB $52,$54,$40,$31,"@MORE@CO" ; $1E96 encoded instruction text | text RT@.@MORE@CO
-        DB $49,$4E,$93,$2A,"INSERT@",$32 ; $1EA2 encoded instruction text | text IN..INSERT@.
-        DB "@MORE@COINS",$93 ; $1EAE encoded instruction text | text @MORE@COINS.
-        DB $2A,"FOR@TWO@PLA" ; $1EBA encoded instruction text | text .FOR@TWO@PLA
-        DB "YER@GAME",$89,$89,$24,$40 ; $1EC6 encoded instruction text | text YER@GAME...@
-        DB "@@@@@@@@",$89,$25,$42,$4F ; $1ED2 encoded instruction text | text @@@@@@@@..BO
-        DB "OT@HILL",$8B,$26,$49,$4E,$53 ; $1EDE encoded instruction text | text OT@HILL..INS
-        DB "ERT@COIN@",$89,$24,$47 ; $1EEA encoded instruction text | text ERT@COIN@..G
-        DB "ET@READY",$89,$24,$40,$40 ; $1EF6 encoded instruction text | text ET@READY..@@
-        DB "DRAW[@@",$8C,$5C,$5C,$5C,$5C ; $1F02 encoded instruction text | text DRAW.@@.....
-        DB $5C,$5C,$20,$5C,$5C,$5C,$5C,$5C,$5C,$89,$24,$47 ; $1F0E encoded instruction text | text ...........G
-        DB "AME@OVER",$87,$53,$48,$4F ; $1F1A encoded instruction text | text AME@OVER.SHO
-        DB $54,$13,$4D,$45,$5B,$87,"@@@@",$13,$40 ; $1F26 encoded instruction text | text T.ME..@@@@.@
-        DB $40,$40,$9A,$27,"TWO@PLAY" ; $1F32 encoded instruction text | text @@..TWO@PLAY
-        DB "ER@OR",$1D,"SINGLE" ; $1F3E encoded instruction text | text ER@OR.SINGLE
-        DB "@PLAYER",$B2,$2A,$55,$53,$45 ; $1F4A encoded instruction text | text @PLAYER..USE
-        DB "@PLAYER@",$31,$40,$48,$41 ; $1F56 encoded instruction text | text @PLAYER@.@HA
-        DB "NDLES",$28,"COMPUT" ; $1F62 encoded instruction text | text NDLES.COMPUT
-        DB "ER@CONTROLS@" ; $1F6E encoded instruction text | text ER@CONTROLS@
-        DB "OTHER@COWBOY" ; $1F7A encoded instruction text | text OTHER@COWBOY
-        DB $99,$2D,"MAY@THE@BE" ; $1F86 encoded instruction text | text ..MAY@THE@BE
-        DB "TTER@COWBOY@" ; $1F92 encoded instruction text | text TTER@COWBOY@
-        DB $57,$49,$4E,$00,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF ; $1F9E ROM padding
-        DB $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF ; $1FAA ROM padding
-        DB $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF ; $1FB6 ROM padding
-        DB $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF ; $1FC2 ROM padding
-        DB $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF ; $1FCE ROM padding
-        DB $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF ; $1FDA ROM padding
-        DB $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF ; $1FE6 ROM padding
-        DB $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF ; $1FF2 ROM padding
-        DB $FF,$FF ; $1FFE ROM padding
+
+; Index 01 | ROM $1E4E | 15 bytes.
+MESSAGE_TO_START_GAME:
+        DB $8D,$27,"TO@START@GAME"
+
+; Index 02 | ROM $1E5D | 23 bytes.
+MESSAGE_PRESS_ONE_PLAYER_BUTTON:
+        DB $95,$2B,"PRESS@1@PLAYER@BUTTON"
+
+; Index 03 | ROM $1E74 | 28 bytes.
+MESSAGE_PRESS_ONE_OR_TWO_BUTTON:
+        DB $9A,$2D,"PRESS@1@OR@2@PLAYER@BUTTON"
+
+; Index 04 | ROM $1E90 | 20 bytes.
+MESSAGE_INSERT_ONE_MORE_COIN:
+        DB $92,$29,"INSERT@1@MORE@COIN"
+
+; Index 05 | ROM $1EA4 | 21 bytes.
+MESSAGE_INSERT_TWO_MORE_COINS:
+        DB $93,$2A,"INSERT@2@MORE@COINS"
+
+; Index 06 | ROM $1EB9 | 21 bytes.
+MESSAGE_TWO_PLAYER_GAME:
+        DB $93,$2A,"FOR@TWO@PLAYER@GAME"
+
+; Index 07 | ROM $1ECE | 1 bytes.
+MESSAGE_BLANK_ROW_MARKER:
+        DB $89
+
+; Index 08 | ROM $1ECF | 11 bytes.
+MESSAGE_BLANK_ROW:
+        DB $89,$24,"@@@@@@@@@"
+
+; Index 09 | ROM $1EDA | 11 bytes.
+MESSAGE_BOOT_HILL_TITLE:
+        DB $89,$25,"BOOT@HILL"
+
+; Index 10 | ROM $1EE5 | 14 bytes.
+MESSAGE_INSERT_COIN:
+        DB $8B,$26,"INSERT@COIN@"
+
+; Index 11 | ROM $1EF3 | 11 bytes.
+MESSAGE_GET_READY:
+        DB $89,$24,"GET@READY"
+
+; Index 12 | ROM $1EFE | 11 bytes.
+MESSAGE_DRAW:
+        DB $89,$24,"@@DRAW[@@"
+
+; Index 13 | ROM $1F09 | 14 bytes.
+MESSAGE_DRAW_SEPARATOR:
+        DB $8C,$5C,$5C,$5C,$5C,$5C,$5C,$20,$5C,$5C,$5C,$5C,$5C,$5C
+
+; Index 14 | ROM $1F17 | 11 bytes.
+MESSAGE_GAME_OVER:
+        DB $89,$24,"GAME@OVER"
+
+; Index 15 | ROM $1F22 | 9 bytes.
+MESSAGE_SHOT_ME:
+        DB $87,"SHOT",$13,"ME["
+
+; Index 16 | ROM $1F2B | 9 bytes.
+MESSAGE_SHOT_SPACER:
+        DB $87,"@@@@",$13,"@@@"
+
+; Index 17 | ROM $1F34 | 29 bytes.
+MESSAGE_TWO_PLAYER_OR_SINGLE:
+        DB $9A,$27,"TWO@PLAYER@OR",$1D,"SINGLE@PLAYER"
+
+; Index 18 | ROM $1F51 | 53 bytes.
+MESSAGE_PLAYER_HANDLES_INSTRUCTIONS:
+        DB $B2,$2A,"USE@PLAYER@1@HANDLES",$28,"COMPUTER@CONTROLS@OTHER@COWBOY"
+
+; Index 19 | ROM $1F86 | 28 bytes.
+MESSAGE_BETTER_COWBOY_WINS:
+        DB $99,$2D,"MAY@THE@BETTER@COWBOY@WIN",$00
+
+; Original $00 stream stop, then erased trailing ROM fill ($1FA2-$1FFF).
+ROM_ERASED_FILL:
+        DB $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF ; $1FA2 erased fill
+        DB $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF ; $1FAE erased fill
+        DB $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF ; $1FBA erased fill
+        DB $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF ; $1FC6 erased fill
+        DB $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF ; $1FD2 erased fill
+        DB $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF ; $1FDE erased fill
+        DB $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF ; $1FEA erased fill
+        DB $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF ; $1FF6 erased fill
