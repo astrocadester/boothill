@@ -3631,7 +3631,7 @@ SCAN_ENTITY_BOUNDARY_ENTRY:
         INC HL
         LD A,(HL)
         LD HL,ENTITY_ACTION_SECONDARY_LIMITS
-        LD DE,ENTITY_ACTION_CLASS_ADJUSTMENTS
+        LD DE,ENTITY_ACTION_ADJUSTMENT_LOOKUP_BASE
 
 ; SCAN_ENTITY_BOUNDARY_RECORDS ($1488)
 SCAN_ENTITY_BOUNDARY_RECORDS:
@@ -3789,7 +3789,7 @@ REDUCE_SCORE_TO_FIVE_STEP_REMAINDER:
         LD A,L
         CP $20
         JP NC, LOAD_NEXT_SCORE_TABLE_BYTE
-        LD HL,SCORE_FALLBACK_GLYPH
+        LD HL,SCORE_FALLBACK_VALUE
 
 ; LOAD_NEXT_SCORE_TABLE_BYTE ($153E)
 LOAD_NEXT_SCORE_TABLE_BYTE:
@@ -4648,21 +4648,32 @@ GAME_STATE_FLAG_PATTERNS:
         DB $D0  ; state index 3
         DB $D1  ; state index 4
 
-; Ascending class bounds read by DECODE_ENTITY_ACTION_INDEX.
+; First-stage class cutoffs: $58,$71,$8F,$A8, then $FF at $1985.
+; The last cutoff is ALSO the first byte of the secondary comparator.
 ENTITY_ACTION_CLASS_LIMITS:
-        DB $58,$71,$8F,$A8 ; $1981
+        DB $58,$71,$8F,$A8
 
-; Secondary comparison table, advanced in the action scan.
+; The second-stage descending comparator begins at $1985. It reaches
+; $0E at $1988 for coordinates in the native range. The data is shared:
+; $1985 is also the final first-stage threshold.
 ENTITY_ACTION_SECONDARY_LIMITS:
-        DB $FF,$80,$50 ; $1985
+        DB $FF,$80,$50
 
-; Adjustment bytes read alongside the secondary comparison.
-ENTITY_ACTION_CLASS_ADJUSTMENTS:
-        DB $0E,$9E ; $1988
+; The second-stage DE pointer begins here and is incremented BEFORE use.
+; $1988 participates in the threshold comparison; correction $9E is
+; selected from $1989, then $5E/$2E from the screen destination word at
+; $198A-$198B. This intentional overlap is native ROM table packing.
+ENTITY_ACTION_ADJUSTMENT_LOOKUP_BASE:
+ENTITY_ACTION_LOW_COORDINATE_THRESHOLD:
+        DB $0E
+ENTITY_ACTION_HIGH_RANGE_OFFSET:
+        DB $9E
 
 ; UPDATE_SECOND_ACTIVE_ENTITY indexes three little-endian video RAM
 ; destinations. SKIP_TWO_BYTE_GAME_TABLE_ENTRIES loads the result as DE and
 ; passes it to the screen-byte clear service at $10F6.
+; Its FIRST word $2E5E is ALSO read as individual adjustment values:
+; $198A=$5E and $198B=$2E for the entity action classifier.
 SECOND_ENTITY_SCREEN_CLEAR_DESTINATIONS:
         DW $2E5E   ; selection 1, video RAM
         DW $2A0D   ; selection 2, video RAM
@@ -4762,9 +4773,9 @@ EVENT_RENDER_CONFIG_TAIL:
 GAME_STATE_VECTOR_BIAS:
         DB $0A ; $1A22, first byte used by biased vector base
 
-; UPDATE_SCORE_DISPLAY_FROM_STATE reads this original score glyph code
+; UPDATE_SCORE_DISPLAY_FROM_STATE reads this original score fallback value
 ; through HL=$1A23 when the score-table cursor is exhausted.
-SCORE_FALLBACK_GLYPH:
+SCORE_FALLBACK_VALUE:
         DB $09 ; $1A23, second byte of biased vector base
 
 ; $18B2 uses GAME_STATE_VECTOR_BIAS + 2*state to select the vectors.
