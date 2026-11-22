@@ -3276,9 +3276,9 @@ APPLY_ENTITY_DELTA_WITH_LOOKUP:
         LD D,$00
         LD A,L
         CP $60
-        LD HL,$1A60
+        LD HL,FIRST_ENTITY_POSITION_BOUNDS
         JP Z, READ_INDEXED_GAME_STATE_POINTER
-        LD HL,$1A6A
+        LD HL,SECOND_ENTITY_POSITION_BOUNDS
 
 ; READ_INDEXED_GAME_STATE_POINTER ($12E5)
 READ_INDEXED_GAME_STATE_POINTER:
@@ -3305,7 +3305,7 @@ UPDATE_PLAYER_ENTITY_STATE:
         AND A
         JP P, CHECK_FIRST_ENTITY_STATUS
         CALL ACCESS_GAME_PARAMETER_RECORD
-        LD DE,$1A46
+        LD DE,FIRST_ENTITY_ACTION_ADJUSTMENTS
         LD A,($205C)
         CALL DECODE_UPPER_STATUS_NIBBLE
         LD HL,FIRST_ENTITY_INDEXED_PARAMETER_WORDS
@@ -3319,7 +3319,7 @@ CHECK_FIRST_ENTITY_STATUS:
         AND A
         JP P, CHECK_SECOND_ENTITY_STATUS
         CALL ACCESS_GAME_PARAMETER_RECORD
-        LD DE,$1A53
+        LD DE,SECOND_ENTITY_ACTION_ADJUSTMENTS
         LD A,($206E)
         CALL DECODE_UPPER_STATUS_NIBBLE
         LD HL,SECOND_ENTITY_INDEXED_PARAMETER_WORDS
@@ -3401,7 +3401,7 @@ RESET_EXPIRED_ENTITY_TIMER:
 ; read game state parameter ($137A).
 ; Start lookup in state table at $1A2C
 READ_GAME_STATE_PARAMETER:
-        LD HL,$1A2C
+        LD HL,GAME_ACTION_KEY_PAIRS
 
 ; COMPARE_GAME_STATE_ENTRY ($137D)
 COMPARE_GAME_STATE_ENTRY:
@@ -4015,7 +4015,7 @@ CHECK_SECOND_PLAYER_ACTION_LIMIT:
         LD D,$00
         DEC HL
         PUSH HL
-        LD HL,$19E8
+        LD HL,PLAYER_1_HIT_REACTION_RECORDS+24
         LD B,$28
         JP CHECK_GAMEPLAY_INPUT_ENABLE
 
@@ -4257,7 +4257,7 @@ CALCULATE_PLAYER_POSITION_DELTA:
         LD D,(HL)
         CALL CALCULATE_SIGNED_COORDINATE_DIFF
         ADD A,$14
-        LD HL,$1A7A
+        LD HL,ENTITY_RELATIVE_POSITION_CLASSIFIER
 
 ; SCAN_ENTITY_COLLISION_THRESHOLD ($17D7)
 SCAN_ENTITY_COLLISION_THRESHOLD:
@@ -4653,29 +4653,136 @@ PLAYER_2_CALLBACK_TABLE:
         DW PLAYER_2_INPUT_CALLBACK ; bit 5, ROM $19CA
         DW PLAYER_2_INPUT_CALLBACK ; bit 6, ROM $19CC
         DW TEST_SECOND_PLAYER_ENTITY_STATUS ; bit 7, ROM $19CE
-        DB $06,$06,$1A ; $19D0 start of following data block
-        DB $15,$06,$FE,$1A,$04,$06,$00,$1A,$09,$06,$FA,$1A ; $19D3 game state / animation parameter tables
-        DB $FE,$06,$04,$1A,$11,$06,$FC,$1A,$02,$06,$02,$1A ; $19DF game state / animation parameter tables
-        DB $0E,$FA,$06,$FC,$15,$FA,$FE,$FC,$04,$FA,$00,$FC ; $19EB game state / animation parameter tables
-        DB $09,$FA,$FA,$FC,$FE,$FA,$04,$FC,$11,$FA,$FC,$FC ; $19F7 game state / animation parameter tables
-        DB $02,$FA,$02,$FC,$0E,$E4,$0A,$0B,$38,$00,$0B,$0C ; $1A03 game state / animation parameter tables
-        DB $30,$17,$0B,$0D,$2A,$E4,$0A,$14,$38,$00,$0B,$13 ; $1A0F game state / animation parameter tables
-        DB $30,$17,$0B,$12,$2A,$08,$09,$0A,$09 ; $1A1B state data preceding native vectors
+; Each hit-reaction entry is four bytes. The input handler at $1618
+; indexes by four times the action and loads E,D,C,B. B and C are added
+; to the entity position fields before all four values are stored.
+
+PLAYER_1_HIT_REACTION_RECORDS:
+        DB $06,$06,$1A,$15 ; action 1: E,D,C,B fields
+        DB $06,$FE,$1A,$04 ; action 2: E,D,C,B fields
+        DB $06,$00,$1A,$09 ; action 3: E,D,C,B fields
+        DB $06,$FA,$1A,$FE ; action 4: E,D,C,B fields
+        DB $06,$04,$1A,$11 ; action 5: E,D,C,B fields
+        DB $06,$FC,$1A,$02 ; action 6: E,D,C,B fields
+        DB $06,$02,$1A,$0E ; action 7: E,D,C,B fields
+
+PLAYER_2_HIT_REACTION_RECORDS:
+        DB $FA,$06,$FC,$15 ; action 1: E,D,C,B fields
+        DB $FA,$FE,$FC,$04 ; action 2: E,D,C,B fields
+        DB $FA,$00,$FC,$09 ; action 3: E,D,C,B fields
+        DB $FA,$FA,$FC,$FE ; action 4: E,D,C,B fields
+        DB $FA,$04,$FC,$11 ; action 5: E,D,C,B fields
+        DB $FA,$FC,$FC,$02 ; action 6: E,D,C,B fields
+        DB $FA,$02,$FC,$0E ; action 7: E,D,C,B fields
+
+; Event drawing configuration is accessed as four-byte records:
+; two little-endian fields read consecutively by LIMIT_EVENT_CODE_TO_THREE.
+; The consumer processes at most three entries from either anchor.
+
+EVENT_RENDER_CONFIG_SECOND:
+        DW $0AE4,$380B ; $1A08 2 fields
+        DW $0B00,$300C ; $1A0C 2 fields
+        DW $0B17,$2A0D ; $1A10 2 fields
+
+EVENT_RENDER_CONFIG_FIRST:
+        DW $0AE4,$3814 ; $1A14 2 fields
+        DW $0B00,$3013 ; $1A18 2 fields
+        DW $0B17,$2A12 ; $1A1C 2 fields
+
+EVENT_RENDER_CONFIG_TAIL:
+        DW $0908,$090A ; $1A20 2 fields
+
 ; $18B2 uses base $1A22 + 2*index to load one of these destinations.
 GAME_STATE_JUMP_TABLE:
         DW GAME_STATE_DISPATCH_TARGET ; state 1, ROM $1A24
         DW GAME_STATE_ALTERNATE ; state 2, ROM $1A26
         DW GAME_STATE_ALT_2 ; state 3, ROM $1A28
         DW WORD_RETURN_NATIVE ; state 4, ROM $1A2A
-        DB $00,$00,$00,$01,$01,$00,$01 ; $1A2C following state data
-        DB $01,$01,$02,$02,$01,$02,$02,$02,$03,$03,$02,$03 ; $1A33 game state / animation parameter tables
-        DB $03,$03,$04,$04,$03,$04,$04,$00,$02,$FE,$00,$02 ; $1A3F game state / animation parameter tables
-        DB $FE,$00,$01,$FF,$00,$01,$FF,$00,$00,$FE,$02,$00 ; $1A4B game state / animation parameter tables
-        DB $06,$FA,$00,$FF,$01,$00,$FF,$01,$00,$01,$40,$03 ; $1A57 game state / animation parameter tables
-        DB $42,$05,$44,$06,$45,$07,$46,$A8,$E8,$AA,$E8,$AC ; $1A63 game state / animation parameter tables
-        DB $E8,$AD,$E8,$AE,$E8,$05,$02,$05,$06,$09,$06,$01 ; $1A6F game state / animation parameter tables
-        DB $0A,$19,$01,$04,$17,$05,$06,$15,$07,$02,$13,$03 ; $1A7B game state / animation parameter tables
-        DB $03,$11,$02,$07,$0F,$06,$05,$01,$04,$01 ; $1A87 game state / animation parameter tables
+; READ_GAME_STATE_PARAMETER compares B and C with each two-byte key
+; and uses the matching offset in one of two parallel adjustment tables.
+GAME_ACTION_KEY_PAIRS:
+        DB $00,$00 ; case 0 = (B,C)
+        DB $00,$01 ; case 1 = (B,C)
+        DB $01,$00 ; case 2 = (B,C)
+        DB $01,$01 ; case 3 = (B,C)
+        DB $01,$02 ; case 4 = (B,C)
+        DB $02,$01 ; case 5 = (B,C)
+        DB $02,$02 ; case 6 = (B,C)
+        DB $02,$03 ; case 7 = (B,C)
+        DB $03,$02 ; case 8 = (B,C)
+        DB $03,$03 ; case 9 = (B,C)
+        DB $03,$04 ; case 10 = (B,C)
+        DB $04,$03 ; case 11 = (B,C)
+        DB $04,$04 ; case 12 = (B,C)
+
+; One signed delta byte per GAME_ACTION_KEY_PAIRS entry.
+FIRST_ENTITY_ACTION_ADJUSTMENTS:
+        DB $00 ; case 0, delta 0
+        DB $02 ; case 1, delta 2
+        DB $FE ; case 2, delta -2
+        DB $00 ; case 3, delta 0
+        DB $02 ; case 4, delta 2
+        DB $FE ; case 5, delta -2
+        DB $00 ; case 6, delta 0
+        DB $01 ; case 7, delta 1
+        DB $FF ; case 8, delta -1
+        DB $00 ; case 9, delta 0
+        DB $01 ; case 10, delta 1
+        DB $FF ; case 11, delta -1
+        DB $00 ; case 12, delta 0
+
+; One signed delta byte per GAME_ACTION_KEY_PAIRS entry.
+SECOND_ENTITY_ACTION_ADJUSTMENTS:
+        DB $00 ; case 0, delta 0
+        DB $FE ; case 1, delta -2
+        DB $02 ; case 2, delta 2
+        DB $00 ; case 3, delta 0
+        DB $06 ; case 4, delta 6
+        DB $FA ; case 5, delta -6
+        DB $00 ; case 6, delta 0
+        DB $FF ; case 7, delta -1
+        DB $01 ; case 8, delta 1
+        DB $00 ; case 9, delta 0
+        DB $FF ; case 10, delta -1
+        DB $01 ; case 11, delta 1
+        DB $00 ; case 12, delta 0
+
+; Five (lower, upper) pairs consumed by APPLY_ENTITY_DELTA_WITH_LOOKUP.
+FIRST_ENTITY_POSITION_BOUNDS:
+        DB $01,$40 ; boundary 0
+        DB $03,$42 ; boundary 1
+        DB $05,$44 ; boundary 2
+        DB $06,$45 ; boundary 3
+        DB $07,$46 ; boundary 4
+
+; Five (lower, upper) pairs consumed by APPLY_ENTITY_DELTA_WITH_LOOKUP.
+SECOND_ENTITY_POSITION_BOUNDS:
+        DB $A8,$E8 ; boundary 0
+        DB $AA,$E8 ; boundary 1
+        DB $AC,$E8 ; boundary 2
+        DB $AD,$E8 ; boundary 3
+        DB $AE,$E8 ; boundary 4
+
+; Three paired movement/presentation selectors preceding the classifier.
+ENTITY_MOVEMENT_SELECTOR_PAIRS:
+        DB $05,$02 ; pair 0
+        DB $05,$06 ; pair 1
+        DB $09,$06 ; pair 2
+
+; CALCULATE_PLAYER_POSITION_DELTA scans triples: two response bytes then
+; an unsigned threshold. It compares the threshold at +2 and advances
+; three bytes per unsuccessful comparison, with a two-byte fallback tail.
+ENTITY_RELATIVE_POSITION_CLASSIFIER:
+        DB $01,$0A,$19 ; threshold $19
+        DB $01,$04,$17 ; threshold $17
+        DB $05,$06,$15 ; threshold $15
+        DB $07,$02,$13 ; threshold $13
+        DB $03,$03,$11 ; threshold $11
+        DB $02,$07,$0F ; threshold $0F
+        DB $06,$05,$01 ; threshold $01
+
+ENTITY_RELATIVE_POSITION_DEFAULT:
+        DB $04,$01 ; final response bytes
 
 ; === SCRIPT_1A91 | $1A91 ===
 SCRIPT_1A91:
@@ -5008,10 +5115,10 @@ STORE_EVENT_STATUS_AND_PREPARE_DISPLAY:
         LD HL,$0DAF
         LD DE,$3A0D
         CALL LOAD_COPY_COUNT_FROM_STREAM
-        LD HL,$1A14
+        LD HL,EVENT_RENDER_CONFIG_FIRST
         LD A,($200D)
         CALL LIMIT_EVENT_CODE_TO_THREE
-        LD HL,$1A08
+        LD HL,EVENT_RENDER_CONFIG_SECOND
         LD A,($200E)
 
 ; limit event code to three ($1BD9).
