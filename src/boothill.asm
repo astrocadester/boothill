@@ -1,8 +1,8 @@
-; Boot Hill (Midway 1977) Intel 8080 ROM | RE v20261031-0004
+; Boot Hill (Midway 1977) Intel 8080 ROM | native RE source
 ; ROM-backed native paths, semantic call targets, local blocks and 16 bytecode words.
 ; DB below denotes packed art, text, interpreted script, lookup data or unresolved bytes.
 ; Bitmap comments show MSB-left rows of eight bits; row/group boundaries need not be sprite boundaries.
-; This listing is generated from original bytes; source generator: tools/recover_8080.py.
+; This source assembles directly with the original zmac v1.3 toolchain.
 ; Named constants are byte-neutral (EQU).
 BH_RESET                     EQU $0000 ; Machine reset
 BH_SCRIPT_DISPATCH           EQU $0F85 ; Token interpreter entry
@@ -2916,6 +2916,7 @@ PATH_STATE_18CD:
         ADD HL,BC ; ROM $18DE: 09
         LD A,$04 ; ROM $18DF: 3E 04
         JP DISPLAY_ENCODED_TEXT ; ROM $18E1: C3 30 01
+
 ; FUNCTION GAME_STATE_ALTERNATE @ $18E4 | state-specific event handler
 GAME_STATE_ALTERNATE:
         LD HL,$1DC8 ; ROM $18E4: 21 C8 1D
@@ -3518,34 +3519,34 @@ GAME_LOOKUP_PAIRS:
 
 ; === GAME_MESSAGE_STREAM | $1E4E ===
 GAME_MESSAGE_STREAM:
-        DB $8D,$27,$54,$4F,$40,$53,$54,$41,$52,$54,$40,$47 ; $1E4E encoded instruction text | text ..TO@START@G
-        DB $41,$4D,$45,$95,$2B,$50,$52,$45,$53,$53,$40,$31 ; $1E5A encoded instruction text | text AME..PRESS@.
-        DB $40,$50,$4C,$41,$59,$45,$52,$40,$42,$55,$54,$54 ; $1E66 encoded instruction text | text @PLAYER@BUTT
-        DB $4F,$4E,$9A,$2D,$50,$52,$45,$53,$53,$40,$31,$40 ; $1E72 encoded instruction text | text ON..PRESS@.@
-        DB $4F,$52,$40,$32,$40,$50,$4C,$41,$59,$45,$52,$40 ; $1E7E encoded instruction text | text OR@.@PLAYER@
-        DB $42,$55,$54,$54,$4F,$4E,$92,$29,$49,$4E,$53,$45 ; $1E8A encoded instruction text | text BUTTON..INSE
-        DB $52,$54,$40,$31,$40,$4D,$4F,$52,$45,$40,$43,$4F ; $1E96 encoded instruction text | text RT@.@MORE@CO
-        DB $49,$4E,$93,$2A,$49,$4E,$53,$45,$52,$54,$40,$32 ; $1EA2 encoded instruction text | text IN..INSERT@.
-        DB $40,$4D,$4F,$52,$45,$40,$43,$4F,$49,$4E,$53,$93 ; $1EAE encoded instruction text | text @MORE@COINS.
-        DB $2A,$46,$4F,$52,$40,$54,$57,$4F,$40,$50,$4C,$41 ; $1EBA encoded instruction text | text .FOR@TWO@PLA
-        DB $59,$45,$52,$40,$47,$41,$4D,$45,$89,$89,$24,$40 ; $1EC6 encoded instruction text | text YER@GAME...@
-        DB $40,$40,$40,$40,$40,$40,$40,$40,$89,$25,$42,$4F ; $1ED2 encoded instruction text | text @@@@@@@@..BO
-        DB $4F,$54,$40,$48,$49,$4C,$4C,$8B,$26,$49,$4E,$53 ; $1EDE encoded instruction text | text OT@HILL..INS
-        DB $45,$52,$54,$40,$43,$4F,$49,$4E,$40,$89,$24,$47 ; $1EEA encoded instruction text | text ERT@COIN@..G
-        DB $45,$54,$40,$52,$45,$41,$44,$59,$89,$24,$40,$40 ; $1EF6 encoded instruction text | text ET@READY..@@
-        DB $44,$52,$41,$57,$5B,$40,$40,$8C,$5C,$5C,$5C,$5C ; $1F02 encoded instruction text | text DRAW.@@.....
+        DB $8D,$27,"TO@START@G" ; $1E4E encoded instruction text | text ..TO@START@G
+        DB $41,$4D,$45,$95,$2B,"PRESS@",$31 ; $1E5A encoded instruction text | text AME..PRESS@.
+        DB "@PLAYER@BUTT" ; $1E66 encoded instruction text | text @PLAYER@BUTT
+        DB $4F,$4E,$9A,$2D,"PRESS@",$31,$40 ; $1E72 encoded instruction text | text ON..PRESS@.@
+        DB $4F,$52,$40,$32,"@PLAYER@" ; $1E7E encoded instruction text | text OR@.@PLAYER@
+        DB "BUTTON",$92,$29,"INSE" ; $1E8A encoded instruction text | text BUTTON..INSE
+        DB $52,$54,$40,$31,"@MORE@CO" ; $1E96 encoded instruction text | text RT@.@MORE@CO
+        DB $49,$4E,$93,$2A,"INSERT@",$32 ; $1EA2 encoded instruction text | text IN..INSERT@.
+        DB "@MORE@COINS",$93 ; $1EAE encoded instruction text | text @MORE@COINS.
+        DB $2A,"FOR@TWO@PLA" ; $1EBA encoded instruction text | text .FOR@TWO@PLA
+        DB "YER@GAME",$89,$89,$24,$40 ; $1EC6 encoded instruction text | text YER@GAME...@
+        DB "@@@@@@@@",$89,$25,$42,$4F ; $1ED2 encoded instruction text | text @@@@@@@@..BO
+        DB "OT@HILL",$8B,$26,$49,$4E,$53 ; $1EDE encoded instruction text | text OT@HILL..INS
+        DB "ERT@COIN@",$89,$24,$47 ; $1EEA encoded instruction text | text ERT@COIN@..G
+        DB "ET@READY",$89,$24,$40,$40 ; $1EF6 encoded instruction text | text ET@READY..@@
+        DB "DRAW[@@",$8C,$5C,$5C,$5C,$5C ; $1F02 encoded instruction text | text DRAW.@@.....
         DB $5C,$5C,$20,$5C,$5C,$5C,$5C,$5C,$5C,$89,$24,$47 ; $1F0E encoded instruction text | text ...........G
-        DB $41,$4D,$45,$40,$4F,$56,$45,$52,$87,$53,$48,$4F ; $1F1A encoded instruction text | text AME@OVER.SHO
-        DB $54,$13,$4D,$45,$5B,$87,$40,$40,$40,$40,$13,$40 ; $1F26 encoded instruction text | text T.ME..@@@@.@
-        DB $40,$40,$9A,$27,$54,$57,$4F,$40,$50,$4C,$41,$59 ; $1F32 encoded instruction text | text @@..TWO@PLAY
-        DB $45,$52,$40,$4F,$52,$1D,$53,$49,$4E,$47,$4C,$45 ; $1F3E encoded instruction text | text ER@OR.SINGLE
-        DB $40,$50,$4C,$41,$59,$45,$52,$B2,$2A,$55,$53,$45 ; $1F4A encoded instruction text | text @PLAYER..USE
-        DB $40,$50,$4C,$41,$59,$45,$52,$40,$31,$40,$48,$41 ; $1F56 encoded instruction text | text @PLAYER@.@HA
-        DB $4E,$44,$4C,$45,$53,$28,$43,$4F,$4D,$50,$55,$54 ; $1F62 encoded instruction text | text NDLES.COMPUT
-        DB $45,$52,$40,$43,$4F,$4E,$54,$52,$4F,$4C,$53,$40 ; $1F6E encoded instruction text | text ER@CONTROLS@
-        DB $4F,$54,$48,$45,$52,$40,$43,$4F,$57,$42,$4F,$59 ; $1F7A encoded instruction text | text OTHER@COWBOY
-        DB $99,$2D,$4D,$41,$59,$40,$54,$48,$45,$40,$42,$45 ; $1F86 encoded instruction text | text ..MAY@THE@BE
-        DB $54,$54,$45,$52,$40,$43,$4F,$57,$42,$4F,$59,$40 ; $1F92 encoded instruction text | text TTER@COWBOY@
+        DB "AME@OVER",$87,$53,$48,$4F ; $1F1A encoded instruction text | text AME@OVER.SHO
+        DB $54,$13,$4D,$45,$5B,$87,"@@@@",$13,$40 ; $1F26 encoded instruction text | text T.ME..@@@@.@
+        DB $40,$40,$9A,$27,"TWO@PLAY" ; $1F32 encoded instruction text | text @@..TWO@PLAY
+        DB "ER@OR",$1D,"SINGLE" ; $1F3E encoded instruction text | text ER@OR.SINGLE
+        DB "@PLAYER",$B2,$2A,$55,$53,$45 ; $1F4A encoded instruction text | text @PLAYER..USE
+        DB "@PLAYER@",$31,$40,$48,$41 ; $1F56 encoded instruction text | text @PLAYER@.@HA
+        DB "NDLES",$28,"COMPUT" ; $1F62 encoded instruction text | text NDLES.COMPUT
+        DB "ER@CONTROLS@" ; $1F6E encoded instruction text | text ER@CONTROLS@
+        DB "OTHER@COWBOY" ; $1F7A encoded instruction text | text OTHER@COWBOY
+        DB $99,$2D,"MAY@THE@BE" ; $1F86 encoded instruction text | text ..MAY@THE@BE
+        DB "TTER@COWBOY@" ; $1F92 encoded instruction text | text TTER@COWBOY@
         DB $57,$49,$4E,$00,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF ; $1F9E ROM padding
         DB $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF ; $1FAA ROM padding
         DB $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF ; $1FB6 ROM padding
