@@ -859,9 +859,10 @@ FONT_BACKSLASH:
         DB $38 ; 08 ..###...
         DB $7C ; 09 .#####..
 
-; First-tier index: graphic ID -> frame-group pointer. The native
-; RESOLVE_INDEXED_GRAPHIC_POINTER routine follows this table, then
-; indexes a second-tier five-frame pointer group.
+; First-tier index: 15 graphic IDs -> frame-group pointers. The native
+; RESOLVE_INDEXED_GRAPHIC_POINTER routine reads the actor's graphic ID,
+; then its frame/scale selection and loads a width/height-tagged bitmap.
+; This is an index over picture variants, not an array of raw raster bytes.
 GRAPHIC_FRAME_GROUP_INDEX:
         DW GRAPHIC_FRAME_GROUP_04 ; group pointer at $0301
         DW GRAPHIC_FRAME_GROUP_05 ; group pointer at $0303
@@ -879,7 +880,10 @@ GRAPHIC_FRAME_GROUP_INDEX:
         DW GRAPHIC_FRAME_GROUP_03 ; group pointer at $031B
         DW GRAPHIC_FRAME_GROUP_00 ; group pointer at $031D
 
-; Second-tier 16-bit frame pointers. These are addresses, not bitmap rows.
+; Second-tier 16-bit frame pointers. Groups 00-14 each have five frame
+; choices; the additional six-entry AUXILIARY_GRAPHIC_FRAME_POINTERS block
+; is not directly referenced by the first-tier 15-entry index. It is still
+; ROM pointer data and is retained as an independently named group.
 
 GRAPHIC_FRAME_GROUP_00:
         DW BITMAP_1X15_FRAME_02 ; $031F -> $0E89
@@ -986,7 +990,7 @@ GRAPHIC_FRAME_GROUP_14:
         DW BITMAP_2X7_FRAME_03 ; $03B1 -> $09ED
         DW BITMAP_1X5_FRAME_03 ; $03B3 -> $0ADD
 
-GRAPHIC_FRAME_GROUP_15:
+AUXILIARY_GRAPHIC_FRAME_POINTERS:
         DW BITMAP_2X7_FRAME_01 ; $03B5 -> $09CD
         DW BITMAP_2X7_FRAME_02 ; $03B7 -> $09DD
         DW BITMAP_2X7_FRAME_03 ; $03B9 -> $09ED
@@ -3766,7 +3770,7 @@ REDUCE_SCORE_TO_FIVE_STEP_REMAINDER:
         LD A,L
         CP $20
         JP NC, LOAD_NEXT_SCORE_TABLE_BYTE
-        LD HL,$1A23
+        LD HL,SCORE_FALLBACK_GLYPH
 
 ; LOAD_NEXT_SCORE_TABLE_BYTE ($153E)
 LOAD_NEXT_SCORE_TABLE_BYTE:
@@ -3792,7 +3796,7 @@ WRITE_PENDING_ENTITY_SCORE:
 POLL_PLAYER_INPUTS:
         LD A,($2057)
         AND A
-        JP Z, SAMPLE_FIRST_PLAYER_CONTROL_PORT
+        JP Z, SAMPLE_SECOND_PLAYER_CONTROL_PORT
         IN A,($00)
         LD B,A
         IN A,($00)
@@ -3801,8 +3805,8 @@ POLL_PLAYER_INPUTS:
         CP B
         CALL Z,$1582
 
-; SAMPLE_FIRST_PLAYER_CONTROL_PORT ($1570)
-SAMPLE_FIRST_PLAYER_CONTROL_PORT:
+; Second-player input scan ($1570): read port $01, compare twice and use $19C0 callbacks.
+SAMPLE_SECOND_PLAYER_CONTROL_PORT:
         LD A,($2058)
         AND A
         RET Z
@@ -4483,7 +4487,7 @@ INCREMENT_GAME_STATE_COUNTER:
 DISPATCH_GAME_STATE_VIA_TABLE:
         OR (HL)
         LD (HL),A
-        LD HL,$1A22
+        LD HL,GAME_STATE_VECTOR_BIAS
         ADD HL,BC
         ADD HL,BC
         LD A,(HL)
@@ -4730,10 +4734,21 @@ EVENT_RENDER_CONFIG_FIRST:
         DW BITMAP_1X21_FRAME_01,$3013 ; image source + video destination, event 2
         DW BITMAP_1X15_FRAME_01,$2A12 ; image source + video destination, event 3
 
+; Two initial bytes before the state-vector dispatch base at $1A22.
 EVENT_RENDER_CONFIG_TAIL:
-        DW $0908,$090A ; $1A20 2 fields
+        DB $08,$09 ; ROM $1A20-$1A21
 
-; $18B2 uses base $1A22 + 2*index to load one of these destinations.
+; This two-byte bias precedes the state-one vector. State index 1 is
+; dispatched at $1A24, after the table-base adjustment.
+GAME_STATE_VECTOR_BIAS:
+        DB $0A ; $1A22, first byte used by biased vector base
+
+; UPDATE_SCORE_DISPLAY_FROM_STATE reads this original score glyph code
+; through HL=$1A23 when the score-table cursor is exhausted.
+SCORE_FALLBACK_GLYPH:
+        DB $09 ; $1A23, second byte of biased vector base
+
+; $18B2 uses GAME_STATE_VECTOR_BIAS + 2*state to select the vectors.
 GAME_STATE_JUMP_TABLE:
         DW GAME_STATE_DISPATCH_TARGET ; state 1, ROM $1A24
         DW GAME_STATE_ALTERNATE ; state 2, ROM $1A26
