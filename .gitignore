@@ -1,5 +1,5 @@
 /build/
-/roms/
+/roms/*
 !/roms/original/
 !/roms/original/boothill.zip
 /src/zout/
