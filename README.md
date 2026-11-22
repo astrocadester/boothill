@@ -79,6 +79,8 @@ Boot Hill (1977), programmed by **Alan McNeil at Dave Nutting Associates**, uses
 
 See [the sixteen commands and handler behavior](docs/boot-hill-interpreter-words-abi.md) and [full decoded scripts](docs/bytecode-programs.md).
 
+![Boot Hill Intel 8080 command interpreter: original game stream, native dispatch loop, and complete command table](images/interpreter-boothill.svg)
+
 ## Graphics and text
 
 The complete text font has **39 individually named 8×10 glyphs** at `$017B–$0300`. The two-level graphics index at `$0301` contains **96 genuine word pointers**, leading to **69 individually declared bitmap records** at `$03C1–$0E99`. Each bitmap has a two-byte width/height header and precisely width × height original raster bytes. The previously assumed `$0200` graphics boundary was inside a letter glyph and has been corrected.
