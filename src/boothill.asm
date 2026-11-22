@@ -308,15 +308,9 @@ ROM_CHECK_SEPARATOR_BYTE:
         DB $BC ; $0127 between the two indexed 8-byte groups
 
 ROM_CHECK_FAILURE_DISPLAY_CODES:
-; $0128-$012F: the failed-ROM branch indexes these text/display codes.
-        DB $48 ; failed-ROM display value 0
-        DB $48 ; failed-ROM display value 1
-        DB $47 ; failed-ROM display value 2
-        DB $47 ; failed-ROM display value 3
-        DB $46 ; failed-ROM display value 4
-        DB $46 ; failed-ROM display value 5
-        DB $45 ; failed-ROM display value 6
-        DB $44 ; failed-ROM display value 7
+; $0128-$012F: eight glyph codes indexed by the failed-ROM branch.
+; Original display alphabet uses $40 as a blank and $41-$5A for A-Z.
+        DB "HHGGFFED"
 
 ; Interpret encoded character stream into display bytes ($0130).
 DISPLAY_ENCODED_TEXT:
@@ -3494,7 +3488,7 @@ UPDATE_FIRST_ACTIVE_ENTITY:
         CP $0A
         RET M
         SUB $09
-        LD HL,ENTITY_REACTION_PAIR_VALUES_B
+        LD HL,FIRST_ENTITY_SCREEN_CLEAR_DESTINATIONS
         CP $04
         JP M, SKIP_TWO_BYTE_GAME_TABLE_ENTRIES
         LD HL,$206E
@@ -3528,7 +3522,7 @@ UPDATE_SECOND_ACTIVE_ENTITY:
         RET P
         SUB $03
         CP $01
-        LD HL,ENTITY_REACTION_PAIR_VALUES_A
+        LD HL,SECOND_ENTITY_SCREEN_CLEAR_DESTINATIONS
         JP P, SKIP_TWO_BYTE_GAME_TABLE_ENTRIES
         LD HL,$205C
         LD A,$30
@@ -3832,7 +3826,7 @@ DECODE_INPUT_TRANSITIONS:
         AND $07
         LD C,A
         LD B,$00
-        LD HL,$15B4
+        LD HL,CONTROLLER_INPUT_NORMALIZATION_LUT
         ADD HL,BC
         POP AF
         AND $8F
@@ -3868,9 +3862,19 @@ DISPATCH_INPUT_CALLBACK:
         LD H,(HL)
         LD L,C
         JP (HL)
-; Eight-button mask/shift lookup referenced by controller read at $158E.
-INPUT_BIT_MASK_TABLE:
-        DB $30,$70,$40,$50,$20,$50,$60,$10 ; $15B4 controller mask bytes
+; Controller normalization lookup, indexed by input-port bits 4-6.
+; DECODE_INPUT_TRANSITIONS rotates input right four bits, masks to three,
+; then computes (inverted port AND $8F) OR this table's encoded flag.
+; The low three input bits and bit seven survive the AND $8F mask.
+CONTROLLER_INPUT_NORMALIZATION_LUT:
+        DB $30 ; input group 000 -> normalized flag bits 0011
+        DB $70 ; input group 001 -> normalized flag bits 0111
+        DB $40 ; input group 010 -> normalized flag bits 0100
+        DB $50 ; input group 011 -> normalized flag bits 0101
+        DB $20 ; input group 100 -> normalized flag bits 0010
+        DB $50 ; input group 101 -> normalized flag bits 0101
+        DB $60 ; input group 110 -> normalized flag bits 0110
+        DB $10 ; input group 111 -> normalized flag bits 0001
 
 ; Invoked by JP (HL) via $19B0 ($15BC).
 PLAYER_1_INPUT_CALLBACK:
@@ -4460,7 +4464,7 @@ INCREMENT_GAME_STATE_COUNTER:
         INC (HL)
         LD C,(HL)
         LD B,$00
-        LD HL,ENTITY_RENDER_PARAMETER_BYTES+4
+        LD HL,GAME_STATE_FLAG_PATTERNS
         ADD HL,BC
         LD A,(HL)
         EX DE,HL
@@ -4606,10 +4610,20 @@ ENTITY_COORDINATE_THRESHOLDS:
         DB $30 ; threshold 3
         DB $0E ; threshold 4
 
-; Nine parameter bytes preceding the action threshold tables.
-ENTITY_RENDER_PARAMETER_BYTES:
-        DB $74,$74,$78,$78,$7A,$B0,$C0,$D0 ; $1978
-        DB $D1 ; $1980
+; Four parameter bytes precede the five indexed game-state patterns.
+ENTITY_RENDER_PARAMETER_PREFIX:
+        DB $74,$74,$78,$78  ; $1978-$197B
+
+; SELECT_STATUS_MESSAGE_PARAMETERS increments the state counter at $2056
+; and indexes these flag patterns from $197C using that counter.
+; Each selected byte is installed into an entity state field before the
+; state's native vector is called. The five values are original game data.
+GAME_STATE_FLAG_PATTERNS:
+        DB $7A  ; state index 0
+        DB $B0  ; state index 1
+        DB $C0  ; state index 2
+        DB $D0  ; state index 3
+        DB $D1  ; state index 4
 
 ; Ascending class bounds read by DECODE_ENTITY_ACTION_INDEX.
 ENTITY_ACTION_CLASS_LIMITS:
@@ -4623,18 +4637,20 @@ ENTITY_ACTION_SECONDARY_LIMITS:
 ENTITY_ACTION_CLASS_ADJUSTMENTS:
         DB $0E,$9E ; $1988
 
-; Three ordered two-byte entity response records.
-ENTITY_REACTION_PAIR_VALUES_A:
-        DB $5E,$2E ; $198A
-        DB $0D,$2A ; $198C
-        DB $0C,$30 ; $198E
+; UPDATE_SECOND_ACTIVE_ENTITY indexes three little-endian video RAM
+; destinations. SKIP_TWO_BYTE_GAME_TABLE_ENTRIES loads the result as DE and
+; passes it to the screen-byte clear service at $10F6.
+SECOND_ENTITY_SCREEN_CLEAR_DESTINATIONS:
+        DW $2E5E   ; selection 1, video RAM
+        DW $2A0D   ; selection 2, video RAM
+        DW $300C   ; selection 3, video RAM
 
-; Four ordered two-byte entity response records.
-ENTITY_REACTION_PAIR_VALUES_B:
-        DB $0B,$38 ; $1990
-        DB $12,$2A ; $1992
-        DB $13,$30 ; $1994
-        DB $14,$38 ; $1996
+; Matching four-target screen-clear table for UPDATE_FIRST_ACTIVE_ENTITY.
+FIRST_ENTITY_SCREEN_CLEAR_DESTINATIONS:
+        DW $380B   ; selection 1, video RAM
+        DW $2A12   ; selection 2, video RAM
+        DW $3013   ; selection 3, video RAM
+        DW $3814   ; selection 4, video RAM
 
 ; Six 16-bit parameter values, looked up using ADD HL,BC twice.
 FIRST_ENTITY_INDEXED_PARAMETER_WORDS:
@@ -4697,19 +4713,22 @@ PLAYER_2_HIT_REACTION_RECORDS:
         DB $FA,$FC,$FC,$02 ; action 6: E,D,C,B fields
         DB $FA,$02,$FC,$0E ; action 7: E,D,C,B fields
 
-; Event drawing configuration is accessed as four-byte records:
-; two little-endian fields read consecutively by LIMIT_EVENT_CODE_TO_THREE.
-; The consumer processes at most three entries from either anchor.
+; Event-image overlays: each record has two 16-bit fields,
+; [bitmap source in ROM, destination address in video RAM].
+; LIMIT_EVENT_CODE_TO_THREE reads the source pointer and destination;
+; LOAD_COPY_COUNT_FROM_STREAM reads the bitmap's width/height header,
+; then COPY_COUNTED_BYTES transfers its raster rows to the destination.
+; The consumer selects one of the three entries for each player.
 
 EVENT_RENDER_CONFIG_SECOND:
-        DW $0AE4,$380B ; $1A08 2 fields
-        DW $0B00,$300C ; $1A0C 2 fields
-        DW $0B17,$2A0D ; $1A10 2 fields
+        DW BITMAP_1X26_FRAME_01,$380B ; image source + video destination, event 1
+        DW BITMAP_1X21_FRAME_01,$300C ; image source + video destination, event 2
+        DW BITMAP_1X15_FRAME_01,$2A0D ; image source + video destination, event 3
 
 EVENT_RENDER_CONFIG_FIRST:
-        DW $0AE4,$3814 ; $1A14 2 fields
-        DW $0B00,$3013 ; $1A18 2 fields
-        DW $0B17,$2A12 ; $1A1C 2 fields
+        DW BITMAP_1X26_FRAME_01,$3814 ; image source + video destination, event 1
+        DW BITMAP_1X21_FRAME_01,$3013 ; image source + video destination, event 2
+        DW BITMAP_1X15_FRAME_01,$2A12 ; image source + video destination, event 3
 
 EVENT_RENDER_CONFIG_TAIL:
         DW $0908,$090A ; $1A20 2 fields
