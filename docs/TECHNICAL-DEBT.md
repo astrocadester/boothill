@@ -30,4 +30,4 @@
 
 No claim of binary equivalence is made for the edited branch until the direct native build passes.
 
-The structural audit is documented in [graphics/sound RE](graphics-sound-re.md) and the [action classifier trace](action-classifier-re.md). All execution tests are local; there is no GitHub Actions workflow.
+All 4,554 original address-annotated data bytes were rechecked against their corresponding declarations and have zero mismatches; details in [ROM data audit](rom-data-audit.md). Structural semantics are documented in [graphics/sound RE](graphics-sound-re.md) and the [action classifier trace](action-classifier-re.md). All execution tests are local; there is no GitHub Actions workflow.
