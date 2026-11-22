@@ -2,7 +2,7 @@
 
 | ID | Issue | Required exit evidence |
 | --- | --- | --- |
-| BH-DEBT-001 | Source still contains 59 `PATH_*` and 29 `LOOP_*` structural labels after current naming pass | Trace caller/branch effects and rename only with evidence |
+| BH-DEBT-001 | Address-only PATH, LOOP and SUB native control-flow labels have been replaced with operation-based labels | Continue verifying every label against gameplay behavior in MAME |
 | BH-DEBT-002 | Encoded message control-byte and packed-graphics record boundaries need further semantic work | Native renderer usage and byte-backed table segmentation |
 | BH-DEBT-003 | Game-state parameter and position lookup tables include raw byte arrays | Recover actual entry sizes, meaning and consumers before replacing with typed data |
 | BH-DEBT-004 | Native SHA-1 build, Windows build and MAME execution not executed in this session | Run, record exact results and preserve original ROM identity |
@@ -14,7 +14,7 @@
 - Moved generated artifacts to ignored root `build/` and ignored `roms/` output. `roms/original/boothill.zip` remains the controlled original reference set.
 - Replaced 215 script data bytes with 70 explicitly labeled commands and typed operand directives in original order.
 - Converted printable message bytes into literal strings while retaining original encoded `@` bytes and non-character control values.
-- Updated README and memory-map SVG; added names to several native input/interpreter branches.
+- Updated README and memory-map SVG; added names to all structural native PATH/LOOP/SUB branches.
 - Retained original Python RE research helpers as archival analysis tools only; the build does not call them.
 
 ## Verification gates
