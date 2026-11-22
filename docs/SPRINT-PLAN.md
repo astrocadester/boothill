@@ -9,7 +9,7 @@ The original 8080 ROM bytes and recovered native instruction flow remain authori
 | BH-RE-003 16-command interpreter ABI | Documented | Cross-reference all 16 handlers in native code |
 | BH-RE-004 Both complete interpreted scripts | Structured | 70 command records covering 215 original bytes; byte-exact assembly check pending |
 | BH-RE-005 Encoded text display | Partially resolved | Readable bytes expressed as assembler string runs; trace control-byte format |
-| BH-RE-006 Native control-flow names | In progress | Resolved additional input and interpreter paths; remaining structural labels need gameplay tracing |
+| BH-RE-006 Native control-flow names | In progress | All address-only PATH/LOOP/SUB labels resolved; verify operation-based names during gameplay traces |
 | BH-RE-007 Graphics and lookup data | In progress | Packed art correctly remains DB; recover glyph/sprite boundaries and parameter table semantics |
 | BH-RE-008 Hardware and execution | Pending | Compare ROM checksums, run MAME, inspect board decoder/mirrors |
 
