@@ -7,8 +7,6 @@
 ; ROM       : romh.cpu / romg.cpu / romf.cpu / rome.cpu
 ; Build     : zmac v1.3, four original 2 KB ROM devices
 ;
-; Original ROM art, opcode streams, parameters, and native algorithms are kept.
-; Address comments on major entry points identify their source ROM location.
 ;*******************************************************************************
 
 BH_RESET                     EQU $0000 ; Machine reset
@@ -918,88 +916,88 @@ GRAPHIC_FRAME_GROUP_04:
         DW BITMAP_2X11_FRAME_01
 
 GRAPHIC_FRAME_GROUP_05:
-        DW BITMAP_3X21_FRAME_01
-        DW BITMAP_3X19_FRAME_01
-        DW BITMAP_2X17_FRAME_01
-        DW BITMAP_2X15_FRAME_01
-        DW BITMAP_2X14_FRAME_01
+        DW BITMAP_COWBOY_AIM_01_SIZE_1
+        DW BITMAP_COWBOY_AIM_01_SIZE_2
+        DW BITMAP_COWBOY_AIM_01_SIZE_3
+        DW BITMAP_COWBOY_AIM_01_SIZE_4
+        DW BITMAP_COWBOY_AIM_01_SIZE_5
 
 GRAPHIC_FRAME_GROUP_06:
-        DW BITMAP_3X21_FRAME_02
-        DW BITMAP_3X19_FRAME_02
-        DW BITMAP_2X17_FRAME_02
-        DW BITMAP_2X15_FRAME_02
-        DW BITMAP_2X14_FRAME_02
+        DW BITMAP_COWBOY_AIM_02_SIZE_1
+        DW BITMAP_COWBOY_AIM_02_SIZE_2
+        DW BITMAP_COWBOY_AIM_02_SIZE_3
+        DW BITMAP_COWBOY_AIM_02_SIZE_4
+        DW BITMAP_COWBOY_AIM_02_SIZE_5
 
 GRAPHIC_FRAME_GROUP_07:
-        DW BITMAP_3X21_FRAME_03
-        DW BITMAP_3X19_FRAME_03
-        DW BITMAP_2X17_FRAME_03
-        DW BITMAP_2X15_FRAME_03
-        DW BITMAP_2X14_FRAME_03
+        DW BITMAP_COWBOY_AIM_03_SIZE_1
+        DW BITMAP_COWBOY_AIM_03_SIZE_2
+        DW BITMAP_COWBOY_AIM_03_SIZE_3
+        DW BITMAP_COWBOY_AIM_03_SIZE_4
+        DW BITMAP_COWBOY_AIM_03_SIZE_5
 
 GRAPHIC_FRAME_GROUP_08:
-        DW BITMAP_3X21_FRAME_04
-        DW BITMAP_3X19_FRAME_04
-        DW BITMAP_2X17_FRAME_04
-        DW BITMAP_2X15_FRAME_04
-        DW BITMAP_2X14_FRAME_04
+        DW BITMAP_COWBOY_AIM_04_SIZE_1
+        DW BITMAP_COWBOY_AIM_04_SIZE_2
+        DW BITMAP_COWBOY_AIM_04_SIZE_3
+        DW BITMAP_COWBOY_AIM_04_SIZE_4
+        DW BITMAP_COWBOY_AIM_04_SIZE_5
 
 GRAPHIC_FRAME_GROUP_09:
-        DW BITMAP_3X21_FRAME_05
-        DW BITMAP_3X19_FRAME_05
-        DW BITMAP_2X17_FRAME_05
-        DW BITMAP_2X15_FRAME_05
-        DW BITMAP_2X14_FRAME_05
+        DW BITMAP_COWBOY_AIM_05_SIZE_1
+        DW BITMAP_COWBOY_AIM_05_SIZE_2
+        DW BITMAP_COWBOY_AIM_05_SIZE_3
+        DW BITMAP_COWBOY_AIM_05_SIZE_4
+        DW BITMAP_COWBOY_AIM_05_SIZE_5
 
 GRAPHIC_FRAME_GROUP_10:
-        DW BITMAP_3X21_FRAME_06
-        DW BITMAP_3X19_FRAME_06
-        DW BITMAP_2X17_FRAME_06
-        DW BITMAP_2X15_FRAME_06
-        DW BITMAP_2X14_FRAME_06
+        DW BITMAP_COWBOY_AIM_06_SIZE_1
+        DW BITMAP_COWBOY_AIM_06_SIZE_2
+        DW BITMAP_COWBOY_AIM_06_SIZE_3
+        DW BITMAP_COWBOY_AIM_06_SIZE_4
+        DW BITMAP_COWBOY_AIM_06_SIZE_5
 
 GRAPHIC_FRAME_GROUP_11:
-        DW BITMAP_3X21_FRAME_07
-        DW BITMAP_3X19_FRAME_07
-        DW BITMAP_2X17_FRAME_07
-        DW BITMAP_2X15_FRAME_07
-        DW BITMAP_2X14_FRAME_07
+        DW BITMAP_COWBOY_AIM_07_SIZE_1
+        DW BITMAP_COWBOY_AIM_07_SIZE_2
+        DW BITMAP_COWBOY_AIM_07_SIZE_3
+        DW BITMAP_COWBOY_AIM_07_SIZE_4
+        DW BITMAP_COWBOY_AIM_07_SIZE_5
 
 GRAPHIC_FRAME_GROUP_12:
-        DW BITMAP_2X12_FRAME_01
-        DW BITMAP_2X10_FRAME_01
-        DW BITMAP_2X9_FRAME_01
-        DW BITMAP_2X7_FRAME_01
-        DW BITMAP_1X5_FRAME_01
+        DW BITMAP_COWBOY_LEGS_01_SIZE_1
+        DW BITMAP_COWBOY_LEGS_01_SIZE_2
+        DW BITMAP_COWBOY_LEGS_01_SIZE_3
+        DW BITMAP_COWBOY_LEGS_01_SIZE_4
+        DW BITMAP_COWBOY_LEGS_01_SIZE_5
 
 GRAPHIC_FRAME_GROUP_13:
-        DW BITMAP_2X12_FRAME_02
-        DW BITMAP_2X10_FRAME_02
-        DW BITMAP_2X9_FRAME_02
-        DW BITMAP_2X7_FRAME_02
-        DW BITMAP_1X5_FRAME_02
+        DW BITMAP_COWBOY_LEGS_02_SIZE_1
+        DW BITMAP_COWBOY_LEGS_02_SIZE_2
+        DW BITMAP_COWBOY_LEGS_02_SIZE_3
+        DW BITMAP_COWBOY_LEGS_02_SIZE_4
+        DW BITMAP_COWBOY_LEGS_02_SIZE_5
 
 GRAPHIC_FRAME_GROUP_14:
-        DW BITMAP_2X12_FRAME_03
-        DW BITMAP_2X10_FRAME_03
-        DW BITMAP_2X9_FRAME_03
-        DW BITMAP_2X7_FRAME_03
-        DW BITMAP_1X5_FRAME_03
+        DW BITMAP_COWBOY_LEGS_03_SIZE_1
+        DW BITMAP_COWBOY_LEGS_03_SIZE_2
+        DW BITMAP_COWBOY_LEGS_03_SIZE_3
+        DW BITMAP_COWBOY_LEGS_03_SIZE_4
+        DW BITMAP_COWBOY_LEGS_03_SIZE_5
 
 ; 6 frame pointers, visible sizes 16x7, 8x5; not in top-level index.
 AUXILIARY_GRAPHIC_FRAME_POINTERS:
-        DW BITMAP_2X7_FRAME_01
-        DW BITMAP_2X7_FRAME_02
-        DW BITMAP_2X7_FRAME_03
-        DW BITMAP_1X5_FRAME_01
-        DW BITMAP_1X5_FRAME_02
-        DW BITMAP_1X5_FRAME_03
+        DW BITMAP_COWBOY_LEGS_01_SIZE_4
+        DW BITMAP_COWBOY_LEGS_02_SIZE_4
+        DW BITMAP_COWBOY_LEGS_03_SIZE_4
+        DW BITMAP_COWBOY_LEGS_01_SIZE_5
+        DW BITMAP_COWBOY_LEGS_02_SIZE_5
+        DW BITMAP_COWBOY_LEGS_03_SIZE_5
 
 ; Bitmap header: bytes per row, rows. Pixel art: # = set, . = clear.
 
 ; $03C1: 3 bytes × 21 rows
-BITMAP_3X21_FRAME_01:
+BITMAP_COWBOY_AIM_01_SIZE_1:
         DB $03,$15 ; bitmap width, height
         DB $00,$05,$00 ; ........ | .....#.# | ........
         DB $80,$0D,$00 ; #....... | ....##.# | ........
@@ -1024,7 +1022,7 @@ BITMAP_3X21_FRAME_01:
         DB $FA,$3F,$20 ; #####.#. | ..###### | ..#.....
 
 ; $0402: 3 bytes × 21 rows
-BITMAP_3X21_FRAME_02:
+BITMAP_COWBOY_AIM_02_SIZE_1:
         DB $03,$15 ; bitmap width, height
         DB $00,$05,$00 ; ........ | .....#.# | ........
         DB $80,$0D,$00 ; #....... | ....##.# | ........
@@ -1049,7 +1047,7 @@ BITMAP_3X21_FRAME_02:
         DB $FA,$3F,$00 ; #####.#. | ..###### | ........
 
 ; $0443: 3 bytes × 21 rows
-BITMAP_3X21_FRAME_03:
+BITMAP_COWBOY_AIM_03_SIZE_1:
         DB $03,$15 ; bitmap width, height
         DB $00,$05,$00 ; ........ | .....#.# | ........
         DB $80,$0D,$00 ; #....... | ....##.# | ........
@@ -1074,7 +1072,7 @@ BITMAP_3X21_FRAME_03:
         DB $FA,$3F,$00 ; #####.#. | ..###### | ........
 
 ; $0484: 3 bytes × 21 rows
-BITMAP_3X21_FRAME_04:
+BITMAP_COWBOY_AIM_04_SIZE_1:
         DB $03,$15 ; bitmap width, height
         DB $00,$05,$00 ; ........ | .....#.# | ........
         DB $80,$0D,$00 ; #....... | ....##.# | ........
@@ -1099,7 +1097,7 @@ BITMAP_3X21_FRAME_04:
         DB $FA,$3F,$00 ; #####.#. | ..###### | ........
 
 ; $04C5: 3 bytes × 21 rows
-BITMAP_3X21_FRAME_05:
+BITMAP_COWBOY_AIM_05_SIZE_1:
         DB $03,$15 ; bitmap width, height
         DB $00,$05,$00 ; ........ | .....#.# | ........
         DB $80,$0D,$00 ; #....... | ....##.# | ........
@@ -1124,7 +1122,7 @@ BITMAP_3X21_FRAME_05:
         DB $FA,$3F,$00 ; #####.#. | ..###### | ........
 
 ; $0506: 3 bytes × 21 rows
-BITMAP_3X21_FRAME_06:
+BITMAP_COWBOY_AIM_06_SIZE_1:
         DB $03,$15 ; bitmap width, height
         DB $00,$05,$00 ; ........ | .....#.# | ........
         DB $80,$0D,$00 ; #....... | ....##.# | ........
@@ -1149,7 +1147,7 @@ BITMAP_3X21_FRAME_06:
         DB $FA,$3F,$00 ; #####.#. | ..###### | ........
 
 ; $0547: 3 bytes × 21 rows
-BITMAP_3X21_FRAME_07:
+BITMAP_COWBOY_AIM_07_SIZE_1:
         DB $03,$15 ; bitmap width, height
         DB $00,$05,$00 ; ........ | .....#.# | ........
         DB $80,$0D,$00 ; #....... | ....##.# | ........
@@ -1174,7 +1172,7 @@ BITMAP_3X21_FRAME_07:
         DB $FA,$3F,$00 ; #####.#. | ..###### | ........
 
 ; $0588: 2 bytes × 12 rows
-BITMAP_2X12_FRAME_01:
+BITMAP_COWBOY_LEGS_01_SIZE_1:
         DB $02,$0C ; bitmap width, height
         DB $F0,$3F ; ####.... | ..######
         DB $F0,$3F ; ####.... | ..######
@@ -1190,7 +1188,7 @@ BITMAP_2X12_FRAME_01:
         DB $F0,$F0 ; ####.... | ####....
 
 ; $05A2: 2 bytes × 12 rows
-BITMAP_2X12_FRAME_02:
+BITMAP_COWBOY_LEGS_02_SIZE_1:
         DB $02,$0C ; bitmap width, height
         DB $F0,$3F ; ####.... | ..######
         DB $E0,$3F ; ###..... | ..######
@@ -1206,7 +1204,7 @@ BITMAP_2X12_FRAME_02:
         DB $00,$3C ; ........ | ..####..
 
 ; $05BC: 2 bytes × 12 rows
-BITMAP_2X12_FRAME_03:
+BITMAP_COWBOY_LEGS_03_SIZE_1:
         DB $02,$0C ; bitmap width, height
         DB $F0,$3F ; ####.... | ..######
         DB $F0,$3F ; ####.... | ..######
@@ -1222,7 +1220,7 @@ BITMAP_2X12_FRAME_03:
         DB $F0,$F0 ; ####.... | ####....
 
 ; $05D6: 3 bytes × 19 rows
-BITMAP_3X19_FRAME_01:
+BITMAP_COWBOY_AIM_01_SIZE_2:
         DB $03,$13 ; bitmap width, height
         DB $40,$01,$00 ; .#...... | .......# | ........
         DB $60,$03,$00 ; .##..... | ......## | ........
@@ -1245,7 +1243,7 @@ BITMAP_3X19_FRAME_01:
         DB $FC,$07,$00 ; ######.. | .....### | ........
 
 ; $0611: 3 bytes × 19 rows
-BITMAP_3X19_FRAME_02:
+BITMAP_COWBOY_AIM_02_SIZE_2:
         DB $03,$13 ; bitmap width, height
         DB $40,$01,$00 ; .#...... | .......# | ........
         DB $60,$03,$00 ; .##..... | ......## | ........
@@ -1268,7 +1266,7 @@ BITMAP_3X19_FRAME_02:
         DB $FC,$07,$00 ; ######.. | .....### | ........
 
 ; $064C: 3 bytes × 19 rows
-BITMAP_3X19_FRAME_03:
+BITMAP_COWBOY_AIM_03_SIZE_2:
         DB $03,$13 ; bitmap width, height
         DB $40,$01,$00 ; .#...... | .......# | ........
         DB $60,$03,$00 ; .##..... | ......## | ........
@@ -1291,7 +1289,7 @@ BITMAP_3X19_FRAME_03:
         DB $FC,$07,$00 ; ######.. | .....### | ........
 
 ; $0687: 3 bytes × 19 rows
-BITMAP_3X19_FRAME_04:
+BITMAP_COWBOY_AIM_04_SIZE_2:
         DB $03,$13 ; bitmap width, height
         DB $40,$01,$00 ; .#...... | .......# | ........
         DB $60,$03,$00 ; .##..... | ......## | ........
@@ -1314,7 +1312,7 @@ BITMAP_3X19_FRAME_04:
         DB $FC,$07,$00 ; ######.. | .....### | ........
 
 ; $06C2: 3 bytes × 19 rows
-BITMAP_3X19_FRAME_05:
+BITMAP_COWBOY_AIM_05_SIZE_2:
         DB $03,$13 ; bitmap width, height
         DB $40,$01,$00 ; .#...... | .......# | ........
         DB $60,$03,$00 ; .##..... | ......## | ........
@@ -1337,7 +1335,7 @@ BITMAP_3X19_FRAME_05:
         DB $FC,$07,$00 ; ######.. | .....### | ........
 
 ; $06FD: 3 bytes × 19 rows
-BITMAP_3X19_FRAME_06:
+BITMAP_COWBOY_AIM_06_SIZE_2:
         DB $03,$13 ; bitmap width, height
         DB $40,$01,$00 ; .#...... | .......# | ........
         DB $60,$03,$00 ; .##..... | ......## | ........
@@ -1360,7 +1358,7 @@ BITMAP_3X19_FRAME_06:
         DB $FC,$07,$00 ; ######.. | .....### | ........
 
 ; $0738: 3 bytes × 19 rows
-BITMAP_3X19_FRAME_07:
+BITMAP_COWBOY_AIM_07_SIZE_2:
         DB $03,$13 ; bitmap width, height
         DB $40,$01,$00 ; .#...... | .......# | ........
         DB $60,$03,$00 ; .##..... | ......## | ........
@@ -1383,7 +1381,7 @@ BITMAP_3X19_FRAME_07:
         DB $FC,$07,$00 ; ######.. | .....### | ........
 
 ; $0773: 2 bytes × 10 rows
-BITMAP_2X10_FRAME_01:
+BITMAP_COWBOY_LEGS_01_SIZE_2:
         DB $02,$0A ; bitmap width, height
         DB $F8,$07 ; #####... | .....###
         DB $70,$0F ; .###.... | ....####
@@ -1397,7 +1395,7 @@ BITMAP_2X10_FRAME_01:
         DB $3C,$1E ; ..####.. | ...####.
 
 ; $0789: 2 bytes × 10 rows
-BITMAP_2X10_FRAME_02:
+BITMAP_COWBOY_LEGS_02_SIZE_2:
         DB $02,$0A ; bitmap width, height
         DB $FC,$03 ; ######.. | ......##
         DB $F8,$03 ; #####... | ......##
@@ -1411,7 +1409,7 @@ BITMAP_2X10_FRAME_02:
         DB $80,$07 ; #....... | .....###
 
 ; $079F: 2 bytes × 10 rows
-BITMAP_2X10_FRAME_03:
+BITMAP_COWBOY_LEGS_03_SIZE_2:
         DB $02,$0A ; bitmap width, height
         DB $FC,$03 ; ######.. | ......##
         DB $F8,$01 ; #####... | .......#
@@ -1425,7 +1423,7 @@ BITMAP_2X10_FRAME_03:
         DB $1E,$0F ; ...####. | ....####
 
 ; $07B5: 2 bytes × 17 rows
-BITMAP_2X17_FRAME_01:
+BITMAP_COWBOY_AIM_01_SIZE_3:
         DB $02,$11 ; bitmap width, height
         DB $50,$00 ; .#.#.... | ........
         DB $D8,$00 ; ##.##... | ........
@@ -1446,7 +1444,7 @@ BITMAP_2X17_FRAME_01:
         DB $FE,$01 ; #######. | .......#
 
 ; $07D9: 2 bytes × 17 rows
-BITMAP_2X17_FRAME_02:
+BITMAP_COWBOY_AIM_02_SIZE_3:
         DB $02,$11 ; bitmap width, height
         DB $50,$00 ; .#.#.... | ........
         DB $D8,$00 ; ##.##... | ........
@@ -1467,7 +1465,7 @@ BITMAP_2X17_FRAME_02:
         DB $FE,$01 ; #######. | .......#
 
 ; $07FD: 2 bytes × 17 rows
-BITMAP_2X17_FRAME_03:
+BITMAP_COWBOY_AIM_03_SIZE_3:
         DB $02,$11 ; bitmap width, height
         DB $50 ; .#.#....
 
@@ -1492,7 +1490,7 @@ BITMAP_2X17_FRAME_03:
         DB $FE,$01 ; #######. | .......#
 
 ; $0821: 2 bytes × 17 rows
-BITMAP_2X17_FRAME_04:
+BITMAP_COWBOY_AIM_04_SIZE_3:
         DB $02,$11 ; bitmap width, height
         DB $50,$00 ; .#.#.... | ........
         DB $D8,$00 ; ##.##... | ........
@@ -1513,7 +1511,7 @@ BITMAP_2X17_FRAME_04:
         DB $FE,$01 ; #######. | .......#
 
 ; $0845: 2 bytes × 17 rows
-BITMAP_2X17_FRAME_05:
+BITMAP_COWBOY_AIM_05_SIZE_3:
         DB $02,$11 ; bitmap width, height
         DB $50,$00 ; .#.#.... | ........
         DB $D8,$00 ; ##.##... | ........
@@ -1534,7 +1532,7 @@ BITMAP_2X17_FRAME_05:
         DB $FE,$01 ; #######. | .......#
 
 ; $0869: 2 bytes × 17 rows
-BITMAP_2X17_FRAME_06:
+BITMAP_COWBOY_AIM_06_SIZE_3:
         DB $02,$11 ; bitmap width, height
         DB $50,$00 ; .#.#.... | ........
         DB $D8,$00 ; ##.##... | ........
@@ -1555,7 +1553,7 @@ BITMAP_2X17_FRAME_06:
         DB $FE,$01 ; #######. | .......#
 
 ; $088D: 2 bytes × 17 rows
-BITMAP_2X17_FRAME_07:
+BITMAP_COWBOY_AIM_07_SIZE_3:
         DB $02,$11 ; bitmap width, height
         DB $50,$00 ; .#.#.... | ........
         DB $D8,$00 ; ##.##... | ........
@@ -1576,7 +1574,7 @@ BITMAP_2X17_FRAME_07:
         DB $FE,$01 ; #######. | .......#
 
 ; $08B1: 2 bytes × 9 rows
-BITMAP_2X9_FRAME_01:
+BITMAP_COWBOY_LEGS_01_SIZE_3:
         DB $02,$09 ; bitmap width, height
         DB $FC,$01 ; ######.. | .......#
         DB $F8,$03 ; #####... | ......##
@@ -1589,7 +1587,7 @@ BITMAP_2X9_FRAME_01:
         DB $9E,$07 ; #..####. | .....###
 
 ; $08C5: 2 bytes × 9 rows
-BITMAP_2X9_FRAME_02:
+BITMAP_COWBOY_LEGS_02_SIZE_3:
         DB $02,$09 ; bitmap width, height
         DB $FC,$01 ; ######.. | .......#
         DB $F8,$01 ; #####... | .......#
@@ -1602,7 +1600,7 @@ BITMAP_2X9_FRAME_02:
         DB $C0,$03 ; ##...... | ......##
 
 ; $08D9: 2 bytes × 9 rows
-BITMAP_2X9_FRAME_03:
+BITMAP_COWBOY_LEGS_03_SIZE_3:
         DB $02,$09 ; bitmap width, height
         DB $FC,$00 ; ######.. | ........
         DB $F8,$01 ; #####... | .......#
@@ -1615,7 +1613,7 @@ BITMAP_2X9_FRAME_03:
         DB $3E,$0F ; ..#####. | ....####
 
 ; $08ED: 2 bytes × 15 rows
-BITMAP_2X15_FRAME_01:
+BITMAP_COWBOY_AIM_01_SIZE_4:
         DB $02,$0F ; bitmap width, height
         DB $28,$00 ; ..#.#... | ........
         DB $68,$00 ; .##.#... | ........
@@ -1634,7 +1632,7 @@ BITMAP_2X15_FRAME_01:
         DB $7E,$00 ; .######. | ........
 
 ; $090D: 2 bytes × 15 rows
-BITMAP_2X15_FRAME_02:
+BITMAP_COWBOY_AIM_02_SIZE_4:
         DB $02,$0F ; bitmap width, height
         DB $28,$00 ; ..#.#... | ........
         DB $68,$00 ; .##.#... | ........
@@ -1653,7 +1651,7 @@ BITMAP_2X15_FRAME_02:
         DB $7E,$00 ; .######. | ........
 
 ; $092D: 2 bytes × 15 rows
-BITMAP_2X15_FRAME_03:
+BITMAP_COWBOY_AIM_03_SIZE_4:
         DB $02,$0F ; bitmap width, height
         DB $28,$00 ; ..#.#... | ........
         DB $68,$00 ; .##.#... | ........
@@ -1672,7 +1670,7 @@ BITMAP_2X15_FRAME_03:
         DB $7E,$00 ; .######. | ........
 
 ; $094D: 2 bytes × 15 rows
-BITMAP_2X15_FRAME_04:
+BITMAP_COWBOY_AIM_04_SIZE_4:
         DB $02,$0F ; bitmap width, height
         DB $28,$00 ; ..#.#... | ........
         DB $68,$00 ; .##.#... | ........
@@ -1691,7 +1689,7 @@ BITMAP_2X15_FRAME_04:
         DB $7E,$00 ; .######. | ........
 
 ; $096D: 2 bytes × 15 rows
-BITMAP_2X15_FRAME_05:
+BITMAP_COWBOY_AIM_05_SIZE_4:
         DB $02,$0F ; bitmap width, height
         DB $28,$00 ; ..#.#... | ........
         DB $68,$00 ; .##.#... | ........
@@ -1710,7 +1708,7 @@ BITMAP_2X15_FRAME_05:
         DB $7E,$00 ; .######. | ........
 
 ; $098D: 2 bytes × 15 rows
-BITMAP_2X15_FRAME_06:
+BITMAP_COWBOY_AIM_06_SIZE_4:
         DB $02,$0F ; bitmap width, height
         DB $28,$00 ; ..#.#... | ........
         DB $68,$00 ; .##.#... | ........
@@ -1729,7 +1727,7 @@ BITMAP_2X15_FRAME_06:
         DB $7E,$00 ; .######. | ........
 
 ; $09AD: 2 bytes × 15 rows
-BITMAP_2X15_FRAME_07:
+BITMAP_COWBOY_AIM_07_SIZE_4:
         DB $02,$0F ; bitmap width, height
         DB $28,$00 ; ..#.#... | ........
         DB $68,$00 ; .##.#... | ........
@@ -1748,7 +1746,7 @@ BITMAP_2X15_FRAME_07:
         DB $7E,$00 ; .######. | ........
 
 ; $09CD: 2 bytes × 7 rows
-BITMAP_2X7_FRAME_01:
+BITMAP_COWBOY_LEGS_01_SIZE_4:
         DB $02,$07 ; bitmap width, height
         DB $7E,$00 ; .######. | ........
         DB $EC,$00 ; ###.##.. | ........
@@ -1759,7 +1757,7 @@ BITMAP_2X7_FRAME_01:
         DB $CE,$01 ; ##..###. | .......#
 
 ; $09DD: 2 bytes × 7 rows
-BITMAP_2X7_FRAME_02:
+BITMAP_COWBOY_LEGS_02_SIZE_4:
         DB $02,$07 ; bitmap width, height
         DB $7C,$00 ; .#####.. | ........
         DB $78,$00 ; .####... | ........
@@ -1770,7 +1768,7 @@ BITMAP_2X7_FRAME_02:
         DB $E0,$00 ; ###..... | ........
 
 ; $09ED: 2 bytes × 7 rows
-BITMAP_2X7_FRAME_03:
+BITMAP_COWBOY_LEGS_03_SIZE_4:
         DB $02,$07 ; bitmap width, height
         DB $7E,$00 ; .######. | ........
         DB $F8,$00 ; #####... | ........
@@ -1781,7 +1779,7 @@ BITMAP_2X7_FRAME_03:
         DB $8E,$03 ; #...###. | ......##
 
 ; $09FD: 2 bytes × 14 rows
-BITMAP_2X14_FRAME_01:
+BITMAP_COWBOY_AIM_01_SIZE_5:
         DB $02,$0E ; bitmap width, height
         DB $14,$00 ; ...#.#.. | ........
         DB $34,$00 ; ..##.#.. | ........
@@ -1799,7 +1797,7 @@ BITMAP_2X14_FRAME_01:
         DB $3D,$00 ; ..####.# | ........
 
 ; $0A1B: 2 bytes × 14 rows
-BITMAP_2X14_FRAME_02:
+BITMAP_COWBOY_AIM_02_SIZE_5:
         DB $02,$0E ; bitmap width, height
         DB $14,$00 ; ...#.#.. | ........
         DB $34,$00 ; ..##.#.. | ........
@@ -1817,7 +1815,7 @@ BITMAP_2X14_FRAME_02:
         DB $3D,$00 ; ..####.# | ........
 
 ; $0A39: 2 bytes × 14 rows
-BITMAP_2X14_FRAME_03:
+BITMAP_COWBOY_AIM_03_SIZE_5:
         DB $02,$0E ; bitmap width, height
         DB $14,$00 ; ...#.#.. | ........
         DB $34,$00 ; ..##.#.. | ........
@@ -1835,7 +1833,7 @@ BITMAP_2X14_FRAME_03:
         DB $3D,$00 ; ..####.# | ........
 
 ; $0A57: 2 bytes × 14 rows
-BITMAP_2X14_FRAME_04:
+BITMAP_COWBOY_AIM_04_SIZE_5:
         DB $02,$0E ; bitmap width, height
         DB $14,$00 ; ...#.#.. | ........
         DB $34,$00 ; ..##.#.. | ........
@@ -1853,7 +1851,7 @@ BITMAP_2X14_FRAME_04:
         DB $3D,$00 ; ..####.# | ........
 
 ; $0A75: 2 bytes × 14 rows
-BITMAP_2X14_FRAME_05:
+BITMAP_COWBOY_AIM_05_SIZE_5:
         DB $02,$0E ; bitmap width, height
         DB $14,$00 ; ...#.#.. | ........
         DB $34,$00 ; ..##.#.. | ........
@@ -1871,7 +1869,7 @@ BITMAP_2X14_FRAME_05:
         DB $3D,$00 ; ..####.# | ........
 
 ; $0A93: 2 bytes × 14 rows
-BITMAP_2X14_FRAME_06:
+BITMAP_COWBOY_AIM_06_SIZE_5:
         DB $02,$0E ; bitmap width, height
         DB $14,$00 ; ...#.#.. | ........
         DB $34,$00 ; ..##.#.. | ........
@@ -1889,7 +1887,7 @@ BITMAP_2X14_FRAME_06:
         DB $3D,$00 ; ..####.# | ........
 
 ; $0AB1: 2 bytes × 14 rows
-BITMAP_2X14_FRAME_07:
+BITMAP_COWBOY_AIM_07_SIZE_5:
         DB $02,$0E ; bitmap width, height
         DB $14,$00 ; ...#.#.. | ........
         DB $34,$00 ; ..##.#.. | ........
@@ -1907,7 +1905,7 @@ BITMAP_2X14_FRAME_07:
         DB $3D,$00 ; ..####.# | ........
 
 ; $0ACF: 1 bytes × 5 rows
-BITMAP_1X5_FRAME_01:
+BITMAP_COWBOY_LEGS_01_SIZE_5:
         DB $01,$05 ; bitmap width, height
         DB $7E ; .######.
         DB $64 ; .##..#..
@@ -1916,7 +1914,7 @@ BITMAP_1X5_FRAME_01:
         DB $77 ; .###.###
 
 ; $0AD6: 1 bytes × 5 rows
-BITMAP_1X5_FRAME_02:
+BITMAP_COWBOY_LEGS_02_SIZE_5:
         DB $01,$05 ; bitmap width, height
         DB $3E ; ..#####.
         DB $38 ; ..###...
@@ -1925,7 +1923,7 @@ BITMAP_1X5_FRAME_02:
         DB $70 ; .###....
 
 ; $0ADD: 1 bytes × 5 rows
-BITMAP_1X5_FRAME_03:
+BITMAP_COWBOY_LEGS_03_SIZE_5:
         DB $01,$05 ; bitmap width, height
         DB $7E ; .######.
         DB $70 ; .###....
@@ -1934,7 +1932,7 @@ BITMAP_1X5_FRAME_03:
         DB $E7 ; ###..###
 
 ; $0AE4: 1 bytes × 26 rows
-BITMAP_1X26_FRAME_01:
+BITMAP_CACTUS_TALL:
         DB $01,$1A ; bitmap width, height
         DB $18 ; ...##...
         DB $38 ; ..###...
@@ -1964,7 +1962,7 @@ BITMAP_1X26_FRAME_01:
         DB $38 ; ..###...
 
 ; $0B00: 1 bytes × 21 rows
-BITMAP_1X21_FRAME_01:
+BITMAP_CACTUS_MEDIUM:
         DB $01,$15 ; bitmap width, height
         DB $08 ; ....#...
         DB $18 ; ...##...
@@ -1989,7 +1987,7 @@ BITMAP_1X21_FRAME_01:
         DB $18 ; ...##...
 
 ; $0B17: 1 bytes × 15 rows
-BITMAP_1X15_FRAME_01:
+BITMAP_CACTUS_SHORT:
         DB $01,$0F ; bitmap width, height
         DB $10 ; ...#....
         DB $10 ; ...#....
@@ -2303,7 +2301,7 @@ BITMAP_2X22_FRAME_01:
         DB $80,$21 ; #....... | ..#....#
 
 ; $0DAF: 6 bytes × 36 rows
-BITMAP_6X36_FRAME_01:
+BITMAP_COVERED_WAGON:
         DB $06,$24 ; bitmap width, height
         DB $30,$00,$00,$00,$00,$0C ; ..##.... | ........ | ........ | ........ | ........ | ....##..
         DB $F0,$01,$00,$00,$80,$0F ; ####.... | .......# | ........ | ........ | #....... | ....####
@@ -3295,7 +3293,7 @@ UPDATE_PLAYER_ENTITY_STATE:
         LD A,($205C)
         CALL DECODE_UPPER_STATUS_NIBBLE
         LD HL,FIRST_ENTITY_INDEXED_PARAMETER_WORDS
-        CALL LOOKUP_WORD_POINTER_BY_INDEX
+        CALL LOOKUP_WORD_BY_INDEX
         LD ($2065),HL
 
 ; $1310
@@ -3309,7 +3307,7 @@ CHECK_FIRST_ENTITY_STATUS:
         LD A,($206E)
         CALL DECODE_UPPER_STATUS_NIBBLE
         LD HL,SECOND_ENTITY_INDEXED_PARAMETER_WORDS
-        CALL LOOKUP_WORD_POINTER_BY_INDEX
+        CALL LOOKUP_WORD_BY_INDEX
         LD ($2077),HL
 
 ; $132D
@@ -3415,7 +3413,7 @@ ADVANCE_GAME_STATE_ENTRY:
         RET
 
 ; Read a 16-bit table value at HL + 2*BC.
-LOOKUP_WORD_POINTER_BY_INDEX:
+LOOKUP_WORD_BY_INDEX:
         ADD HL,BC
         ADD HL,BC
         LD E,(HL)
@@ -4654,22 +4652,17 @@ PLAYER_2_HIT_REACTION_RECORDS:
         DB $FA,$FC,$FC,$02 ; action 6: E,D,C,B fields
         DB $FA,$02,$FC,$0E ; action 7: E,D,C,B fields
 
-; Event-image overlays: each record has two 16-bit fields,
-; [bitmap source in ROM, destination address in video RAM].
-; LIMIT_EVENT_CODE_TO_THREE reads the source pointer and destination;
-; LOAD_COPY_COUNT_FROM_STREAM reads the bitmap's width/height header,
-; then COPY_COUNTED_BYTES transfers its raster rows to the destination.
-; The consumer selects one of the three entries for each player.
+; Cactus overlays: bitmap pointer and video destination.
 
 EVENT_RENDER_CONFIG_SECOND:
-        DW BITMAP_1X26_FRAME_01,$380B ; image source + video destination, event 1
-        DW BITMAP_1X21_FRAME_01,$300C ; image source + video destination, event 2
-        DW BITMAP_1X15_FRAME_01,$2A0D ; image source + video destination, event 3
+        DW BITMAP_CACTUS_TALL,$380B ; image source + video destination, event 1
+        DW BITMAP_CACTUS_MEDIUM,$300C ; image source + video destination, event 2
+        DW BITMAP_CACTUS_SHORT,$2A0D ; image source + video destination, event 3
 
 EVENT_RENDER_CONFIG_FIRST:
-        DW BITMAP_1X26_FRAME_01,$3814 ; image source + video destination, event 1
-        DW BITMAP_1X21_FRAME_01,$3013 ; image source + video destination, event 2
-        DW BITMAP_1X15_FRAME_01,$2A12 ; image source + video destination, event 3
+        DW BITMAP_CACTUS_TALL,$3814 ; image source + video destination, event 1
+        DW BITMAP_CACTUS_MEDIUM,$3013 ; image source + video destination, event 2
+        DW BITMAP_CACTUS_SHORT,$2A12 ; image source + video destination, event 3
 
 ; Two initial bytes before the state-vector dispatch base at $1A22.
 EVENT_RENDER_CONFIG_TAIL:
@@ -5105,7 +5098,7 @@ WORD_CHECK_EVENT:
 ; $1BBE
 STORE_EVENT_STATUS_AND_PREPARE_DISPLAY:
         LD ($2047),A
-        LD HL,BITMAP_6X36_FRAME_01
+        LD HL,BITMAP_COVERED_WAGON
         LD DE,$3A0D
         CALL LOAD_COPY_COUNT_FROM_STREAM
         LD HL,EVENT_RENDER_CONFIG_FIRST
@@ -5437,9 +5430,7 @@ WORD_CHECK_STATUS:
         JP NZ, RESTART_GAME_SCRIPT_ROOT
         RET
 
-; 38 two-byte sound output settings, selected by the tone index * 2.
-; The sound sequencer writes the first byte to output port $05 and the
-; second byte to output port $06. These are hardware values, not addresses.
+; Sound settings: port $05 value, port $06 value.
 SOUND_PORT_PAIR_TABLE:
         DB $00,$00 ; sound index $00, ports $05/$06
         DB $3F,$13 ; sound index $01, ports $05/$06
@@ -5480,10 +5471,7 @@ SOUND_PORT_PAIR_TABLE:
         DB $0B,$3A ; sound index $24, ports $05/$06
         DB $21,$3A ; sound index $25, ports $05/$06
 
-; Five original timed sound sequences. Bit 7 in the lead byte sets the
-; repeat/hold counter at $2005, then each pair is [duration, tone index].
-; An isolated zero terminates the current sequence. This data is consumed
-; by the interrupt-driven sequencer at $0F18-$0F61, NOT executed as 8080.
+; Sound streams: repeat/hold flag, duration/index pairs, zero terminator.
 
 SOUND_SEQUENCE_01:
         DB $84 ; $1D9C set hold/repeat count 4
