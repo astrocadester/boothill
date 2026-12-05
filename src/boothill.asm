@@ -868,43 +868,43 @@ GRAPHIC_FRAME_GROUP_INDEX:
 
 ; Fixed-size graphic.
 GRAPHIC_FRAME_GROUP_00:
-        DW BITMAP_1X15_FRAME_02
-        DW BITMAP_1X15_FRAME_02
-        DW BITMAP_1X15_FRAME_02
-        DW BITMAP_1X15_FRAME_02
-        DW BITMAP_1X15_FRAME_02
+        DW BITMAP_ROUNDED_PILLAR
+        DW BITMAP_ROUNDED_PILLAR
+        DW BITMAP_ROUNDED_PILLAR
+        DW BITMAP_ROUNDED_PILLAR
+        DW BITMAP_ROUNDED_PILLAR
 
 ; Fixed-size graphic.
 GRAPHIC_FRAME_GROUP_01:
-        DW BITMAP_2X22_FRAME_01
-        DW BITMAP_2X22_FRAME_01
-        DW BITMAP_2X22_FRAME_01
-        DW BITMAP_2X22_FRAME_01
-        DW BITMAP_2X22_FRAME_01
+        DW BITMAP_IRREGULAR_SILHOUETTE
+        DW BITMAP_IRREGULAR_SILHOUETTE
+        DW BITMAP_IRREGULAR_SILHOUETTE
+        DW BITMAP_IRREGULAR_SILHOUETTE
+        DW BITMAP_IRREGULAR_SILHOUETTE
 
 ; Five size selections.
 GRAPHIC_FRAME_GROUP_02:
-        DW BITMAP_3X32_FRAME_01
-        DW BITMAP_3X32_FRAME_01
-        DW BITMAP_2X25_FRAME_01
-        DW BITMAP_2X25_FRAME_01
-        DW BITMAP_2X19_FRAME_02
+        DW BITMAP_COWBOY_FALLING_LARGE
+        DW BITMAP_COWBOY_FALLING_LARGE
+        DW BITMAP_COWBOY_FALLING_MEDIUM
+        DW BITMAP_COWBOY_FALLING_MEDIUM
+        DW BITMAP_COWBOY_FALLING_SMALL
 
 ; Five size selections.
 GRAPHIC_FRAME_GROUP_03:
-        DW BITMAP_4X11_FRAME_01
-        DW BITMAP_4X9_FRAME_01
-        DW BITMAP_3X8_FRAME_01
-        DW BITMAP_3X8_FRAME_02
-        DW BITMAP_2X7_FRAME_04
+        DW BITMAP_COWBOY_PRONE_SIZE_1
+        DW BITMAP_COWBOY_PRONE_SIZE_2
+        DW BITMAP_COWBOY_PRONE_SIZE_3
+        DW BITMAP_COWBOY_PRONE_SIZE_4
+        DW BITMAP_COWBOY_PRONE_SIZE_5
 
 ; Five size selections.
 GRAPHIC_FRAME_GROUP_04:
-        DW BITMAP_3X28_FRAME_01
-        DW BITMAP_3X25_FRAME_01
-        DW BITMAP_2X19_FRAME_01
-        DW BITMAP_2X15_FRAME_08
-        DW BITMAP_2X11_FRAME_01
+        DW BITMAP_SKULL_SHAPED_SIZE_1
+        DW BITMAP_SKULL_SHAPED_SIZE_2
+        DW BITMAP_SKULL_SHAPED_SIZE_3
+        DW BITMAP_SKULL_SHAPED_SIZE_4
+        DW BITMAP_SKULL_SHAPED_SIZE_5
 
 ; Cowboy aiming pose 1: five sizes.
 GRAPHIC_FRAME_GROUP_05:
@@ -2007,7 +2007,7 @@ BITMAP_CACTUS_SHORT:
         DB $10 ; ...#....
 
 ; 24 × 28 pixels
-BITMAP_3X28_FRAME_01:
+BITMAP_SKULL_SHAPED_SIZE_1:
         DB $03,$1C ; bitmap width, height
         DB $00,$7E,$00 ; ........ | .######. | ........
         DB $80,$FF,$01 ; #....... | ######## | .......#
@@ -2039,7 +2039,7 @@ BITMAP_3X28_FRAME_01:
         DB $04,$00,$20 ; .....#.. | ........ | ..#.....
 
 ; 24 × 25 pixels
-BITMAP_3X25_FRAME_01:
+BITMAP_SKULL_SHAPED_SIZE_2:
         DB $03,$19 ; bitmap width, height
         DB $00,$1E,$00 ; ........ | ...####. | ........
         DB $80,$7F,$00 ; #....... | .####### | ........
@@ -2068,7 +2068,7 @@ BITMAP_3X25_FRAME_01:
         DB $04,$00,$08 ; .....#.. | ........ | ....#...
 
 ; 16 × 19 pixels
-BITMAP_2X19_FRAME_01:
+BITMAP_SKULL_SHAPED_SIZE_3:
         DB $02,$13 ; bitmap width, height
         DB $E0,$03 ; ###..... | ......##
         DB $F8,$0F ; #####... | ....####
@@ -2091,7 +2091,7 @@ BITMAP_2X19_FRAME_01:
         DB $01,$40 ; .......# | .#......
 
 ; 16 × 15 pixels
-BITMAP_2X15_FRAME_08:
+BITMAP_SKULL_SHAPED_SIZE_4:
         DB $02,$0F ; bitmap width, height
         DB $C0,$01 ; ##...... | .......#
         DB $F0,$07 ; ####.... | .....###
@@ -2110,7 +2110,7 @@ BITMAP_2X15_FRAME_08:
         DB $02,$20 ; ......#. | ..#.....
 
 ; 16 × 11 pixels
-BITMAP_2X11_FRAME_01:
+BITMAP_SKULL_SHAPED_SIZE_5:
         DB $02,$0B ; bitmap width, height
         DB $20,$00 ; ..#..... | ........
         DB $F8,$00 ; #####... | ........
@@ -2125,7 +2125,7 @@ BITMAP_2X11_FRAME_01:
         DB $01,$04 ; .......# | .....#..
 
 ; 24 × 32 pixels
-BITMAP_3X32_FRAME_01:
+BITMAP_COWBOY_FALLING_LARGE:
         DB $03,$20 ; bitmap width, height
         DB $04,$00,$00 ; .....#.. | ........ | ........
         DB $19,$02,$00 ; ...##..# | ......#. | ........
@@ -2161,7 +2161,7 @@ BITMAP_3X32_FRAME_01:
         DB $00,$00,$0F ; ........ | ........ | ....####
 
 ; 16 × 25 pixels
-BITMAP_2X25_FRAME_01:
+BITMAP_COWBOY_FALLING_MEDIUM:
         DB $02,$19 ; bitmap width, height
         DB $14,$00 ; ...#.#.. | ........
         DB $34,$00 ; ..##.#.. | ........
@@ -2190,7 +2190,7 @@ BITMAP_2X25_FRAME_01:
         DB $00,$3C ; ........ | ..####..
 
 ; 16 × 19 pixels
-BITMAP_2X19_FRAME_02:
+BITMAP_COWBOY_FALLING_SMALL:
         DB $02,$13 ; bitmap width, height
         DB $14,$00 ; ...#.#.. | ........
         DB $34,$00 ; ..##.#.. | ........
@@ -2213,7 +2213,7 @@ BITMAP_2X19_FRAME_02:
         DB $80,$07 ; #....... | .....###
 
 ; 32 × 11 pixels
-BITMAP_4X11_FRAME_01:
+BITMAP_COWBOY_PRONE_SIZE_1:
         DB $04,$0B ; bitmap width, height
         DB $A0,$00,$00,$00 ; #.#..... | ........ | ........ | ........
         DB $B0,$01,$00,$00 ; #.##.... | .......# | ........ | ........
@@ -2228,7 +2228,7 @@ BITMAP_4X11_FRAME_01:
         DB $00,$00,$00,$20 ; ........ | ........ | ........ | ..#.....
 
 ; 32 × 9 pixels
-BITMAP_4X9_FRAME_01:
+BITMAP_COWBOY_PRONE_SIZE_2:
         DB $04,$09 ; bitmap width, height
         DB $80,$02,$00,$00 ; #....... | ......#. | ........ | ........
         DB $C0,$06,$00,$00 ; ##...... | .....##. | ........ | ........
@@ -2241,7 +2241,7 @@ BITMAP_4X9_FRAME_01:
         DB $00,$00,$7E,$08 ; ........ | ........ | .######. | ....#...
 
 ; 24 × 8 pixels
-BITMAP_3X8_FRAME_01:
+BITMAP_COWBOY_PRONE_SIZE_3:
         DB $03,$08 ; bitmap width, height
         DB $14,$00,$00 ; ...#.#.. | ........ | ........
         DB $34,$00,$00 ; ..##.#.. | ........ | ........
@@ -2253,7 +2253,7 @@ BITMAP_3X8_FRAME_01:
         DB $00,$E0,$23 ; ........ | ###..... | ..#...##
 
 ; 24 × 8 pixels
-BITMAP_3X8_FRAME_02:
+BITMAP_COWBOY_PRONE_SIZE_4:
         DB $03,$08 ; bitmap width, height
         DB $A0,$00,$00 ; #.#..... | ........ | ........
         DB $A0,$01,$00 ; #.#..... | .......# | ........
@@ -2265,7 +2265,7 @@ BITMAP_3X8_FRAME_02:
         DB $00,$C0,$23 ; ........ | ##...... | ..#...##
 
 ; 16 × 7 pixels
-BITMAP_2X7_FRAME_04:
+BITMAP_COWBOY_PRONE_SIZE_5:
         DB $02,$07 ; bitmap width, height
         DB $0A,$00 ; ....#.#. | ........
         DB $1A,$00 ; ...##.#. | ........
@@ -2276,7 +2276,7 @@ BITMAP_2X7_FRAME_04:
         DB $00,$40 ; ........ | .#......
 
 ; 16 × 22 pixels
-BITMAP_2X22_FRAME_01:
+BITMAP_IRREGULAR_SILHOUETTE:
         DB $02,$16 ; bitmap width, height
         DB $01,$04 ; .......# | .....#..
         DB $08,$1E ; ....#... | ...####.
@@ -2342,7 +2342,7 @@ BITMAP_COVERED_WAGON:
         DB $00,$7C,$00,$00,$3E,$00 ; ........ | .#####.. | ........ | ........ | ..#####. | ........
 
 ; 8 × 15 pixels
-BITMAP_1X15_FRAME_02:
+BITMAP_ROUNDED_PILLAR:
         DB $01,$0F ; bitmap width, height
         DB $18 ; ...##...
         DB $3C ; ..####..
@@ -2874,7 +2874,12 @@ LOAD_FRAME_TABLE_POINTER_PAIR:
         POP HL
         JP LOAD_FRAME_TABLE_POINTER_PAIR
 
-; Test bit $40, clear/mark render flag and update entity
+; Prepare new raster descriptors for an entity marked for redraw.
+; Flags: bit 6 requests redraw, bit 5 marks a pending render,
+; bit 3 selects the reversed horizontal drawing path.
+; Record layout: flags, input, packed position (2), graphic ID, size,
+; previous raster bounds (4), secondary row/column offsets (2),
+; secondary graphic ID and size, previous secondary raster bounds (4).
 UPDATE_ENTITY_RENDER_FLAGS:
         LD A,(HL)
         AND $40
@@ -2895,6 +2900,7 @@ UPDATE_ENTITY_RENDER_FLAGS:
         JP M, STORE_FRAME_COUNTERS_AND_UPDATE
         CPL
 
+; Build the primary descriptor and optionally the secondary descriptor.
 STORE_FRAME_COUNTERS_AND_UPDATE:
         LD ($2035),A
         LD ($203C),A
@@ -2912,7 +2918,7 @@ STORE_FRAME_COUNTERS_AND_UPDATE:
         INC HL
         PUSH HL
         LD HL,$2036
-        CALL WRITE_ENTITY_STATE_RECORD
+        CALL WRITE_RASTER_DESCRIPTOR
         POP HL
         POP BC
         LD E,(HL)
@@ -2924,10 +2930,12 @@ STORE_FRAME_COUNTERS_AND_UPDATE:
         LD A,$05
         EX DE,HL
 
-SHIFT_INDEXED_GLYPH_OFFSET:
+; Secondary destination = primary video address + 32 * row offset.
+; Add the byte-column offset to the low address byte.
+SCALE_SECONDARY_SPRITE_ROW_OFFSET:
         ADD HL,HL
         DEC A
-        JP NZ, SHIFT_INDEXED_GLYPH_OFFSET
+        JP NZ, SCALE_SECONDARY_SPRITE_ROW_OFFSET
         ADD HL,BC
         EX DE,HL
         LD A,(HL)
@@ -2940,8 +2948,9 @@ SHIFT_INDEXED_GLYPH_OFFSET:
         CALL RESOLVE_INDEXED_GRAPHIC_POINTER
         LD HL,$203D
 
-; Store DE and BC words then clear two following bytes
-WRITE_ENTITY_STATE_RECORD:
+; Write raster source DE and dimensions C (width), B (height).
+; Clear the next descriptor's destination pointer.
+WRITE_RASTER_DESCRIPTOR:
         LD (HL),E
         INC HL
         LD (HL),D
@@ -3279,7 +3288,7 @@ UPDATE_PLAYER_ENTITY_STATE:
         LD DE,FIRST_ENTITY_ACTION_ADJUSTMENTS
         LD A,($205C)
         CALL DECODE_UPPER_STATUS_NIBBLE
-        LD HL,FIRST_ENTITY_INDEXED_PARAMETER_WORDS
+        LD HL,FIRST_PLAYER_SECONDARY_SPRITE_OFFSETS
         CALL LOOKUP_WORD_BY_INDEX
         LD ($2065),HL
 
@@ -3293,7 +3302,7 @@ CHECK_FIRST_ENTITY_STATUS:
         LD DE,SECOND_ENTITY_ACTION_ADJUSTMENTS
         LD A,($206E)
         CALL DECODE_UPPER_STATUS_NIBBLE
-        LD HL,SECOND_ENTITY_INDEXED_PARAMETER_WORDS
+        LD HL,SECOND_PLAYER_SECONDARY_SPRITE_OFFSETS
         CALL LOOKUP_WORD_BY_INDEX
         LD ($2077),HL
 
@@ -4516,8 +4525,8 @@ ENTITY_COORDINATE_THRESHOLDS:
         DB $30 ; threshold 3
         DB $0E ; threshold 4
 
-; Four parameter bytes precede the five indexed game-state patterns.
-ENTITY_RENDER_PARAMETER_PREFIX:
+; Auxiliary entity position limits indexed by coordinate band.
+AUXILIARY_ENTITY_POSITION_LIMITS:
         DB $74,$74,$78,$78  ; $1978-$197B
 
 ; Flags indexed by game state.
@@ -4556,9 +4565,9 @@ FIRST_ENTITY_SCREEN_CLEAR_DESTINATIONS:
         DW $3013   ; selection 3, video RAM
         DW $3814   ; selection 4, video RAM
 
-; Six two-byte player parameter records, indexed by coordinate band
-; (or index 5 for upper status nibble >= $0B). Stored at RAM $2065-$2066.
-FIRST_ENTITY_INDEXED_PARAMETER_WORDS:
+; Secondary sprite offset pairs: row offset, byte-column offset.
+; Index 5 disables the secondary sprite.
+FIRST_PLAYER_SECONDARY_SPRITE_OFFSETS:
         DW $0015 ; indexed state 0
         DW $0012 ; indexed state 1
         DW $0011 ; indexed state 2
@@ -4566,9 +4575,8 @@ FIRST_ENTITY_INDEXED_PARAMETER_WORDS:
         DW $000E ; indexed state 4
         DW $0000 ; indexed state 5
 
-; Matching records stored at RAM $2077-$2078. Low bytes equal the first
-; player table; high byte differs at indices 0, 1 and 4.
-SECOND_ENTITY_INDEXED_PARAMETER_WORDS:
+; Secondary sprite offsets for the opposite-facing player.
+SECOND_PLAYER_SECONDARY_SPRITE_OFFSETS:
         DW $0115 ; indexed state 0
         DW $0112 ; indexed state 1
         DW $0011 ; indexed state 2
