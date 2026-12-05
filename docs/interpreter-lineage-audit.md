@@ -1,6 +1,6 @@
 # Boot Hill — DNA Interpreter Lineage and Source Audit
 
-**Revision:** v20261031-0004  
+**Current source audit:** v20261121-0001  
 **Target:** original Midway Boot Hill 1977 Intel 8080 program, MAME `boothill`, four 2 KB ROM devices, CPU `$0000–$1FFF`.
 
 ## Result
@@ -48,7 +48,7 @@ The Boot Hill interpreter prefix differs from the baseball runtime because it lo
 - **Bytecode program pointer:** RAM `$2006`.
 - **Sixteen native handler vectors:** `$1951`; commands `$01–$10`, with the special `$00` scheduler path.
 - **Native-installed script roots:** `$1A91` and `$1AE7`.
-- **Recovered decoded script packets:** [bytecode program description](bytecode-programs.md), [bytecode assembly](../src/boothill-bytecode.asm).
+- **Recovered decoded script packets:** [bytecode program description](bytecode-programs.md), [annotated bytecode in the primary source](../src/boothill.asm).
 
 The handler table encodes **native execution addresses**, not TERSE's later host word dictionary. That distinction is crucial: common dispatcher mechanics and a shared assembler idiom do not imply the same command vocabulary or a general-purpose parameter stack.
 
@@ -77,133 +77,81 @@ Extra Bases still uses compact one-byte word indexes through a 172-entry native 
 
 Gorf, Sea Wolf II and the later console cartridge prototypes use 16-bit direct-threaded words; the Cosmic Raiders and Coloring Book prototypes use TERSE **and call the existing console BIOS** through native service bridges. Thus the Boot Hill line informs the history of interpreted dispatch but does not constitute a verified direct ancestor of every TERSE primitive.
 
-## 5. Assembly audit: updated recovered native code
+## 5. Current native assembly architecture
 
-The prior reconstruction was designed to **retain every original ROM byte**, not to claim the entire ROM had been identified semantically.
+The source is directly assembled from `src/boothill.asm` by local zmac v1.3 builds; **Python recovery scripts are not part of the build**. Original CPU instructions and the indexed-bytecode engine remain intact. The source no longer has `NATIVE_XXXX`, `PATH_XXXX`, `LOOP_XXXX` or `SUB_XXXX` structural identifiers; native control-flow blocks are named for the operations they actually perform.
 
-| Finding | Prior source | This cycle |
-| --- | --- | --- |
-| Identified native instructions | 1,820 / 2,994 bytes | **2,024 native instructions / 3,327 executable bytes** recovered in the preceding cycle; see §7 for the new **2,150 / 3,566** totals |
-| Unclassified / `DB` records | 438 | **411 `DB` records** after prior cycle; new cycle splits bitmap rows for visualization and classifies all but 18 bytes (see §7) |
-| Named native labels | Mostly `NATIVE_XXXX` | Added **stable semantic EQU aliases**, **16 recognized handler-entry comments**, and two explicit interpreted-program root labels |
-| Dispatcher commentary | Individual hexadecimal byte annotation | Added token-scaling, RAM script PC, zero-token scheduler explanations |
-| Bitmap/text areas | Mostly called “unclassified” | Explicitly tagged supported glyph and instruction-text spans; remaining unknown bytes retain cautious labels |
-| Bytecode packets | Decoded in separate script file | Preserved; indexed from native-installed roots |
-| Generated source consistency | Python recovery script regenerates the `.asm` | Updated the generator so semantic aliases/classification survive rebuilds |
+| Region | RE result |
+| --- | --- |
+| `$0000–$011E` | Reset, interrupts, startup video/RAM/ROM checks and native display services |
+| `$011F–$012F` | Eight checksum reference bytes, separator and eight failed-ROM glyph values |
+| `$0130–$017A` | Native encoded-text renderer: ten byte-wide scanlines per character |
+| `$017B–$0300` | 39 individually labeled 8×10 ROM glyphs |
+| `$0301–$03C0` | 15 top-level graphic-group pointers and 81 second-tier image pointers |
+| `$03C1–$0E99` | 69 exact bitmap records: width, height, and width × height raster bytes |
+| `$0F85–$0F9E` | One-byte interpreter and indirect handler dispatch |
+| `$0F9F` | Special zero-command native frame handoff |
+| `$1953–$1972` | Sixteen executable bytecode words, native handler addresses |
+| `$19B0–$19CF` | Separate eight-pointer controller dispatch tables |
+| `$19D0–$1A07` | Two seven-record, four-byte player reaction parameter tables |
+| `$1A08–$1A1F` | Six source-image and framebuffer-destination address pairs |
+| `$1A24–$1A2B` | Four native state destinations selected by a biased index starting at `$1A22` |
+| `$1A2C–$1A90` | 13 keyed state cases, two parallel adjustment tables, bounds and relative-position classifier |
+| `$1A91–$1B67` | 70 explicitly decoded bytecode instructions, 215 bytes |
+| `$1D17–$1D2A` | Controller direction selector bytes, indexed by native code |
+| `$1D50–$1D9B` | 38 pairs of hardware sound-output parameters |
+| `$1D9C–$1E27` | Five original timed sound data programs, not native executable code |
+| `$1E28–$1FA1` | Encoded impact captions and 19 indexed message records |
+| `$1FA2–$1FFF` | Original erased ROM fill |
 
-**Important limitation:** the old generator starts from reset/IRQ addresses `0`, `8` and `16`. Its reachability traversal does not follow indirect jumps through the 16-word table. **This cycle corrected that central weakness:** all 16 handler addresses were read from the original vector table at `$1951`, then supplied as additional roots to the native recovery traversal. All 16 now have recovered entry instructions. The extra 204 native instructions were recovered without pretending unrelated bytes are executable. The remaining `DB` regions include original interpreted bytecode and game data, plus gaps whose control flow has not yet been demonstrated.
+Native routines such as `TICK_IRQ_DELAY_COUNTER` (`$0EF5`), `ACCUMULATE_ENTITY_COORDINATES` (`$0FD8`), `RESOLVE_INDEXED_GRAPHIC_POINTER` (`$11B3`), `ACCESS_GAME_PARAMETER_RECORD` (`$1339`), `DEBOUNCE_INPUT_PORT_02` (`$1698`) and `CALCULATE_SIGNED_COORDINATE_DIFF` (`$17EF`) retain their evidence-based labels.
 
-The source's existing `DB` records also include **real packed bitmap/text and filler regions**, where `DB` is the proper assembler representation. “No raw DBs” should mean **no unexplained executable bytes left raw**, not forcing graphics/strings into fake CPU instructions.
+### Native graphics and sound findings
 
-### Byte preservation and verification
+The graphics table at `$0301` is a **two-stage word-pointer index**, not raw pixel art. Fifteen indexed groups have five frame selections each, plus a separate six-pointer auxiliary block. The native routine at `$11B3` loads two pointers, then reads the image's width and height from its first two bytes. The 69 image records are exact: every height × width payload ends at the next record. The image crossing ROM boundary `$0800` is continuous.
 
-The regenerated `src/boothill.asm` now converts 333 previously raw bytes to native instructions by following the real 16-entry vector table and traces. A separate independent, memory-based reconstruction covered **all 8,192 address bytes** of the original assembly, generated the updated source, and verified its reconstructed byte output **against the original 8,192 bytes with zero differences**. This is a byte-preservation check of source statements and original ROM contents, **not a zmac assembler execution**. The existing baseline's successful zmac build remains the previously recorded assembly verification. Run `build.sh` locally to complete an external assembler-roundtrip test.
+The text renderer at `$014D` uses `$0171 + 10 × glyph_number`. Ten digits, blank, 26 letters and two special glyphs occupy `$017B–$0300`. The previous description of `$0200` as a separate graphics boundary was incorrect: it is inside a glyph.
 
-The build pipeline currently regenerates `src/boothill.asm` from `tools/recover_8080.py` and uses Python helpers. The generator was updated, rather than relying on manual changes that would be overwritten. Existing build scripts were left unchanged in this cycle.
+The sound engine is native, but its programs are data. Interrupt processing at `$0F18–$0F61` reads a timed stream through RAM `$2000`, uses indexed pairs from `$1D50` to write ports `$05/$06`, and advances to the next event or stops. Bytecode word `$10` installs that sound-data pointer. Event callback word `$04` installs a **different** address in RAM `$200F`. These must not both be called native continuations.
 
-## 6. Next disassembly recovery pass
+Details: [native graphics and sound](graphics-sound-re.md).
 
-1. **Trace additional computed call sites and indirect native transfers** now that all sixteen interpreter handler roots are decoded; continue classifying previously unknown ranges.
-2. **Split interleaved graphics, text, scripts and native tables** with stronger field-level types, functional labels, and exact boundaries.
-3. **Replace raw DB only where executable paths are proven**; retain proper data directives for sprites, instruction strings, tables, padding and interpreter scripts.
-4. **Run local zmac v1.3 rebuild and four-bank compare**. This pass verified source-to-ROM bytes independently but did not execute zmac.
-5. Compare game-loop scheduler and drawing algorithms to Sea Wolf, the 8080 baseball lineage, and the 3159/3164 console BIOS; test full routines rather than generic opcode fragments.
+### Shared-ROM game-state tables
+
+The two-stage action classifier `$146C–$1494` deliberately shares bytes with the entity screen-clear pointer table. In particular, the original `$5E,$2E` at `$198A–$198B` are both correction operands for different coordinate ranges **and** the little-endian video destination `$2E5E`. The native reads have been traced in each context. This is original intentional ROM data reuse, not duplicated constants.
+
+The consumer-driven [action-classifier analysis](action-classifier-re.md) gives the exact native branch sequence and a computed input-to-class table covering `$0E–$FE`.
+
+## 6. Original byte inventory and evidence gates
+
+The original recovered address-space accounting (from the October ROM study) was 3,566 native instruction bytes, 72 native dispatch-vector bytes, and 4,554 address-annotated source-data bytes. These total the complete **8,192-byte** four-device ROM image. The current pass does **not** claim a new zmac assembly result.
+
+The new, independent **source-data** comparison checked all 11 reconstructed data regions, including literal strings, symbolic `DW` graphics pointers and native bytecode operands, against the original ROM-address-annotated `DB` bytes.
+
+| Gate | Status |
+| --- | --- |
+| Original source data, 4,554 byte positions | **4,554 matched, 0 mismatches** |
+| Native operation/operand interpretation | Source-reviewed; names describe observed operations |
+| 16 word-handler vector pointers | Source typed as `DW`, original handler addresses retained |
+| Linux original zmac v1.3 assembly and original ROM SHA-1 | **Not executed on the updated branch** |
+| Windows zmac v1.3 and original ROM SHA-1 | **Not executed** |
+| MAME runtime and physical board | **Not executed** |
+
+This prevents a structural interpretation from being mistaken for verified machine-code identity. [Detailed data audit](rom-data-audit.md).
+
+## 7. Outstanding research and technical debt
+
+The outstanding work is *functional validation*, not identifying the original data boundary shapes. Specific sprite identities, game-display control effects, rare invalid input values, hardware I/O decode and screen mirroring need MAME/hardware traces. The exhaustive native 8080 build and original SHA-1 comparison remain required.
+
+All builds and verification are local: **no GitHub Actions**. See [the sprint plan](SPRINT-PLAN.md) and [technical-debt inventory](TECHNICAL-DEBT.md).
 
 ## Primary links
 
-- [Original ROM and generated code](../README.md)
-- [Handler byte signatures and vector evidence](framework-lineage.md)
-- [Decoded game-script packets](bytecode-programs.md)
-- [Machine-readable recovery edges](recovery.json)
-- [8080 baseball interpreter lineage](https://github.com/lizard43/dnaTERSE/blob/main/docs/INTERPRETER-ANCESTRY.md)
-
-## 7. Hard ROM-backed recovery cycle — v20261031-0003
-
-### Verified binary accounting
-
-| ROM classification | Count | Bytes |
-| --- | ---: | ---: |
-| Recovered native 8080 instruction statements | **2,150** | **3,566** |
-| Explicit symbolic `DW` vector entries | **36** | **72** |
-| Preserved data (`DB`) | **528 records** | **4,554** |
-| **Total** | | **8,192** |
-
-The 528 `DB` records should **not** be compared directly with the prior 411: display bitmap rows were broken into shorter groups to show graphical bit patterns inline. Most are now classified as graphics, encoded messages, scripts, lookup tables or padding. Of the data, **3,359 bytes** carry inline MSB-first eight-pixel representations. Only **18 bytes across three residual gaps** remain labeled unclassified: `$000F` (1 byte) and `$011F–$012F` (17 bytes).
-
-An independent source-reader reconstructed every byte from the updated source's instruction-byte comments, `DB` data and resolved `DW` symbols. Comparison with the merged original reconstruction returned **0 differences across 8,192 addresses**, with no duplicated or missing addresses and no unresolved function symbols. This is **not a zmac assembler-run result**. A zmac v1.3 assembler roundtrip and comparison of all four devices is still required as a separate test.
-
-### Additional native code recovered
-
-- **`$18BC`**: Game-state destination selected via the indirect `JP (HL)` at `$18BB`.
-- **`$18E4` and `$1902`**: Other native destinations from the game-state vector words in the ROM; recovered into instructions with branch labels, not raw `DB`.
-- **`$1C95`**: Native transfer destination recorded directly in the decoded interpreter script at `$1AE8`; now traced as a complete native routine.
-- **`$15BC`, `$15C5`, `$15CB`**: Native joystick callback bodies. These use dedicated RAM state at `$205B/$2020` and `$206D/$2021` and share the updater beginning `$15CB`. The caller `$15AA–$15B3` selects a 16-bit destination and uses `JP (HL)`.
-
-### Previously raw vector tables now typed as words
-
-| CPU ROM range | Structure | Original references |
-| --- | --- | --- |
-| `$1953–$1972` | 16-word bytecode native-handler table (`DW`) | Dispatcher `$0F92` loads base `$1951` and adds 2×opcode |
-| `$19B0–$19BF` | Eight controller/player 1 callbacks (`DW`) | `$1569` loads `$19B0`, called via `$15AA–$15B3` |
-| `$19C0–$19CF` | Eight controller/player 2 callbacks (`DW`) | `$157D` loads `$19C0`, called via `$15AA–$15B3` |
-| `$1A24–$1A2B` | Four native game-state jump destinations (`DW`) | `$18B2` loads table base `$1A22`, adds doubled index and jumps indirectly |
-
-**Indexing detail:** the handler table begins at `$1953`, not `$1951`: token `$01` uses base + 2. Likewise the game-state code loads `$1A22` and the first confirmed native destination is at `$1A24`; the active state numbering is offset from the base.
-
-The `$19B0` and `$19C0` tables each repeat a primary callback for seven of eight positions, using a different eighth destination. This is a direct, data-backed explanation of the previously unresolved `$15BC` and `$15C5` code.
-
-### ROM artwork and data
-
-- `$017B–$0E99`: Glyphs, packed shapes and graphics frames. Each `DB` line renders actual bits using `#` for 1 and `.` for 0; MSB on the left. A rendered eight-bit row is a *view of the bytes*, not an assertion that every group is a complete 8×8 sprite.
-- `$1973–$1A90`: Data parameters and table-driven game-state/animation content, including the controller vectors and game-state vectors above.
-- `$1A91–$1B67`: Native-installed interpreted program area; retained as **bytecode**, not misleading 8080 mnemonics.
-- `$1D17–$1D2A`: Controller-direction data referenced by the `$1C95` routine.
-- `$1D50+`: Other native parameter and coordinate tables.
-- `$1E4E–$1F9D`: Encoded display text and instructions with inline readable-character hints.
-- `$1F9E–$1FFF`: Trailing ROM filler.
-
-For comparability to DNA's other projects, **the 10-byte handler lookup at `$0F95` remains byte-identical to the other early 8080 implementations**. This expanded recovery also exposes *application-level* native dispatch using word tables for controller events and game states. Neither is TERSE's later BC/SP/IX/IY threaded architecture, nor does the mere presence of a dispatcher make the 1977 console BIOS a derivative of Boot Hill.
-
-### Source-generation persistence
-
-The existing `tools/recover_8080.py` now seeds the recovered indirect native roots, emits named functional entry points and bytecode vector words, preserves game-state and input callback tables as `DW`, and emits bit-level graphics annotations. This was an update to the pre-existing reconstruction generator, not a new build-system dependency.
-
-**Remaining targeted work:** confirm the 18 unresolved bytes with call-site/board context, improve semantic labels on non-dictionary support routines currently named `NATIVE_XXXX`, and run the original local zmac v1.3 build and bank-by-bank binary comparison. Never rewrite authentic image, text or script data into fake instructions simply to eliminate `DB`.
-
-## 8. v20261031-0004 — native label and interpreter semantic recovery
-
-This pass audits the distinction between a native **CALL subroutine**, an instruction **backedge loop**, and a local **conditional branch**. The earlier disassembly called each of these `NATIVE_XXXX`, even when no independent native function existed at that address.
-
-The source now uses proof-backed names for startup RAM testing and checksum comparison, IRQ frame phases, script initialization, entity field operations, word-pointer lookup, score-nibble formatting, native-copy helpers, and each of the 16 interpreter handlers. Other recovered blocks use structural `SUB_<region>_<address>`, `LOOP_<region>_<address>`, and `PATH_<region>_<address>` names. They are intentionally *not* assigned unsupported gameplay identities. Correcting the call-graph classification identified **39 additional callable subroutines** that had initially been marked as ordinary path labels.
-
-The startup comparator at `$00E4` loads the **ROM-check signature data** at `$011F`, indexes it with DE, and compares against the accumulator; these 17 bytes are now classified, not raw unknown. The single byte `$000F` separates the interrupt vectors. Retaining them as `DB` is the correct representation.
-
-Each word entry includes an assembly header with its exact opcode `$01–$10`, zero-to-seven-byte inline operand count and observed native side effects. Full details, including the zero-token scheduler, script state at RAM `$2006`, word vector table `$1953–$1972`, the `$0F95` shared 8080 native lookup and non-TERSE ABI comparisons, are in [Boot Hill interpreter words and ABI](boot-hill-interpreter-words-abi.md).
-
-**Independent verification:** The semantic source was parsed back into the original 8,192-address ROM map. All 8,192 bytes matched the merged baseline exactly, with no gaps, duplicates, unresolved symbols or differences. Additionally, **130 symbolic 16-bit instruction operands** were resolved and compared to their original encoded address bytes with zero mismatches. This does not replace executing the original zmac assembler; a fresh local zmac build has not been run in this pass.
-
-The existing `tools/recover_8080.py` was updated so the semantic labeling, word ABI headers and ROM-check classifications can be reproduced. The original ROM devices and game behavior were not modified.
-
-### v20261031-0004 additional call-graph analysis
-
-After the initial structural rename, a direct review of the native `CALL` targets distinguished **39 previously misclassified subroutines** from ordinary branches. A second routine-level pass examined actual instruction bodies and their immediate callers, assigning **42 more behavior-based names** in the generated and checked-in assembly. Examples:
-
-| CPU | New name | Verified basis |
-| --- | --- | --- |
-| `$0EF5` | `TICK_IRQ_DELAY_COUNTER` | Decrements RAM `$2002` when nonzero |
-| `$0FD8` | `ACCUMULATE_ENTITY_COORDINATES` | Adds motion components to adjacent entity bytes |
-| `$1063` | `ADVANCE_THREE_STATE_COUNTER` | Increments `$2054` and wraps at three |
-| `$1091` | `COPY_ENTITY_STATE_FIELDS` | Copies selected state bytes from DE to HL |
-| `$10C8` | `COPY_ENTITY_POSITION_PAIR` | Copies a two-byte position from DE to HL |
-| `$11D4` | `OUTPUT_CONTROL_PORT_01` | Writes low three bits of E to output `$01` |
-| `$1232` | `SAMPLE_MUX_AND_MERGE_STATE` | Uses OUT `$02`, IN `$03`, merges into record fields |
-| `$1339` | `ACCESS_GAME_PARAMETER_RECORD` | Saves `$2050` and uses parameter table `$1973` |
-| `$1698` | `DEBOUNCE_INPUT_PORT_02` | Compares consecutive port `$02` reads and switch bit `$40` |
-| `$16DD` | `DRAW_SCORE_DISPLAY_FIELD` | Formats score bytes and renders at `$240F` |
-| `$171A` | `DISPATCH_PENDING_GAME_FLAGS` | Tests successive bits of RAM `$204B` and calls handlers |
-| `$17EF` | `CALCULATE_SIGNED_COORDINATE_DIFF` | Subtracts position values and produces a signed difference |
-| `$1841` | `NEGATE_HL_TWOS_COMPLEMENT` | Complements both halves of HL and increments |
-
-The source now has **zero `NATIVE_XXXX` occurrences** and all sixteen interpreter word headers are annotated inline. Remaining `SUB_...`, `LOOP_...`, and `PATH_...` labels convey independently observable call/branch structure rather than an invented gameplay meaning; this is deliberate. Fully identifying every internal game-state branch requires additional runtime or functional tracing.
-
-All original `DB` regions are accounted for as ROM program data, artwork, constants, text, interpreter streams, vector padding, or ROM-check reference bytes. A `DB` directive for *real data* is not a disassembly defect. The only native addresses not given a specific functional name are structurally classified blocks whose higher-level purpose is not yet established.
+- [Primary native assembly](../src/boothill.asm)
+- [Bytecode handler ABI](boot-hill-interpreter-words-abi.md)
+- [All 70 decoded script commands](bytecode-programs.md)
+- [Graphics and sound RE](graphics-sound-re.md)
+- [Action classifier and shared ROM bytes](action-classifier-re.md)
+- [4,554-byte original data audit](rom-data-audit.md)
+- [Baseline source-recovery metadata](recovery.json)
+- [DNA interpreter lineage comparison](framework-lineage.md)

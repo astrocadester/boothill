@@ -1,6 +1,6 @@
 # DNA interpreter ancestry: boothill
 
-**Revision:** v20261031-0004
+**Current source revision:** v20261121-0001
 
 **[Complete word-by-word native ABI and script interpretation](boot-hill-interpreter-words-abi.md).** The original ROM word table occupies `$1953–$1972`; `$1951` is its pre-index base, used with `2 * opcode`.
 
@@ -55,8 +55,10 @@ design. Similar mechanism alone does not prove inherited source.
 
 ## v20261031-0004: semantic interpreter-source recovery
 
-The assembly now separates **callable subroutines** from **backedge loops** and **ordinary branch blocks**, instead of labeling all three `NATIVE_XXXX`. Instruction headers name verified behaviors such as the boot RAM test, ROM-check comparison, interrupt phases, counter-decrement helper, entity record/graphics lookup, score formatting and native script continuation. All sixteen executable dictionary words now have inline opcode, argument byte count and state-effect comments.
+The assembly now separates **callable subroutines** from **backedge loops** and **ordinary branch blocks**, instead of labeling all three `NATIVE_XXXX`. Instruction headers name verified behaviors such as the boot RAM test, ROM-check comparison, interrupt phases, counter-decrement helper, entity record/graphics lookup, score formatting, direct game-script branches and interrupt-driven sound data playback. All sixteen executable dictionary words now have inline opcode, argument byte count and state-effect comments.
 
-The additional ROM-check comparison data at `$011F–$012F` is referenced from the native boot checksum routine at `$00E4`; `$000F` is vector padding. These remain data. Real graphics, lookup tables, encoded messages and compiled bytecode appropriately retain data directives, including graphics pixel comments.
+The additional ROM-check comparison data at `$011F–$012F` is referenced from the native boot checksum routine at `$00E4`; `$000F` is vector padding. These remain data. The new hard-RE pass resolves the exact font and graphics tables (39 glyphs, 96 graphic word pointers and 69 sized bitmap records), the five sound-data programs and 19 indexed messages. It also demonstrates the original ROM byte overlap at `$198A–$198B`, which acts as both a position correction and the screen destination `$2E5E`. See [original data identity audit](rom-data-audit.md) and [shared action classifier](action-classifier-re.md).
 
 For the exact interpreter state, execution sequence, handler addresses, argument widths and two decoded example scripts, read [Boot Hill interpreter words and ABI](boot-hill-interpreter-words-abi.md). Bytecode opcode `$00` is a frame scheduler escape, not a 17th handler.
+
+Native source comments and source-data identity are independently verified, but the updated branch's complete zmac/MAME execution remains a local gate. There is no GitHub Actions workflow.
