@@ -116,3 +116,7 @@ The parameter consumer at $1339 selects a coordinate band from descending thresh
 ### Linux native qualification — 2026-12-05
 
 User-reported `./build.sh` on baseline `21e4e4d16188dc6aa9e852346ae4c2c5000cd6b6`: PASS, 8,192 bytes, all four original device SHA-1 values matched; `roms/boothill.zip` packaged successfully. The subsequent source-label/comment changes require a repeat native build. Windows and MAME qualification remain pending.
+
+### Bitmap identity pass — 2026-12-05
+
+Inspecting the raster rows in LSB-first order within each byte makes the connected silhouettes visible. The original byte values and MSB-first inline source art remain unchanged. The 48×36 direct-copy image at $0DAF depicts a covered wagon (canopy and two spoked wheels); the three direct overlay sizes depict cacti. Groups 05–11 are seven cowboy upper-body aiming poses, each with five size variants. Groups 12–14 are three lower-body/leg poses, each with five size variants. Source names now distinguish these 54 bitmap records. The remaining 15 records retain dimensional names until their identities are established. Exact pose orientation and gameplay selection remain subject to MAME validation. The source comment cleanup retains operational details; longer trace explanations are maintained here and in the action-classifier document.
