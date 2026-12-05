@@ -93,9 +93,9 @@ Controller inputs select callbacks through two eight-pointer player tables. Two 
 
 ## Research and verification
 
-The reconstruction identifies all 16 interpreter handlers, the frame-yield command, both complete scripts, the two-level graphics index and bitmap record layout, sound programs, player reaction records, coordinate threshold tables and 13-case entity adjustment tables. Source labels now describe operation-level native behavior. A second native-consumer pass also recovered video-RAM screen-clear pointers, event bitmap-to-screen maps, a controller input normalization lookup, and **shared ROM bytes used both as screen addresses and entity-position corrections**. See [entity action-classifier RE](docs/action-classifier-re.md). Visual identification of every bitmap and complete gameplay-semantic validation remain separate RE gates.
+The reconstruction identifies all 16 interpreter handlers, the frame-yield command, both complete scripts, the two-level graphics index and bitmap record layout, sound programs, player reaction records, coordinate threshold tables and 13-case entity adjustment tables. Source labels now describe operation-level native behavior. A second native-consumer pass also recovered video-RAM screen-clear pointers, event bitmap-to-screen maps, a controller input normalization lookup, and **shared ROM bytes used both as screen addresses and entity-position corrections**. See [entity action-classifier RE](docs/action-classifier-re.md). All 69 bitmap records have descriptive family names. The 18-byte entity rendering record and secondary sprite offset tables are decoded. Remaining silhouette identities and gameplay-specific flags require runtime confirmation.
 
-Verification stages are separate: source review, native assembly and SHA-1 matching, MAME launch and hardware validation. The Linux native baseline passed all four original ROM checksums on December 5, 2026; final source edits require a repeat build. Windows and MAME qualification remain pending. Run `./build.sh` or `build.bat` to establish the byte-verification gate, and then launch MAME.
+Verification stages are separate: source review, native assembly and SHA-1 matching, MAME launch and hardware validation. The Linux native baseline passed all four original ROM checksums on December 5, 2026; final source edits require a repeat build. MAME 0.289 launch and gameplay sample passed; Windows batch script passed static review, with Windows execution unavailable. Run `./build.sh` or `build.bat` to establish the byte-verification gate, and then launch MAME.
 
 The [complete original-data audit](docs/rom-data-audit.md) compares all **4,554 original DB-source bytes** against their reconstructed positions and finds no mismatches. This is source-data verification, not a completed native assembly or MAME test.
 
@@ -105,3 +105,7 @@ See [current sprint plan](docs/SPRINT-PLAN.md), [technical debt and verification
 ### Linux native qualification — 2026-12-05
 
 User-reported `./build.sh` on baseline `21e4e4d16188dc6aa9e852346ae4c2c5000cd6b6`: PASS, 8,192 bytes, all four original device SHA-1 values matched; `roms/boothill.zip` packaged successfully. The subsequent source-label/comment changes require a repeat native build. Windows and MAME qualification remain pending.
+
+### Qualification update — 2026-12-05
+
+User's latest Linux build passed all four original ROM SHA-1 checks and packaged the MAME set. MAME 0.289 displayed both cowboys, covered wagon, score/countdown and DRAW! message. Windows batch script was reviewed against the Linux script: matching assembler arguments, bank order, sizes, hashes, error checks and ZIP packaging. Windows execution is unavailable; static review is accepted for this closeout, not recorded as an execution pass. Final symbol-only source edits require a repeat Linux build.
