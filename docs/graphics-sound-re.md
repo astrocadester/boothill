@@ -82,3 +82,32 @@ The 8-entry lookup at `$15B4` is also now identified as the controller bit-field
 ## Validation gates
 
 **Completed:** independent byte-count checks for all 69 bitmap headers/bodies, all 96 graphic pointers, every sound sequence and tone table, and the reconstructed font/message ranges. Every indexed bitmap header plus width × height raster bytes reaches its next validated boundary. **Not yet executed:** the complete zmac v1.3 assembly, per-device original SHA-1 comparison, MAME run, and physical hardware test. These remain separate required gates. No GitHub Actions are used.
+
+## Final native-consumer pass — 2026-12-05
+
+### Message controls
+
+The indexed message entry at $1B6B scans high-bit markers, decrements the requested one-based index for each marker, and passes the selected marker's low seven bits to $0130. This is a glyph count, not a byte length. The renderer ignores further negative bytes. For a nonnegative byte below $30 it advances the video destination by $30 minus that byte, without decrementing the glyph count. Each destination increment crossing a 32-byte boundary adds two to D. A glyph writes ten bytes with stride $20 and consumes one count. Encoded $40 is a blank, $5B has an exclamation-shaped raster, and $5C has a wedge-shaped raster; neither is the literal ASCII punctuation represented by its encoding.
+
+| Control | Destination increments | Example |
+|---|---:|---|
+| $2D | 3 | Press one or two player buttons / final instruction |
+| $2B | 5 | Press one player button |
+| $2A | 6 | Player handles instruction |
+| $29 | 7 | Insert one more coin |
+| $28 | 8 | Computer controls instruction |
+| $27 | 9 | To start game |
+| $26 | 10 | Insert coin |
+| $25 | 11 | Boot Hill title |
+| $24 | 12 | Get ready / blank row |
+| $20 | 16 | Separator |
+| $1D | 19 | Single player |
+| $13 | 29 | SHOT ME |
+
+Message 7 is an intentional marker-only entry: its count is nine, the following high-bit marker is ignored by the renderer, and the next spacing control and nine blank glyphs are consumed. Message 8 starts at that second marker and produces the same output. The $00 at the end of the stored stream is not a general renderer terminator: if consumed by $0130 it would advance 48 destination columns. Normal indexed rendering stops at its glyph count.
+
+### Raster consumers and player parameters
+
+The direct event renderer at $1BBE loads the 6-by-36 raster at $0DAF and destination $3A0D. The same direct-copy routine at $1BF7 consumes the three cactus-shaped records at $0AE4/$0B00/$0B17 through six image/destination pairs. It loads width into C and height into B, copies C bytes, then advances the destination by $20 for each row. Unlike the indexed entity renderer at $1194/$11EB it does not pass the source through the shift hardware. The three cactus-shaped images and the direct event panel are separate from the fifteen indexed graphic groups. Exact on-screen orientation and panel identity require runtime confirmation.
+
+The parameter consumer at $1339 selects a coordinate band from descending thresholds $A0,$80,$60,$30,$0E. For coordinates >=$0E the respective ranges are $A0-$FF, $80-$9F, $60-$7F, $30-$5F and $0E-$2F. At $1350 the upper input/status nibble becomes a nonzero selector (zero maps to one). $135B stores the selector at player record offset 4, and the band at offset 5, performs the keyed adjustment, and stores the resulting C at offset 13. For selector >=11 the subsequent two-byte lookup uses index 5 rather than the coordinate band. The two tables at $1998/$19A4 are copied to $2065-$2066 and $2077-$2078 respectively (player offsets 10-11). Their low bytes are identical; high byte differs for bands 0, 1 and 4. These are paired values, not ROM pointers. Final gameplay names for the two fields remain open pending runtime evidence.
