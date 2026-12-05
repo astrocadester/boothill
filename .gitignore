@@ -1,7 +1,8 @@
-/build/
-/roms/*
+cfg/
+build/
+roms/*
 !/roms/original/
 !/roms/original/boothill.zip
-/src/zout/
+src/zout/
 *.pyc
 __pycache__/
