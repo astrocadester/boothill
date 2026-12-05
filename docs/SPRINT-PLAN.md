@@ -4,7 +4,7 @@ The original 8080 ROM bytes and recovered native instruction flow remain authori
 
 | Task | Status | Verification and next action |
 | --- | --- | --- |
-| BH-RE-001 Native reproducible builds | Implemented, verification pending | Linux and Windows use zmac v1.3; run both and confirm four original SHA-1s |
+| BH-RE-001 Native reproducible builds | Linux baseline PASS | Repeat after final source changes; Windows pending |
 | BH-RE-002 ROM source layout | Implemented | One 8 KB assembly source; generated listing only in `build/` |
 | BH-RE-003 16-command interpreter ABI | Documented | Cross-reference all 16 handlers in native code |
 | BH-RE-004 Both complete interpreted scripts | Structured | 70 command records covering 215 original bytes; byte-exact assembly check pending |
@@ -18,3 +18,8 @@ A source-only data audit confirms all 4,554 original address-annotated DB bytes 
 Original source authority, native compiler verification, MAME and hardware are separate gates. See `ENGINEERING-RULES.md`.
 
 Source-level structural evidence: [graphics/sound RE](graphics-sound-re.md).
+
+
+### Linux native qualification — 2026-12-05
+
+User-reported `./build.sh` on baseline `21e4e4d16188dc6aa9e852346ae4c2c5000cd6b6`: PASS, 8,192 bytes, all four original device SHA-1 values matched; `roms/boothill.zip` packaged successfully. The subsequent source-label/comment changes require a repeat native build. Windows and MAME qualification remain pending.
