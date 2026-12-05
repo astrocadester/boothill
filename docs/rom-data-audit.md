@@ -47,3 +47,8 @@ This confirms that the source-level data reorganization did not alter original b
 - MAME: `mame boothill -rompath roms -window -skip_gameinfo`
 
 Both scripts are Python-free and check the original four device SHA-1 values. These local build and MAME gates remain **not executed** for the current PR branch. GitHub Actions are not used.
+
+
+### Linux native qualification — 2026-12-05
+
+User-reported `./build.sh` on baseline `21e4e4d16188dc6aa9e852346ae4c2c5000cd6b6`: PASS, 8,192 bytes, all four original device SHA-1 values matched; `roms/boothill.zip` packaged successfully. The subsequent source-label/comment changes require a repeat native build. Windows and MAME qualification remain pending.
