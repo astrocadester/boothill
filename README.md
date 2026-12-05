@@ -95,8 +95,13 @@ Controller inputs select callbacks through two eight-pointer player tables. Two 
 
 The reconstruction identifies all 16 interpreter handlers, the frame-yield command, both complete scripts, the two-level graphics index and bitmap record layout, sound programs, player reaction records, coordinate threshold tables and 13-case entity adjustment tables. Source labels now describe operation-level native behavior. A second native-consumer pass also recovered video-RAM screen-clear pointers, event bitmap-to-screen maps, a controller input normalization lookup, and **shared ROM bytes used both as screen addresses and entity-position corrections**. See [entity action-classifier RE](docs/action-classifier-re.md). Visual identification of every bitmap and complete gameplay-semantic validation remain separate RE gates.
 
-Verification stages are separate: source review, native assembly and SHA-1 matching, MAME launch and hardware validation. The current changes have **not yet been executed through the bundled zmac or MAME in this session**. Run `./build.sh` or `build.bat` to establish the byte-verification gate, and then launch MAME.
+Verification stages are separate: source review, native assembly and SHA-1 matching, MAME launch and hardware validation. The Linux native baseline passed all four original ROM checksums on December 5, 2026; final source edits require a repeat build. Windows and MAME qualification remain pending. Run `./build.sh` or `build.bat` to establish the byte-verification gate, and then launch MAME.
 
 The [complete original-data audit](docs/rom-data-audit.md) compares all **4,554 original DB-source bytes** against their reconstructed positions and finds no mismatches. This is source-data verification, not a completed native assembly or MAME test.
 
 See [current sprint plan](docs/SPRINT-PLAN.md), [technical debt and verification record](docs/TECHNICAL-DEBT.md), and [original interpreter lineage research](docs/framework-lineage.md).
+
+
+### Linux native qualification — 2026-12-05
+
+User-reported `./build.sh` on baseline `21e4e4d16188dc6aa9e852346ae4c2c5000cd6b6`: PASS, 8,192 bytes, all four original device SHA-1 values matched; `roms/boothill.zip` packaged successfully. The subsequent source-label/comment changes require a repeat native build. Windows and MAME qualification remain pending.
