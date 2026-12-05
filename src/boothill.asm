@@ -313,6 +313,9 @@ ROM_CHECK_FAILURE_DISPLAY_CODES:
         DB "HHGGFFED"
 
 ; Interpret encoded character stream into display bytes ($0130).
+; A is the remaining glyph count, DE the video destination. Negative bytes
+; are skipped. Bytes below $30 advance DE by $30-byte without consuming
+; a glyph count; only a rendered glyph decrements A.
 DISPLAY_ENCODED_TEXT:
         PUSH AF
 
@@ -832,10 +835,11 @@ FONT_Z:
         DB $7E    ; $08 .######.
         DB $7E    ; $09 .######.
 
-; The text renderer uses 10 scanlines per symbol. The two glyphs after Z
-; are control/decoration glyphs for encoded values $5B and $5C.
+; The text renderer uses 10 scanlines per symbol. Encoded $5B selects
+; an exclamation-shaped glyph; $5C selects a decorative wedge glyph.
+; The ASCII bracket and backslash are encoding values, not drawn shapes.
 
-FONT_OPEN_BRACKET:
+FONT_EXCLAMATION:
         DB $C0 ; 00 ##......
         DB $C0 ; 01 ##......
         DB $C0 ; 02 ##......
@@ -847,7 +851,7 @@ FONT_OPEN_BRACKET:
         DB $C0 ; 08 ##......
         DB $C0 ; 09 ##......
 
-FONT_BACKSLASH:
+FONT_DECORATIVE_WEDGE:
         DB $10 ; 00 ...#....
         DB $38 ; 01 ..###...
         DB $38 ; 02 ..###...
@@ -4686,7 +4690,8 @@ FIRST_ENTITY_SCREEN_CLEAR_DESTINATIONS:
         DW $3013   ; selection 3, video RAM
         DW $3814   ; selection 4, video RAM
 
-; Six 16-bit parameter values, looked up using ADD HL,BC twice.
+; Six two-byte player parameter records, indexed by coordinate band
+; (or index 5 for upper status nibble >= $0B). Stored at RAM $2065-$2066.
 FIRST_ENTITY_INDEXED_PARAMETER_WORDS:
         DW $0015 ; indexed state 0
         DW $0012 ; indexed state 1
@@ -4695,7 +4700,8 @@ FIRST_ENTITY_INDEXED_PARAMETER_WORDS:
         DW $000E ; indexed state 4
         DW $0000 ; indexed state 5
 
-; Six 16-bit parameter values, looked up using ADD HL,BC twice.
+; Matching records stored at RAM $2077-$2078. Low bytes equal the first
+; player table; high byte differs at indices 0, 1 and 4.
 SECOND_ENTITY_INDEXED_PARAMETER_WORDS:
         DW $0115 ; indexed state 0
         DW $0112 ; indexed state 1
@@ -5198,7 +5204,7 @@ WORD_CHECK_EVENT:
 ; STORE_EVENT_STATUS_AND_PREPARE_DISPLAY ($1BBE)
 STORE_EVENT_STATUS_AND_PREPARE_DISPLAY:
         LD ($2047),A
-        LD HL,$0DAF
+        LD HL,BITMAP_6X36_FRAME_01
         LD DE,$3A0D
         CALL LOAD_COPY_COUNT_FROM_STREAM
         LD HL,EVENT_RENDER_CONFIG_FIRST
@@ -5237,7 +5243,7 @@ LOOKUP_EVENT_DISPLAY_PARAMETER:
         RET
 
 ; load copy count from stream ($1BF7).
-; Read a 16-bit byte count and advance source
+; Read raster width into C and height into B; advance source past header
 LOAD_COPY_COUNT_FROM_STREAM:
         LD C,(HL)
         INC HL
@@ -5246,7 +5252,7 @@ LOAD_COPY_COUNT_FROM_STREAM:
         EX DE,HL
 
 ; copy counted bytes ($1BFC).
-; Copy successive bytes from DE to HL using BC count
+; Copy C bytes per row for B rows; destination stride is $20
 COPY_COUNTED_BYTES:
         PUSH BC
         PUSH HL
@@ -5706,7 +5712,8 @@ MESSAGE_INSERT_TWO_MORE_COINS:
 MESSAGE_TWO_PLAYER_GAME:
         DB $93,$2A,"FOR@TWO@PLAYER@GAME"
 
-; Index 07 | ROM $1ECE | 1 bytes.
+; Index 07 | ROM $1ECE | 1 byte. Count 9; the renderer skips the next
+; high-bit marker and uses the following record's spacing and blank glyphs.
 MESSAGE_BLANK_ROW_MARKER:
         DB $89
 
@@ -5730,7 +5737,7 @@ MESSAGE_GET_READY:
 MESSAGE_DRAW:
         DB $89,$24,"@@DRAW[@@"
 
-; Index 13 | ROM $1F09 | 14 bytes.
+; Index 13 | ROM $1F09 | 14 bytes. Twelve $5C glyphs; $20 skips 16 columns.
 MESSAGE_DRAW_SEPARATOR:
         DB $8C,$5C,$5C,$5C,$5C,$5C,$5C,$20,$5C,$5C,$5C,$5C,$5C,$5C
 
@@ -5738,7 +5745,7 @@ MESSAGE_DRAW_SEPARATOR:
 MESSAGE_GAME_OVER:
         DB $89,$24,"GAME@OVER"
 
-; Index 15 | ROM $1F22 | 9 bytes.
+; Index 15 | ROM $1F22 | 9 bytes. Seven glyphs; $13 skips 29 columns.
 MESSAGE_SHOT_ME:
         DB $87,"SHOT",$13,"ME["
 
@@ -5746,11 +5753,11 @@ MESSAGE_SHOT_ME:
 MESSAGE_SHOT_SPACER:
         DB $87,"@@@@",$13,"@@@"
 
-; Index 17 | ROM $1F34 | 29 bytes.
+; Index 17 | ROM $1F34 | 29 bytes. $27 skips 9 and $1D skips 19 columns.
 MESSAGE_TWO_PLAYER_OR_SINGLE:
         DB $9A,$27,"TWO@PLAYER@OR",$1D,"SINGLE@PLAYER"
 
-; Index 18 | ROM $1F51 | 53 bytes.
+; Index 18 | ROM $1F51 | 53 bytes. $2A skips 6 and $28 skips 8 columns.
 MESSAGE_PLAYER_HANDLES_INSTRUCTIONS:
         DB $B2,$2A,"USE@PLAYER@1@HANDLES",$28,"COMPUTER@CONTROLS@OTHER@COWBOY"
 
