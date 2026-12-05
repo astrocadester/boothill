@@ -17,7 +17,6 @@ BH_SCRIPT_PC_RAM             EQU $2006 ; Saved script pointer
 BH_SCRIPT_ROOT_A             EQU $1A91 ; First interpreted program
 BH_SCRIPT_ROOT_B             EQU $1AE7 ; Second interpreted program
 
-
 ; Original indexed-bytecode opcode constants; $00 is a scheduler yield.
 BH_CMD_FRAME_YIELD            EQU $00
 BH_CMD_RETURN_NATIVE          EQU $01
@@ -40,7 +39,7 @@ BH_CMD_SET_SOUND_SEQUENCE_POINTER    EQU $10
         ORG $0000
 ; ROM device romh.cpu | $0000–$07FF
 
-; $0000
+; Initialize control output and enter the startup memory test.
 RESET_ENTRY:
         NOP
         NOP
@@ -48,7 +47,7 @@ RESET_ENTRY:
         OUT ($03),A
         JP BOOT_TEST_VIDEO_RAM
 
-; $0008
+; Save the interrupted registers and enter the first frame phase.
 IRQ_ENTRY_08:
         PUSH AF
         PUSH BC
@@ -59,7 +58,7 @@ IRQ_ENTRY_08:
 IRQ_VECTOR_PADDING_000F:
         DB $00 ; $000F byte between two interrupt vectors
 
-; $0010
+; Save the interrupted registers and enter the alternate frame phase.
 IRQ_ENTRY_10:
         PUSH AF
         PUSH BC
@@ -75,11 +74,11 @@ BOOT_TEST_VIDEO_RAM:
         LD B,$01
         LD DE,$0000
 
-; $0023
+; Test RAM from $2000 through $3FFF with the current bit pattern.
+; D and E accumulate failures at even and odd addresses.
 BOOT_RAM_FORWARD_BEGIN:
         LD HL,$2000
 
-; $0026
 BOOT_RAM_FORWARD_WRITE_TEST:
         OUT ($04),A
         LD (HL),B
@@ -95,19 +94,18 @@ BOOT_RAM_FORWARD_WRITE_TEST:
         LD D,A
         JP BOOT_RAM_ADVANCE_FORWARD
 
-; $003B
 BOOT_RAM_ACCUMULATE_LOW_BYTE:
         OR E
         LD E,A
 
-; $003D
 BOOT_RAM_ADVANCE_FORWARD:
         INC HL
         LD A,H
         CP $40
         JP NZ, BOOT_RAM_FORWARD_WRITE_TEST
 
-; $0044
+; Verify RAM in descending address order and test the complemented pattern.
+; Preserve the accumulated failure masks in D and E.
 BOOT_RAM_REVERSE_SWEEP:
         OUT ($04),A
         DEC HL
@@ -126,12 +124,11 @@ BOOT_RAM_REVERSE_SWEEP:
         LD D,A
         JP BOOT_RAM_INVERT_TEST_PATTERN
 
-; $005F
 BOOT_RAM_REVERSE_LOW_BYTE:
         OR E
         LD E,A
 
-; $0061
+; Write and verify the complement of the current test pattern.
 BOOT_RAM_INVERT_TEST_PATTERN:
         LD A,B
         CPL
@@ -147,16 +144,14 @@ BOOT_RAM_INVERT_TEST_PATTERN:
         LD D,A
         JP BOOT_RAM_REVERSE_CONTINUE
 
-; $0075
 BOOT_RAM_TRACK_LOW_BYTE:
         OR E
         LD E,A
 
-; $0077
 BOOT_RAM_REVERSE_CONTINUE:
         JP BOOT_RAM_REVERSE_SWEEP
 
-; $007A
+; Verify the complemented pattern in ascending order, then clear each cell.
 BOOT_RAM_CLEAR_SWEEP:
         OUT ($04),A
         INC HL
@@ -176,18 +171,17 @@ BOOT_RAM_CLEAR_SWEEP:
         LD D,A
         JP BOOT_RAM_CLEAR_CELL
 
-; $0096
 BOOT_RAM_CLEAR_LOW_BYTE:
         OR E
         LD E,A
 
-; $0098
 BOOT_RAM_CLEAR_CELL:
         XOR A
         LD (HL),A
         JP BOOT_RAM_CLEAR_SWEEP
 
-; $009D
+; Rotate the test pattern through all eight bits before checking failures.
+; If RAM passes, continue with the ROM checksum test.
 BOOT_RAM_TEST_COMPLETE:
         LD A,B
         RLCA
@@ -201,20 +195,18 @@ BOOT_RAM_TEST_COMPLETE:
         LD DE,$2000
         LD B,$00
 
-; $00AF
+; Display the accumulated RAM failure masks as individual bits.
 BOOT_CHECKSUM_WORD_BEGIN:
         LD HL,$0000
         ADD HL,SP
         LD C,$10
 
-; $00B5
 BOOT_CHECKSUM_SHIFT:
         XOR A
         ADD HL,HL
         JP C, BOOT_CHECKSUM_EMIT_BIT
         CPL
 
-; $00BB
 BOOT_CHECKSUM_EMIT_BIT:
         LD (DE),A
         INC DE
@@ -227,14 +219,13 @@ BOOT_CHECKSUM_EMIT_BIT:
         JP NZ, BOOT_CHECKSUM_WORD_BEGIN
         JP ERROR_OUTPUT_HALT_LOOP
 
-; $00CC
+; Initialize the stack and checksum each ROM span.
 BOOT_ROM_CHECK_BEGIN:
         LD SP,$2400
         LD HL,$0000
         LD DE,$0000
         LD C,$04
 
-; $00D7
 FINISH_STARTUP_CHECKSUM_PATH:
         XOR A
 
@@ -260,7 +251,6 @@ ACCUMULATE_ROM_CHECKSUM:
         ADD HL,DE
         LD A,(HL)
 
-; $00F7
 BOOT_ROM_COMPARE_CONTINUE:
         LD HL,$2029
         ADD HL,DE
@@ -307,14 +297,14 @@ ROM_CHECK_FAILURE_DISPLAY_CODES:
 ; Original display alphabet uses $40 as a blank and $41-$5A for A-Z.
         DB "HHGGFFED"
 
-; Interpret encoded character stream into display bytes ($0130).
+; Interpret encoded character stream into display bytes.
 ; A is the remaining glyph count, DE the video destination. Negative bytes
 ; are skipped. Bytes below $30 advance DE by $30-byte without consuming
 ; a glyph count; only a rendered glyph decrements A.
 DISPLAY_ENCODED_TEXT:
         PUSH AF
 
-; $0131
+; Skip high-bit markers and distinguish spacing controls from glyph codes.
 SCAN_ENCODED_MESSAGE_RECORD:
         LD A,(HL)
         INC HL
@@ -324,7 +314,7 @@ SCAN_ENCODED_MESSAGE_RECORD:
         JP P, SELECT_TEXT_GLYPH_ROW
         LD B,A
 
-; $013D
+; Advance one screen byte; at a 32-byte boundary advance the row group.
 ADVANCE_TEXT_SCREEN_COLUMN:
         INC DE
         LD A,E
@@ -333,13 +323,12 @@ ADVANCE_TEXT_SCREEN_COLUMN:
         INC D
         INC D
 
-; $0146
 ADVANCE_MESSAGE_RENDER_COUNTER:
         INC B
         JP NZ, ADVANCE_TEXT_SCREEN_COLUMN
         JP SCAN_ENCODED_MESSAGE_RECORD
 
-; $014D
+; Convert the encoded character to its font index, skipping unused codes.
 SELECT_TEXT_GLYPH_ROW:
         PUSH HL
         PUSH DE
@@ -348,12 +337,10 @@ SELECT_TEXT_GLYPH_ROW:
         JP M, LOAD_TEXT_FONT_ADDRESS
         SUB $06
 
-; $0157
 LOAD_TEXT_FONT_ADDRESS:
         LD HL,$0171
         LD BC,$000A
 
-; $015D
 INDEX_TEXT_GLYPH_ROW:
         ADD HL,BC
         DEC A
@@ -362,7 +349,8 @@ INDEX_TEXT_GLYPH_ROW:
         LD BC,$0020
         LD A,$0A
 
-; $0168
+; Copy ten glyph rows from DE to HL with a 32-byte video stride.
+; Restore the message cursor and decrement the remaining glyph count.
 COPY_TEXT_GLYPH_BITMAP:
         PUSH AF
         LD A,(DE)
@@ -894,6 +882,7 @@ GRAPHIC_FRAME_GROUP_01:
         DW BITMAP_2X22_FRAME_01
         DW BITMAP_2X22_FRAME_01
 
+; Five size selections.
 GRAPHIC_FRAME_GROUP_02:
         DW BITMAP_3X32_FRAME_01
         DW BITMAP_3X32_FRAME_01
@@ -901,6 +890,7 @@ GRAPHIC_FRAME_GROUP_02:
         DW BITMAP_2X25_FRAME_01
         DW BITMAP_2X19_FRAME_02
 
+; Five size selections.
 GRAPHIC_FRAME_GROUP_03:
         DW BITMAP_4X11_FRAME_01
         DW BITMAP_4X9_FRAME_01
@@ -908,6 +898,7 @@ GRAPHIC_FRAME_GROUP_03:
         DW BITMAP_3X8_FRAME_02
         DW BITMAP_2X7_FRAME_04
 
+; Five size selections.
 GRAPHIC_FRAME_GROUP_04:
         DW BITMAP_3X28_FRAME_01
         DW BITMAP_3X25_FRAME_01
@@ -915,6 +906,7 @@ GRAPHIC_FRAME_GROUP_04:
         DW BITMAP_2X15_FRAME_08
         DW BITMAP_2X11_FRAME_01
 
+; Cowboy aiming pose 1: five sizes.
 GRAPHIC_FRAME_GROUP_05:
         DW BITMAP_COWBOY_AIM_01_SIZE_1
         DW BITMAP_COWBOY_AIM_01_SIZE_2
@@ -922,6 +914,7 @@ GRAPHIC_FRAME_GROUP_05:
         DW BITMAP_COWBOY_AIM_01_SIZE_4
         DW BITMAP_COWBOY_AIM_01_SIZE_5
 
+; Cowboy aiming pose 2: five sizes.
 GRAPHIC_FRAME_GROUP_06:
         DW BITMAP_COWBOY_AIM_02_SIZE_1
         DW BITMAP_COWBOY_AIM_02_SIZE_2
@@ -929,6 +922,7 @@ GRAPHIC_FRAME_GROUP_06:
         DW BITMAP_COWBOY_AIM_02_SIZE_4
         DW BITMAP_COWBOY_AIM_02_SIZE_5
 
+; Cowboy aiming pose 3: five sizes.
 GRAPHIC_FRAME_GROUP_07:
         DW BITMAP_COWBOY_AIM_03_SIZE_1
         DW BITMAP_COWBOY_AIM_03_SIZE_2
@@ -936,6 +930,7 @@ GRAPHIC_FRAME_GROUP_07:
         DW BITMAP_COWBOY_AIM_03_SIZE_4
         DW BITMAP_COWBOY_AIM_03_SIZE_5
 
+; Cowboy aiming pose 4: five sizes.
 GRAPHIC_FRAME_GROUP_08:
         DW BITMAP_COWBOY_AIM_04_SIZE_1
         DW BITMAP_COWBOY_AIM_04_SIZE_2
@@ -943,6 +938,7 @@ GRAPHIC_FRAME_GROUP_08:
         DW BITMAP_COWBOY_AIM_04_SIZE_4
         DW BITMAP_COWBOY_AIM_04_SIZE_5
 
+; Cowboy aiming pose 5: five sizes.
 GRAPHIC_FRAME_GROUP_09:
         DW BITMAP_COWBOY_AIM_05_SIZE_1
         DW BITMAP_COWBOY_AIM_05_SIZE_2
@@ -950,6 +946,7 @@ GRAPHIC_FRAME_GROUP_09:
         DW BITMAP_COWBOY_AIM_05_SIZE_4
         DW BITMAP_COWBOY_AIM_05_SIZE_5
 
+; Cowboy aiming pose 6: five sizes.
 GRAPHIC_FRAME_GROUP_10:
         DW BITMAP_COWBOY_AIM_06_SIZE_1
         DW BITMAP_COWBOY_AIM_06_SIZE_2
@@ -957,6 +954,7 @@ GRAPHIC_FRAME_GROUP_10:
         DW BITMAP_COWBOY_AIM_06_SIZE_4
         DW BITMAP_COWBOY_AIM_06_SIZE_5
 
+; Cowboy aiming pose 7: five sizes.
 GRAPHIC_FRAME_GROUP_11:
         DW BITMAP_COWBOY_AIM_07_SIZE_1
         DW BITMAP_COWBOY_AIM_07_SIZE_2
@@ -964,6 +962,7 @@ GRAPHIC_FRAME_GROUP_11:
         DW BITMAP_COWBOY_AIM_07_SIZE_4
         DW BITMAP_COWBOY_AIM_07_SIZE_5
 
+; Cowboy leg pose 1: five sizes.
 GRAPHIC_FRAME_GROUP_12:
         DW BITMAP_COWBOY_LEGS_01_SIZE_1
         DW BITMAP_COWBOY_LEGS_01_SIZE_2
@@ -971,6 +970,7 @@ GRAPHIC_FRAME_GROUP_12:
         DW BITMAP_COWBOY_LEGS_01_SIZE_4
         DW BITMAP_COWBOY_LEGS_01_SIZE_5
 
+; Cowboy leg pose 2: five sizes.
 GRAPHIC_FRAME_GROUP_13:
         DW BITMAP_COWBOY_LEGS_02_SIZE_1
         DW BITMAP_COWBOY_LEGS_02_SIZE_2
@@ -978,6 +978,7 @@ GRAPHIC_FRAME_GROUP_13:
         DW BITMAP_COWBOY_LEGS_02_SIZE_4
         DW BITMAP_COWBOY_LEGS_02_SIZE_5
 
+; Cowboy leg pose 3: five sizes.
 GRAPHIC_FRAME_GROUP_14:
         DW BITMAP_COWBOY_LEGS_03_SIZE_1
         DW BITMAP_COWBOY_LEGS_03_SIZE_2
@@ -985,7 +986,7 @@ GRAPHIC_FRAME_GROUP_14:
         DW BITMAP_COWBOY_LEGS_03_SIZE_4
         DW BITMAP_COWBOY_LEGS_03_SIZE_5
 
-; 6 frame pointers, visible sizes 16x7, 8x5; not in top-level index.
+; Auxiliary leg frames at the two smallest sizes.
 AUXILIARY_GRAPHIC_FRAME_POINTERS:
         DW BITMAP_COWBOY_LEGS_01_SIZE_4
         DW BITMAP_COWBOY_LEGS_02_SIZE_4
@@ -996,7 +997,7 @@ AUXILIARY_GRAPHIC_FRAME_POINTERS:
 
 ; Bitmap header: bytes per row, rows. Pixel art: # = set, . = clear.
 
-; $03C1: 3 bytes × 21 rows
+; 24 × 21 pixels
 BITMAP_COWBOY_AIM_01_SIZE_1:
         DB $03,$15 ; bitmap width, height
         DB $00,$05,$00 ; ........ | .....#.# | ........
@@ -1021,7 +1022,7 @@ BITMAP_COWBOY_AIM_01_SIZE_1:
         DB $C6,$1F,$14 ; ##...##. | ...##### | ...#.#..
         DB $FA,$3F,$20 ; #####.#. | ..###### | ..#.....
 
-; $0402: 3 bytes × 21 rows
+; 24 × 21 pixels
 BITMAP_COWBOY_AIM_02_SIZE_1:
         DB $03,$15 ; bitmap width, height
         DB $00,$05,$00 ; ........ | .....#.# | ........
@@ -1046,7 +1047,7 @@ BITMAP_COWBOY_AIM_02_SIZE_1:
         DB $C6,$1F,$00 ; ##...##. | ...##### | ........
         DB $FA,$3F,$00 ; #####.#. | ..###### | ........
 
-; $0443: 3 bytes × 21 rows
+; 24 × 21 pixels
 BITMAP_COWBOY_AIM_03_SIZE_1:
         DB $03,$15 ; bitmap width, height
         DB $00,$05,$00 ; ........ | .....#.# | ........
@@ -1071,7 +1072,7 @@ BITMAP_COWBOY_AIM_03_SIZE_1:
         DB $C6,$1F,$00 ; ##...##. | ...##### | ........
         DB $FA,$3F,$00 ; #####.#. | ..###### | ........
 
-; $0484: 3 bytes × 21 rows
+; 24 × 21 pixels
 BITMAP_COWBOY_AIM_04_SIZE_1:
         DB $03,$15 ; bitmap width, height
         DB $00,$05,$00 ; ........ | .....#.# | ........
@@ -1096,7 +1097,7 @@ BITMAP_COWBOY_AIM_04_SIZE_1:
         DB $C6,$1F,$00 ; ##...##. | ...##### | ........
         DB $FA,$3F,$00 ; #####.#. | ..###### | ........
 
-; $04C5: 3 bytes × 21 rows
+; 24 × 21 pixels
 BITMAP_COWBOY_AIM_05_SIZE_1:
         DB $03,$15 ; bitmap width, height
         DB $00,$05,$00 ; ........ | .....#.# | ........
@@ -1121,7 +1122,7 @@ BITMAP_COWBOY_AIM_05_SIZE_1:
         DB $C6,$1F,$00 ; ##...##. | ...##### | ........
         DB $FA,$3F,$00 ; #####.#. | ..###### | ........
 
-; $0506: 3 bytes × 21 rows
+; 24 × 21 pixels
 BITMAP_COWBOY_AIM_06_SIZE_1:
         DB $03,$15 ; bitmap width, height
         DB $00,$05,$00 ; ........ | .....#.# | ........
@@ -1146,7 +1147,7 @@ BITMAP_COWBOY_AIM_06_SIZE_1:
         DB $C6,$1F,$00 ; ##...##. | ...##### | ........
         DB $FA,$3F,$00 ; #####.#. | ..###### | ........
 
-; $0547: 3 bytes × 21 rows
+; 24 × 21 pixels
 BITMAP_COWBOY_AIM_07_SIZE_1:
         DB $03,$15 ; bitmap width, height
         DB $00,$05,$00 ; ........ | .....#.# | ........
@@ -1171,7 +1172,7 @@ BITMAP_COWBOY_AIM_07_SIZE_1:
         DB $C6,$1F,$00 ; ##...##. | ...##### | ........
         DB $FA,$3F,$00 ; #####.#. | ..###### | ........
 
-; $0588: 2 bytes × 12 rows
+; 16 × 12 pixels
 BITMAP_COWBOY_LEGS_01_SIZE_1:
         DB $02,$0C ; bitmap width, height
         DB $F0,$3F ; ####.... | ..######
@@ -1187,7 +1188,7 @@ BITMAP_COWBOY_LEGS_01_SIZE_1:
         DB $38,$38 ; ..###... | ..###...
         DB $F0,$F0 ; ####.... | ####....
 
-; $05A2: 2 bytes × 12 rows
+; 16 × 12 pixels
 BITMAP_COWBOY_LEGS_02_SIZE_1:
         DB $02,$0C ; bitmap width, height
         DB $F0,$3F ; ####.... | ..######
@@ -1203,7 +1204,7 @@ BITMAP_COWBOY_LEGS_02_SIZE_1:
         DB $00,$0E ; ........ | ....###.
         DB $00,$3C ; ........ | ..####..
 
-; $05BC: 2 bytes × 12 rows
+; 16 × 12 pixels
 BITMAP_COWBOY_LEGS_03_SIZE_1:
         DB $02,$0C ; bitmap width, height
         DB $F0,$3F ; ####.... | ..######
@@ -1219,7 +1220,7 @@ BITMAP_COWBOY_LEGS_03_SIZE_1:
         DB $38,$38 ; ..###... | ..###...
         DB $F0,$F0 ; ####.... | ####....
 
-; $05D6: 3 bytes × 19 rows
+; 24 × 19 pixels
 BITMAP_COWBOY_AIM_01_SIZE_2:
         DB $03,$13 ; bitmap width, height
         DB $40,$01,$00 ; .#...... | .......# | ........
@@ -1242,7 +1243,7 @@ BITMAP_COWBOY_AIM_01_SIZE_2:
         DB $FE,$03,$04 ; #######. | ......## | .....#..
         DB $FC,$07,$00 ; ######.. | .....### | ........
 
-; $0611: 3 bytes × 19 rows
+; 24 × 19 pixels
 BITMAP_COWBOY_AIM_02_SIZE_2:
         DB $03,$13 ; bitmap width, height
         DB $40,$01,$00 ; .#...... | .......# | ........
@@ -1265,7 +1266,7 @@ BITMAP_COWBOY_AIM_02_SIZE_2:
         DB $FE,$03,$00 ; #######. | ......## | ........
         DB $FC,$07,$00 ; ######.. | .....### | ........
 
-; $064C: 3 bytes × 19 rows
+; 24 × 19 pixels
 BITMAP_COWBOY_AIM_03_SIZE_2:
         DB $03,$13 ; bitmap width, height
         DB $40,$01,$00 ; .#...... | .......# | ........
@@ -1288,7 +1289,7 @@ BITMAP_COWBOY_AIM_03_SIZE_2:
         DB $FE,$03,$00 ; #######. | ......## | ........
         DB $FC,$07,$00 ; ######.. | .....### | ........
 
-; $0687: 3 bytes × 19 rows
+; 24 × 19 pixels
 BITMAP_COWBOY_AIM_04_SIZE_2:
         DB $03,$13 ; bitmap width, height
         DB $40,$01,$00 ; .#...... | .......# | ........
@@ -1311,7 +1312,7 @@ BITMAP_COWBOY_AIM_04_SIZE_2:
         DB $FE,$03,$00 ; #######. | ......## | ........
         DB $FC,$07,$00 ; ######.. | .....### | ........
 
-; $06C2: 3 bytes × 19 rows
+; 24 × 19 pixels
 BITMAP_COWBOY_AIM_05_SIZE_2:
         DB $03,$13 ; bitmap width, height
         DB $40,$01,$00 ; .#...... | .......# | ........
@@ -1334,7 +1335,7 @@ BITMAP_COWBOY_AIM_05_SIZE_2:
         DB $FE,$03,$00 ; #######. | ......## | ........
         DB $FC,$07,$00 ; ######.. | .....### | ........
 
-; $06FD: 3 bytes × 19 rows
+; 24 × 19 pixels
 BITMAP_COWBOY_AIM_06_SIZE_2:
         DB $03,$13 ; bitmap width, height
         DB $40,$01,$00 ; .#...... | .......# | ........
@@ -1357,7 +1358,7 @@ BITMAP_COWBOY_AIM_06_SIZE_2:
         DB $FE,$03,$00 ; #######. | ......## | ........
         DB $FC,$07,$00 ; ######.. | .....### | ........
 
-; $0738: 3 bytes × 19 rows
+; 24 × 19 pixels
 BITMAP_COWBOY_AIM_07_SIZE_2:
         DB $03,$13 ; bitmap width, height
         DB $40,$01,$00 ; .#...... | .......# | ........
@@ -1380,7 +1381,7 @@ BITMAP_COWBOY_AIM_07_SIZE_2:
         DB $FE,$03,$00 ; #######. | ......## | ........
         DB $FC,$07,$00 ; ######.. | .....### | ........
 
-; $0773: 2 bytes × 10 rows
+; 16 × 10 pixels
 BITMAP_COWBOY_LEGS_01_SIZE_2:
         DB $02,$0A ; bitmap width, height
         DB $F8,$07 ; #####... | .....###
@@ -1394,7 +1395,7 @@ BITMAP_COWBOY_LEGS_01_SIZE_2:
         DB $0E,$07 ; ....###. | .....###
         DB $3C,$1E ; ..####.. | ...####.
 
-; $0789: 2 bytes × 10 rows
+; 16 × 10 pixels
 BITMAP_COWBOY_LEGS_02_SIZE_2:
         DB $02,$0A ; bitmap width, height
         DB $FC,$03 ; ######.. | ......##
@@ -1408,7 +1409,7 @@ BITMAP_COWBOY_LEGS_02_SIZE_2:
         DB $C0,$01 ; ##...... | .......#
         DB $80,$07 ; #....... | .....###
 
-; $079F: 2 bytes × 10 rows
+; 16 × 10 pixels
 BITMAP_COWBOY_LEGS_03_SIZE_2:
         DB $02,$0A ; bitmap width, height
         DB $FC,$03 ; ######.. | ......##
@@ -1422,7 +1423,7 @@ BITMAP_COWBOY_LEGS_03_SIZE_2:
         DB $87,$03 ; #....### | ......##
         DB $1E,$0F ; ...####. | ....####
 
-; $07B5: 2 bytes × 17 rows
+; 16 × 17 pixels
 BITMAP_COWBOY_AIM_01_SIZE_3:
         DB $02,$11 ; bitmap width, height
         DB $50,$00 ; .#.#.... | ........
@@ -1443,7 +1444,7 @@ BITMAP_COWBOY_AIM_01_SIZE_3:
         DB $FE,$01 ; #######. | .......#
         DB $FE,$01 ; #######. | .......#
 
-; $07D9: 2 bytes × 17 rows
+; 16 × 17 pixels
 BITMAP_COWBOY_AIM_02_SIZE_3:
         DB $02,$11 ; bitmap width, height
         DB $50,$00 ; .#.#.... | ........
@@ -1464,7 +1465,7 @@ BITMAP_COWBOY_AIM_02_SIZE_3:
         DB $FE,$01 ; #######. | .......#
         DB $FE,$01 ; #######. | .......#
 
-; $07FD: 2 bytes × 17 rows
+; 16 × 17 pixels
 BITMAP_COWBOY_AIM_03_SIZE_3:
         DB $02,$11 ; bitmap width, height
         DB $50 ; .#.#....
@@ -1489,7 +1490,7 @@ BITMAP_COWBOY_AIM_03_SIZE_3:
         DB $FE,$01 ; #######. | .......#
         DB $FE,$01 ; #######. | .......#
 
-; $0821: 2 bytes × 17 rows
+; 16 × 17 pixels
 BITMAP_COWBOY_AIM_04_SIZE_3:
         DB $02,$11 ; bitmap width, height
         DB $50,$00 ; .#.#.... | ........
@@ -1510,7 +1511,7 @@ BITMAP_COWBOY_AIM_04_SIZE_3:
         DB $FE,$01 ; #######. | .......#
         DB $FE,$01 ; #######. | .......#
 
-; $0845: 2 bytes × 17 rows
+; 16 × 17 pixels
 BITMAP_COWBOY_AIM_05_SIZE_3:
         DB $02,$11 ; bitmap width, height
         DB $50,$00 ; .#.#.... | ........
@@ -1531,7 +1532,7 @@ BITMAP_COWBOY_AIM_05_SIZE_3:
         DB $FE,$01 ; #######. | .......#
         DB $FE,$01 ; #######. | .......#
 
-; $0869: 2 bytes × 17 rows
+; 16 × 17 pixels
 BITMAP_COWBOY_AIM_06_SIZE_3:
         DB $02,$11 ; bitmap width, height
         DB $50,$00 ; .#.#.... | ........
@@ -1552,7 +1553,7 @@ BITMAP_COWBOY_AIM_06_SIZE_3:
         DB $FE,$01 ; #######. | .......#
         DB $FE,$01 ; #######. | .......#
 
-; $088D: 2 bytes × 17 rows
+; 16 × 17 pixels
 BITMAP_COWBOY_AIM_07_SIZE_3:
         DB $02,$11 ; bitmap width, height
         DB $50,$00 ; .#.#.... | ........
@@ -1573,7 +1574,7 @@ BITMAP_COWBOY_AIM_07_SIZE_3:
         DB $FE,$01 ; #######. | .......#
         DB $FE,$01 ; #######. | .......#
 
-; $08B1: 2 bytes × 9 rows
+; 16 × 9 pixels
 BITMAP_COWBOY_LEGS_01_SIZE_3:
         DB $02,$09 ; bitmap width, height
         DB $FC,$01 ; ######.. | .......#
@@ -1586,7 +1587,7 @@ BITMAP_COWBOY_LEGS_01_SIZE_3:
         DB $C7,$01 ; ##...### | .......#
         DB $9E,$07 ; #..####. | .....###
 
-; $08C5: 2 bytes × 9 rows
+; 16 × 9 pixels
 BITMAP_COWBOY_LEGS_02_SIZE_3:
         DB $02,$09 ; bitmap width, height
         DB $FC,$01 ; ######.. | .......#
@@ -1599,7 +1600,7 @@ BITMAP_COWBOY_LEGS_02_SIZE_3:
         DB $E0,$00 ; ###..... | ........
         DB $C0,$03 ; ##...... | ......##
 
-; $08D9: 2 bytes × 9 rows
+; 16 × 9 pixels
 BITMAP_COWBOY_LEGS_03_SIZE_3:
         DB $02,$09 ; bitmap width, height
         DB $FC,$00 ; ######.. | ........
@@ -1612,7 +1613,7 @@ BITMAP_COWBOY_LEGS_03_SIZE_3:
         DB $87,$03 ; #....### | ......##
         DB $3E,$0F ; ..#####. | ....####
 
-; $08ED: 2 bytes × 15 rows
+; 16 × 15 pixels
 BITMAP_COWBOY_AIM_01_SIZE_4:
         DB $02,$0F ; bitmap width, height
         DB $28,$00 ; ..#.#... | ........
@@ -1631,7 +1632,7 @@ BITMAP_COWBOY_AIM_01_SIZE_4:
         DB $79,$10 ; .####..# | ...#....
         DB $7E,$00 ; .######. | ........
 
-; $090D: 2 bytes × 15 rows
+; 16 × 15 pixels
 BITMAP_COWBOY_AIM_02_SIZE_4:
         DB $02,$0F ; bitmap width, height
         DB $28,$00 ; ..#.#... | ........
@@ -1650,7 +1651,7 @@ BITMAP_COWBOY_AIM_02_SIZE_4:
         DB $79,$00 ; .####..# | ........
         DB $7E,$00 ; .######. | ........
 
-; $092D: 2 bytes × 15 rows
+; 16 × 15 pixels
 BITMAP_COWBOY_AIM_03_SIZE_4:
         DB $02,$0F ; bitmap width, height
         DB $28,$00 ; ..#.#... | ........
@@ -1669,7 +1670,7 @@ BITMAP_COWBOY_AIM_03_SIZE_4:
         DB $79,$00 ; .####..# | ........
         DB $7E,$00 ; .######. | ........
 
-; $094D: 2 bytes × 15 rows
+; 16 × 15 pixels
 BITMAP_COWBOY_AIM_04_SIZE_4:
         DB $02,$0F ; bitmap width, height
         DB $28,$00 ; ..#.#... | ........
@@ -1688,7 +1689,7 @@ BITMAP_COWBOY_AIM_04_SIZE_4:
         DB $79,$00 ; .####..# | ........
         DB $7E,$00 ; .######. | ........
 
-; $096D: 2 bytes × 15 rows
+; 16 × 15 pixels
 BITMAP_COWBOY_AIM_05_SIZE_4:
         DB $02,$0F ; bitmap width, height
         DB $28,$00 ; ..#.#... | ........
@@ -1707,7 +1708,7 @@ BITMAP_COWBOY_AIM_05_SIZE_4:
         DB $79,$00 ; .####..# | ........
         DB $7E,$00 ; .######. | ........
 
-; $098D: 2 bytes × 15 rows
+; 16 × 15 pixels
 BITMAP_COWBOY_AIM_06_SIZE_4:
         DB $02,$0F ; bitmap width, height
         DB $28,$00 ; ..#.#... | ........
@@ -1726,7 +1727,7 @@ BITMAP_COWBOY_AIM_06_SIZE_4:
         DB $79,$00 ; .####..# | ........
         DB $7E,$00 ; .######. | ........
 
-; $09AD: 2 bytes × 15 rows
+; 16 × 15 pixels
 BITMAP_COWBOY_AIM_07_SIZE_4:
         DB $02,$0F ; bitmap width, height
         DB $28,$00 ; ..#.#... | ........
@@ -1745,7 +1746,7 @@ BITMAP_COWBOY_AIM_07_SIZE_4:
         DB $79,$00 ; .####..# | ........
         DB $7E,$00 ; .######. | ........
 
-; $09CD: 2 bytes × 7 rows
+; 16 × 7 pixels
 BITMAP_COWBOY_LEGS_01_SIZE_4:
         DB $02,$07 ; bitmap width, height
         DB $7E,$00 ; .######. | ........
@@ -1756,7 +1757,7 @@ BITMAP_COWBOY_LEGS_01_SIZE_4:
         DB $63,$00 ; .##...## | ........
         DB $CE,$01 ; ##..###. | .......#
 
-; $09DD: 2 bytes × 7 rows
+; 16 × 7 pixels
 BITMAP_COWBOY_LEGS_02_SIZE_4:
         DB $02,$07 ; bitmap width, height
         DB $7C,$00 ; .#####.. | ........
@@ -1767,7 +1768,7 @@ BITMAP_COWBOY_LEGS_02_SIZE_4:
         DB $20,$00 ; ..#..... | ........
         DB $E0,$00 ; ###..... | ........
 
-; $09ED: 2 bytes × 7 rows
+; 16 × 7 pixels
 BITMAP_COWBOY_LEGS_03_SIZE_4:
         DB $02,$07 ; bitmap width, height
         DB $7E,$00 ; .######. | ........
@@ -1778,7 +1779,7 @@ BITMAP_COWBOY_LEGS_03_SIZE_4:
         DB $C3,$00 ; ##....## | ........
         DB $8E,$03 ; #...###. | ......##
 
-; $09FD: 2 bytes × 14 rows
+; 16 × 14 pixels
 BITMAP_COWBOY_AIM_01_SIZE_5:
         DB $02,$0E ; bitmap width, height
         DB $14,$00 ; ...#.#.. | ........
@@ -1796,7 +1797,7 @@ BITMAP_COWBOY_AIM_01_SIZE_5:
         DB $3D,$04 ; ..####.# | .....#..
         DB $3D,$00 ; ..####.# | ........
 
-; $0A1B: 2 bytes × 14 rows
+; 16 × 14 pixels
 BITMAP_COWBOY_AIM_02_SIZE_5:
         DB $02,$0E ; bitmap width, height
         DB $14,$00 ; ...#.#.. | ........
@@ -1814,7 +1815,7 @@ BITMAP_COWBOY_AIM_02_SIZE_5:
         DB $3D,$00 ; ..####.# | ........
         DB $3D,$00 ; ..####.# | ........
 
-; $0A39: 2 bytes × 14 rows
+; 16 × 14 pixels
 BITMAP_COWBOY_AIM_03_SIZE_5:
         DB $02,$0E ; bitmap width, height
         DB $14,$00 ; ...#.#.. | ........
@@ -1832,7 +1833,7 @@ BITMAP_COWBOY_AIM_03_SIZE_5:
         DB $3D,$00 ; ..####.# | ........
         DB $3D,$00 ; ..####.# | ........
 
-; $0A57: 2 bytes × 14 rows
+; 16 × 14 pixels
 BITMAP_COWBOY_AIM_04_SIZE_5:
         DB $02,$0E ; bitmap width, height
         DB $14,$00 ; ...#.#.. | ........
@@ -1850,7 +1851,7 @@ BITMAP_COWBOY_AIM_04_SIZE_5:
         DB $3D,$00 ; ..####.# | ........
         DB $3D,$00 ; ..####.# | ........
 
-; $0A75: 2 bytes × 14 rows
+; 16 × 14 pixels
 BITMAP_COWBOY_AIM_05_SIZE_5:
         DB $02,$0E ; bitmap width, height
         DB $14,$00 ; ...#.#.. | ........
@@ -1868,7 +1869,7 @@ BITMAP_COWBOY_AIM_05_SIZE_5:
         DB $3D,$00 ; ..####.# | ........
         DB $3D,$00 ; ..####.# | ........
 
-; $0A93: 2 bytes × 14 rows
+; 16 × 14 pixels
 BITMAP_COWBOY_AIM_06_SIZE_5:
         DB $02,$0E ; bitmap width, height
         DB $14,$00 ; ...#.#.. | ........
@@ -1886,7 +1887,7 @@ BITMAP_COWBOY_AIM_06_SIZE_5:
         DB $3D,$00 ; ..####.# | ........
         DB $3D,$00 ; ..####.# | ........
 
-; $0AB1: 2 bytes × 14 rows
+; 16 × 14 pixels
 BITMAP_COWBOY_AIM_07_SIZE_5:
         DB $02,$0E ; bitmap width, height
         DB $14,$00 ; ...#.#.. | ........
@@ -1904,7 +1905,7 @@ BITMAP_COWBOY_AIM_07_SIZE_5:
         DB $3D,$00 ; ..####.# | ........
         DB $3D,$00 ; ..####.# | ........
 
-; $0ACF: 1 bytes × 5 rows
+; 8 × 5 pixels
 BITMAP_COWBOY_LEGS_01_SIZE_5:
         DB $01,$05 ; bitmap width, height
         DB $7E ; .######.
@@ -1913,7 +1914,7 @@ BITMAP_COWBOY_LEGS_01_SIZE_5:
         DB $11 ; ...#...#
         DB $77 ; .###.###
 
-; $0AD6: 1 bytes × 5 rows
+; 8 × 5 pixels
 BITMAP_COWBOY_LEGS_02_SIZE_5:
         DB $01,$05 ; bitmap width, height
         DB $3E ; ..#####.
@@ -1922,7 +1923,7 @@ BITMAP_COWBOY_LEGS_02_SIZE_5:
         DB $10 ; ...#....
         DB $70 ; .###....
 
-; $0ADD: 1 bytes × 5 rows
+; 8 × 5 pixels
 BITMAP_COWBOY_LEGS_03_SIZE_5:
         DB $01,$05 ; bitmap width, height
         DB $7E ; .######.
@@ -1931,7 +1932,7 @@ BITMAP_COWBOY_LEGS_03_SIZE_5:
         DB $21 ; ..#....#
         DB $E7 ; ###..###
 
-; $0AE4: 1 bytes × 26 rows
+; 8 × 26 pixels
 BITMAP_CACTUS_TALL:
         DB $01,$1A ; bitmap width, height
         DB $18 ; ...##...
@@ -1961,7 +1962,7 @@ BITMAP_CACTUS_TALL:
         DB $38 ; ..###...
         DB $38 ; ..###...
 
-; $0B00: 1 bytes × 21 rows
+; 8 × 21 pixels
 BITMAP_CACTUS_MEDIUM:
         DB $01,$15 ; bitmap width, height
         DB $08 ; ....#...
@@ -1986,7 +1987,7 @@ BITMAP_CACTUS_MEDIUM:
         DB $18 ; ...##...
         DB $18 ; ...##...
 
-; $0B17: 1 bytes × 15 rows
+; 8 × 15 pixels
 BITMAP_CACTUS_SHORT:
         DB $01,$0F ; bitmap width, height
         DB $10 ; ...#....
@@ -2005,7 +2006,7 @@ BITMAP_CACTUS_SHORT:
         DB $10 ; ...#....
         DB $10 ; ...#....
 
-; $0B28: 3 bytes × 28 rows
+; 24 × 28 pixels
 BITMAP_3X28_FRAME_01:
         DB $03,$1C ; bitmap width, height
         DB $00,$7E,$00 ; ........ | .######. | ........
@@ -2037,7 +2038,7 @@ BITMAP_3X28_FRAME_01:
         DB $04,$00,$20 ; .....#.. | ........ | ..#.....
         DB $04,$00,$20 ; .....#.. | ........ | ..#.....
 
-; $0B7E: 3 bytes × 25 rows
+; 24 × 25 pixels
 BITMAP_3X25_FRAME_01:
         DB $03,$19 ; bitmap width, height
         DB $00,$1E,$00 ; ........ | ...####. | ........
@@ -2066,7 +2067,7 @@ BITMAP_3X25_FRAME_01:
         DB $04,$00,$08 ; .....#.. | ........ | ....#...
         DB $04,$00,$08 ; .....#.. | ........ | ....#...
 
-; $0BCB: 2 bytes × 19 rows
+; 16 × 19 pixels
 BITMAP_2X19_FRAME_01:
         DB $02,$13 ; bitmap width, height
         DB $E0,$03 ; ###..... | ......##
@@ -2089,7 +2090,7 @@ BITMAP_2X19_FRAME_01:
         DB $01,$40 ; .......# | .#......
         DB $01,$40 ; .......# | .#......
 
-; $0BF3: 2 bytes × 15 rows
+; 16 × 15 pixels
 BITMAP_2X15_FRAME_08:
         DB $02,$0F ; bitmap width, height
         DB $C0,$01 ; ##...... | .......#
@@ -2108,7 +2109,7 @@ BITMAP_2X15_FRAME_08:
         DB $02,$20 ; ......#. | ..#.....
         DB $02,$20 ; ......#. | ..#.....
 
-; $0C13: 2 bytes × 11 rows
+; 16 × 11 pixels
 BITMAP_2X11_FRAME_01:
         DB $02,$0B ; bitmap width, height
         DB $20,$00 ; ..#..... | ........
@@ -2123,7 +2124,7 @@ BITMAP_2X11_FRAME_01:
         DB $FD,$05 ; ######.# | .....#.#
         DB $01,$04 ; .......# | .....#..
 
-; $0C2B: 3 bytes × 32 rows
+; 24 × 32 pixels
 BITMAP_3X32_FRAME_01:
         DB $03,$20 ; bitmap width, height
         DB $04,$00,$00 ; .....#.. | ........ | ........
@@ -2159,7 +2160,7 @@ BITMAP_3X32_FRAME_01:
         DB $00,$80,$03 ; ........ | #....... | ......##
         DB $00,$00,$0F ; ........ | ........ | ....####
 
-; $0C8D: 2 bytes × 25 rows
+; 16 × 25 pixels
 BITMAP_2X25_FRAME_01:
         DB $02,$19 ; bitmap width, height
         DB $14,$00 ; ...#.#.. | ........
@@ -2188,7 +2189,7 @@ BITMAP_2X25_FRAME_01:
         DB $00,$0E ; ........ | ....###.
         DB $00,$3C ; ........ | ..####..
 
-; $0CC1: 2 bytes × 19 rows
+; 16 × 19 pixels
 BITMAP_2X19_FRAME_02:
         DB $02,$13 ; bitmap width, height
         DB $14,$00 ; ...#.#.. | ........
@@ -2211,7 +2212,7 @@ BITMAP_2X19_FRAME_02:
         DB $C0,$01 ; ##...... | .......#
         DB $80,$07 ; #....... | .....###
 
-; $0CE9: 4 bytes × 11 rows
+; 32 × 11 pixels
 BITMAP_4X11_FRAME_01:
         DB $04,$0B ; bitmap width, height
         DB $A0,$00,$00,$00 ; #.#..... | ........ | ........ | ........
@@ -2226,7 +2227,7 @@ BITMAP_4X11_FRAME_01:
         DB $00,$00,$FC,$41 ; ........ | ........ | ######.. | .#.....#
         DB $00,$00,$00,$20 ; ........ | ........ | ........ | ..#.....
 
-; $0D17: 4 bytes × 9 rows
+; 32 × 9 pixels
 BITMAP_4X9_FRAME_01:
         DB $04,$09 ; bitmap width, height
         DB $80,$02,$00,$00 ; #....... | ......#. | ........ | ........
@@ -2239,7 +2240,7 @@ BITMAP_4X9_FRAME_01:
         DB $F0,$FF,$FF,$1F ; ####.... | ######## | ######## | ...#####
         DB $00,$00,$7E,$08 ; ........ | ........ | .######. | ....#...
 
-; $0D3D: 3 bytes × 8 rows
+; 24 × 8 pixels
 BITMAP_3X8_FRAME_01:
         DB $03,$08 ; bitmap width, height
         DB $14,$00,$00 ; ...#.#.. | ........ | ........
@@ -2251,7 +2252,7 @@ BITMAP_3X8_FRAME_01:
         DB $FE,$FF,$7F ; #######. | ######## | .#######
         DB $00,$E0,$23 ; ........ | ###..... | ..#...##
 
-; $0D57: 3 bytes × 8 rows
+; 24 × 8 pixels
 BITMAP_3X8_FRAME_02:
         DB $03,$08 ; bitmap width, height
         DB $A0,$00,$00 ; #.#..... | ........ | ........
@@ -2263,7 +2264,7 @@ BITMAP_3X8_FRAME_02:
         DB $F0,$FF,$7F ; ####.... | ######## | .#######
         DB $00,$C0,$23 ; ........ | ##...... | ..#...##
 
-; $0D71: 2 bytes × 7 rows
+; 16 × 7 pixels
 BITMAP_2X7_FRAME_04:
         DB $02,$07 ; bitmap width, height
         DB $0A,$00 ; ....#.#. | ........
@@ -2274,7 +2275,7 @@ BITMAP_2X7_FRAME_04:
         DB $FF,$FF ; ######## | ########
         DB $00,$40 ; ........ | .#......
 
-; $0D81: 2 bytes × 22 rows
+; 16 × 22 pixels
 BITMAP_2X22_FRAME_01:
         DB $02,$16 ; bitmap width, height
         DB $01,$04 ; .......# | .....#..
@@ -2300,7 +2301,7 @@ BITMAP_2X22_FRAME_01:
         DB $80,$03 ; #....... | ......##
         DB $80,$21 ; #....... | ..#....#
 
-; $0DAF: 6 bytes × 36 rows
+; 48 × 36 pixels
 BITMAP_COVERED_WAGON:
         DB $06,$24 ; bitmap width, height
         DB $30,$00,$00,$00,$00,$0C ; ..##.... | ........ | ........ | ........ | ........ | ....##..
@@ -2340,7 +2341,7 @@ BITMAP_COVERED_WAGON:
         DB $00,$93,$01,$80,$C9,$00 ; ........ | #..#..## | .......# | #....... | ##..#..# | ........
         DB $00,$7C,$00,$00,$3E,$00 ; ........ | .#####.. | ........ | ........ | ..#####. | ........
 
-; $0E89: 1 bytes × 15 rows
+; 8 × 15 pixels
 BITMAP_1X15_FRAME_02:
         DB $01,$0F ; bitmap width, height
         DB $18 ; ...##...
@@ -2390,7 +2391,7 @@ IRQ_FRAME_PHASE_B:
         CALL UPDATE_ENTITY_RENDER_FLAGS
         JP RESTORE_INTERRUPT_CONTEXT
 
-; $0EDE
+; Process pending entity links, prepare frame data and apply queued updates.
 PROCESS_IRQ_ENTITY_LINKS:
         LD HL,($2052)
         PUSH HL
@@ -2418,7 +2419,7 @@ TICK_IRQ_DELAY_COUNTER:
         DEC (HL)
         RET
 
-; $0EFF
+; Advance the first sound timing counter before processing the second.
 TICK_FIRST_FRAME_COUNTER:
         INC HL
         LD A,(HL)
@@ -2430,7 +2431,6 @@ TICK_FIRST_FRAME_COUNTER:
         LD (HL),A
         RET
 
-; $0F0C
 TICK_SECOND_FRAME_COUNTER:
         INC HL
         LD A,(HL)
@@ -2441,11 +2441,11 @@ TICK_SECOND_FRAME_COUNTER:
         OUT ($05),A
         RET
 
-; $0F18
+; Read the current sound sequence pointer from $2000.
 LOAD_SOUND_STREAM_CURSOR:
         LD HL,($2000)
 
-; $0F1B
+; A zero byte ends the sound sequence and clears the sound output.
 FETCH_NEXT_SOUND_STREAM_BYTE:
         LD A,(HL)
         AND A
@@ -2458,7 +2458,7 @@ FETCH_NEXT_SOUND_STREAM_BYTE:
         OUT ($03),A
         RET
 
-; $0F2C
+; A high-bit control byte replaces the repeat count; otherwise it is a duration.
 STORE_SOUND_STREAM_CONTROL_BYTE:
         JP P, INSTALL_SOUND_STREAM_TIMING
         AND $7F
@@ -2467,7 +2467,7 @@ STORE_SOUND_STREAM_CONTROL_BYTE:
         LD ($2000),HL
         JP FETCH_NEXT_SOUND_STREAM_BYTE
 
-; $0F3B
+; Install the duration and repeat counters, then select the sound setting.
 INSTALL_SOUND_STREAM_TIMING:
         LD ($2003),A
         INC HL
@@ -2520,7 +2520,6 @@ ENTER_SCRIPT_DISPATCH_TICK:
         EI
         OUT ($04),A
 
-; $0F85
 SCRIPT_NEXT:
 ; Script fetch: the running instruction pointer is held in RAM $2006.
         LD HL,(BH_SCRIPT_PC_RAM)
@@ -2560,7 +2559,6 @@ FRAME_SCHEDULER:
 BEGIN_ENTITY_RECORD_SCAN:
         LD HL,$2086
 
-; $0FBA
 ADVANCE_ENTITY_RECORD_11_BYTES:
         LD DE,$000B
         ADD HL,DE
@@ -2572,7 +2570,6 @@ ADVANCE_ENTITY_RECORD_11_BYTES:
         JP NC, COMBINE_ENTITY_RENDER_FLAG_BITS
         LD B,$10
 
-; $0FCD
 COMBINE_ENTITY_RENDER_FLAG_BITS:
         LD A,(HL)
         AND C
@@ -2627,12 +2624,12 @@ ADVANCE_FRAME_TIMERS:
         JP NZ, TICK_EVENT_COUNTER
         LD B,$01
 
-; $100E
+; Update the event countdown and collect timer expiration flags.
 TICK_EVENT_COUNTER:
         LD HL,$2022
         CALL DECREMENT_COUNTER_WITH_FLAG
 
-; $1014
+; Update the consecutive script and game-state countdowns.
 TICK_SCRIPT_STATE_COUNTERS:
         LD HL,$2023
         CALL DECREMENT_COUNTER_WITH_FLAG
@@ -2658,7 +2655,6 @@ DECREMENT_COUNTER_WITH_FLAG:
         JP NZ, COUNTER_FLAG_ROL_RESULT
         SCF
 
-; $103C
 COUNTER_FLAG_ROL_RESULT:
         LD A,B
         RLA
@@ -2669,7 +2665,7 @@ COUNTER_FLAG_ROL_RESULT:
 START_ENTITY_RECORD_ITERATOR:
         LD HL,$2086
 
-; $1043
+; Visit the four 11-byte records and process matching render phases.
 SCAN_ENTITY_RENDER_RECORDS:
         LD DE,$000B
         ADD HL,DE
@@ -2698,13 +2694,12 @@ ADVANCE_THREE_STATE_COUNTER:
         JP NZ, STORE_SELECTED_ENTITY_PARAMETER
         XOR A
 
-; $106E
 STORE_SELECTED_ENTITY_PARAMETER:
         LD (DE),A
         LD HL,$2049
         LD DE,$0012
 
-; $1075
+; Select an 18-byte record using the zero-based state index in A.
 ADVANCE_GAME_STATE_RECORD_18_BYTES:
         ADD HL,DE
         DEC A
@@ -2766,7 +2761,7 @@ CHECK_ENTITY_RENDER_PHASE:
         JP NZ, READ_ENTITY_RECORD_TARGET_POINTER
         LD (HL),$00
 
-; $10B9
+; Follow the target pointer at record offset 5 and copy the position pair.
 READ_ENTITY_RECORD_TARGET_POINTER:
         LD BC,$0005
         ADD HL,BC
@@ -2830,12 +2825,11 @@ PROCESS_PENDING_ENTITY_LINKS:
 SET_SCREEN_ROW_STRIDE:
         LD BC,$0020
 
-; $10F9
 PREPARE_FRAME_BYTE_CLEAR:
         PUSH HL
         LD A,E
 
-; $10FB
+; Clear E bytes per row for D rows; BC supplies the destination stride.
 CLEAR_COUNTED_FRAME_BYTES:
         LD (HL),$00
         INC HL
@@ -2851,7 +2845,8 @@ CLEAR_COUNTED_FRAME_BYTES:
 SETUP_ENTITY_FRAME_PARAMETERS:
         LD HL,$2033
 
-; $110C
+; Process the frame descriptors until a null destination is encountered.
+; Each descriptor supplies destination, shift control, raster pointer and dimensions.
 LOAD_FRAME_TABLE_POINTER_PAIR:
         LD E,(HL)
         INC HL
@@ -2900,7 +2895,6 @@ UPDATE_ENTITY_RENDER_FLAGS:
         JP M, STORE_FRAME_COUNTERS_AND_UPDATE
         CPL
 
-; $1146
 STORE_FRAME_COUNTERS_AND_UPDATE:
         LD ($2035),A
         LD ($203C),A
@@ -2930,7 +2924,6 @@ STORE_FRAME_COUNTERS_AND_UPDATE:
         LD A,$05
         EX DE,HL
 
-; $1171
 SHIFT_INDEXED_GLYPH_OFFSET:
         ADD HL,HL
         DEC A
@@ -2963,12 +2956,12 @@ WRITE_ENTITY_STATE_RECORD:
         LD (HL),A
         RET
 
-; $1194
+; Render C bytes per row for B rows from DE to HL through the shift hardware.
+; Flush the trailing shifted byte and advance the destination by $20 per row.
 COPY_INPUT_PORT_BYTES_TO_VIDEO:
         PUSH BC
         PUSH HL
 
-; $1196
 COPY_VIDEO_PORT_SAMPLE_BYTES:
         LD A,(DE)
         INC DE
@@ -3028,11 +3021,11 @@ OUTPUT_CONTROL_PORT_01:
         AND $07
         OUT ($01),A
 
-; $11D9
+; Convert the packed pixel position in DE to a video byte address.
+; Divide by eight and add the framebuffer base $2400.
 SCALE_FRAME_WORD_TO_VIDEO_PAGE:
         LD B,$03
 
-; $11DB
 ROTATE_FRAME_DATA_WORD:
         XOR A
         LD A,D
@@ -3048,18 +3041,17 @@ ROTATE_FRAME_DATA_WORD:
         LD D,A
         RET
 
-; $11EB
+; Render a raster through the shift hardware in descending column order.
+; DE supplies source bytes; HL is the destination, C width and B height.
 COPY_REVERSE_VIDEO_PORT_SAMPLES:
         LD A,C
         ADD A,L
         LD L,A
 
-; $11EE
 SAVE_VIDEO_COPY_REGISTERS:
         PUSH BC
         PUSH HL
 
-; $11F0
 COPY_SECOND_VIDEO_PORT_SAMPLE:
         LD A,(DE)
         INC DE
@@ -3131,7 +3123,6 @@ SAMPLE_MUX_AND_MERGE_STATE:
         LD (HL),A
         RET
 
-; $1249
 WORD_RESET_NATIVE:
 ; Opcode $08: reset native register and stack state.
         DI
@@ -3141,7 +3132,6 @@ WORD_RESET_NATIVE:
         LD SP,$4020
         LD A,$10
 
-; $1256
 RESET_STACK_FILL_LOOP:
         PUSH BC
         INC DE
@@ -3161,7 +3151,7 @@ PROCESS_SIGNED_ENTITY_STATE:
         JP Z, TEST_ENTITY_AXIS_FLAGS
         LD DE,$FA06
 
-; $1271
+; Select the coordinate adjustments from the four low status bits.
 TEST_ENTITY_AXIS_FLAGS:
         INC HL
         LD A,(HL)
@@ -3171,25 +3161,22 @@ TEST_ENTITY_AXIS_FLAGS:
         JP NC, MERGE_ENTITY_AXIS_B_FROM_E
         LD B,D
 
-; $127D
 MERGE_ENTITY_AXIS_B_FROM_E:
         RRA
         JP NC, MERGE_ENTITY_AXIS_C_FROM_D
         LD B,E
 
-; $1282
 MERGE_ENTITY_AXIS_C_FROM_D:
         RRA
         JP NC, MERGE_ENTITY_AXIS_C_FROM_E
         LD C,D
 
-; $1287
 MERGE_ENTITY_AXIS_C_FROM_E:
         RRA
         JP NC, DISPATCH_ENTITY_AXIS_ADJUSTMENT
         LD C,E
 
-; $128C
+; Apply the selected adjustments and count accepted coordinate changes in C.
 DISPATCH_ENTITY_AXIS_ADJUSTMENT:
         LD A,C
         LD C,$00
@@ -3207,7 +3194,6 @@ DISPATCH_ENTITY_AXIS_ADJUSTMENT:
         JP Z, CHECK_ENTITY_ACTIVE_FLAG
         DEC HL
 
-; $12A2
 SET_ENTITY_ACTIVE_FLAG_BITS:
         LD A,(HL)
         AND $ED
@@ -3215,7 +3201,7 @@ SET_ENTITY_ACTIVE_FLAG_BITS:
         LD (HL),A
         RET
 
-; $12A9
+; Refresh the entity flags and timer when the pending update requires it.
 CHECK_ENTITY_ACTIVE_FLAG:
         DEC HL
         LD A,(HL)
@@ -3238,7 +3224,8 @@ CHECK_ENTITY_ACTIVE_FLAG:
         LD (HL),A
         RET
 
-; $12C6
+; Add A to the coordinate at HL; accept values in $11–$B3 only.
+; Increment C when the coordinate changes.
 APPLY_BOUNDED_ENTITY_DELTA:
         ADD A,(HL)
         CP $11
@@ -3249,7 +3236,8 @@ APPLY_BOUNDED_ENTITY_DELTA:
         INC C
         RET
 
-; $12D0
+; Add A to the coordinate at HL and check the result against indexed bounds.
+; Store only values at or above the lower limit and below the upper limit.
 APPLY_ENTITY_DELTA_WITH_LOOKUP:
         ADD A,(HL)
         PUSH HL
@@ -3265,7 +3253,6 @@ APPLY_ENTITY_DELTA_WITH_LOOKUP:
         JP Z, READ_INDEXED_GAME_STATE_POINTER
         LD HL,SECOND_ENTITY_POSITION_BOUNDS
 
-; $12E5
 READ_INDEXED_GAME_STATE_POINTER:
         ADD HL,DE
         ADD HL,DE
@@ -3296,7 +3283,7 @@ UPDATE_PLAYER_ENTITY_STATE:
         CALL LOOKUP_WORD_BY_INDEX
         LD ($2065),HL
 
-; $1310
+; Update the second player's active record and its indexed parameters.
 CHECK_FIRST_ENTITY_STATUS:
         LD HL,$206D
         LD A,(HL)
@@ -3310,7 +3297,7 @@ CHECK_FIRST_ENTITY_STATUS:
         CALL LOOKUP_WORD_BY_INDEX
         LD ($2077),HL
 
-; $132D
+; Update the auxiliary entity's coordinate band when active.
 CHECK_SECOND_ENTITY_STATUS:
         LD HL,$207F
         LD A,(HL)
@@ -3333,7 +3320,7 @@ ACCESS_GAME_PARAMETER_RECORD:
         LD HL,ENTITY_COORDINATE_THRESHOLDS
         LD BC,$00FF
 
-; $1348
+; Find the first descending threshold not greater than A; return its index in C.
 SCAN_ENTITY_COORDINATE_LIMITS:
         INC C
         CP (HL)
@@ -3352,7 +3339,8 @@ DECODE_UPPER_STATUS_NIBBLE:
         JP NZ, STORE_ENTITY_POSITION_AND_TEST
         LD A,$01
 
-; $135B
+; Store the action selector and coordinate band, then apply the keyed adjustment.
+; Select parameter index 5 for selectors of $0B or greater.
 STORE_ENTITY_POSITION_AND_TEST:
         LD (HL),A
         INC HL
@@ -3371,7 +3359,7 @@ STORE_ENTITY_POSITION_AND_TEST:
         JP M, RESET_EXPIRED_ENTITY_TIMER
         LD C,$05
 
-; $1373
+; Reload the entity timer to eight if it has expired.
 RESET_EXPIRED_ENTITY_TIMER:
         DEC HL
         LD A,(HL)
@@ -3384,7 +3372,7 @@ RESET_EXPIRED_ENTITY_TIMER:
 READ_GAME_STATE_PARAMETER:
         LD HL,GAME_ACTION_KEY_PAIRS
 
-; $137D
+; Match both bytes of the state key before applying its signed adjustment.
 COMPARE_GAME_STATE_ENTRY:
         LD A,B
         CP (HL)
@@ -3399,11 +3387,9 @@ COMPARE_GAME_STATE_ENTRY:
         LD (HL),A
         RET
 
-; $138F
 SKIP_GAME_STATE_FIELD:
         INC HL
 
-; $1390
 ADVANCE_GAME_STATE_ENTRY:
         INC HL
         INC DE
@@ -3463,7 +3449,6 @@ UPDATE_FIRST_ACTIVE_ENTITY:
         JP C, CLEAR_FLAGS_BEFORE_GAME_RESET
         LD (HL),$DE
 
-; $13EC
 CLEAR_FLAGS_BEFORE_GAME_RESET:
         XOR A
         JP CLEAR_CURRENT_GAME_FLAGS
@@ -3495,7 +3480,7 @@ UPDATE_SECOND_ACTIVE_ENTITY:
         JP C, CLEAR_CURRENT_GAME_FLAGS
         LD (HL),$30
 
-; $141F
+; Clear pending event and round flags, initialize the next game state.
 CLEAR_CURRENT_GAME_FLAGS:
         LD ($2055),A
         XOR A
@@ -3521,7 +3506,6 @@ CLEAR_CURRENT_GAME_FLAGS:
         JP Z, OUTPUT_ENTITY_CONTROL_AND_RETURN
         LD A,$88
 
-; $1457
 OUTPUT_ENTITY_CONTROL_AND_RETURN:
         OUT ($03),A
         RET
@@ -3554,7 +3538,7 @@ DECODE_ENTITY_ACTION_INDEX:
         LD HL,ENTITY_ACTION_CLASS_LIMITS
         LD B,$01
 
-; $1476
+; Select the action class from ascending coordinate thresholds.
 SCAN_ENTITY_BOUNDARY_ENTRY:
         INC B
         INC B
@@ -3569,7 +3553,7 @@ SCAN_ENTITY_BOUNDARY_ENTRY:
         LD HL,ENTITY_ACTION_SECONDARY_LIMITS
         LD DE,ENTITY_ACTION_ADJUSTMENT_LOOKUP_BASE
 
-; $1488
+; Refine the class against descending thresholds and subtract the position correction.
 SCAN_ENTITY_BOUNDARY_RECORDS:
         DEC B
         INC DE
@@ -3595,7 +3579,7 @@ TEST_ENTITY_MOTION_FIELDS:
         POP HL
         RET
 
-; $14A0
+; Advance to the selected two-byte screen destination.
 SKIP_TWO_BYTE_GAME_TABLE_ENTRIES:
         INC HL
         INC HL
@@ -3613,7 +3597,7 @@ SKIP_TWO_BYTE_GAME_TABLE_ENTRIES:
 SCAN_PLAYFIELD_ENTITIES:
         LD HL,$2086
 
-; $14B3
+; Check the position and motion limits of each 11-byte entity record.
 SCAN_ENTITY_SCREEN_LIMITS:
         LD DE,$000B
         ADD HL,DE
@@ -3645,7 +3629,6 @@ TEST_ENTITY_SCREEN_LIMITS:
         CP $CC
         RET C
 
-; $14DE
 NEGATE_ENTITY_MOTION_BYTE:
         DEC HL
         LD A,(HL)
@@ -3654,7 +3637,6 @@ NEGATE_ENTITY_MOTION_BYTE:
         LD (HL),A
         RET
 
-; $14E4
 CLEAR_ENTITY_DIRECTION_FLAG:
         DEC HL
         DEC HL
@@ -3707,11 +3689,11 @@ HANDLE_ENTITY_EVENT_FLAG:
         LD (DE),A
         JP WORD_RENDER
 
-; $1529
+; Every fifth timer tick, consume the next score-table byte.
+; Write the value to each player whose low status nibble is nonzero.
 UPDATE_SCORE_DISPLAY_FROM_STATE:
         LD A,($2009)
 
-; $152C
 REDUCE_SCORE_TO_FIVE_STEP_REMAINDER:
         SUB $05
         RET M
@@ -3722,7 +3704,6 @@ REDUCE_SCORE_TO_FIVE_STEP_REMAINDER:
         JP NC, LOAD_NEXT_SCORE_TABLE_BYTE
         LD HL,SCORE_FALLBACK_VALUE
 
-; $153E
 LOAD_NEXT_SCORE_TABLE_BYTE:
         LD B,(HL)
         DEC HL
@@ -3733,7 +3714,6 @@ LOAD_NEXT_SCORE_TABLE_BYTE:
         LD A,B
         LD ($2067),A
 
-; $154F
 WRITE_PENDING_ENTITY_SCORE:
         LD A,($206E)
         AND $0F
@@ -3742,7 +3722,7 @@ WRITE_PENDING_ENTITY_SCORE:
         LD ($2079),A
         RET
 
-; Poll two controller ports, testing input state ($155A).
+; Poll two controller ports, testing input state.
 POLL_PLAYER_INPUTS:
         LD A,($2057)
         AND A
@@ -3768,7 +3748,7 @@ SAMPLE_SECOND_PLAYER_CONTROL_PORT:
         CP B
         RET NZ
 
-; Decode changed controller bits using input mask table ($1582).
+; Decode changed controller bits using input mask table.
 DECODE_INPUT_TRANSITIONS:
         PUSH HL
         CPL
@@ -3791,7 +3771,7 @@ DECODE_INPUT_TRANSITIONS:
         LD C,A
         LD B,$01
 
-; $159C
+; Find the next changed input bit and advance to its callback entry.
 TEST_ROTATED_INPUT_BIT:
         LD A,C
         RRCA
@@ -3804,7 +3784,7 @@ TEST_ROTATED_INPUT_BIT:
         INC DE
         JP TEST_ROTATED_INPUT_BIT
 
-; Resolve two-byte controller callback pointer and jump ($15AA).
+; Resolve two-byte controller callback pointer and jump.
 DISPATCH_INPUT_CALLBACK:
         LD A,B
         XOR (HL)
@@ -3830,18 +3810,18 @@ CONTROLLER_INPUT_NORMALIZATION_LUT:
         DB $60 ; input group 110 -> normalized flag bits 0110
         DB $10 ; input group 111 -> normalized flag bits 0001
 
-; Invoked by JP (HL) via $19B0 ($15BC).
+; Invoked by JP (HL) via $19B0.
 PLAYER_1_INPUT_CALLBACK:
         LD HL,$205B
         LD DE,$2020
         JP SHARED_INPUT_UPDATE
 
-; Invoked by JP (HL) via $19C0 ($15C5).
+; Invoked by JP (HL) via $19C0.
 PLAYER_2_INPUT_CALLBACK:
         LD HL,$206D
         LD DE,$2021
 
-; Sets state flag and input byte ($15CB).
+; Sets state flag and input byte.
 SHARED_INPUT_UPDATE:
         LD A,(HL)
         OR $02
@@ -3852,7 +3832,7 @@ SHARED_INPUT_UPDATE:
         LD (HL),A
         RET
 
-; $15D5
+; Find an available first-player action record before accepting input.
 TEST_FIRST_PLAYER_ENTITY_STATUS:
         RET Z
         LD HL,$2091
@@ -3864,7 +3844,6 @@ TEST_FIRST_PLAYER_ENTITY_STATUS:
         AND A
         RET M
 
-; $15E4
 CHECK_FIRST_PLAYER_ACTION_LIMIT:
         LD DE,$2059
         LD A,(DE)
@@ -3887,7 +3866,6 @@ CHECK_FIRST_PLAYER_ACTION_LIMIT:
         LD HL,$19CC
         LD B,$18
 
-; $1609
 CHECK_GAMEPLAY_INPUT_ENABLE:
         LD A,($200A)
         AND A
@@ -3897,7 +3875,8 @@ CHECK_GAMEPLAY_INPUT_ENABLE:
         LD A,$04
         LD ($2026),A
 
-; $1618
+; Read the four-byte reaction record, add its coordinate deltas,
+; and initialize the selected action entity.
 INDEX_INPUT_ACTION_TABLE:
         ADD HL,DE
         ADD HL,DE
@@ -3941,7 +3920,7 @@ INDEX_INPUT_ACTION_TABLE:
         DEC DE
         DEC DE
 
-; $1646
+; Choose the input delay according to game mode and action count.
 SELECT_INPUT_REPEAT_DELAY:
         LD B,$0A
         LD A,($2011)
@@ -3949,21 +3928,19 @@ SELECT_INPUT_REPEAT_DELAY:
         JP Z, LIMIT_ACTION_REPEAT_DELAY
         LD B,$05
 
-; $1651
 LIMIT_ACTION_REPEAT_DELAY:
         LD A,(DE)
         CP $06
         JP M, STORE_INPUT_ACTION_DELAY
         LD B,$02
 
-; $1659
 STORE_INPUT_ACTION_DELAY:
         LD A,B
         LD ($2025),A
         LD ($204A),A
         RET
 
-; $1661
+; Find an available second-player action record before accepting input.
 TEST_SECOND_PLAYER_ENTITY_STATUS:
         RET Z
         LD HL,$20A7
@@ -3975,7 +3952,6 @@ TEST_SECOND_PLAYER_ENTITY_STATUS:
         AND A
         RET M
 
-; $1670
 CHECK_SECOND_PLAYER_ACTION_LIMIT:
         LD DE,$205A
         LD A,(DE)
@@ -4021,7 +3997,7 @@ DEBOUNCE_INPUT_PORT_02:
         OUT ($03),A
         LD BC,$0064
 
-; $16B4
+; Service the watchdog during the button debounce delay.
 DEBOUNCE_PLAYER_BUTTON_DELAY:
         OUT ($04),A
         DEC B
@@ -4038,7 +4014,7 @@ DEBOUNCE_PLAYER_BUTTON_DELAY:
         AND A
         RET NZ
 
-; $16D1
+; Install the second game script and reset the native stack.
 RESTART_GAME_SCRIPT_ROOT:
         LD HL,BH_SCRIPT_ROOT_B
         LD (BH_SCRIPT_PC_RAM),HL
@@ -4073,13 +4049,12 @@ LIMIT_ENTITY_POSITION:
         LD A,$B6
         LD (HL),A
 
-; $1708
 SELECT_ENTITY_POSITION_LIMIT:
         EX DE,HL
         LD HL,$1972
         LD BC,$1977
 
-; $170F
+; Select the position band and copy its associated parameter byte.
 SCAN_POSITION_LIMIT_TABLE:
         INC HL
         INC BC
@@ -4134,12 +4109,11 @@ PULSE_OUTPUT_PORT_03:
         OUT ($03),A
         RET
 
-; $1754
+; Advance the two-byte feedback state eight times and derive a movement selector.
 ROTATE_PLAYER_STATUS_FIELD:
         LD HL,$2013
         LD B,$08
 
-; $1759
 ROTATE_ENTITY_STATUS_BITS:
         LD A,(HL)
         RLCA
@@ -4173,13 +4147,11 @@ ROTATE_ENTITY_STATUS_BITS:
         JP C, CLAMP_ENTITY_DIRECTION_FIRST_LIMIT
         LD B,$01
 
-; $178A
 CLAMP_ENTITY_DIRECTION_FIRST_LIMIT:
         CP $18
         JP NC, CLAMP_ENTITY_DIRECTION_SECOND_LIMIT
         LD B,$02
 
-; $1791
 CLAMP_ENTITY_DIRECTION_SECOND_LIMIT:
         DEC HL
         LD A,(HL)
@@ -4187,13 +4159,12 @@ CLAMP_ENTITY_DIRECTION_SECOND_LIMIT:
         JP C, CLAMP_ENTITY_DIRECTION_THIRD_LIMIT
         LD B,$04
 
-; $179A
 CLAMP_ENTITY_DIRECTION_THIRD_LIMIT:
         CP $10
         JP NC, WRITE_CLAMPED_DIRECTION_BITS
         LD B,$08
 
-; $17A1
+; Replace the low direction nibble while retaining the high status bits.
 WRITE_CLAMPED_DIRECTION_BITS:
         DEC HL
         LD A,(HL)
@@ -4232,7 +4203,7 @@ CALCULATE_PLAYER_POSITION_DELTA:
         ADD A,$14
         LD HL,ENTITY_RELATIVE_POSITION_CLASSIFIER
 
-; $17D7
+; Scan three-byte response records until the coordinate meets a threshold.
 SCAN_ENTITY_COLLISION_THRESHOLD:
         INC HL
         INC HL
@@ -4244,7 +4215,6 @@ SCAN_ENTITY_COLLISION_THRESHOLD:
         JP Z, ROTATE_ENTITY_DIRECTION_BITS
         INC HL
 
-; $17E4
 ROTATE_ENTITY_DIRECTION_BITS:
         LD A,(HL)
         LD C,A
@@ -4268,7 +4238,6 @@ CALCULATE_SIGNED_COORDINATE_DIFF:
         LD HL,$0000
         LD A,$06
 
-; $17FA
 INDEX_ENTITY_RECORD_STRIDE:
         ADD HL,DE
         DEC A
@@ -4293,14 +4262,12 @@ INDEX_ENTITY_RECORD_STRIDE:
         LD A,$11
         LD HL,$0000
 
-; $1818
 ACCUMULATE_STATE_POSITION_WITH_CARRY:
         PUSH HL
         ADD HL,DE
         JP NC, COMPLETE_STATE_POSITION_SUM
         EX (SP),HL
 
-; $181E
 COMPLETE_STATE_POSITION_SUM:
         POP HL
         PUSH AF
@@ -4359,13 +4326,13 @@ UPDATE_COUNTDOWN_DISPLAY:
         LD A,$01
         CALL DISPLAY_ENCODED_TEXT
 
-; $1860
+; Set the round restart countdown to thirty ticks.
 SET_ROUND_RESET_DELAY:
         LD A,$1E
         LD ($2025),A
         RET
 
-; $1866
+; Clear round flags and defer script continuation while an entity remains active.
 CLEAR_ACTIVE_ROUND_FLAGS:
         XOR A
         LD ($2057),A
@@ -4380,7 +4347,6 @@ SCAN_ENTITY_RECORD_STATUS:
         LD HL,$2086
         LD DE,$000B
 
-; $187F
 ADVANCE_ENTITY_STATUS_RECORD:
         ADD HL,DE
         LD A,(HL)
@@ -4400,7 +4366,6 @@ SELECT_STATUS_MESSAGE_PARAMETERS:
         JP NZ, INCREMENT_GAME_STATE_COUNTER
         LD DE,$2070
 
-; $1898
 INCREMENT_GAME_STATE_COUNTER:
         INC HL
         INC (HL)
@@ -4421,7 +4386,7 @@ INCREMENT_GAME_STATE_COUNTER:
         JP C, DISPATCH_GAME_STATE_VIA_TABLE
         DEC A
 
-; $18B0
+; Merge the selected state flags and jump through the native state vector.
 DISPATCH_GAME_STATE_VIA_TABLE:
         OR (HL)
         LD (HL),A
@@ -4434,7 +4399,7 @@ DISPATCH_GAME_STATE_VIA_TABLE:
         LD L,A
         JP (HL)
 
-; $18BC
+; Calculate the message destination and select a four-glyph impact caption.
 GAME_STATE_DISPATCH_TARGET:
         LD A,$0F
         LD ($2024),A
@@ -4444,7 +4409,6 @@ GAME_STATE_DISPATCH_TARGET:
         JP NC, STORE_SELECTED_STATE_POINTER
         ADD A,$07
 
-; $18CD
 STORE_SELECTED_STATE_POINTER:
         LD D,A
         EX DE,HL
@@ -4459,7 +4423,7 @@ STORE_SELECTED_STATE_POINTER:
         LD A,$04
         JP DISPLAY_ENCODED_TEXT
 
-; State-specific event handler ($18E4).
+; State-specific event handler.
 GAME_STATE_ALTERNATE:
         LD HL,SOUND_SEQUENCE_03
         LD A,($2055)
@@ -4477,7 +4441,7 @@ UPDATE_SELECTED_GAME_STATE:
         LD A,$0F
         JP DRAW_INDEXED_CHARACTER
 
-; Third native state destination ($1902).
+; Third native state destination.
 GAME_STATE_ALT_2:
         LD A,$0F
         LD ($2024),A
@@ -4486,7 +4450,7 @@ GAME_STATE_ALT_2:
         LD A,$10
         JP DRAW_INDEXED_CHARACTER
 
-; Restore script pointer from RAM $200F ($1910).
+; Restore script pointer from RAM $200F.
 RESTORE_SCRIPT_CONTINUATION:
         XOR A
         LD ($2023),A
@@ -4494,14 +4458,14 @@ RESTORE_SCRIPT_CONTINUATION:
         LD (BH_SCRIPT_PC_RAM),HL
         RET
 
-; Advance the saved bytecode pointer one byte ($191B).
+; Advance the saved bytecode pointer one byte.
 ADVANCE_SCRIPT_POINTER:
         LD HL,(BH_SCRIPT_PC_RAM)
         INC HL
         LD (BH_SCRIPT_PC_RAM),HL
         RET
 
-; Reset game flags and install game script root ($1923).
+; Reset game flags and install game script root.
 RESET_GAME_SCRIPT_STATE:
         XOR A
         LD ($2057),A
@@ -4519,7 +4483,7 @@ RESET_GAME_SCRIPT_STATE:
         LD HL,SOUND_SEQUENCE_05
         JP INSTALL_SOUND_SEQUENCE_POINTER
 
-; Set game state RAM $2008 ($194D).
+; Set game state RAM $2008.
 SET_GAME_PENDING_FLAG:
         LD A,$01
         LD ($2008),A
@@ -4770,7 +4734,7 @@ ENTITY_RELATIVE_POSITION_CLASSIFIER:
 ENTITY_RELATIVE_POSITION_DEFAULT:
         DB $04,$01 ; final response bytes
 
-; === SCRIPT_1A91 | $1A91 ===
+; Opening and attract-mode script.
 SCRIPT_1A91:
 
         DB BH_CMD_STORE_RAM_BYTE         ; $1A91 write RAM byte
@@ -4871,7 +4835,7 @@ SCRIPT_SHOW_READY:
         DB BH_CMD_JUMP_SCRIPT            ; $1AE4 unconditional script branch
         DW SCRIPT_SHOW_READY          ; script PC destination $1AE0
 
-; === SCRIPT_1AE7 | $1AE7 ===
+; Player selection and game-start script.
 SCRIPT_1AE7:
 
         DB BH_CMD_RESET_NATIVE_STATE     ; $1AE7 reset native state
@@ -5005,7 +4969,6 @@ SCRIPT_ARM_NEXT_CALLBACK:
 
         DB BH_CMD_FRAME_YIELD            ; $1B67 frame scheduler handoff
 
-; $1B68
 WORD_DRAW_INDEXED_GLYPH:
 ; OPCODE $02 | 3 inline payload bytes | Inline glyph index and 16-bit destination; draw via encoded character renderer
         LD A,(DE)
@@ -5013,12 +4976,12 @@ WORD_DRAW_INDEXED_GLYPH:
         CALL FETCH_SCRIPT_WORD
         EX DE,HL
 
-; Select encoded glyph and call drawing path ($1B6E).
+; Select encoded glyph and call drawing path.
 DRAW_INDEXED_CHARACTER:
         LD C,A
         LD HL,GAME_MESSAGE_STREAM
 
-; $1B72
+; Count high-bit message markers until the requested one-based index is reached.
 GLYPH_STREAM_SCAN_LOOP:
         LD A,(HL)
         INC HL
@@ -5029,7 +4992,6 @@ GLYPH_STREAM_SCAN_LOOP:
         AND $7F
         JP DISPLAY_ENCODED_TEXT
 
-; $1B81
 WORD_SET_STATE_BYTE:
 ; OPCODE $03 | 1 inline payload byte | Store inline byte in RAM $2023; advance RAM script PC $2006
         EX DE,HL
@@ -5038,12 +5000,10 @@ WORD_SET_STATE_BYTE:
         INC HL
         LD (BH_SCRIPT_PC_RAM),HL
 
-; $1B8A
 WORD_RETURN_NATIVE:
 ; Opcode $01: return through native stack.
         RET
 
-; $1B8B
 WORD_SET_EVENT_CALLBACK:
 ; OPCODE $04 | 3 inline payload bytes | Store event byte $2022, native callback pointer $200F; advance script
         EX DE,HL
@@ -5059,7 +5019,6 @@ WORD_SET_EVENT_CALLBACK:
         LD ($200F),HL
         RET
 
-; $1B9D
 WORD_JUMP_SCRIPT:
 ; OPCODE $05 | 2 inline payload bytes | Replace RAM script PC $2006 with inline 16-bit destination
         EX DE,HL
@@ -5070,7 +5029,6 @@ WORD_JUMP_SCRIPT:
         LD (BH_SCRIPT_PC_RAM),HL
         RET
 
-; $1BA6
 WORD_STORE_RAM_BYTE:
 ; OPCODE $06 | 3 inline payload bytes | Write literal byte to inline 16-bit RAM destination; advance script PC
         EX DE,HL
@@ -5084,7 +5042,6 @@ WORD_STORE_RAM_BYTE:
         LD (DE),A
         RET
 
-; $1BB2
 WORD_CHECK_EVENT:
 ; OPCODE $07 | 0 inline payload bytes | Combine event bytes $200D/$200E and store state in RAM $2047
         LD HL,$200D
@@ -5095,7 +5052,7 @@ WORD_CHECK_EVENT:
         JP P, STORE_EVENT_STATUS_AND_PREPARE_DISPLAY
         XOR A
 
-; $1BBE
+; Draw the covered wagon and the cactus overlays selected by both event counters.
 STORE_EVENT_STATUS_AND_PREPARE_DISPLAY:
         LD ($2047),A
         LD HL,BITMAP_COVERED_WAGON
@@ -5115,7 +5072,7 @@ LIMIT_EVENT_CODE_TO_THREE:
         JP M, LOOKUP_EVENT_DISPLAY_PARAMETER
         LD A,$03
 
-; $1BE2
+; Copy each selected bitmap to its stored video destination.
 LOOKUP_EVENT_DISPLAY_PARAMETER:
         PUSH AF
         LD E,(HL)
@@ -5148,7 +5105,7 @@ COPY_COUNTED_BYTES:
         PUSH BC
         PUSH HL
 
-; $1BFE
+; Copy one raster row, then advance to the next video row.
 COPY_BYTES_LOOP:
         LD A,(DE)
         INC DE
@@ -5164,7 +5121,6 @@ COPY_BYTES_LOOP:
         JP NZ, COPY_COUNTED_BYTES
         RET
 
-; $1C11
 WORD_COPY_FIVE_BYTES:
 ; OPCODE $09 | 7 inline payload bytes | Read destination word and copy five inline bytes to RAM
         EX DE,HL
@@ -5185,7 +5141,6 @@ COPY_FIVE_BYTES_LOOP:
         LD (BH_SCRIPT_PC_RAM),HL
         RET
 
-; $1C24
 WORD_RENDER:
 ; OPCODE $0A | 0 inline payload bytes | Format two native display fields using $200D/$2029 and $2400
         LD DE,$200D
@@ -5224,7 +5179,6 @@ FORMAT_SCORE_NIBBLE_TAIL:
         INC BC
         RET
 
-; $1C5C
 WORD_IF_RAM_ZERO:
 ; OPCODE $0B | 4 inline payload bytes | Conditional script branch: RAM test address and target address
         EX DE,HL
@@ -5241,12 +5195,10 @@ WORD_IF_RAM_ZERO:
         JP NZ, COMPLETE_SCRIPT_CONDITION_FALLTHROUGH
         EX DE,HL
 
-; $1C6B
 COMPLETE_SCRIPT_CONDITION_FALLTHROUGH:
         LD (BH_SCRIPT_PC_RAM),HL
         RET
 
-; $1C6F
 WORD_RENDER_2:
 ; OPCODE $0C | 0 inline payload bytes | Configure native copy/render operation for screen state
         LD HL,$3A0D
@@ -5254,13 +5206,11 @@ WORD_RENDER_2:
         LD BC,$2406
         JP COPY_COUNTED_BYTES
 
-; $1C7B
 WORD_NATIVE_TRANSFER:
 ; OPCODE $0F | 2 inline payload bytes | Fetch inline native entry address and JP (HL)
         CALL FETCH_SCRIPT_WORD
         JP (HL)
 
-; $1C7F
 WORD_SET_SOUND_SEQUENCE_POINTER:
 ; OPCODE $10 | 2 inline payload bytes | Conditionally install an interrupt-driven sound sequence pointer in RAM $2000
         CALL FETCH_SCRIPT_WORD
@@ -5273,7 +5223,7 @@ INSTALL_SOUND_SEQUENCE_POINTER:
         LD ($2000),HL
         RET
 
-; Read little-endian inline script address and update $2006 ($1C8B).
+; Read little-endian inline script address and update $2006.
 FETCH_SCRIPT_WORD:
         EX DE,HL
         LD E,(HL)
@@ -5284,9 +5234,8 @@ FETCH_SCRIPT_WORD:
         EX DE,HL
         RET
 
-; $1C95
+; Select the player-selection messages from game status and controller inputs.
 SCRIPT_NATIVE_TRANSFER_1C95:
-; Native destination of script $1AE8 opcode $0F, address bytes 95 1C.
         LD A,($2012)
         LD C,$05
         CP $04
@@ -5304,12 +5253,11 @@ SCRIPT_NATIVE_TRANSFER_1C95:
         ADD HL,BC
         LD C,(HL)
 
-; $1CB0
 SET_SELECTION_DISPLAY_DESTINATION:
         LD DE,$2800
         LD DE,$2800
 
-; $1CB6
+; Draw each selected message and advance the destination by $0200.
 DRAW_SELECTED_MESSAGE_BITS:
         INC B
         LD A,C
@@ -5328,11 +5276,10 @@ DRAW_SELECTED_MESSAGE_BITS:
         POP BC
         JP DRAW_SELECTED_MESSAGE_BITS
 
-; $1CCE
 CHECK_REMAINING_MESSAGE_BITS:
         JP NZ, DRAW_SELECTED_MESSAGE_BITS
 
-; $1CD1
+; Service the watchdog and wait for a player-selection button.
 WAIT_FOR_PLAYER_SELECTION:
         OUT ($04),A
         IN A,($02)
@@ -5402,7 +5349,6 @@ CONTROLLER_DIRECTION_TABLE_B:
         DB $02 ; selector 6
         DB $02 ; selector 7
 
-; $1D2B
 WORD_SCORE_SOUND:
 ; OPCODE $0D | 0 inline payload bytes | Update score/sound state after testing $2049
         LD A,($2049)
@@ -5422,7 +5368,6 @@ WORD_SCORE_SOUND:
         LD (HL),A
         JP TEST_SECOND_PLAYER_ENTITY_STATUS
 
-; $1D48
 WORD_CHECK_STATUS:
 ; OPCODE $0E | 0 inline payload bytes | Test game status RAM $2012; native branch to $16D1
         LD A,($2012)
@@ -5567,80 +5512,80 @@ IMPACT_CAPTION_GLYPHS:
 ; @ = space, [ = exclamation, $5C = wedge. Controls skip $30 minus value columns.
 GAME_MESSAGE_STREAM:
 
-; Message 01 — $1E4E.
+; Message 01
 MESSAGE_TO_START_GAME:
         DB $8D,$27,"TO@START@GAME"
 
-; Message 02 — $1E5D.
+; Message 02
 MESSAGE_PRESS_ONE_PLAYER_BUTTON:
         DB $95,$2B,"PRESS@1@PLAYER@BUTTON"
 
-; Message 03 — $1E74.
+; Message 03
 MESSAGE_PRESS_ONE_OR_TWO_BUTTON:
         DB $9A,$2D,"PRESS@1@OR@2@PLAYER@BUTTON"
 
-; Message 04 — $1E90.
+; Message 04
 MESSAGE_INSERT_ONE_MORE_COIN:
         DB $92,$29,"INSERT@1@MORE@COIN"
 
-; Message 05 — $1EA4.
+; Message 05
 MESSAGE_INSERT_TWO_MORE_COINS:
         DB $93,$2A,"INSERT@2@MORE@COINS"
 
-; Message 06 — $1EB9.
+; Message 06
 MESSAGE_TWO_PLAYER_GAME:
         DB $93,$2A,"FOR@TWO@PLAYER@GAME"
 
-; Message 07 — $1ECE. Count 9; the renderer skips the next
+; Message 07: Count 9; the renderer skips the next
 ; high-bit marker and uses the following record's spacing and blank glyphs.
 MESSAGE_BLANK_ROW_MARKER:
         DB $89
 
-; Message 08 — $1ECF.
+; Message 08
 MESSAGE_BLANK_ROW:
         DB $89,$24,"@@@@@@@@@"
 
-; Message 09 — $1EDA.
+; Message 09
 MESSAGE_BOOT_HILL_TITLE:
         DB $89,$25,"BOOT@HILL"
 
-; Message 10 — $1EE5.
+; Message 10
 MESSAGE_INSERT_COIN:
         DB $8B,$26,"INSERT@COIN@"
 
-; Message 11 — $1EF3.
+; Message 11
 MESSAGE_GET_READY:
         DB $89,$24,"GET@READY"
 
-; Message 12 — $1EFE.
+; Message 12
 MESSAGE_DRAW:
         DB $89,$24,"@@DRAW[@@"
 
-; Message 13 — $1F09. Twelve $5C glyphs; $20 skips 16 columns.
+; Message 13: Twelve $5C glyphs; $20 skips 16 columns.
 MESSAGE_DRAW_SEPARATOR:
         DB $8C,$5C,$5C,$5C,$5C,$5C,$5C,$20,$5C,$5C,$5C,$5C,$5C,$5C
 
-; Message 14 — $1F17.
+; Message 14
 MESSAGE_GAME_OVER:
         DB $89,$24,"GAME@OVER"
 
-; Message 15 — $1F22. Seven glyphs; $13 skips 29 columns.
+; Message 15: Seven glyphs; $13 skips 29 columns.
 MESSAGE_SHOT_ME:
         DB $87,"SHOT",$13,"ME["
 
-; Message 16 — $1F2B.
+; Message 16
 MESSAGE_SHOT_SPACER:
         DB $87,"@@@@",$13,"@@@"
 
-; Message 17 — $1F34. $27 skips 9 and $1D skips 19 columns.
+; Message 17: $27 skips 9 and $1D skips 19 columns.
 MESSAGE_TWO_PLAYER_OR_SINGLE:
         DB $9A,$27,"TWO@PLAYER@OR",$1D,"SINGLE@PLAYER"
 
-; Message 18 — $1F51. $2A skips 6 and $28 skips 8 columns.
+; Message 18: $2A skips 6 and $28 skips 8 columns.
 MESSAGE_PLAYER_HANDLES_INSTRUCTIONS:
         DB $B2,$2A,"USE@PLAYER@1@HANDLES",$28,"COMPUTER@CONTROLS@OTHER@COWBOY"
 
-; Message 19 — $1F86.
+; Message 19
 MESSAGE_BETTER_COWBOY_WINS:
         DB $99,$2D,"MAY@THE@BETTER@COWBOY@WIN",$00
 
