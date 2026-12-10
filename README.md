@@ -18,7 +18,7 @@ The game runs on the Midway 8080 arcade platform, using a bitmap framebuffer, ha
 | `docs/` | Interpreter, memory map and software architecture |
 | `roms/original/` | Original MAME ROM set |
 | `images/` | Marquee, cabinet photographs and architecture diagrams |
-| `tools/` | zmac v1.3 assemblers and reverse-engineering utilities |
+| `tools/` | zmac v1.3 assemblers for Linux and Windows |
 | `build.sh`, `build.bat` | Linux and Windows ROM builds |
 
 ## Build
@@ -54,7 +54,11 @@ mame boothill -window -rompath roms
 | `romf.cpu` | `$1000–$17FF` | 2 KB |
 | `rome.cpu` | `$1800–$1FFF` | 2 KB |
 
-Reset begins at `$0000`, with interrupt entry points at `$0008` and `$0010`. See the [memory map](docs/memory-map.md) for RAM and program address details.
+Reset begins at `$0000`, with interrupt entry points at `$0008` and `$0010`. See the [memory map](docs/MEMORY_MAP.md) for RAM and program address details.
+
+## I/O ports and video hardware
+
+The program uses input ports `$00–$03` and output ports `$01–$06`. Port `$03` is direction-sensitive; the native rendering routines access the hardware shift register and the sound sequencer writes ports `$05` and `$06`. The bitmap framebuffer occupies `$2400–$3FFF`, with a 32-byte scanline stride. See [MEMORY_MAP.md](docs/MEMORY_MAP.md) for the software-visible address map.
 
 ## Game interpreter
 
@@ -71,7 +75,7 @@ The vocabulary includes drawing, memory operations, game-state updates, event ca
 
 The two scripts coordinate initialization, player selection, display presentation and gameplay transitions. An identical ten-byte dispatcher sequence appears in Sea Wolf, Tornado Baseball, Double Play and Extra Inning, illustrating a shared DNA implementation technique. These game-specific interpreters form part of the software architecture that preceded TERSE.
 
-See the [interpreter vocabulary](docs/boot-hill-interpreter-words-abi.md), [decoded scripts](docs/bytecode-programs.md) and [interpreter lineage](docs/framework-lineage.md).
+See [INTERPRETER.md](docs/INTERPRETER.md) for the complete vocabulary, scripts and DNA interpreter lineage.
 
 ## Graphics and text
 
@@ -92,10 +96,19 @@ The interrupt-driven sound engine plays timed sequences of hardware sound settin
 
 Interpreter command `$10` installs a sound-sequence pointer in RAM at `$2000`. The periodic native service processes the sequence and updates the sound hardware.
 
-See [graphics and sound architecture](docs/graphics-sound-re.md) for bitmap formats, message records and sound sequence details.
+See [SOUND_MAP.md](docs/SOUND_MAP.md) for the original sound sequence format and playback routines.
 
 ## Cabinet controls and game state
 
 Player inputs select native callbacks through two eight-entry address tables at `$19B0` and `$19C0`. Two additional seven-entry tables supply hit-reaction parameters. The native frame scheduler handles player input, game state, events and display processing.
 
-The [entity action classifier](docs/action-classifier-re.md) describes the entity state, coordinate thresholds and position adjustment tables.
+See [ARCHITECTURE.md](docs/ARCHITECTURE.md) for the renderer, entity records, message controls and shared ROM tables.
+
+Cabinet DIP switches 1–2 select coin/player pricing, 3–4 select a game duration of 60–90 seconds, and 5 selects test or play. See the [cabinet switch reference](docs/BootHill.txt).
+
+
+## References
+
+- [Original program reconstruction](src/boothill.asm)
+- [Cabinet configuration](docs/BootHill.txt)
+- [MAME Midway 8080 hardware driver](https://github.com/mamedev/mame/blob/master/src/mame/midw8080/mw8080bw.cpp)
