@@ -1,23 +1,25 @@
 # Boot Hill
 
-This project reconstructs the native Intel 8080 source for Boot Hill, developed by Dave Nutting Associates (DNA) and released by Midway in 1977. The build reproduces the four 2 KB program ROMs byte for byte.
+Boot Hill is a Western gunfight game in which two gunfighters maneuver and shoot around obstacles, including a moving covered wagon.
 
-- Alan McNeil (Programming)
+
+Developed by Dave Nutting Associates (DNA) and released by Midway in 1977. Programmed by Alan McNeil.
 
 ![Boot Hill marquee](images/boot-hill-24473-marquee.jpg)
 
-Boot Hill is a Western gunfight game in which two gunfighters maneuver and shoot around obstacles, including a moving covered wagon.
 
-The game runs on the Midway 8080 arcade platform, using a bitmap framebuffer, hardware shift register and discrete sound circuitry. DNA's software combines native 8080 routines with a 16-command interpreter that coordinates game sequences through compact bytecode programs.
+The game runs on the Midway 8080 arcade platform, using a bitmap framebuffer, hardware shift register and discrete sound circuitry. 
+
+DNA's software uses 8080 assembly routines with a 16-command interpreter that coordinates game sequences through bytecode programs.
 
 ## Project layout
 
 | Path | Contents |
 | --- | --- |
-| `src/` | Native Intel 8080 program, interpreter scripts, graphics and sound data |
+| `src/` | Intel 8080 program, interpreter scripts, graphics and sound data |
 | `docs/` | Interpreter, memory map and software architecture |
-| `roms/original/` | Original MAME ROM set |
-| `images/` | Marquee, cabinet photographs and architecture diagrams |
+| `roms/original/` | MAME ROM set |
+| `images/` | Marquee, pictures and architecture diagrams |
 | `tools/` | zmac v1.3 assemblers for Linux and Windows |
 | `build.sh`, `build.bat` | Linux and Windows ROM builds |
 
@@ -34,8 +36,6 @@ Windows 10/11:
 ```bat
 build.bat
 ```
-
-Both scripts use zmac v1.3 to assemble `src/boothill.asm` into an 8 KB program image, split it into four 2 KB ROMs, verify each against its original SHA-1 checksum and package `roms/boothill.zip`.
 
 ## Run in MAME
 
@@ -73,9 +73,13 @@ The vocabulary includes drawing, memory operations, game-state updates, event ca
 | `$1A91–$1AE6` | 86 bytes | 31 |
 | `$1AE7–$1B67` | 129 bytes | 39 |
 
-The two scripts coordinate initialization, player selection, display presentation and gameplay transitions. An identical ten-byte dispatcher sequence appears in Sea Wolf, Tornado Baseball, Double Play and Extra Inning, illustrating a shared DNA implementation technique. These game-specific interpreters form part of the software architecture that preceded TERSE.
+The two scripts coordinate initialization, player selection, display presentation and gameplay transitions. 
 
-See [INTERPRETER.md](docs/INTERPRETER.md) for the complete vocabulary, scripts and DNA interpreter lineage.
+An identical ten-byte dispatcher sequence appears in Sea Wolf, Tornado Baseball, Double Play and Extra Inning, illustrating a shared DNA implementation technique. 
+
+These game-specific interpreters form part of the software architecture that preceded TERSE.
+
+See [INTERPRETER.md](docs/INTERPRETER.md) for the vocabulary, scripts and DNA interpreter lineage.
 
 ## Graphics and text
 
@@ -105,10 +109,3 @@ Player inputs select native callbacks through two eight-entry address tables at 
 See [ARCHITECTURE.md](docs/ARCHITECTURE.md) for the renderer, entity records, message controls and shared ROM tables.
 
 Cabinet DIP switches 1–2 select coin/player pricing, 3–4 select a game duration of 60–90 seconds, and 5 selects test or play. See the [cabinet switch reference](docs/BootHill.txt).
-
-
-## References
-
-- [Original program reconstruction](src/boothill.asm)
-- [Cabinet configuration](docs/BootHill.txt)
-- [MAME Midway 8080 hardware driver](https://github.com/mamedev/mame/blob/master/src/mame/midw8080/mw8080bw.cpp)
