@@ -1,4 +1,4 @@
-# Boot Hill Intel 8080 memory map
+# Boot Hill Memory Map
 
 ![Boot Hill memory map](../images/boothill-memory-map.svg)
 
@@ -14,7 +14,7 @@ Four 2 KB resident program devices occupy CPU $0000–$1FFF, with Intel 8080 res
 | $2400–$3FFF | Bitmap display RAM | Native game rendering destinations |
 | $4000–$7FFF | Outside documented ROM/RAM | Do not infer missing hardware decodes |
 
-## Interpreter-related addresses
+## ROM Structures
 
 - $017B–$0300: 39 ten-row (8×10) ROM font glyphs.
 - $0301–$03C0: 96 two-stage graphic pointers, first 15 then 81 words.
@@ -30,9 +30,9 @@ Four 2 KB resident program devices occupy CPU $0000–$1FFF, with Intel 8080 res
 - $1E28–$1E4D: comic impact captions.
 - $1E4E–$1FA1: 19 indexed display message records.
 
-See [native graphics and sound structures](graphics-sound-re.md).
+See [native architecture](ARCHITECTURE.md) and [sound architecture](SOUND_MAP.md).
 
-## Original ROM checksums
+## Original ROM Checksums
 
 | Device | SHA-1 |
 | --- | --- |
